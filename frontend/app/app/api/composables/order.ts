@@ -101,6 +101,7 @@ export async function createOrder(
   couponId?: number,
   grouponActivityId?: number,
   grouponGroupId?: number,
+  shippingAddressId?: number,
 ) {
   const request: orderservicev1_CreateOrderRequest = { data };
   if (couponId !== undefined) {
@@ -112,14 +113,27 @@ export async function createOrder(
   if (grouponGroupId !== undefined) {
     request.grouponGroupId = grouponGroupId;
   }
+  if (shippingAddressId !== undefined) {
+    request.shippingAddressId = String(shippingAddressId);
+  }
   return await apiClient.orderService.Create(request);
 }
 export function useCreateOrder(
-  options?: UseMutationOptions<{}, Error, { data: orderservicev1_Order; couponId?: number }>,
+  options?: UseMutationOptions<
+    {},
+    Error,
+    {
+      data: orderservicev1_Order;
+      couponId?: number;
+      grouponActivityId?: number;
+      grouponGroupId?: number;
+      shippingAddressId?: number;
+    }
+  >,
 ) {
   return useMutation({
-    mutationFn: ({ data, couponId, grouponActivityId, grouponGroupId }: any) =>
-      createOrder(data, couponId, grouponActivityId, grouponGroupId),
+    mutationFn: ({ data, couponId, grouponActivityId, grouponGroupId, shippingAddressId }: any) =>
+      createOrder(data, couponId, grouponActivityId, grouponGroupId, shippingAddressId),
     ...options,
   });
 }

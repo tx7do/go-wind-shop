@@ -431,6 +431,7 @@ const formValid = computed(() => {
 
 // ---------- 地址簿快捷填充 ----------
 // 下单时可从已存地址簿选择一条，自动填充收货表单。无地址时该区域不显示。
+const selectedAddressId = ref<number | undefined>(undefined);
 type SavedAddress = {
   id?: number;
   recipientName?: string;
@@ -461,6 +462,7 @@ const sortedSavedAddresses = computed(() => {
 });
 
 function useSavedAddress(addr: SavedAddress) {
+  selectedAddressId.value = addr.id;
   form.recipientName = addr.recipientName ?? '';
   form.recipientPhone = addr.recipientPhone ?? '';
   form.shippingRegion = addr.region ?? '';
@@ -730,6 +732,7 @@ async function placeOrder() {
       couponId: selectedCouponId.value,
       grouponActivityId: grouponActivityId.value,
       grouponGroupId: grouponGroupId.value,
+      shippingAddressId: selectedAddressId.value,
     });
   } catch {
     return;

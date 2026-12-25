@@ -2986,6 +2986,8 @@ export type orderservicev1_CreateOrderRequest = {
   // 服务端在 Create 事务内校验活动/团状态并落拼团价；留空表示普通购买。
   grouponActivityId?: string;
   grouponGroupId?: string;
+  // 收货地址指令：由 app BFF 查表校验归属并强制注入 data.shipping_region。
+  shippingAddressId?: string;
 };
 
 export type orderservicev1_UpdateOrderRequest = {
