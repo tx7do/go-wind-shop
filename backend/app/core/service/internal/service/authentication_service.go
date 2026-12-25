@@ -318,6 +318,12 @@ func (s *AuthenticationService) doGrantTypeRefreshToken(ctx context.Context, req
 	ctx = privacy.DecisionContext(ctx, privacy.Allow)
 	ctx, _ = metadata.NewContext(ctx, metadata.NewUserOperator(0, 0, 0, identityV1.DataScope_ALL))
 
+	// 先验证刷新令牌再查用户信息/权限，防止未鉴权调用方通过错误差异枚举有效用户ID与账号状态。
+	if err := s.authenticator.VerifyRefreshToken(ctx, req.GetClientType(), req.GetUserId(), req.GetJti(), req.GetRefreshToken()); err != nil {
+		s.log.Errorf("verify refresh token failed for user [%d]: [%s]", req.GetUserId(), err)
+		return nil, authenticationV1.ErrorIncorrectRefreshToken("invalid refresh token")
+	}
+
 	// 获取用户信息
 	user, err := s.userRepo.Get(ctx, &identityV1.GetUserRequest{
 		QueryBy: &identityV1.GetUserRequest_Id{
@@ -341,12 +347,6 @@ func (s *AuthenticationService) doGrantTypeRefreshToken(ctx context.Context, req
 	if err != nil {
 		s.log.Errorf("resolve user [%d] authority failed [%s]", user.GetId(), err.Error())
 		return nil, err
-	}
-
-	// 验证刷新令牌
-	if err = s.authenticator.VerifyRefreshToken(ctx, req.GetClientType(), req.GetUserId(), req.GetJti(), req.GetRefreshToken()); err != nil {
-		s.log.Errorf("verify refresh token failed for user [%d]: [%s]", req.GetUserId(), err)
-		return nil, authenticationV1.ErrorIncorrectRefreshToken("invalid refresh token")
 	}
 
 	roleCodes, err := s.roleRepo.ListRoleCodesByIds(ctx, user.GetRoleIds())
