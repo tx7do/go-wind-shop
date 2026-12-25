@@ -153,11 +153,15 @@ func (s *OrderService) Update(ctx context.Context, req *orderV1.UpdateOrderReque
 		// repo.Update 翻 CANCELLED 会留下"库存已扣但订单已取消"的不一致。
 		// （状态机已保证 CANCELLED 只能来自 PENDING_PAYMENT。）
 		if target == orderV1.Order_CANCELLED {
-			if _, err := s.ExpireOrderByTimeout(ctx, &orderV1.ExpireOrderByTimeoutRequest{
+			resp, err := s.ExpireOrderByTimeout(ctx, &orderV1.ExpireOrderByTimeoutRequest{
 				OrderId: trans.Ptr(req.GetId()),
 				TraceId: trans.Ptr("update_cancel"),
-			}); err != nil {
+			})
+			if err != nil {
 				return nil, err
+			}
+			if resp == nil || !resp.GetExpired() {
+				return nil, orderV1.ErrorConflict("order cannot be cancelled: status changed concurrently")
 			}
 			// ExpireOrderByTimeout 内部已发送取消通知，此处直接返回。
 			return &emptypb.Empty{}, nil
@@ -919,8 +923,12 @@ func (s *OrderService) CancelOrder(ctx context.Context, req *orderV1.CancelOrder
 	if req.GetReason() != "" {
 		expiredReq.TraceId = trans.Ptr(fmt.Sprintf("cancel_by_buyer:%s", req.GetReason()))
 	}
-	if _, err := s.ExpireOrderByTimeout(ctx, expiredReq); err != nil {
+	resp, err := s.ExpireOrderByTimeout(ctx, expiredReq)
+	if err != nil {
 		return nil, err
+	}
+	if resp == nil || !resp.GetExpired() {
+		return nil, orderV1.ErrorConflict("order cannot be cancelled: status changed concurrently")
 	}
 
 	return &emptypb.Empty{}, nil

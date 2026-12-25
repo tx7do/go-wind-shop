@@ -227,9 +227,32 @@ func (s *UserCouponService) Claim(ctx context.Context, req *couponV1.ClaimCoupon
 	return &emptypb.Empty{}, nil
 }
 
+// isAllowedUserCouponTransition 校验用户优惠券状态转换是否合法。
+// 仅允许 UNUSED -> USED / EXPIRED；USED 和 EXPIRED 为终态（取消/退款返券走事务内
+// restoreCouponInTx，不经由通用 Update 接口）。
+func isAllowedUserCouponTransition(from, to couponV1.UserCoupon_Status) bool {
+	if from != couponV1.UserCoupon_UNUSED {
+		return false
+	}
+	return to == couponV1.UserCoupon_USED || to == couponV1.UserCoupon_EXPIRED
+}
+
 func (s *UserCouponService) Update(ctx context.Context, req *couponV1.UpdateUserCouponRequest) (*emptypb.Empty, error) {
 	if req == nil || req.Data == nil {
 		return nil, couponV1.ErrorBadRequest("invalid parameter")
+	}
+
+	targetStatus := req.Data.GetStatus()
+	if targetStatus != couponV1.UserCoupon_STATUS_UNSPECIFIED && req.GetId() != 0 {
+		existing, gErr := s.repo.Get(ctx, &couponV1.GetUserCouponRequest{
+			QueryBy: &couponV1.GetUserCouponRequest_Id{Id: req.GetId()},
+		})
+		if gErr != nil || existing == nil {
+			return nil, couponV1.ErrorBadRequest("user coupon not found")
+		}
+		if !isAllowedUserCouponTransition(existing.GetStatus(), targetStatus) {
+			return nil, couponV1.ErrorConflict("illegal user coupon status transition: %v -> %v", existing.GetStatus(), targetStatus)
+		}
 	}
 
 	if err := s.repo.Update(ctx, req); err != nil {

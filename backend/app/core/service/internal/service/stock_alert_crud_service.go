@@ -44,16 +44,31 @@ func (s *StockAlertService) Get(ctx context.Context, req *catalogV1.GetStockAler
 	return s.repo.Get(ctx, req)
 }
 
-// Update 强制 req.Data.Status == RESOLVED（唯一允许的处置转移）。
+// isAllowedStockAlertTransition 校验库存预警状态转移，仅允许 OPEN -> RESOLVED。
+func isAllowedStockAlertTransition(from, to catalogV1.StockAlert_Status) bool {
+	return from == catalogV1.StockAlert_OPEN && to == catalogV1.StockAlert_RESOLVED
+}
+
+// Update 强制 req.Data.Status == RESOLVED（唯一允许的处置转移 OPEN -> RESOLVED）。
 // 其余字段（sku_id/stock_qty_at_trigger/threshold/created_by/created_at）均
 // 不可由本接口变更——update_mask 仅含 "status"（admin BFF 注入）+ "updated_by"。
 func (s *StockAlertService) Update(ctx context.Context, req *catalogV1.UpdateStockAlertRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 
 	if req.Data.Status == nil || *req.Data.Status != catalogV1.StockAlert_RESOLVED {
 		return nil, catalogV1.ErrorBadRequest("only resolution is permitted")
+	}
+
+	existing, err := s.repo.Get(ctx, &catalogV1.GetStockAlertRequest{
+		QueryBy: &catalogV1.GetStockAlertRequest_Id{Id: req.GetId()},
+	})
+	if err != nil || existing == nil {
+		return nil, catalogV1.ErrorBadRequest("stock alert not found")
+	}
+	if !isAllowedStockAlertTransition(existing.GetStatus(), *req.Data.Status) {
+		return nil, catalogV1.ErrorConflict("stock alert cannot transition from %v to %v", existing.GetStatus(), *req.Data.Status)
 	}
 
 	if err := s.repo.Update(ctx, req); err != nil {

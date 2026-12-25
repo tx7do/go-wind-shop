@@ -46,7 +46,7 @@ func (s *ShipmentService) Get(ctx context.Context, req *shippingV1.GetShipmentRe
 }
 
 func (s *ShipmentService) Create(ctx context.Context, req *shippingV1.CreateShipmentRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, adminV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -66,7 +66,7 @@ func (s *ShipmentService) Create(ctx context.Context, req *shippingV1.CreateShip
 }
 
 func (s *ShipmentService) Update(ctx context.Context, req *shippingV1.UpdateShipmentRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, adminV1.ErrorBadRequest("invalid parameter")
 	}
 
