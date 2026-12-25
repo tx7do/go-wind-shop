@@ -17,6 +17,7 @@ import (
 
 	entCrud "github.com/tx7do/go-crud/entgo"
 
+	orderV1 "go-wind-shop/api/gen/go/order/service/v1"
 	shippingV1 "go-wind-shop/api/gen/go/shipping/service/v1"
 )
 
@@ -26,6 +27,12 @@ type ShipmentService struct {
 	log          *logx.Helper
 	shipmentRepo *data.ShipmentRepo
 	entClient    *entCrud.EntClient[*ent.Client]
+	orderService *OrderService
+}
+
+// RegisterOrderService 延迟注入 OrderService，用于发货事务提交后补发买家站内通知。
+func (s *ShipmentService) RegisterOrderService(orderService *OrderService) {
+	s.orderService = orderService
 }
 
 func NewShipmentService(
@@ -225,6 +232,11 @@ func (s *ShipmentService) updateWithFulfillment(ctx context.Context, req *shippi
 		"shipment_id", shipmentId,
 		"order_id", orderId,
 	)
+
+	// 发货事务提交后补发买家"订单已发货"站内信（best-effort，不阻塞发货响应）。
+	if s.orderService != nil {
+		s.orderService.notifyOrderStatus(ctx, orderId, orderV1.Order_FULFILLED)
+	}
 	return &emptypb.Empty{}, nil
 }
 

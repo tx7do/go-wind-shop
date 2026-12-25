@@ -163,3 +163,18 @@ func TestGrouponService_ValidateAndNilGuards(t *testing.T) {
 	assert.Equal(t, int32(2), valid.GetGroupSize())
 	assert.Equal(t, int32(24), valid.GetGroupValidHours())
 }
+
+func TestDecideGrouponSweepOutcome(t *testing.T) {
+	// Target met takes priority over expiration (must NOT fail/refund a full group)
+	assert.Equal(t, grouponSweepSuccess, decideGrouponSweepOutcome(2, 2, false))
+	assert.Equal(t, grouponSweepSuccess, decideGrouponSweepOutcome(3, 2, true))
+
+	// Target < 2 normalizes to 2
+	assert.Equal(t, grouponSweepKeepOpen, decideGrouponSweepOutcome(1, 0, false))
+	assert.Equal(t, grouponSweepFail, decideGrouponSweepOutcome(1, 1, true))
+	assert.Equal(t, grouponSweepSuccess, decideGrouponSweepOutcome(2, 0, false))
+
+	// Under target
+	assert.Equal(t, grouponSweepKeepOpen, decideGrouponSweepOutcome(1, 3, false))
+	assert.Equal(t, grouponSweepFail, decideGrouponSweepOutcome(1, 3, true))
+}

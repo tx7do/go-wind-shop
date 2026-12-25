@@ -317,6 +317,30 @@ func (s *GrouponService) CreateGroupForLeaderTx(ctx context.Context, tx *ent.Tx,
 	return gid, nil
 }
 
+type grouponSweepAction uint8
+
+const (
+	grouponSweepKeepOpen grouponSweepAction = iota
+	grouponSweepSuccess
+	grouponSweepFail
+)
+
+// decideGrouponSweepOutcome 拼团清扫状态决策：
+// 若已支付数 >= 目标人数（即使同时到达过期时间），优先判定成团 SUCCESS；
+// 否则若已过期则判定失败 FAILED；未过期未达标则保持 OPENING。
+func decideGrouponSweepOutcome(paid, target int, expired bool) grouponSweepAction {
+	if target < 2 {
+		target = 2
+	}
+	if paid >= target {
+		return grouponSweepSuccess
+	}
+	if expired {
+		return grouponSweepFail
+	}
+	return grouponSweepKeepOpen
+}
+
 // HandleGrouponSweep 拼团清扫周期任务处理器（asynq 注册，SystemViewer 上下文）。
 //
 // 对 OPENING 团实时统计已支付成员数（PAID/FULFILLED/CLOSED）：
@@ -358,43 +382,56 @@ func (s *GrouponService) HandleGrouponSweep(taskType string, taskData *task.Grou
 		}
 
 		expired := g.ExpireAt != nil && time.Now().After(*g.ExpireAt)
-		target := int(g.TargetSize)
-		if target < 2 {
-			target = 2
-		}
-
-		if paid >= target {
+		switch decideGrouponSweepOutcome(paid, int(g.TargetSize), expired) {
+		case grouponSweepSuccess:
 			done := groupongroup.StatusGrouponGroupStatusSuccess
-			if uErr := s.entClient.Client().GrouponGroup.UpdateOneID(g.ID).
+			affected, uErr := s.entClient.Client().GrouponGroup.Update().
 				SetStatus(done).
 				SetPaidCount(int32(paid)).
 				SetUpdatedAt(time.Now()).
-				Exec(ctx); uErr != nil {
+				Where(
+					groupongroup.IDEQ(g.ID),
+					groupongroup.StatusEQ(groupongroup.StatusGrouponGroupStatusOpening),
+				).
+				Save(ctx)
+			if isPreconditionMissed(affected, uErr) {
+				continue // 状态已被并发推进，跳过
+			}
+			if uErr != nil {
 				s.log.Errorf("groupon sweep mark SUCCESS for group [%d] failed: %v", g.ID, uErr)
 				continue
 			}
 			s.log.Infow("msg", "groupon group succeeded", "group_id", g.ID, "paid", paid)
 			success++
-			continue
-		}
-		if !expired {
-			_ = s.entClient.Client().GrouponGroup.UpdateOneID(g.ID).
+		case grouponSweepKeepOpen:
+			_, _ = s.entClient.Client().GrouponGroup.Update().
 				SetPaidCount(int32(paid)).
-				Exec(ctx)
-			continue
+				Where(
+					groupongroup.IDEQ(g.ID),
+					groupongroup.StatusEQ(groupongroup.StatusGrouponGroupStatusOpening),
+				).
+				Save(ctx)
+		case grouponSweepFail:
+			failedStatus := groupongroup.StatusGrouponGroupStatusFailed
+			affected, uErr := s.entClient.Client().GrouponGroup.Update().
+				SetStatus(failedStatus).
+				SetPaidCount(int32(paid)).
+				SetUpdatedAt(time.Now()).
+				Where(
+					groupongroup.IDEQ(g.ID),
+					groupongroup.StatusEQ(groupongroup.StatusGrouponGroupStatusOpening),
+				).
+				Save(ctx)
+			if isPreconditionMissed(affected, uErr) {
+				continue // 仅赢得 OPENING -> FAILED 的实例才执行自动退款
+			}
+			if uErr != nil {
+				s.log.Errorf("groupon sweep mark FAILED for group [%d] failed: %v", g.ID, uErr)
+				continue
+			}
+			s.autoRefundPaidMembers(ctx, g.ID)
+			failed++
 		}
-
-		failedStatus := groupongroup.StatusGrouponGroupStatusFailed
-		if uErr := s.entClient.Client().GrouponGroup.UpdateOneID(g.ID).
-			SetStatus(failedStatus).
-			SetPaidCount(int32(paid)).
-			SetUpdatedAt(time.Now()).
-			Exec(ctx); uErr != nil {
-			s.log.Errorf("groupon sweep mark FAILED for group [%d] failed: %v", g.ID, uErr)
-			continue
-		}
-		s.autoRefundPaidMembers(ctx, g.ID)
-		failed++
 	}
 
 	s.log.Infow("msg", "groupon sweep done", "opening", len(opening), "success", success, "failed", failed)

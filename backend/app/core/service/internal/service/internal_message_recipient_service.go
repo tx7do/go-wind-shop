@@ -108,6 +108,9 @@ func NewInternalMessageRecipientService(
 // 此处再补一层显式注入作为纵深防御——即使 BFF 注入被绕过或 core gRPC
 // 直连，仍强制按 recipientUserId 过滤。系统/平台视图放行。
 func (s *InternalMessageRecipientService) ListUserInbox(ctx context.Context, req *paginationV1.PagingRequest) (*internalMessageV1.ListUserInboxResponse, error) {
+	if req == nil {
+		req = &paginationV1.PagingRequest{}
+	}
 	// 纵深防御：普通 viewer 强制注入 recipientUserId 到 query
 	if viewerUid, ok := viewerUserIDFromContext(ctx); ok {
 		queryMap := map[string]any{}

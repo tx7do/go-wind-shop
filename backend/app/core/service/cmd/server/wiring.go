@@ -205,6 +205,7 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 	grouponService.RegisterRefundService(paymentRefundService)
 	shippingAddressService := service.NewShippingAddressService(ctx, shippingAddressRepo)
 	shipmentService := service.NewShipmentService(ctx, shipmentRepo, entClient)
+	shipmentService.RegisterOrderService(orderService)
 	couponTemplateService := service.NewCouponTemplateService(ctx, couponTemplateRepo)
 	promotionService := service.NewPromotionService(ctx, promotionRepo, entClient)
 	userCouponService := service.NewUserCouponService(ctx, userCouponRepo, couponTemplateRepo, entClient)

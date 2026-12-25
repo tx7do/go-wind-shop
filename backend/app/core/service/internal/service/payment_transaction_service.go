@@ -356,15 +356,35 @@ func (s *PaymentTransactionService) ConfirmPayment(ctx context.Context, req *pay
 		return nil, paymentV1.ErrorBadRequest("paid amount mismatch")
 	}
 
+	// 原子条件更新 PENDING -> SUCCEEDED（SQL 级 CAS）：
+	// 并发回调到达时，有且仅有 1 个请求命中 affected==1 并返回 FirstSuccess=true；
+	// 其余并发请求回查后幂等返回 FirstSuccess=false，避免重复推进订单与入账积分。
 	succeeded := paymentV1.PaymentTransaction_SUCCEEDED
-	if _, uErr := s.Update(ctx, &paymentV1.UpdatePaymentTransactionRequest{
-		Id: req.GetTransactionId(),
-		Data: &paymentV1.PaymentTransaction{
-			Status:         &succeeded,
-			GatewayTradeNo: trans.Ptr(req.GetGatewayTradeNo()),
-		},
-	}); uErr != nil {
+	affected, uErr := s.entClient.Client().PaymentTransaction.Update().
+		SetStatus(paymenttransaction.StatusPaymentTransactionStatusSucceeded).
+		SetGatewayTradeNo(req.GetGatewayTradeNo()).
+		SetUpdatedAt(time.Now()).
+		Where(
+			paymenttransaction.IDEQ(req.GetTransactionId()),
+			paymenttransaction.StatusEQ(paymenttransaction.StatusPaymentTransactionStatusPending),
+		).
+		Save(ctx)
+	if uErr != nil && !ent.IsNotFound(uErr) {
 		return nil, uErr
+	}
+	if isPreconditionMissed(affected, uErr) {
+		latest, lErr := s.repo.Get(ctx, &paymentV1.GetPaymentTransactionRequest{
+			QueryBy: &paymentV1.GetPaymentTransactionRequest_Id{Id: req.GetTransactionId()},
+		})
+		if lErr == nil && latest != nil && latest.GetStatus() == paymentV1.PaymentTransaction_SUCCEEDED {
+			return &paymentV1.ConfirmPaymentResponse{
+				TransactionId: latest.GetId(),
+				Status:        latest.GetStatus(),
+				OrderId:       latest.GetOrderId(),
+				FirstSuccess:  false,
+			}, nil
+		}
+		return nil, paymentV1.ErrorBadRequest("payment transaction [%d] is not confirmable", req.GetTransactionId())
 	}
 
 	// 推进关联订单 PENDING_PAYMENT→PAID（expected_status 乐观并发防覆盖，
