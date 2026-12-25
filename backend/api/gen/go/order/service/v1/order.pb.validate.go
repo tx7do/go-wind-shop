@@ -1211,6 +1211,10 @@ func (m *CreateOrderRequest) validate(all bool) error {
 		// no validation rules for CouponId
 	}
 
+	if m.ShippingAddressId != nil {
+		// no validation rules for ShippingAddressId
+	}
+
 	if len(errors) > 0 {
 		return CreateOrderRequestMultiError(errors)
 	}

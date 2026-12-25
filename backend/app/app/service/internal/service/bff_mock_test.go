@@ -10,6 +10,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/emptypb"
 
+	addressV1 "go-wind-shop/api/gen/go/address/service/v1"
 	authenticationV1 "go-wind-shop/api/gen/go/authentication/service/v1"
 	orderV1 "go-wind-shop/api/gen/go/order/service/v1"
 	paymentV1 "go-wind-shop/api/gen/go/payment/service/v1"
@@ -79,22 +80,68 @@ func newAuthedCtx(userId, tenantId int64) context.Context {
 	})
 }
 
+type mockOrderAddrClient struct {
+	addressV1.ShippingAddressServiceClient
+	addr *addressV1.ShippingAddress
+}
+
+func (m *mockOrderAddrClient) Get(_ context.Context, _ *addressV1.GetShippingAddressRequest, _ ...grpc.CallOption) (*addressV1.ShippingAddress, error) {
+	return m.addr, nil
+}
+
 func TestAppOrderService_WithMockClient(t *testing.T) {
 	mock := &mockOrderServiceClient{}
-	svc := &OrderService{orderServiceClient: mock}
+	addrMock := &mockOrderAddrClient{
+		addr: &addressV1.ShippingAddress{
+			Id:             trans.Ptr(int64(10)),
+			UserId:         trans.Ptr(int64(42)),
+			Region:         trans.Ptr("CN-SH"),
+			RecipientName:  trans.Ptr("Bob"),
+			RecipientPhone: trans.Ptr("13800000000"),
+			DetailAddress:  trans.Ptr("123 Main St"),
+		},
+	}
+	svc := &OrderService{orderServiceClient: mock, shippingAddressServiceClient: addrMock}
 	ctx := newAuthedCtx(42, 7)
 
-	// Create must override user_id / tenant_id / created_by from operator context
+	// Create without shipping_address_id clears spoofed shipping_region
 	_, err := svc.Create(ctx, &orderV1.CreateOrderRequest{
 		Data: &orderV1.Order{
-			UserId:   trans.Ptr(int64(999)),
-			TenantId: trans.Ptr(int64(888)),
+			UserId:         trans.Ptr(int64(999)),
+			TenantId:       trans.Ptr(int64(888)),
+			ShippingRegion: trans.Ptr("FREE-TAX-ZONE"),
 		},
 	})
 	require.NoError(t, err)
 	assert.Equal(t, int64(42), mock.createReq.Data.GetUserId())
 	assert.Equal(t, int64(7), mock.createReq.Data.GetTenantId())
 	assert.Equal(t, int64(42), mock.createReq.Data.GetCreatedBy())
+	assert.Nil(t, mock.createReq.Data.ShippingRegion)
+
+	// Create with valid shipping_address_id overrides spoofed region and fills recipient info
+	_, err = svc.Create(ctx, &orderV1.CreateOrderRequest{
+		ShippingAddressId: trans.Ptr(int64(10)),
+		Data: &orderV1.Order{
+			ShippingRegion: trans.Ptr("FREE-TAX-ZONE"),
+		},
+	})
+	require.NoError(t, err)
+	assert.Equal(t, "CN-SH", mock.createReq.Data.GetShippingRegion())
+	assert.Equal(t, "Bob", mock.createReq.Data.GetRecipientName())
+	assert.Equal(t, "13800000000", mock.createReq.Data.GetRecipientPhone())
+	assert.Equal(t, "123 Main St", mock.createReq.Data.GetShippingAddress())
+
+	// Create with another user's shipping_address_id is forbidden
+	otherAddrSvc := &OrderService{
+		orderServiceClient:           mock,
+		shippingAddressServiceClient: &mockOrderAddrClient{addr: &addressV1.ShippingAddress{Id: trans.Ptr(int64(11)), UserId: trans.Ptr(int64(99))}},
+	}
+	_, err = otherAddrSvc.Create(ctx, &orderV1.CreateOrderRequest{
+		ShippingAddressId: trans.Ptr(int64(11)),
+		Data:              &orderV1.Order{},
+	})
+	assert.Error(t, err)
+	assert.Contains(t, err.Error(), "does not belong")
 
 	// Update must block generic status changes
 	_, err = svc.Update(ctx, &orderV1.UpdateOrderRequest{

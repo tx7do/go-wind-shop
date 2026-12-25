@@ -242,6 +242,13 @@ message CreateOrderRequest {
     json_name = "couponId",
     (gnostic.openapi.v3.property) = {description: "优惠券实例ID（核销指令，留空表示不使用）"}
   ];
+
+  // 收货地址指令：下单时携带本人收货地址ID，由 app BFF 查表校验归属并强制注入
+  // data.shipping_region（防客户端伪造或置空绕过运费/税费计算）。
+  optional int64 shipping_address_id = 5 [
+    json_name = "shippingAddressId",
+    (gnostic.openapi.v3.property) = {description: "收货地址ID（用于 BFF 强制注入 shipping_region 计算运费与税费）"}
+  ];
 }
 message UpdateOrderRequest {
   int64 id = 1 [(gnostic.openapi.v3.property) = {description: "订单ID", read_only: true}, json_name = "id"];

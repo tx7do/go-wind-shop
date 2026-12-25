@@ -752,6 +752,9 @@ type CreateOrderRequest struct {
 	GrouponActivityId *int64 `protobuf:"varint,3,opt,name=groupon_activity_id,json=grouponActivityId,proto3,oneof" json:"groupon_activity_id,omitempty"`
 	GrouponGroupId    *int64 `protobuf:"varint,4,opt,name=groupon_group_id,json=grouponGroupId,proto3,oneof" json:"groupon_group_id,omitempty"`
 	CouponId          *int64 `protobuf:"varint,2,opt,name=coupon_id,json=couponId,proto3,oneof" json:"coupon_id,omitempty"`
+	// 收货地址指令：下单时携带本人收货地址ID，由 app BFF 查表校验归属并强制注入
+	// data.shipping_region（防客户端伪造或置空绕过运费/税费计算）。
+	ShippingAddressId *int64 `protobuf:"varint,5,opt,name=shipping_address_id,json=shippingAddressId,proto3,oneof" json:"shipping_address_id,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -810,6 +813,13 @@ func (x *CreateOrderRequest) GetGrouponGroupId() int64 {
 func (x *CreateOrderRequest) GetCouponId() int64 {
 	if x != nil && x.CouponId != nil {
 		return *x.CouponId
+	}
+	return 0
+}
+
+func (x *CreateOrderRequest) GetShippingAddressId() int64 {
+	if x != nil && x.ShippingAddressId != nil {
+		return *x.ShippingAddressId
 	}
 	return 0
 }
@@ -1738,16 +1748,18 @@ const file_order_service_v1_order_proto_rawDesc = "" +
 	"\n" +
 	"\bquery_byB\f\n" +
 	"\n" +
-	"_view_mask\"\xa9\x03\n" +
+	"_view_mask\"\xd0\x04\n" +
 	"\x12CreateOrderRequest\x12+\n" +
 	"\x04data\x18\x01 \x01(\v2\x17.order.service.v1.OrderR\x04data\x12b\n" +
 	"\x13groupon_activity_id\x18\x03 \x01(\x03B-\xbaG*\x92\x02'拼团活动ID（开团/参团指令）H\x00R\x11grouponActivityId\x88\x01\x01\x12b\n" +
 	"\x10groupon_group_id\x18\x04 \x01(\x03B3\xbaG0\x92\x02-拼团ID（参团指令，留空=开新团）H\x01R\x0egrouponGroupId\x88\x01\x01\x12c\n" +
-	"\tcoupon_id\x18\x02 \x01(\x03BA\xbaG>\x92\x02;优惠券实例ID（核销指令，留空表示不使用）H\x02R\bcouponId\x88\x01\x01B\x16\n" +
+	"\tcoupon_id\x18\x02 \x01(\x03BA\xbaG>\x92\x02;优惠券实例ID（核销指令，留空表示不使用）H\x02R\bcouponId\x88\x01\x01\x12\x8c\x01\n" +
+	"\x13shipping_address_id\x18\x05 \x01(\x03BW\xbaGT\x92\x02Q收货地址ID（用于 BFF 强制注入 shipping_region 计算运费与税费）H\x03R\x11shippingAddressId\x88\x01\x01B\x16\n" +
 	"\x14_groupon_activity_idB\x13\n" +
 	"\x11_groupon_group_idB\f\n" +
 	"\n" +
-	"_coupon_id\"\xce\x03\n" +
+	"_coupon_idB\x16\n" +
+	"\x14_shipping_address_id\"\xce\x03\n" +
 	"\x12UpdateOrderRequest\x12 \n" +
 	"\x02id\x18\x01 \x01(\x03B\x10\xbaG\r\x18\x01\x92\x02\b订单IDR\x02id\x12+\n" +
 	"\x04data\x18\x02 \x01(\v2\x17.order.service.v1.OrderR\x04data\x12[\n" +

@@ -112,7 +112,7 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 	cartService := service.NewCartService(ctx, cartServiceClient)
 	cartItemService := service.NewCartItemService(ctx, cartItemServiceClient)
 	wishlistService := service.NewWishlistService(ctx, wishlistServiceClient)
-	orderService := service.NewOrderService(ctx, orderServiceClient)
+	orderService := service.NewOrderService(ctx, orderServiceClient, shippingAddressServiceClient)
 	orderItemService := service.NewOrderItemService(ctx, orderItemServiceClient)
 	paymentTransactionService := service.NewPaymentTransactionService(ctx, paymentTransactionServiceClient, paymentChannelConfigServiceClient)
 	paymentChannelService := service.NewPaymentChannelService(ctx, paymentChannelConfigServiceClient)

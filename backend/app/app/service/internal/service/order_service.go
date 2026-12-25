@@ -9,6 +9,7 @@ import (
 	"go-wind-shop/pkg/logx"
 	"google.golang.org/protobuf/types/known/emptypb"
 
+	addressV1 "go-wind-shop/api/gen/go/address/service/v1"
 	appV1 "go-wind-shop/api/gen/go/app/service/v1"
 	orderV1 "go-wind-shop/api/gen/go/order/service/v1"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
@@ -21,16 +22,19 @@ type OrderService struct {
 
 	log *logx.Helper
 
-	orderServiceClient orderV1.OrderServiceClient
+	orderServiceClient           orderV1.OrderServiceClient
+	shippingAddressServiceClient addressV1.ShippingAddressServiceClient
 }
 
 func NewOrderService(
 	ctx *bootstrap.Context,
 	orderServiceClient orderV1.OrderServiceClient,
+	shippingAddressServiceClient addressV1.ShippingAddressServiceClient,
 ) *OrderService {
 	return &OrderService{
-		log:                logx.New(ctx.NewLoggerHelper("order/service/app-service")),
-		orderServiceClient: orderServiceClient,
+		log:                          logx.New(ctx.NewLoggerHelper("order/service/app-service")),
+		orderServiceClient:           orderServiceClient,
+		shippingAddressServiceClient: shippingAddressServiceClient,
 	}
 }
 
@@ -61,6 +65,35 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 	req.Data.UserId = trans.Ptr(operator.GetUserId())
 	req.Data.TenantId = trans.Ptr(operator.GetTenantId())
 	req.Data.CreatedBy = trans.Ptr(operator.UserId)
+
+	// 收货地区防篡改：携带 shipping_address_id 时强制查表校验归属并注入 region；
+	// 未携带时清零客户端传入的 shipping_region，防止伪造地区绕过运费/税费。
+	if addrID := req.GetShippingAddressId(); addrID != 0 {
+		if s.shippingAddressServiceClient == nil {
+			return nil, appV1.ErrorInternalServerError("shipping address service unavailable")
+		}
+		addr, gErr := s.shippingAddressServiceClient.Get(ctx, &addressV1.GetShippingAddressRequest{
+			QueryBy: &addressV1.GetShippingAddressRequest_Id{Id: addrID},
+		})
+		if gErr != nil || addr == nil {
+			return nil, appV1.ErrorBadRequest("shipping address not found")
+		}
+		if addr.GetUserId() != operator.GetUserId() {
+			return nil, appV1.ErrorForbidden("shipping address does not belong to current user")
+		}
+		req.Data.ShippingRegion = trans.Ptr(addr.GetRegion())
+		if req.Data.GetRecipientName() == "" && addr.GetRecipientName() != "" {
+			req.Data.RecipientName = trans.Ptr(addr.GetRecipientName())
+		}
+		if req.Data.GetRecipientPhone() == "" && addr.GetRecipientPhone() != "" {
+			req.Data.RecipientPhone = trans.Ptr(addr.GetRecipientPhone())
+		}
+		if req.Data.GetShippingAddress() == "" && addr.GetDetailAddress() != "" {
+			req.Data.ShippingAddress = trans.Ptr(addr.GetDetailAddress())
+		}
+	} else {
+		req.Data.ShippingRegion = nil
+	}
 
 	return s.orderServiceClient.Create(ctx, req)
 }
