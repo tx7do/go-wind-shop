@@ -36,7 +36,7 @@ func (s *CartItemService) Get(ctx context.Context, req *cartV1.GetCartItemReques
 }
 
 func (s *CartItemService) Create(ctx context.Context, req *cartV1.CreateCartItemRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, cartV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -48,7 +48,7 @@ func (s *CartItemService) Create(ctx context.Context, req *cartV1.CreateCartItem
 }
 
 func (s *CartItemService) Update(ctx context.Context, req *cartV1.UpdateCartItemRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, cartV1.ErrorBadRequest("invalid parameter")
 	}
 

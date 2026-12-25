@@ -22,6 +22,7 @@ import (
 	"go-wind-shop/app/core/service/internal/data/ent/order"
 	"go-wind-shop/app/core/service/internal/data/ent/orderitem"
 	"go-wind-shop/app/core/service/internal/data/ent/paymenttransaction"
+	"go-wind-shop/app/core/service/internal/data/ent/seckillactivity"
 	"go-wind-shop/app/core/service/internal/data/ent/shippingrate"
 	"go-wind-shop/app/core/service/internal/data/ent/sku"
 	"go-wind-shop/app/core/service/internal/data/ent/skuprice"
@@ -305,7 +306,8 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 	orderId := createdOrder.ID
 
 	// 拼团成员载体（参团单在下单时已带；开团单在此回填）
-	var grouponGroupId int64
+	grouponGroupId := req.GetGrouponGroupId()
+	var grouponApplied bool
 
 	// 拼团开团：订单落库后创建团并回填 groupon_group_id（参团单在下单时已带）
 	if req.GetGrouponActivityId() != 0 && req.GetGrouponGroupId() == 0 {
@@ -329,10 +331,12 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 	// 空购物车/全无效项必须拒绝：放行会产出 0 元空单（无订单项、无库存扣减），
 	// 却能走完支付/退款全链路，成为对账噪声与资损测试口。
 	if len(cartItems) == 0 {
-		return nil, orderV1.ErrorBadRequest("cart is empty")
+		err = orderV1.ErrorBadRequest("cart is empty")
+		return nil, err
 	}
 
 	var totalAmount int64 = 0
+	var validItemCount int64 = 0
 	for _, ci := range cartItems {
 		skuId := ci.SkuID
 		if skuId == nil || *skuId == 0 {
@@ -343,6 +347,7 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 			continue
 		}
 		qty := *quantity
+		validItemCount += int64(qty)
 
 		// 2a. 查询 SKU（带行锁防超卖），取当前价格与库存。
 		skuEnt, skuErr := tx.Sku.Query().
@@ -355,7 +360,11 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 			return nil, err
 		}
 		if skuEnt.StockQty == nil || *skuEnt.StockQty < qty {
-			s.log.Warnf("insufficient stock for sku [%d]: have %d want %d", *skuId, *skuEnt.StockQty, qty)
+			var have int32
+			if skuEnt.StockQty != nil {
+				have = *skuEnt.StockQty
+			}
+			s.log.Warnf("insufficient stock for sku [%d]: have %d want %d", *skuId, have, qty)
 			err = orderV1.ErrorBadRequest("insufficient stock for sku [%d]", *skuId)
 			return nil, err
 		}
@@ -384,18 +393,20 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 
 		// 2b-0. 拼团价覆盖（最高优先级，显式指令触发）：开团/参团 + 团校验。
 		//       团长订单落库后由 CreateGroupForLeaderTx 建团并回填 groupon_group_id。
-		if req.GetGrouponActivityId() != 0 && skuId != nil {
+		//       同一订单只调用一次 ApplyGrouponInTx，防止多件购物车重复累加团人数。
+		if req.GetGrouponActivityId() != 0 && skuId != nil && !grouponApplied {
 			gid, gPrice, isNew, gErr := s.grouponService.ApplyGrouponInTx(ctx, tx,
 				req.GetGrouponActivityId(), req.GetGrouponGroupId(), userId, *skuId)
 			if gErr != nil {
 				err = gErr
 				return nil, err
 			}
+			grouponApplied = true
 			if gPrice > 0 && gPrice < unitPrice {
 				unitPrice = gPrice
 				s.log.Infof("groupon price applied for sku [%d]: %d (activity %d)", *skuId, unitPrice, req.GetGrouponActivityId())
 			}
-			if !isNew {
+			if !isNew && gid != 0 {
 				grouponGroupId = gid
 			}
 		}
@@ -411,8 +422,8 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 						err = lErr
 						return nil, err
 					}
-					// 行锁扣减已售数（防超卖，失败整事务回滚）
-					if dErr := deductSeckillInTx(ctx, tx, sk.ID); dErr != nil {
+					// 行锁扣减已售数（按实际购买数量扣减，防超卖，失败整事务回滚）
+					if dErr := deductSeckillInTx(ctx, tx, sk.ID, qty); dErr != nil {
 						err = dErr
 						return nil, err
 					}
@@ -436,11 +447,15 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 		totalAmount += subtotal
 
 		// 2b. 构造 SKU 快照 JSON（下单时名称/价格/属性固化，便于售后与展示）。
+		//     若命中秒杀，一并固化 seckill_activity_id，供取消/超时/退款回补 sold_count。
 		snapshot := map[string]any{
 			"sku_id":     *skuId,
 			"quantity":   qty,
 			"currency":   currency,
 			"unit_price": unitPrice,
+		}
+		if seckillHit != nil {
+			snapshot["seckill_activity_id"] = seckillHit.ID
 		}
 		snapshotJSON, mErr := json.Marshal(snapshot)
 		if mErr != nil {
@@ -492,6 +507,12 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 			Exec(ctx); lErr != nil {
 			s.log.Errorf("insert stock op log for sku [%d] deduct failed: %v", *skuId, lErr)
 		}
+	}
+
+	// 若购物车里全是无效项（skuId==0 或 quantity<=0），同样拒绝下单。
+	if validItemCount == 0 {
+		err = orderV1.ErrorBadRequest("cart is empty")
+		return nil, err
 	}
 
 	// 3. 清空该购物车的所有 CartItem（事务内）。
@@ -551,7 +572,7 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 	currency := req.Data.GetCurrency()
 	var shippingFee int64 = 0
 	var itemCount int64 = 0
-	if shippingRegion != "" && tenantId != 0 {
+	if shippingRegion != "" {
 		rateEnt, rateErr := tx.ShippingRate.Query().
 			Where(
 				shippingrate.TenantIDEQ(tenantId),
@@ -561,7 +582,7 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 			).
 			Only(ctx)
 		if rateErr == nil && rateEnt != nil {
-			itemCount = int64(len(cartItems))
+			itemCount = validItemCount
 			baseFee := int64(0)
 			perUnit := int64(0)
 			if rateEnt.BaseFee != nil {
@@ -581,7 +602,7 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 	// tax_amount = (originalAmount - discount) * tax_rate / 100（整数 floor）。
 	// 无规则时 tax_amount = 0，不阻塞下单。
 	var taxAmount int64 = 0
-	if shippingRegion != "" && tenantId != 0 {
+	if shippingRegion != "" {
 		taxEnt, taxErr := tx.TaxRate.Query().
 			Where(
 				taxrate.TenantIDEQ(tenantId),
@@ -608,14 +629,18 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 	}
 
 	// 回写订单金额（事务内）：折后应付额、折前总额、抵扣额、运费、税费、收货区域。
-	if uErr := tx.Order.UpdateOneID(orderId).
+	// 若为拼团单（含参团单），一并回写 groupon_group_id，保证成团统计与失败退款能命中该订单。
+	orderAmtUpdate := tx.Order.UpdateOneID(orderId).
 		SetTotalAmount(finalTotal).
 		SetOriginalAmount(originalAmount).
 		SetDiscountAmount(discount).
 		SetShippingFee(shippingFee).
 		SetTaxAmount(taxAmount).
-		SetShippingRegion(shippingRegion).
-		Exec(ctx); uErr != nil {
+		SetShippingRegion(shippingRegion)
+	if bindGid, shouldBind := resolveGrouponGroupBinding(req.GetGrouponGroupId(), grouponGroupId); shouldBind {
+		orderAmtUpdate.SetGrouponGroupID(bindGid)
+	}
+	if uErr := orderAmtUpdate.Exec(ctx); uErr != nil {
 		s.log.Errorf("update order amount failed: %v", uErr)
 		err = orderV1.ErrorInternalServerError("create order failed")
 		return nil, err
@@ -724,11 +749,6 @@ func (s *OrderService) ExpireOrderByTimeout(ctx context.Context, req *orderV1.Ex
 		err = qErr
 		return nil, fmt.Errorf("list order items failed: %w", qErr)
 	}
-	if err != nil {
-		s.log.Errorf("list order [%d] items for stock release failed: %v", orderId, err)
-		_ = tx.Rollback()
-		return nil, fmt.Errorf("list order items failed: %w", err)
-	}
 
 	for _, it := range items {
 		skuId := it.SkuID
@@ -780,30 +800,31 @@ func (s *OrderService) ExpireOrderByTimeout(ctx context.Context, req *orderV1.Ex
 		}
 	}
 
-	// 状态推进 PENDING_PAYMENT→CANCELLED（事务内，batch Update + expected_status selector，
-	// 与 orderRepo.Update 同模式）。
-	// 目标状态 CANCELLED；expected_status 前置条件 = 当前须为 PENDING_PAYMENT。
+	// 状态推进 PENDING_PAYMENT→CANCELLED（事务内，batch Update + expected_status 条件）。
+	// 必须用 Save(ctx) 检查 affected rows：Ent 的批量 Update().Exec(ctx) 在 0 行命中时
+	// 返回 nil 而非 NotFoundError，若忽略 affected 会导致并发取消/竞态时重复回补库存与优惠券。
 	cancelledEnt := order.StatusOrderStatusCancelled
 	pendingEnt := order.StatusOrderStatusPendingPayment
-	uErr := tx.Order.Update().
+	affected, uErr := tx.Order.Update().
 		SetNillableStatus(&cancelledEnt).
 		SetUpdatedAt(time.Now()).
 		Where(
 			order.IDEQ(orderId),
 			order.StatusIn(pendingEnt),
 		).
-		Exec(ctx)
+		Save(ctx)
+	if isPreconditionMissed(affected, uErr) {
+		err = uErr
+		_ = tx.Rollback()
+		s.log.Infow(
+			"msg", "expire order skipped: status changed concurrently",
+			"order_id", orderId,
+		)
+		return &orderV1.ExpireOrderByTimeoutResponse{Expired: boolPtr(false)}, nil
+	}
 	if uErr != nil {
 		err = uErr
 		_ = tx.Rollback()
-		// NotFound = 状态已被并发推进（expected_status 前置条件未满足），跳过。
-		if ent.IsNotFound(uErr) {
-			s.log.Infow(
-				"msg", "expire order skipped: status changed concurrently",
-				"order_id", orderId,
-			)
-			return &orderV1.ExpireOrderByTimeoutResponse{Expired: boolPtr(false)}, nil
-		}
 		return nil, fmt.Errorf("expire order [%d] failed: %w", orderId, uErr)
 	}
 
@@ -831,6 +852,10 @@ func (s *OrderService) ExpireOrderByTimeout(ctx context.Context, req *orderV1.Ex
 	// 的不一致。系统 viewer 上下文（本函数由 SystemViewer 调用）绕过 privacy，
 	// 可跨用户反查 redeemed_order_id。
 	s.restoreCouponInTx(ctx, tx, orderId)
+
+	// 秒杀已售数回补：若订单项命中秒杀活动，同一事务内回减 sold_count（拖底 0），
+	// 避免超时/取消后秒杀库存永久丢失。
+	s.restoreSeckillSoldCountInTx(ctx, tx, items)
 
 	if cErr := tx.Commit(); cErr != nil {
 		s.log.Errorf("commit expire tx failed for order [%d]: %v", orderId, cErr)
@@ -976,18 +1001,18 @@ func (s *OrderService) HandleOrderSweep(taskType string, taskData *task.OrderSwe
 	fulfilledEnt := order.StatusOrderStatusFulfilled
 	autoConfirmDays := int(OrderAutoConfirmTTL.Hours() / 24)
 	for _, o := range staleFulfilled {
-		uErr := s.entClient.Client().Order.Update().
+		affected, uErr := s.entClient.Client().Order.Update().
 			SetNillableStatus(&closedEnt).
 			SetUpdatedAt(time.Now()).
 			Where(
 				order.IDEQ(o.ID),
 				order.StatusIn(fulfilledEnt),
 			).
-			Exec(ctx)
+			Save(ctx)
+		if isPreconditionMissed(affected, uErr) {
+			continue // 状态已被并发推进，跳过（避免重复发自动确认通知）
+		}
 		if uErr != nil {
-			if ent.IsNotFound(uErr) {
-				continue // 状态已被并发推进，跳过
-			}
 			s.log.Errorf("sweep auto-confirm order [%d] failed: %v", o.ID, uErr)
 			continue
 		}
@@ -1096,6 +1121,9 @@ func (s *OrderService) RestoreStockForRefund(ctx context.Context, orderId int64)
 	// 可跨用户反查 redeemed_order_id。
 	s.restoreCouponInTx(ctx, tx, orderId)
 
+	// 秒杀已售数回补：若订单项命中秒杀活动，同一事务内回减 sold_count（拖底 0）。
+	s.restoreSeckillSoldCountInTx(ctx, tx, items)
+
 	if cErr := tx.Commit(); cErr != nil {
 		s.log.Errorf("commit stock-restore tx failed for order [%d]: %v", orderId, cErr)
 		err = cErr
@@ -1138,6 +1166,58 @@ func (s *OrderService) HandleOrderTimeout(taskType string, taskData *task.OrderT
 }
 
 func boolPtr(v bool) *bool { return &v }
+
+// restoreSeckillSoldCountInTx 在取消/超时/退款事务内根据订单项 sku_snapshot 中的
+// seckill_activity_id 回补秒杀活动 sold_count（行锁保护，拖底 0，不产生负数）。
+func (s *OrderService) restoreSeckillSoldCountInTx(ctx context.Context, tx *ent.Tx, items []*ent.OrderItem) {
+	for _, it := range items {
+		if it == nil || it.SkuSnapshot == nil || *it.SkuSnapshot == "" || it.Quantity == nil || *it.Quantity <= 0 {
+			continue
+		}
+		var snap struct {
+			SeckillActivityID int64 `json:"seckill_activity_id"`
+		}
+		if err := json.Unmarshal([]byte(*it.SkuSnapshot), &snap); err != nil || snap.SeckillActivityID == 0 {
+			continue
+		}
+		sk, qErr := tx.SeckillActivity.Query().
+			Where(seckillactivity.IDEQ(snap.SeckillActivityID)).
+			ForUpdate().
+			Only(ctx)
+		if qErr != nil || sk == nil {
+			s.log.Warnf("seckill activity [%d] not found during sold_count restore: %v", snap.SeckillActivityID, qErr)
+			continue
+		}
+		newSold := sk.SoldCount - *it.Quantity
+		if newSold < 0 {
+			newSold = 0
+		}
+		if uErr := tx.SeckillActivity.UpdateOneID(sk.ID).SetSoldCount(newSold).Exec(ctx); uErr != nil {
+			s.log.Errorf("restore seckill [%d] sold_count failed: %v", sk.ID, uErr)
+		}
+	}
+}
+
+// resolveGrouponGroupBinding 返回下单回写阶段应绑定到订单的 groupon_group_id。
+// 开团单在 CreateGroupForLeaderTx 内已回填；参团单则取入参或 ApplyGrouponInTx 返回的团 ID。
+func resolveGrouponGroupBinding(reqGroupId, appliedGroupId int64) (int64, bool) {
+	if appliedGroupId != 0 {
+		return appliedGroupId, true
+	}
+	if reqGroupId != 0 {
+		return reqGroupId, true
+	}
+	return 0, false
+}
+
+// isPreconditionMissed 判断 Ent 批量条件更新是否因前置条件不满足而未命中行。
+// Ent 的 Update().Where(...).Save(ctx) 在 0 行匹配时返回 (0, nil) 而非 NotFoundError。
+func isPreconditionMissed(affected int, err error) bool {
+	if err != nil {
+		return ent.IsNotFound(err)
+	}
+	return affected == 0
+}
 
 // redeemCouponInTx 在下单事务内核销优惠券。
 //
@@ -1206,11 +1286,9 @@ func (s *OrderService) redeemCouponInTx(
 	if !couponApplicableNowEntity(tmpl, time.Now()) {
 		return 0, orderV1.ErrorBadRequest("coupon is not within its valid window")
 	}
-	// 限量校验。
-	if tmpl.MaxRedemptions != nil && *tmpl.MaxRedemptions > 0 {
-		if tmpl.RedeemedCount == nil || *tmpl.RedeemedCount >= *tmpl.MaxRedemptions {
-			return 0, orderV1.ErrorBadRequest("coupon redemption limit reached")
-		}
+	// 限量校验（RedeemedCount 为 nil 视为 0）。
+	if isCouponRedemptionLimitReached(tmpl.MaxRedemptions, tmpl.RedeemedCount) {
+		return 0, orderV1.ErrorBadRequest("coupon redemption limit reached")
 	}
 
 	// per-user 限用校验：该用户该模板已 USED 的券数 >= max_redemptions_per_user 则拒。

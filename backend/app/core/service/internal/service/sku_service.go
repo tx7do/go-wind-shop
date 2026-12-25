@@ -48,7 +48,7 @@ func (s *SkuService) Get(ctx context.Context, req *catalogV1.GetSkuRequest) (*ca
 }
 
 func (s *SkuService) Create(ctx context.Context, req *catalogV1.CreateSkuRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -60,13 +60,17 @@ func (s *SkuService) Create(ctx context.Context, req *catalogV1.CreateSkuRequest
 }
 
 func (s *SkuService) Update(ctx context.Context, req *catalogV1.UpdateSkuRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 
 	// 库存变更必须走 AdjustStock（行锁 + append-only 流水）；通用更新里带 stockQty
-	// 会绕过流水审计，直接拒绝。
-	for _, path := range req.GetUpdateMask().GetPaths() {
+	// （无论是否显式携带 update_mask）都会绕过流水审计，直接拒绝。
+	paths := req.GetUpdateMask().GetPaths()
+	if len(paths) == 0 && req.Data.StockQty != nil {
+		return nil, catalogV1.ErrorBadRequest("库存变更请使用库存调整接口（不记审计流水）")
+	}
+	for _, path := range paths {
 		if path == "stockQty" || path == "stock_qty" {
 			return nil, catalogV1.ErrorBadRequest("库存变更请使用库存调整接口（不记审计流水）")
 		}

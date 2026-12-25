@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"strconv"
 	"time"
@@ -149,7 +150,7 @@ func (s *PaymentTransactionService) Create(ctx context.Context, req *paymentV1.C
 }
 
 func (s *PaymentTransactionService) Update(ctx context.Context, req *paymentV1.UpdatePaymentTransactionRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, paymentV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -378,7 +379,7 @@ func (s *PaymentTransactionService) ConfirmPayment(ctx context.Context, req *pay
 			ExpectedStatus: []orderV1.Order_Status{orderV1.Order_PENDING_PAYMENT},
 		}); uErr != nil {
 			s.log.Errorf("mark order [%d] as PAID after payment confirm failed: %v", orderId, uErr)
-		} else if tx.GetUserId() != 0 {
+		} else if tx.GetUserId() != 0 && s.pointsLedgerService != nil {
 			// 会员积分入账（best-effort，幂等；失败不影响支付主流程）
 			if aErr := s.pointsLedgerService.AwardForOrder(ctx, tx.GetUserId(), orderId, tx.GetAmount()); aErr != nil {
 				s.log.Errorf("award points for order [%d] failed: %v", orderId, aErr)
@@ -397,12 +398,18 @@ func (s *PaymentTransactionService) ConfirmPayment(ctx context.Context, req *pay
 	}, nil
 }
 
+// buildIdempotencyKeyQuery 使用 json.Marshal 安全构造查询 JSON，防止特殊字符注入。
+func buildIdempotencyKeyQuery(key string) string {
+	raw, _ := json.Marshal(map[string]string{"idempotency_key": key})
+	return string(raw)
+}
+
 // findByIdempotencyKey 按幂等键查流水（租户隔离由隐私层按 viewer 注入）。
 func (s *PaymentTransactionService) findByIdempotencyKey(ctx context.Context, key string) *paymentV1.PaymentTransaction {
 	ret, err := s.repo.List(ctx, &paginationV1.PagingRequest{
 		NoPaging: trans.Ptr(true),
 		FilteringType: &paginationV1.PagingRequest_Query{
-			Query: `{"idempotency_key":"` + key + `"}`,
+			Query: buildIdempotencyKeyQuery(key),
 		},
 	})
 	if err != nil || ret == nil || len(ret.GetItems()) == 0 {

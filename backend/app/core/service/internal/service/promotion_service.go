@@ -60,7 +60,7 @@ func (s *PromotionService) Get(ctx context.Context, req *catalogV1.GetPromotionR
 }
 
 func (s *PromotionService) Create(ctx context.Context, req *catalogV1.CreatePromotionRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -76,7 +76,7 @@ func (s *PromotionService) Create(ctx context.Context, req *catalogV1.CreateProm
 }
 
 func (s *PromotionService) Update(ctx context.Context, req *catalogV1.UpdatePromotionRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 

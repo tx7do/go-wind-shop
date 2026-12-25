@@ -49,7 +49,7 @@ func (s *ShippingAddressService) Get(ctx context.Context, req *addressV1.GetShip
 }
 
 func (s *ShippingAddressService) Create(ctx context.Context, req *addressV1.CreateShippingAddressRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, appV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -67,7 +67,7 @@ func (s *ShippingAddressService) Create(ctx context.Context, req *addressV1.Crea
 }
 
 func (s *ShippingAddressService) Update(ctx context.Context, req *addressV1.UpdateShippingAddressRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, appV1.ErrorBadRequest("invalid parameter")
 	}
 

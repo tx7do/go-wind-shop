@@ -49,7 +49,7 @@ func (s *ShippingAddressService) Get(ctx context.Context, req *addressV1.GetShip
 }
 
 func (s *ShippingAddressService) Create(ctx context.Context, req *addressV1.CreateShippingAddressRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, addressV1.ErrorBadRequest("invalid parameter")
 	}
 	if err := s.repo.Create(ctx, req); err != nil {

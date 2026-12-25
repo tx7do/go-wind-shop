@@ -74,7 +74,7 @@ func (s *UserCouponService) Get(ctx context.Context, req *couponV1.GetUserCoupon
 }
 
 func (s *UserCouponService) Create(ctx context.Context, req *couponV1.CreateUserCouponRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, couponV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -173,11 +173,9 @@ func (s *UserCouponService) Claim(ctx context.Context, req *couponV1.ClaimCoupon
 	if !couponApplicableNowEntity(tmpl, time.Now()) {
 		return nil, couponV1.ErrorBadRequest("coupon is not within its valid window")
 	}
-	// 3d. 全局核销上限（防领了用不出去）。
-	if tmpl.MaxRedemptions != nil && *tmpl.MaxRedemptions > 0 {
-		if tmpl.RedeemedCount == nil || *tmpl.RedeemedCount >= *tmpl.MaxRedemptions {
-			return nil, couponV1.ErrorBadRequest("coupon redemption limit reached")
-		}
+	// 3d. 全局核销上限（防领了用不出去；RedeemedCount 为 nil 视为 0）。
+	if isCouponRedemptionLimitReached(tmpl.MaxRedemptions, tmpl.RedeemedCount) {
+		return nil, couponV1.ErrorBadRequest("coupon redemption limit reached")
 	}
 
 	// 4. per-user 限领校验（tx 内 Count，防 TOCTOU）。
@@ -230,7 +228,7 @@ func (s *UserCouponService) Claim(ctx context.Context, req *couponV1.ClaimCoupon
 }
 
 func (s *UserCouponService) Update(ctx context.Context, req *couponV1.UpdateUserCouponRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, couponV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -366,11 +364,8 @@ func (s *UserCouponService) computeCartPreDiscountTotal(ctx context.Context) (in
 		return 0, couponV1.ErrorInternalServerError("viewer missing")
 	}
 	tid := tenantIDFromContext(ctx)
-	if tid == 0 {
-		return 0, couponV1.ErrorInternalServerError("viewer tenant missing")
-	}
 
-	// 查购物车（双重保护：显式 + privacy 自动）。
+	// 查购物车（双重保护：显式 + privacy 自动；tid=0 在单租户部署下合法）。
 	cartEnt, cErr := s.entClient.Client().Cart.Query().
 		Where(
 			cart.TenantIDEQ(tid),

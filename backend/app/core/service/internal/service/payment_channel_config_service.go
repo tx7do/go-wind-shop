@@ -90,28 +90,11 @@ func (s *PaymentChannelConfigService) ResolveEnabledChannel(ctx context.Context,
 		return nil, paymentV1.ErrorBadRequest("channel is required")
 	}
 
-	channelLabel, ok := paymentV1.PaymentChannelType_name[int32(req.GetChannel())]
-	if !ok {
-		return nil, paymentV1.ErrorBadRequest("unknown channel type")
-	}
-
-	ret, err := s.repo.List(ctx, &paginationV1.PagingRequest{
-		NoPaging: trans.Ptr(true),
-		FilteringType: &paginationV1.PagingRequest_Query{
-			Query: `{"channel":"` + channelLabel + `","enabled":true}`,
-		},
-		Sorting: []*paginationV1.Sorting{
-			{Field: "id", Direction: paginationV1.Sorting_DESC},
-		},
-	})
+	cfg, err := s.repo.FindEnabledByChannel(ctx, req.GetChannel())
 	if err != nil {
 		return nil, err
 	}
-	if ret == nil || len(ret.GetItems()) == 0 {
-		return nil, paymentV1.ErrorNotFound("no enabled payment channel of type %s", channelLabel)
-	}
-
-	cfg := ret.Items[0]
+	channelLabel := req.GetChannel().String()
 
 	raw := cfg.GetCredentials()
 	if req.GetChannel() != paymentV1.PaymentChannelType_PAYMENT_CHANNEL_MOCK {

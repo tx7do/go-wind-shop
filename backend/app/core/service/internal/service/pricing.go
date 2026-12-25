@@ -144,3 +144,16 @@ func couponApplicableNow(tmpl *couponV1.CouponTemplate, now time.Time) bool {
 	}
 	return true
 }
+
+// isCouponRedemptionLimitReached 判断优惠券模板是否已达核销/发放上限。
+// 规则：maxRedemptions 为 nil 或 ≤ 0 表示不限量；redeemedCount 为 nil 视为 0。
+func isCouponRedemptionLimitReached(maxRedemptions, redeemedCount *int32) bool {
+	if maxRedemptions == nil || *maxRedemptions <= 0 {
+		return false
+	}
+	var used int32
+	if redeemedCount != nil {
+		used = *redeemedCount
+	}
+	return used >= *maxRedemptions
+}

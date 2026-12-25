@@ -63,7 +63,7 @@ func (s *PaymentRefundService) Get(ctx context.Context, req *paymentV1.GetPaymen
 }
 
 func (s *PaymentRefundService) Create(ctx context.Context, req *paymentV1.CreatePaymentRefundRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, paymentV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -150,7 +150,7 @@ func (s *PaymentRefundService) buildRefundFilterQuery(txId int64) string {
 }
 
 func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.UpdatePaymentRefundRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, paymentV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -192,15 +192,33 @@ func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.Update
 	// 联动走 PaymentTransactionService.Update（经支付流水状态机校验
 	// SUCCEEDED→REFUNDED），消除"联动直接打 repo 绕过状态机"的旁路。
 	if targetStatus == paymentV1.PaymentRefund_SUCCEEDED {
-		// transaction_id 以库中退款记录为准兜底：裸状态更新（仅带 status）也必须
-		// 触发联动，不能因请求体缺字段而静默跳过翻 REFUNDED/回补库存。
+		// transaction_id 与 refund amount 以库中退款记录为准兜底：裸状态更新（仅带 status）
+		// 也必须触发联动并按实际退款金额发通知，不能因请求体缺字段而静默跳过。
 		txId := req.Data.GetTransactionId()
-		if txId == 0 {
+		refundAmount := req.Data.GetAmount()
+		if txId == 0 || refundAmount == 0 {
 			rec, gErr := s.repo.Get(ctx, &paymentV1.GetPaymentRefundRequest{
 				QueryBy: &paymentV1.GetPaymentRefundRequest_Id{Id: req.GetId()},
 			})
 			if gErr == nil && rec != nil {
-				txId = rec.GetTransactionId()
+				if txId == 0 {
+					txId = rec.GetTransactionId()
+				}
+				if refundAmount == 0 {
+					refundAmount = rec.GetAmount()
+				}
+			}
+		}
+		rollbackToPending := func(reason string) {
+			pendingStatus := paymentV1.PaymentRefund_PENDING
+			rollbackReq := &paymentV1.UpdatePaymentRefundRequest{
+				Id: req.GetId(),
+				Data: &paymentV1.PaymentRefund{
+					Status: &pendingStatus,
+				},
+			}
+			if rbErr := s.repo.Update(ctx, rollbackReq); rbErr != nil {
+				s.log.Errorf("compensating rollback refund [%d] to PENDING after %s failed: %v", req.GetId(), reason, rbErr)
 			}
 		}
 		if txId != 0 {
@@ -209,10 +227,12 @@ func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.Update
 			})
 			if gErr != nil || tx == nil {
 				s.log.Errorf("linked payment transaction [%d] not found during refund linkage: %v", txId, gErr)
+				rollbackToPending("missing linked transaction")
 				return nil, paymentV1.ErrorBadRequest("linked payment transaction not found")
 			}
 			if tx.GetStatus() != paymentV1.PaymentTransaction_SUCCEEDED {
 				s.log.Warnf("linked payment transaction [%d] status %v, cannot flip to REFUNDED", txId, tx.GetStatus())
+				rollbackToPending("linked transaction not succeeded")
 				return nil, paymentV1.ErrorBadRequest("linked payment transaction is not succeeded")
 			}
 			refundedStatus := paymentV1.PaymentTransaction_REFUNDED
@@ -234,16 +254,7 @@ func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.Update
 				// 事务（退款记录 Update 与流水翻 REFUNDED 无法同事务），故用此
 				// 补偿回滚兜底；补偿本身失败时仅记日志，残留不一致需监控告警补救。
 				s.log.Errorf("flip payment_transaction [%d] to REFUNDED via service layer failed: %v", txId, uErr)
-				pendingStatus := paymentV1.PaymentRefund_PENDING
-				rollbackReq := &paymentV1.UpdatePaymentRefundRequest{
-					Id: req.GetId(),
-					Data: &paymentV1.PaymentRefund{
-						Status: &pendingStatus,
-					},
-				}
-				if rErr := s.repo.Update(ctx, rollbackReq); rErr != nil {
-					s.log.Errorf("compensating rollback refund [%d] to PENDING failed: %v", req.GetId(), rErr)
-				}
+				rollbackToPending("flip transaction to REFUNDED failure")
 				return nil, uErr
 			}
 
@@ -259,21 +270,16 @@ func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.Update
 			if orderId != 0 {
 				if rErr := s.transactionService.RestoreOrderStockForRefund(ctx, orderId); rErr != nil {
 					s.log.Errorf("restore stock for order [%d] during refund [%d] failed: %v", orderId, req.GetId(), rErr)
-					pendingStatus := paymentV1.PaymentRefund_PENDING
-					rollbackReq := &paymentV1.UpdatePaymentRefundRequest{
-						Id: req.GetId(),
-						Data: &paymentV1.PaymentRefund{
-							Status: &pendingStatus,
-						},
-					}
-					if rbErr := s.repo.Update(ctx, rollbackReq); rbErr != nil {
-						s.log.Errorf("compensating rollback refund [%d] to PENDING after stock-restore failure failed: %v", req.GetId(), rbErr)
-					}
+					rollbackToPending("stock-restore failure")
 					return nil, rErr
 				}
 
-				// 退款成功通知（best-effort）：站内信告知买家退款已处理。
-				s.transactionService.NotifyOrderRefundSuccess(ctx, orderId, tx.GetAmount())
+				// 退款成功通知（best-effort）：站内信告知买家实际退款金额。
+				notifyAmount := refundAmount
+				if notifyAmount <= 0 {
+					notifyAmount = tx.GetAmount()
+				}
+				s.transactionService.NotifyOrderRefundSuccess(ctx, orderId, notifyAmount)
 
 				// 积分回冲（best-effort，幂等）：对订单已入账积分对冲。
 				s.transactionService.ForwardRefundPointsDeduct(ctx, orderId)
@@ -287,11 +293,19 @@ func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.Update
 // CreateAuto 系统自动退款入口（拼团失败等场景）：创建 PENDING 退款记录。
 // 复用既有 Create 校验（流水 SUCCEEDED/金额/防重）。
 func (s *PaymentRefundService) CreateAuto(ctx context.Context, transactionId int64, amount int64, reason string) error {
+	currency := "CNY"
+	if s.transactionRepo != nil {
+		if tx, err := s.transactionRepo.Get(ctx, &paymentV1.GetPaymentTransactionRequest{
+			QueryBy: &paymentV1.GetPaymentTransactionRequest_Id{Id: transactionId},
+		}); err == nil && tx != nil && tx.GetCurrency() != "" {
+			currency = tx.GetCurrency()
+		}
+	}
 	_, err := s.Create(ctx, &paymentV1.CreatePaymentRefundRequest{
 		Data: &paymentV1.PaymentRefund{
 			TransactionId: trans.Ptr(transactionId),
 			Amount:        trans.Ptr(amount),
-			Currency:      trans.Ptr("CNY"),
+			Currency:      trans.Ptr(currency),
 			Reason:        trans.Ptr(reason),
 		},
 	})

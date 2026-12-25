@@ -46,7 +46,7 @@ func (s *CartItemService) Get(ctx context.Context, req *cartV1.GetCartItemReques
 }
 
 func (s *CartItemService) Create(ctx context.Context, req *cartV1.CreateCartItemRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, appV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -63,6 +63,9 @@ func (s *CartItemService) Create(ctx context.Context, req *cartV1.CreateCartItem
 }
 
 func (s *CartItemService) BatchCreate(ctx context.Context, req *cartV1.BatchCreateCartItemsRequest) (*emptypb.Empty, error) {
+	if req == nil {
+		return nil, appV1.ErrorBadRequest("invalid parameter")
+	}
 	operator, err := auth.FromContext(ctx)
 	if err != nil {
 		return nil, err
@@ -78,7 +81,7 @@ func (s *CartItemService) BatchCreate(ctx context.Context, req *cartV1.BatchCrea
 }
 
 func (s *CartItemService) Update(ctx context.Context, req *cartV1.UpdateCartItemRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, appV1.ErrorBadRequest("invalid parameter")
 	}
 

@@ -70,7 +70,7 @@ func (s *MemberTierService) ListTiers(ctx context.Context, req *catalogV1.ListAc
 }
 
 func (s *MemberTierService) Create(ctx context.Context, req *catalogV1.CreateMemberTierRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 	if req.Data.GetName() == "" {
@@ -91,7 +91,7 @@ func (s *MemberTierService) Create(ctx context.Context, req *catalogV1.CreateMem
 }
 
 func (s *MemberTierService) Update(ctx context.Context, req *catalogV1.UpdateMemberTierRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 	if err := s.repo.Update(ctx, req); err != nil {

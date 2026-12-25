@@ -137,6 +137,30 @@ func (r *PaymentChannelConfigRepo) ListEnabled(ctx context.Context) (*paymentV1.
 	return resp, nil
 }
 
+// FindEnabledByChannel 按渠道类型查询最近一条启用的渠道配置（含密文凭据，仅服务间内网解析用）。
+// 使用类型安全谓词，避免 JSON query 字符串对布尔/枚举列在不同数据库驱动下匹配失配。
+func (r *PaymentChannelConfigRepo) FindEnabledByChannel(ctx context.Context, channel paymentV1.PaymentChannelType) (*paymentV1.PaymentChannelConfig, error) {
+	entChannel := r.channelConverter.ToEntity(&channel)
+	if entChannel == nil {
+		return nil, paymentV1.ErrorBadRequest("unknown channel type")
+	}
+	entity, err := r.entClient.Client().PaymentChannelConfig.Query().
+		Where(
+			paymentchannelconfig.ChannelEQ(*entChannel),
+			paymentchannelconfig.EnabledEQ(true),
+		).
+		Order(ent.Desc(paymentchannelconfig.FieldID)).
+		First(ctx)
+	if err != nil {
+		if ent.IsNotFound(err) {
+			return nil, paymentV1.ErrorNotFound("no enabled payment channel of type %s", channel.String())
+		}
+		r.log.Errorf("find enabled payment channel [%s] failed: %s", channel.String(), err.Error())
+		return nil, paymentV1.ErrorInternalServerError("query failed")
+	}
+	return r.mapper.ToDTO(entity), nil
+}
+
 func (r *PaymentChannelConfigRepo) IsExist(ctx context.Context, id int64) (bool, error) {
 	exist, err := r.entClient.Client().PaymentChannelConfig.Query().
 		Where(paymentchannelconfig.IDEQ(id)).

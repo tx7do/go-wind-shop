@@ -347,8 +347,8 @@ func (s *PointsLedgerService) ExchangePointsForCoupon(ctx context.Context, req *
 	}
 	pointsPrice := tmpl.PointsPrice
 
-	// 领取量校验
-	if tmpl.MaxRedemptions != nil && tmpl.RedeemedCount != nil && *tmpl.RedeemedCount >= *tmpl.MaxRedemptions {
+	// 领取量校验（MaxRedemptions 为 nil 或 ≤0 表示不限量；RedeemedCount 为 nil 视为 0）。
+	if isCouponRedemptionLimitReached(tmpl.MaxRedemptions, tmpl.RedeemedCount) {
 		tx.Rollback()
 		return nil, catalogV1.ErrorBadRequest("coupon template fully redeemed")
 	}
@@ -386,7 +386,8 @@ func (s *PointsLedgerService) ExchangePointsForCoupon(ctx context.Context, req *
 		return nil, catalogV1.ErrorInternalServerError("deduct points failed")
 	}
 
-	// 发券
+	// 发券（不在此处增加 redeemed_count：redeemed_count 是核销计数，与 UserCouponService.Claim
+	// 保持一致，仅在 OrderService.redeemCouponInTx 实际核销时递增，避免发券+核销双倍计数）。
 	ucStatus := usercoupon.StatusUserCouponStatusUnused
 	uc, uErr := tx.UserCoupon.Create().
 		SetUserID(userId).
@@ -397,18 +398,6 @@ func (s *PointsLedgerService) ExchangePointsForCoupon(ctx context.Context, req *
 	if uErr != nil {
 		tx.Rollback()
 		return nil, catalogV1.ErrorInternalServerError("issue coupon failed")
-	}
-
-	// 模板领取计数++
-	newCount := int32(1)
-	if tmpl.RedeemedCount != nil {
-		newCount = *tmpl.RedeemedCount + 1
-	}
-	if _, rErr := tx.CouponTemplate.UpdateOneID(templateId).
-		SetRedeemedCount(newCount).
-		Save(ctx); rErr != nil {
-		tx.Rollback()
-		return nil, catalogV1.ErrorInternalServerError("update redeemed count failed")
 	}
 
 	if cErr := tx.Commit(); cErr != nil {

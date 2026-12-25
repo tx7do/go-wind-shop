@@ -47,7 +47,7 @@ func (s *OrderService) Get(ctx context.Context, req *orderV1.GetOrderRequest) (*
 }
 
 func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, appV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -66,7 +66,7 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 }
 
 func (s *OrderService) Update(ctx context.Context, req *orderV1.UpdateOrderRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, appV1.ErrorBadRequest("invalid parameter")
 	}
 

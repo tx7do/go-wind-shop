@@ -48,7 +48,7 @@ func (s *InvoiceService) Get(ctx context.Context, req *invoiceV1.GetInvoiceReque
 }
 
 func (s *InvoiceService) Create(ctx context.Context, req *invoiceV1.CreateInvoiceRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, invoiceV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -60,7 +60,7 @@ func (s *InvoiceService) Create(ctx context.Context, req *invoiceV1.CreateInvoic
 }
 
 func (s *InvoiceService) Update(ctx context.Context, req *invoiceV1.UpdateInvoiceRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, invoiceV1.ErrorBadRequest("invalid parameter")
 	}
 

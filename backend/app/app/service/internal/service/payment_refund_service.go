@@ -46,7 +46,7 @@ func (s *PaymentRefundService) Get(ctx context.Context, req *paymentV1.GetPaymen
 }
 
 func (s *PaymentRefundService) Create(ctx context.Context, req *paymentV1.CreatePaymentRefundRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, appV1.ErrorBadRequest("invalid parameter")
 	}
 

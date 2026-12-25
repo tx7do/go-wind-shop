@@ -78,7 +78,7 @@ func (s *CouponTemplateService) Get(ctx context.Context, req *couponV1.GetCoupon
 }
 
 func (s *CouponTemplateService) Create(ctx context.Context, req *couponV1.CreateCouponTemplateRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, couponV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -90,7 +90,7 @@ func (s *CouponTemplateService) Create(ctx context.Context, req *couponV1.Create
 }
 
 func (s *CouponTemplateService) Update(ctx context.Context, req *couponV1.UpdateCouponTemplateRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, couponV1.ErrorBadRequest("invalid parameter")
 	}
 

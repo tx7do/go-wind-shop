@@ -62,7 +62,7 @@ func (s *SeckillActivityService) ListActiveSeckills(ctx context.Context, req *ca
 }
 
 func (s *SeckillActivityService) Create(ctx context.Context, req *catalogV1.CreateSeckillActivityRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -78,7 +78,7 @@ func (s *SeckillActivityService) Create(ctx context.Context, req *catalogV1.Crea
 }
 
 func (s *SeckillActivityService) Update(ctx context.Context, req *catalogV1.UpdateSeckillActivityRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -128,7 +128,9 @@ func (s *SeckillActivityService) validateSeckill(data *catalogV1.SeckillActivity
 //
 // 返回 (活动, 是否命中)。租户隔离由隐私层按 viewer 注入。
 func activeSeckillInTx(ctx context.Context, tx *ent.Tx, skuId int64, now time.Time) (*ent.SeckillActivity, bool) {
-	now = time.Now()
+	if now.IsZero() {
+		now = time.Now()
+	}
 	list, err := tx.SeckillActivity.Query().
 		Where(
 			seckillactivity.SkuIDEQ(skuId),
@@ -153,9 +155,17 @@ func activeSeckillInTx(ctx context.Context, tx *ent.Tx, skuId int64, now time.Ti
 	return nil, false
 }
 
-// deductSeckillInTx 行锁扣减秒杀已售数（与订单创建同事务，防超卖）。
+// canDeductSeckill 校验秒杀库存是否足以扣减 quantity 件。
+func canDeductSeckill(sold, total, quantity int32) bool {
+	if quantity <= 0 || total <= 0 {
+		return false
+	}
+	return sold+quantity <= total
+}
+
+// deductSeckillInTx 行锁扣减秒杀已售数（与订单创建同事务，按购买数量扣减防超卖）。
 // 成功返回 nil；售罄/并发竞争失败返回错误（整事务回滚）。
-func deductSeckillInTx(ctx context.Context, tx *ent.Tx, activityId int64) error {
+func deductSeckillInTx(ctx context.Context, tx *ent.Tx, activityId int64, quantity int32) error {
 	row, err := tx.SeckillActivity.Query().
 		Where(seckillactivity.IDEQ(activityId)).
 		ForUpdate().
@@ -167,11 +177,19 @@ func deductSeckillInTx(ctx context.Context, tx *ent.Tx, activityId int64) error 
 	if row.TotalStock != nil {
 		total = *row.TotalStock
 	}
-	if row.SoldCount >= total {
+	if !canDeductSeckill(row.SoldCount, total, quantity) {
 		return catalogV1.ErrorBadRequest("seckill sold out")
 	}
-	sold := row.SoldCount + 1
+	sold := row.SoldCount + quantity
 	return tx.SeckillActivity.UpdateOneID(activityId).SetSoldCount(sold).Exec(ctx)
+}
+
+// isSeckillUserLimitExceeded 校验用户已购件数 + 本次数量是否超过限购上限。
+func isSeckillUserLimitExceeded(bought, quantity, limit int32) bool {
+	if limit <= 0 {
+		limit = 1
+	}
+	return bought+quantity > limit
 }
 
 // checkSeckillUserLimitInTx 校验用户在活动窗口内对该 SKU 的累计购买量
@@ -208,18 +226,27 @@ func checkSeckillUserLimitInTx(ctx context.Context, tx *ent.Tx, activity *ent.Se
 		return catalogV1.ErrorInternalServerError("check seckill user limit failed")
 	}
 	if len(orderIds) == 0 {
+		if isSeckillUserLimitExceeded(0, quantity, limit) {
+			return catalogV1.ErrorBadRequest("seckill per-user limit exceeded (limit %d)", limit)
+		}
 		return nil
 	}
-	bought, err := tx.OrderItem.Query().
+	items, err := tx.OrderItem.Query().
 		Where(
 			orderitem.SkuIDEQ(*activity.SkuID),
 			orderitem.OrderIDIn(orderIds...),
 		).
-		Count(ctx)
+		All(ctx)
 	if err != nil {
 		return catalogV1.ErrorInternalServerError("check seckill user limit failed")
 	}
-	if int32(bought)+quantity > limit {
+	var bought int32
+	for _, it := range items {
+		if it.Quantity != nil && *it.Quantity > 0 {
+			bought += *it.Quantity
+		}
+	}
+	if isSeckillUserLimitExceeded(bought, quantity, limit) {
 		return catalogV1.ErrorBadRequest("seckill per-user limit exceeded (limit %d)", limit)
 	}
 	return nil

@@ -77,7 +77,7 @@ func (s *GrouponService) Get(ctx context.Context, req *catalogV1.GetGrouponActiv
 }
 
 func (s *GrouponService) Create(ctx context.Context, req *catalogV1.CreateGrouponActivityRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 	if err := s.validate(req.Data); err != nil {
@@ -90,7 +90,7 @@ func (s *GrouponService) Create(ctx context.Context, req *catalogV1.CreateGroupo
 }
 
 func (s *GrouponService) Update(ctx context.Context, req *catalogV1.UpdateGrouponActivityRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 	if err := s.validate(req.Data); err != nil {
@@ -208,6 +208,23 @@ func (s *GrouponService) ApplyGrouponInTx(ctx context.Context, tx *ent.Tx, activ
 	}
 	if act.SkuID == nil || *act.SkuID != skuId {
 		return 0, 0, false, orderV1.ErrorBadRequest("groupon activity does not match sku")
+	}
+	// 每人限购校验：统计该用户在该拼团活动下的非取消订单数。
+	// 调用方 OrderService.Create 在本函数之前已插入当前订单行，因此 count > per_user_limit 时拒绝。
+	if act.PerUserLimit > 0 && userId != 0 {
+		usedCount, cErr := tx.Order.Query().
+			Where(
+				order.GrouponActivityIDEQ(activityId),
+				order.UserIDEQ(userId),
+				order.StatusNEQ(order.StatusOrderStatusCancelled),
+			).
+			Count(ctx)
+		if cErr != nil {
+			return 0, 0, false, orderV1.ErrorInternalServerError("check groupon per-user limit failed")
+		}
+		if usedCount > int(act.PerUserLimit) {
+			return 0, 0, false, orderV1.ErrorBadRequest("groupon per-user limit exceeded (limit %d)", act.PerUserLimit)
+		}
 	}
 
 	if joinGroupId != 0 {
@@ -412,6 +429,11 @@ func (s *GrouponService) autoRefundPaidMembers(ctx context.Context, groupId int6
 			continue
 		}
 
+		if s.refundService == nil {
+			s.log.Errorf("groupon auto refund skipped for order [%d]: refundService not initialized", o.ID)
+			continue
+		}
+		allRefunded := len(txs) > 0
 		for _, txEnt := range txs {
 			txId := txEnt.ID
 			if txId == 0 {
@@ -419,16 +441,25 @@ func (s *GrouponService) autoRefundPaidMembers(ctx context.Context, groupId int6
 			}
 			if cErr := s.refundService.CreateAuto(ctx, txId, itDerefInt64(txEnt.Amount), "拼团失败自动退款"); cErr != nil {
 				s.log.Errorf("groupon auto refund create for order [%d] failed: %v", o.ID, cErr)
+				allRefunded = false
 				continue
 			}
 			refundId, gErr := s.latestRefundId(ctx, txId)
 			if gErr != nil || refundId == 0 {
+				allRefunded = false
 				continue
 			}
 			if aErr := s.refundService.ApproveAuto(ctx, refundId); aErr != nil {
 				s.log.Errorf("groupon auto refund approve [%d] failed: %v", refundId, aErr)
+				allRefunded = false
 				continue
 			}
+		}
+
+		// 仅当该订单所有已支付流水均成功退款后才关闭订单，防止"退款失败却误关单"造成资损。
+		if !allRefunded {
+			s.log.Warnf("groupon skip closing order [%d] because not all transactions were refunded", o.ID)
+			continue
 		}
 
 		// 订单关闭（PAID→CANCELLED，直接 ent 更新带状态条件；库存已由退款

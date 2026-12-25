@@ -10,7 +10,6 @@ import (
 
 	"go-wind-shop/pkg/logx"
 
-	"github.com/tx7do/go-utils/trans"
 	"github.com/tx7do/kratos-bootstrap/bootstrap"
 	"google.golang.org/protobuf/types/known/emptypb"
 
@@ -64,18 +63,9 @@ func (s *PaymentTransactionService) Get(ctx context.Context, req *paymentV1.GetP
 }
 
 func (s *PaymentTransactionService) Create(ctx context.Context, req *paymentV1.CreatePaymentTransactionRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
-		return nil, appV1.ErrorBadRequest("invalid parameter")
-	}
-
-	operator, err := auth.FromContext(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Data.CreatedBy = trans.Ptr(operator.UserId)
-
-	return s.paymentTransactionServiceClient.Create(ctx, req)
+	// 安全收口：禁止买家直接调用通用 Create（core 侧为 MVP STUB，会无条件置 SUCCEEDED 并推进订单 PAID）。
+	// 前台支付必须走 CreatePaymentIntent → 网关回调 / MOCK 渠道确认（ConfirmPayment）。
+	return nil, appV1.ErrorForbidden("direct payment transaction creation is not allowed; use CreatePaymentIntent")
 }
 
 // CreatePaymentIntent 创建支付意图（C 端入口）：
@@ -233,12 +223,13 @@ func (s *PaymentTransactionService) HandleNotify(ctx context.Context, channelSlu
 	return s.ackNotify(channelType)
 }
 
-// ackNotify 渠道网关的成功应答格式（支付宝 "success" 明文；微信 JSON SUCCESS）。
+// ackNotify 渠道网关的成功应答格式（支付宝 "success" 明文；微信 Native/H5 JSON SUCCESS）。
 func (s *PaymentTransactionService) ackNotify(channel paymentV1.PaymentChannelType) (int, string) {
 	switch channel {
 	case paymentV1.PaymentChannelType_PAYMENT_CHANNEL_ALIPAY_PAGE:
 		return http.StatusOK, "success"
-	case paymentV1.PaymentChannelType_PAYMENT_CHANNEL_WECHAT_NATIVE:
+	case paymentV1.PaymentChannelType_PAYMENT_CHANNEL_WECHAT_NATIVE,
+		paymentV1.PaymentChannelType_PAYMENT_CHANNEL_WECHAT_H5:
 		return http.StatusOK, `{"code":"SUCCESS","message":"成功"}`
 	default:
 		return http.StatusOK, "ok"
@@ -250,7 +241,8 @@ func (s *PaymentTransactionService) failNotify(channel paymentV1.PaymentChannelT
 	switch channel {
 	case paymentV1.PaymentChannelType_PAYMENT_CHANNEL_ALIPAY_PAGE:
 		return http.StatusInternalServerError, "failure"
-	case paymentV1.PaymentChannelType_PAYMENT_CHANNEL_WECHAT_NATIVE:
+	case paymentV1.PaymentChannelType_PAYMENT_CHANNEL_WECHAT_NATIVE,
+		paymentV1.PaymentChannelType_PAYMENT_CHANNEL_WECHAT_H5:
 		return http.StatusInternalServerError, `{"code":"FAIL","message":"` + reason + `"}`
 	default:
 		return http.StatusInternalServerError, reason

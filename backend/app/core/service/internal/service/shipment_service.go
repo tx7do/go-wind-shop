@@ -57,7 +57,7 @@ func (s *ShipmentService) Get(ctx context.Context, req *shippingV1.GetShipmentRe
 }
 
 func (s *ShipmentService) Create(ctx context.Context, req *shippingV1.CreateShipmentRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, shippingV1.ErrorBadRequest("invalid parameter")
 	}
 	// 创建物流单时强制初始状态为 PENDING（忽略客户端传入的 status）
@@ -123,9 +123,6 @@ func (s *ShipmentService) Update(ctx context.Context, req *shippingV1.UpdateShip
 func (s *ShipmentService) updateWithFulfillment(ctx context.Context, req *shippingV1.UpdateShipmentRequest) (*emptypb.Empty, error) {
 	shipmentId := req.GetId()
 	orderId := req.Data.GetOrderId()
-	if orderId == 0 {
-		return nil, shippingV1.ErrorBadRequest("order_id is required for fulfillment")
-	}
 
 	var err error
 	tx, txErr := s.entClient.Client().Tx(ctx)
@@ -139,12 +136,42 @@ func (s *ShipmentService) updateWithFulfillment(ctx context.Context, req *shippi
 		}
 	}()
 
-	// 1. shipment 翻 SHIPPED（事务内，expected_status=PENDING 前置条件）
+	// 校验物流单与订单归属：若请求未带 order_id，以数据库记录为准；
+	// 若带了且与数据库记录不一致，拒绝防止误推进他人订单。
+	existingShip, gErr := tx.Shipment.Query().
+		Where(shipment.IDEQ(shipmentId)).
+		ForUpdate().
+		Only(ctx)
+	if gErr != nil || existingShip == nil {
+		err = gErr
+		if err == nil {
+			err = shippingV1.ErrorBadRequest("shipment not found")
+		}
+		return nil, shippingV1.ErrorBadRequest("shipment not found")
+	}
+	dbOrderId := int64(0)
+	if existingShip.OrderID != nil {
+		dbOrderId = *existingShip.OrderID
+	}
+	if orderId == 0 {
+		orderId = dbOrderId
+	} else if dbOrderId != 0 && orderId != dbOrderId {
+		err = shippingV1.ErrorBadRequest("order_id does not match shipment record")
+		return nil, err
+	}
+	if orderId == 0 {
+		err = shippingV1.ErrorBadRequest("order_id is required for fulfillment")
+		return nil, err
+	}
+
+	// 1. shipment 翻 SHIPPED（事务内，expected_status=PENDING 前置条件）。
+	// 必须用 Save(ctx) 检查 affected rows：Ent 的批量 Update().Exec(ctx) 在 0 行命中时
+	// 返回 nil，忽略 affected 会导致并发发货/状态冲突被静默吞掉。
 	shippedEnt := shipment.StatusShipmentStatusShipped
 	pendingEnt := shipment.StatusShipmentStatusPending
 	// 注：shipment 的非状态字段更新（如 carrier/tracking_number）也在此事务内一并完成，
 	// 由调用方通过 update_mask 控制。此处统一用事务版的字段设置。
-	sEntErr := tx.Shipment.Update().
+	sAffected, sEntErr := tx.Shipment.Update().
 		SetNillableCarrier(req.Data.Carrier).
 		SetNillableTrackingNumber(req.Data.TrackingNumber).
 		SetNillableTrackingEvents(req.Data.TrackingEvents).
@@ -154,24 +181,32 @@ func (s *ShipmentService) updateWithFulfillment(ctx context.Context, req *shippi
 			shipment.IDEQ(shipmentId),
 			shipment.StatusIn(pendingEnt),
 		).
-		Exec(ctx)
+		Save(ctx)
+	if isPreconditionMissed(sAffected, sEntErr) {
+		err = shippingV1.ErrorConflict("shipment status precondition failed")
+		return nil, err
+	}
 	if sEntErr != nil {
 		err = sEntErr
 		s.log.Errorf("update shipment [%d] to SHIPPED in fulfillment tx failed: %v", shipmentId, sEntErr)
 		return nil, fmt.Errorf("update shipment [%d] failed: %w", shipmentId, sEntErr)
 	}
 
-	// 2. 关联 order 推进 PAID→FULFILLED（事务内，expected_status=PAID 前置条件）
+	// 2. 关联 order 推进 PAID→FULFILLED（事务内，expected_status=PAID 前置条件）。
 	fulfilledEnt := order.StatusOrderStatusFulfilled
 	paidEnt := order.StatusOrderStatusPaid
-	oEntErr := tx.Order.Update().
+	oAffected, oEntErr := tx.Order.Update().
 		SetNillableStatus(&fulfilledEnt).
 		SetUpdatedAt(time.Now()).
 		Where(
 			order.IDEQ(orderId),
 			order.StatusIn(paidEnt),
 		).
-		Exec(ctx)
+		Save(ctx)
+	if isPreconditionMissed(oAffected, oEntErr) {
+		err = shippingV1.ErrorConflict("order status precondition failed")
+		return nil, err
+	}
 	if oEntErr != nil {
 		err = oEntErr
 		s.log.Errorf("update order [%d] to FULFILLED in fulfillment tx failed: %v", orderId, oEntErr)

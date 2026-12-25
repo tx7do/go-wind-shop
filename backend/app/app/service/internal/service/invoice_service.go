@@ -44,6 +44,9 @@ func NewInvoiceService(
 // List 强制把 userId=当前用户 注入到分页 query，确保只返回本人的发票。
 // JSON 解析/序列化任一失败均 fail-closed 返回错误，避免保留客户端原 query 越权。
 func (s *InvoiceService) List(ctx context.Context, req *paginationV1.PagingRequest) (*invoiceV1.ListInvoiceResponse, error) {
+	if req == nil {
+		req = &paginationV1.PagingRequest{}
+	}
 	operator, err := auth.FromContext(ctx)
 	if err != nil {
 		return nil, err

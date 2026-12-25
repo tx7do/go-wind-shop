@@ -110,6 +110,9 @@ func (s *CommentService) runCommentModeration(ctx context.Context, content strin
 		})
 	}
 
+	if len(resp.Choices) == 0 {
+		return nil, fmt.Errorf("moderation chat returned empty choices")
+	}
 	return parseCommentVerdict(resp.Choices[0].Message.Content)
 }
 
