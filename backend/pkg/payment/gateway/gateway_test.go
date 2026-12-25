@@ -39,6 +39,17 @@ func TestCentsYuanRoundTrip(t *testing.T) {
 			t.Errorf("YuanStringToCents(%q) = %d, want %d", c.yuan, back, c.cents)
 		}
 	}
+
+	// Regression test for BUG-45: reject malformed, negative, and >2 decimal amounts.
+	invalid := []string{"", "12.345", "12.-5", "-12.34", "12.", "12.+5", "abc"}
+	for _, s := range invalid {
+		if got, err := YuanStringToCents(s); err == nil {
+			t.Errorf("YuanStringToCents(%q) = %d, want error", s, got)
+		}
+	}
+	if got, err := YuanStringToCents("12.3"); err != nil || got != 1230 {
+		t.Errorf("YuanStringToCents(%q) = (%d, %v), want (1230, nil)", "12.3", got, err)
+	}
 }
 
 // generateTestRSAKeyPair 生成测试用密钥对：私钥 PKCS8 PEM（支付宝格式）+

@@ -115,11 +115,16 @@ func CentsToYuanString(cents int64) string {
 	return fmt.Sprintf("%d.%02d", cents/100, cents%100)
 }
 
-// YuanStringToCents 元字符串 → 分。解析失败返回错误（金额口径必须严谨）。
+// YuanStringToCents 元字符串 → 分。严格拒绝负数、非数字小数及超过两位小数，
+// 防止支付金额在解析阶段被静默截断或篡改。
 func YuanStringToCents(s string) (int64, error) {
-	parts := strings.SplitN(strings.TrimSpace(s), ".", 2)
+	trimmed := strings.TrimSpace(s)
+	if trimmed == "" || strings.HasPrefix(trimmed, "-") {
+		return 0, fmt.Errorf("invalid amount string: %q", s)
+	}
+	parts := strings.SplitN(trimmed, ".", 2)
 	yuan, err := strconv.ParseInt(parts[0], 10, 64)
-	if err != nil {
+	if err != nil || yuan < 0 {
 		return 0, fmt.Errorf("invalid amount string: %q", s)
 	}
 	if len(parts) == 1 {
@@ -130,10 +135,15 @@ func YuanStringToCents(s string) (int64, error) {
 		// "12.3" → 1230 分口径为 12.30
 		fracStr += "0"
 	}
-	if len(fracStr) < 2 {
+	if len(fracStr) != 2 {
 		return 0, fmt.Errorf("invalid amount fraction: %q", s)
 	}
-	frac, err := strconv.ParseInt(fracStr[:2], 10, 64)
+	for i := 0; i < 2; i++ {
+		if fracStr[i] < '0' || fracStr[i] > '9' {
+			return 0, fmt.Errorf("invalid amount fraction: %q", s)
+		}
+	}
+	frac, err := strconv.ParseInt(fracStr, 10, 64)
 	if err != nil {
 		return 0, fmt.Errorf("invalid amount string: %q", s)
 	}
