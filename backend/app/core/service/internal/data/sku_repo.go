@@ -219,6 +219,9 @@ func (r *SkuRepo) AddStock(ctx context.Context, skuId int64, delta int32) error 
 	if skuId == 0 {
 		return catalogV1.ErrorBadRequest("invalid sku id")
 	}
+	if delta <= 0 {
+		return catalogV1.ErrorBadRequest("delta must be positive")
+	}
 	if err := r.entClient.Client().Sku.UpdateOneID(skuId).
 		AddStockQty(delta).
 		Exec(ctx); err != nil {

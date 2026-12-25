@@ -3,14 +3,14 @@ package data
 import (
 	"testing"
 
-	field_mask "github.com/tx7do/go-utils/fieldmaskutil"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	identityV1 "go-wind-shop/api/gen/go/identity/service/v1"
 )
 
 func TestZZDebugMask(t *testing.T) {
 	u := &identityV1.User{}
 	updateUserReq := &identityV1.UpdateUserRequest{
-		UpdateMask: &field_mask.FieldMask{
+		UpdateMask: &fieldmaskpb.FieldMask{
 			Paths: []string{"userName", "realName", "avatar", "roleId"},
 		},
 	}
