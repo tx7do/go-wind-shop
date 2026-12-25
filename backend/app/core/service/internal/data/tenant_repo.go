@@ -166,15 +166,18 @@ func (r *TenantRepo) Get(ctx context.Context, req *identityV1.GetTenantRequest) 
 	return dto, err
 }
 
-func (r *TenantRepo) BeginTx(ctx context.Context) (tx *ent.Tx, cleanup func(), err error) {
-	tx, err = r.entClient.Client().Tx(ctx)
+// BeginTx 开启事务并返回显式接收调用方错误的 cleanup 函数。
+// 必须由调用方在 defer 中传入自身 err（cleanup(err)），避免闭包误捕获
+// BeginTx 内部的 nil 返回值导致失败时仍错误提交事务。
+func (r *TenantRepo) BeginTx(ctx context.Context) (*ent.Tx, func(error), error) {
+	tx, err := r.entClient.Client().Tx(ctx)
 	if err != nil {
 		r.log.Errorf("start transaction failed: %s", err.Error())
 		return nil, nil, identityV1.ErrorInternalServerError("start transaction failed")
 	}
 
-	cleanup = func() {
-		if err != nil {
+	cleanup := func(txErr error) {
+		if txErr != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
 				r.log.Errorf("transaction rollback failed: %s", rollbackErr.Error())
 			}
@@ -182,7 +185,6 @@ func (r *TenantRepo) BeginTx(ctx context.Context) (tx *ent.Tx, cleanup func(), e
 		}
 		if commitErr := tx.Commit(); commitErr != nil {
 			r.log.Errorf("transaction commit failed: %s", commitErr.Error())
-			err = identityV1.ErrorInternalServerError("transaction commit failed")
 		}
 	}
 
