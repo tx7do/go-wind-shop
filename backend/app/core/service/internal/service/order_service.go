@@ -335,6 +335,13 @@ func (s *OrderService) Create(ctx context.Context, req *orderV1.CreateOrderReque
 		return nil, err
 	}
 
+	// 拼团单限制：仅允许包含单个有效 SKU（同 SKU 可多行，不允许多 SKU 混买），
+	// 防止混买结算价错乱或重复参团。
+	if gErr := validateGrouponCartSkus(req.GetGrouponActivityId(), cartItems); gErr != nil {
+		err = gErr
+		return nil, err
+	}
+
 	var totalAmount int64 = 0
 	var validItemCount int64 = 0
 	for _, ci := range cartItems {
@@ -1196,6 +1203,24 @@ func (s *OrderService) restoreSeckillSoldCountInTx(ctx context.Context, tx *ent.
 			s.log.Errorf("restore seckill [%d] sold_count failed: %v", sk.ID, uErr)
 		}
 	}
+}
+
+// validateGrouponCartSkus 校验拼团单仅包含单个不同 SKU（同 SKU 允许合并为多行，
+// 但禁止与其他 SKU 混买）。
+func validateGrouponCartSkus(grouponActivityId int64, cartItems []*ent.CartItem) error {
+	if grouponActivityId == 0 {
+		return nil
+	}
+	skus := make(map[int64]struct{})
+	for _, ci := range cartItems {
+		if ci != nil && ci.SkuID != nil && *ci.SkuID != 0 && ci.Quantity != nil && *ci.Quantity > 0 {
+			skus[*ci.SkuID] = struct{}{}
+		}
+	}
+	if len(skus) != 1 {
+		return orderV1.ErrorBadRequest("groupon order must contain exactly one SKU")
+	}
+	return nil
 }
 
 // resolveGrouponGroupBinding 返回下单回写阶段应绑定到订单的 groupon_group_id。

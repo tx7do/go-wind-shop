@@ -100,6 +100,23 @@ func TestOrderService_InputGuards(t *testing.T) {
 	assert.Error(t, err)
 }
 
+func TestValidateGrouponCartSkus(t *testing.T) {
+	item := func(skuID int64, qty int32) *ent.CartItem {
+		return &ent.CartItem{SkuID: trans.Ptr(skuID), Quantity: trans.Ptr(qty)}
+	}
+
+	// Non-groupon orders allow any cart composition
+	assert.NoError(t, validateGrouponCartSkus(0, nil))
+	assert.NoError(t, validateGrouponCartSkus(0, []*ent.CartItem{item(1, 1), item(2, 1)}))
+
+	// Groupon orders require exactly one distinct valid SKU (multiple lines of same SKU allowed)
+	assert.NoError(t, validateGrouponCartSkus(10, []*ent.CartItem{item(1, 1)}))
+	assert.NoError(t, validateGrouponCartSkus(10, []*ent.CartItem{item(1, 1), item(1, 2)}))
+	assert.Error(t, validateGrouponCartSkus(10, nil))
+	assert.Error(t, validateGrouponCartSkus(10, []*ent.CartItem{item(0, 1), item(1, 0)}))
+	assert.Error(t, validateGrouponCartSkus(10, []*ent.CartItem{item(1, 1), item(2, 1)}))
+}
+
 // Regression test for BUG-26: participant groupon orders must bind groupon_group_id
 // so groupon sweep counts them for success and auto-refunds them on failure.
 func TestResolveGrouponGroupBinding(t *testing.T) {

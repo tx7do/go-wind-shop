@@ -59,6 +59,9 @@ func (s *ShippingAddressService) Create(ctx context.Context, req *addressV1.Crea
 }
 
 func (s *ShippingAddressService) Update(ctx context.Context, req *addressV1.UpdateShippingAddressRequest) (*emptypb.Empty, error) {
+	if req == nil || req.Data == nil {
+		return nil, addressV1.ErrorBadRequest("invalid parameter")
+	}
 	if err := s.repo.Update(ctx, req); err != nil {
 		return nil, err
 	}

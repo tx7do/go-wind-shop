@@ -74,6 +74,9 @@ func (s *CartService) BatchCreate(ctx context.Context, req *cartV1.BatchCreateCa
 	}
 
 	for i := range req.Items {
+		if req.Items[i] == nil {
+			continue
+		}
 		// 同 Create，强制覆盖 userId/tenantId。
 		req.Items[i].UserId = trans.Ptr(operator.GetUserId())
 		req.Items[i].TenantId = trans.Ptr(operator.GetTenantId())

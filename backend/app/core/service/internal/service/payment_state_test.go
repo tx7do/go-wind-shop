@@ -97,3 +97,30 @@ func TestPaymentServices_NilGuards(t *testing.T) {
 	_, err = refundSvc.Update(ctx, &paymentV1.UpdatePaymentRefundRequest{})
 	assert.Error(t, err)
 }
+
+func TestSummarizeRefundsAndFullCoverage(t *testing.T) {
+	items := []*paymentV1.PaymentRefund{
+		nil,
+		{TransactionId: trans.Ptr(int64(10)), Amount: trans.Ptr(int64(300)), Status: paymentV1.PaymentRefund_SUCCEEDED.Enum()},
+		{TransactionId: trans.Ptr(int64(10)), Amount: trans.Ptr(int64(200)), Status: paymentV1.PaymentRefund_FAILED.Enum()},
+		{TransactionId: trans.Ptr(int64(10)), Amount: trans.Ptr(int64(150)), Status: paymentV1.PaymentRefund_SUCCEEDED.Enum()},
+		{TransactionId: trans.Ptr(int64(99)), Amount: trans.Ptr(int64(999)), Status: paymentV1.PaymentRefund_PENDING.Enum()},
+	}
+
+	total, hasPending := summarizeRefunds(items, 10)
+	assert.Equal(t, int64(450), total)
+	assert.False(t, hasPending)
+	assert.False(t, isRefundFullyCovered(total, 500))
+	assert.True(t, isRefundFullyCovered(total+50, 500))
+	assert.True(t, isRefundFullyCovered(total+100, 500))
+	assert.False(t, isRefundFullyCovered(100, 0))
+
+	items = append(items, &paymentV1.PaymentRefund{
+		TransactionId: trans.Ptr(int64(10)),
+		Amount:        trans.Ptr(int64(50)),
+		Status:        paymentV1.PaymentRefund_PENDING.Enum(),
+	})
+	total, hasPending = summarizeRefunds(items, 10)
+	assert.Equal(t, int64(450), total)
+	assert.True(t, hasPending)
+}

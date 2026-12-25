@@ -102,9 +102,9 @@ func (s *PaymentRefundService) Create(ctx context.Context, req *paymentV1.Create
 	txUserId := tx.GetUserId()
 	req.Data.UserId = &txUserId
 
-	// 重复退款保护：同一 transaction 已存在 SUCCEEDED 退款记录则拒绝。
-	// 通过 List refund 过滤 transaction_id=txId 检查（退款表的 transaction_id
-	// 仅有普通索引，需遍历结果过滤状态）。NoPaging=true 取全量匹配记录。
+	// 累计退款保护与并发防重：
+	//   - 同一 transaction 已存在 PENDING 申请 → 拒绝重复提交；
+	//   - 支持多次部分退款：累计已成功退款金额 + 本次退款金额不得超过流水实付金额。
 	// List 失败时拒绝（fail-closed），不静默降级跳过校验。
 	existingRefunds, lErr := s.repo.List(ctx, &paginationV1.PagingRequest{
 		NoPaging: trans.Ptr(true),
@@ -116,17 +116,15 @@ func (s *PaymentRefundService) Create(ctx context.Context, req *paymentV1.Create
 		return nil, paymentV1.ErrorInternalServerError("duplicate refund check failed")
 	}
 	if existingRefunds != nil {
-		for _, r := range existingRefunds.Items {
-			if r.GetTransactionId() != txId {
-				continue
-			}
-			// 已有成功退款 → 拒绝；已有处理中申请 → 拒绝重复提交
-			if r.GetStatus() == paymentV1.PaymentRefund_SUCCEEDED {
-				return nil, paymentV1.ErrorBadRequest("payment transaction already refunded")
-			}
-			if r.GetStatus() == paymentV1.PaymentRefund_PENDING {
-				return nil, paymentV1.ErrorBadRequest("a pending refund request already exists")
-			}
+		refundedTotal, hasPending := summarizeRefunds(existingRefunds.Items, txId)
+		if hasPending {
+			return nil, paymentV1.ErrorBadRequest("a pending refund request already exists")
+		}
+		if refundedTotal >= tx.GetAmount() {
+			return nil, paymentV1.ErrorBadRequest("payment transaction already refunded")
+		}
+		if refundedTotal+req.Data.GetAmount() > tx.GetAmount() {
+			return nil, paymentV1.ErrorBadRequest("cumulative refund amount exceeds payment amount")
 		}
 	}
 
@@ -141,6 +139,30 @@ func (s *PaymentRefundService) Create(ctx context.Context, req *paymentV1.Create
 	}
 
 	return &emptypb.Empty{}, nil
+}
+
+// summarizeRefunds 汇总指定支付流水下已成功退款金额与是否存在 PENDING 申请。
+func summarizeRefunds(items []*paymentV1.PaymentRefund, txId int64) (refundedTotal int64, hasPending bool) {
+	for _, r := range items {
+		if r == nil || r.GetTransactionId() != txId {
+			continue
+		}
+		switch r.GetStatus() {
+		case paymentV1.PaymentRefund_SUCCEEDED:
+			refundedTotal += r.GetAmount()
+		case paymentV1.PaymentRefund_PENDING:
+			hasPending = true
+		}
+	}
+	return refundedTotal, hasPending
+}
+
+// isRefundFullyCovered 判断累计已成功退款金额是否已覆盖整笔实付金额。
+func isRefundFullyCovered(refundedTotal, paidAmount int64) bool {
+	if paidAmount <= 0 {
+		return false
+	}
+	return refundedTotal >= paidAmount
 }
 
 // buildRefundFilterQuery 构造按 transaction_id 过滤的 query JSON。
@@ -235,6 +257,48 @@ func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.Update
 				rollbackToPending("linked transaction not succeeded")
 				return nil, paymentV1.ErrorBadRequest("linked payment transaction is not succeeded")
 			}
+
+			// 累计退款判定：部分退款时流水保持 SUCCEEDED（允许后续退余款），仅按实际金额发通知；
+			// 全额退清（累计成功退款 >= 实付金额）才推进流水 REFUNDED、回补整单库存/返券/积分回冲。
+			refundedTotal := refundAmount
+			if existingRefunds, lErr := s.repo.List(ctx, &paginationV1.PagingRequest{
+				NoPaging: trans.Ptr(true),
+				FilteringType: &paginationV1.PagingRequest_Query{
+					Query: s.buildRefundFilterQuery(txId),
+				},
+			}); lErr != nil {
+				s.log.Errorf("list refunds for cumulative check failed (tx=%d): %v", txId, lErr)
+				rollbackToPending("cumulative refund check failure")
+				return nil, paymentV1.ErrorInternalServerError("cumulative refund check failed")
+			} else if existingRefunds != nil {
+				sum, _ := summarizeRefunds(existingRefunds.Items, txId)
+				if sum > 0 {
+					refundedTotal = sum
+				}
+			}
+
+			notifyAmount := refundAmount
+			if notifyAmount <= 0 {
+				notifyAmount = tx.GetAmount()
+			}
+			orderId := tx.GetOrderId()
+
+			if !isRefundFullyCovered(refundedTotal, tx.GetAmount()) {
+				// 部分退款：流水保持 SUCCEEDED，不回补整单库存/返券/积分，仅通知本次实际退款金额。
+				s.log.Infow(
+					"msg", "partial refund succeeded, keeping transaction SUCCEEDED",
+					"refund_id", req.GetId(),
+					"tx_id", txId,
+					"refund_amount", notifyAmount,
+					"cumulative_refunded", refundedTotal,
+					"paid_amount", tx.GetAmount(),
+				)
+				if orderId != 0 {
+					s.transactionService.NotifyOrderRefundSuccess(ctx, orderId, notifyAmount)
+				}
+				return &emptypb.Empty{}, nil
+			}
+
 			refundedStatus := paymentV1.PaymentTransaction_REFUNDED
 			updateTxReq := &paymentV1.UpdatePaymentTransactionRequest{
 				Id: txId,
@@ -258,11 +322,10 @@ func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.Update
 				return nil, uErr
 			}
 
-			// 库存回补：退款成功后，把下单时扣减的 SKU 库存加回。
+			// 库存回补：全额退款成功后，把下单时扣减的 SKU 库存加回。
 			// 注意：此时 payment_transaction 已不可逆地翻为 REFUNDED，若回补失败
 			// 绝不能再把退款单回滚为 PENDING（否则重试时必然因流水已是 REFUNDED 而死锁）。
 			// 因此保持退款单 SUCCEEDED，记录 CRITICAL 告警并透出错误，交由人工/补偿任务补回库存。
-			orderId := tx.GetOrderId()
 			if orderId != 0 {
 				if rErr := s.transactionService.RestoreOrderStockForRefund(ctx, orderId); rErr != nil {
 					s.log.Errorf("CRITICAL REFUND_STOCK_RESTORE_PENDING: refund [%d] tx [%d] order [%d] is REFUNDED/SUCCEEDED but stock restore failed (manual/retry restore required): %v", req.GetId(), txId, orderId, rErr)
@@ -270,10 +333,6 @@ func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.Update
 				}
 
 				// 退款成功通知（best-effort）：站内信告知买家实际退款金额。
-				notifyAmount := refundAmount
-				if notifyAmount <= 0 {
-					notifyAmount = tx.GetAmount()
-				}
 				s.transactionService.NotifyOrderRefundSuccess(ctx, orderId, notifyAmount)
 
 				// 积分回冲（best-effort，幂等）：对订单已入账积分对冲。
