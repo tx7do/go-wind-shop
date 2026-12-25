@@ -43,7 +43,7 @@ func (s *WishlistService) List(ctx context.Context, req *paginationV1.PagingRequ
 }
 
 func (s *WishlistService) Create(ctx context.Context, req *wishlistV1.CreateWishlistRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, appV1.ErrorBadRequest("invalid parameter")
 	}
 

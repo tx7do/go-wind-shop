@@ -76,7 +76,7 @@ func (s *CommentService) Get(ctx context.Context, req *commentV1.GetCommentReque
 }
 
 func (s *CommentService) Create(ctx context.Context, req *commentV1.CreateCommentRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, appV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -85,8 +85,9 @@ func (s *CommentService) Create(ctx context.Context, req *commentV1.CreateCommen
 		return nil, err
 	}
 
-	// 强制注入作者为当前登录用户，防客户端伪造 CreatedBy。
+	// 强制注入作者与初始待审状态，防客户端伪造 CreatedBy 或自审绕过审核（STATUS_APPROVED）。
 	req.Data.CreatedBy = trans.Ptr(operator.UserId)
+	req.Data.Status = commentV1.Comment_STATUS_PENDING.Enum()
 
 	// rating 范围校验：仅允许 1-5，其他值（含 0、越界）拒绝。
 	// nil 透传（回复评论不带评分）。
@@ -101,7 +102,7 @@ func (s *CommentService) Create(ctx context.Context, req *commentV1.CreateCommen
 }
 
 func (s *CommentService) Update(ctx context.Context, req *commentV1.UpdateCommentRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, appV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -113,6 +114,18 @@ func (s *CommentService) Update(ctx context.Context, req *commentV1.UpdateCommen
 	// IDOR 防护：仅作者可改自己的评论。
 	if err := s.ensureCommentOwner(ctx, req.GetId(), operator.GetUserId()); err != nil {
 		return nil, err
+	}
+
+	// 防自审绕过：前台买家更新评论不得修改 status。
+	req.Data.Status = nil
+	if req.UpdateMask != nil {
+		filtered := make([]string, 0, len(req.UpdateMask.Paths))
+		for _, p := range req.UpdateMask.Paths {
+			if p != "status" {
+				filtered = append(filtered, p)
+			}
+		}
+		req.UpdateMask.Paths = filtered
 	}
 
 	req.Data.Id = trans.Ptr(req.GetId())

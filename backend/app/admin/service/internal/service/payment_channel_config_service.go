@@ -48,14 +48,14 @@ func (s *PaymentChannelConfigService) Get(ctx context.Context, req *paymentV1.Ge
 }
 
 func (s *PaymentChannelConfigService) Create(ctx context.Context, req *paymentV1.CreatePaymentChannelConfigRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, adminV1.ErrorBadRequest("invalid parameter")
 	}
 	return s.channelConfigServiceClient.Create(ctx, req)
 }
 
 func (s *PaymentChannelConfigService) Update(ctx context.Context, req *paymentV1.UpdatePaymentChannelConfigRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, adminV1.ErrorBadRequest("invalid parameter")
 	}
 	if req.GetId() == 0 {
