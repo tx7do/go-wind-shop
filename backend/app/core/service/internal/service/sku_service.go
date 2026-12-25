@@ -2,9 +2,10 @@ package service
 
 import (
 	"context"
+	"math"
+	"time"
 
 	"go-wind-shop/pkg/logx"
-	"time"
 
 	"github.com/tx7do/go-utils/trans"
 
@@ -90,11 +91,23 @@ func (s *SkuService) Delete(ctx context.Context, req *catalogV1.DeleteSkuRequest
 	return &emptypb.Empty{}, nil
 }
 
+// computeAdjustedStock 使用 int64 计算库存调整结果，防 int32 溢出与负库存。
+func computeAdjustedStock(before, delta int32) (int32, error) {
+	after := int64(before) + int64(delta)
+	if after < 0 {
+		return 0, catalogV1.ErrorBadRequest("insufficient stock for adjustment: before=%d delta=%d", before, delta)
+	}
+	if after > math.MaxInt32 {
+		return 0, catalogV1.ErrorBadRequest("stock adjustment overflows int32: before=%d delta=%d", before, delta)
+	}
+	return int32(after), nil
+}
+
 // AdjustStock 手动调整库存（admin）。
 // 事务内行锁读改写，并追加库存操作流水（MANUAL_ADJUST，操作者取 viewer 用户）。
-// 调整后库存 < 0 拒绝（BadRequest），整事务回滚。
+// 调整后库存 < 0 或溢出 int32 拒绝（BadRequest），整事务回滚。
 func (s *SkuService) AdjustStock(ctx context.Context, req *catalogV1.AdjustSkuStockRequest) (*emptypb.Empty, error) {
-	if req.GetId() == 0 {
+	if req == nil || req.GetId() == 0 {
 		return nil, catalogV1.ErrorBadRequest("id is required")
 	}
 	if req.GetDelta() == 0 {
@@ -127,9 +140,9 @@ func (s *SkuService) AdjustStock(ctx context.Context, req *catalogV1.AdjustSkuSt
 	if skuEnt.StockQty != nil {
 		before = *skuEnt.StockQty
 	}
-	after := before + req.GetDelta()
-	if after < 0 {
-		err = catalogV1.ErrorBadRequest("insufficient stock for adjustment: before=%d delta=%d", before, req.GetDelta())
+	after, aErr := computeAdjustedStock(before, req.GetDelta())
+	if aErr != nil {
+		err = aErr
 		return nil, err
 	}
 
