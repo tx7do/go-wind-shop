@@ -69,14 +69,58 @@ func (s *UserProfileService) GetUser(ctx context.Context, _ *emptypb.Empty) (*id
 	return resp, nil
 }
 
+var allowedProfileUpdateFields = map[string]bool{
+	"nickname":    true,
+	"realname":    true,
+	"avatar":      true,
+	"email":       true,
+	"mobile":      true,
+	"gender":      true,
+	"description": true,
+	"address":     true,
+	"updated_by":  true,
+}
+
 func (s *UserProfileService) UpdateUser(ctx context.Context, req *identityV1.UpdateUserRequest) (*emptypb.Empty, error) {
+	if req == nil || req.Data == nil {
+		return nil, appV1.ErrorBadRequest("invalid parameter")
+	}
+
 	operator, err := auth.FromContext(ctx)
 	if err != nil {
 		return nil, err
 	}
 
+	// 强制锁定本人 ID，并清空所有特权/归属字段（防越权提权：角色/租户/状态/组织/职位）。
 	req.Data.Id = trans.Ptr(operator.UserId)
 	req.Id = operator.UserId
+	req.Data.UpdatedBy = trans.Ptr(operator.UserId)
+	req.Data.TenantId = nil
+	req.Data.Status = nil
+	req.Data.RoleId = nil
+	req.Data.RoleIds = nil
+	req.Data.Roles = nil
+	req.Data.OrgUnitId = nil
+	req.Data.OrgUnitIds = nil
+	req.Data.PositionId = nil
+	req.Data.PositionIds = nil
+
+	if req.UpdateMask != nil {
+		filtered := make([]string, 0, len(req.UpdateMask.Paths)+1)
+		hasUpdatedBy := false
+		for _, p := range req.UpdateMask.Paths {
+			if allowedProfileUpdateFields[p] {
+				filtered = append(filtered, p)
+				if p == "updated_by" {
+					hasUpdatedBy = true
+				}
+			}
+		}
+		if !hasUpdatedBy {
+			filtered = append(filtered, "updated_by")
+		}
+		req.UpdateMask.Paths = filtered
+	}
 
 	return s.userServiceClient.Update(ctx, req)
 }

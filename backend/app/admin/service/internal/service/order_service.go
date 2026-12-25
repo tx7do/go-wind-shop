@@ -46,7 +46,7 @@ func (s *OrderService) Get(ctx context.Context, req *orderV1.GetOrderRequest) (*
 }
 
 func (s *OrderService) Update(ctx context.Context, req *orderV1.UpdateOrderRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, adminV1.ErrorBadRequest("invalid parameter")
 	}
 
