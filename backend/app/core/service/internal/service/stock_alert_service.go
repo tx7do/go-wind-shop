@@ -82,27 +82,37 @@ func (s *StockAlertScannerService) ScanLowStockAndNotify(ctx context.Context) er
 		"low_stock_count", len(items),
 	)
 
-	// 向全体运营发送站内预警消息（target_all=true）。
-	// Type 默认 NOTIFICATION（枚举零值），SendUserId=0 表示系统发送。
-	_, sendErr := s.messageSvc.SendMessage(ctx, &internalMessageV1.SendMessageRequest{
-		Title:      trans.Ptr("库存预警通知"),
-		Content:    content,
-		TargetAll:  trans.Ptr(true),
-		SendUserId: trans.Ptr(int64(0)),
-	})
-	if sendErr != nil {
-		s.log.Errorf("send stock alert internal message failed: %v", sendErr)
-		return sendErr
-	}
-
 	// 落库 OPEN 态告警记录（去重：同 SKU 仅保留一条 OPEN）。
-	// 单线程 cron 无 TOCTOU 风险。任一记录插入失败仅记日志，不阻断发信。
+	// 优先落库确保即便无收件管理员，运维看板仍能看到预警。
 	for _, item := range items {
 		if err := s.stockAlertRepo.CreateAlertIfNotOpen(ctx, item.SkuID, item.StockQty, StockAlertThreshold); err != nil {
 			s.log.Errorf("persist stock alert record failed for sku %d: %v", item.SkuID, err)
 		}
 	}
 
-	s.log.Infow("msg", "stock alert notification sent", "recipients", "all", "low_stock_count", len(items))
+	// 定向发送给平台/租户管理员，禁止使用 TargetAll 广播给 C 端买家。
+	adminIDs, aErr := s.stockAlertRepo.ListAdminUserIDs(ctx)
+	if aErr != nil {
+		s.log.Errorf("list admin user ids for stock alert failed: %v", aErr)
+		return aErr
+	}
+	if len(adminIDs) == 0 {
+		s.log.Warnw("msg", "stock alert skipped notification: no admin users found", "low_stock_count", len(items))
+		return nil
+	}
+
+	_, sendErr := s.messageSvc.SendMessage(ctx, &internalMessageV1.SendMessageRequest{
+		Title:         trans.Ptr("库存预警通知"),
+		Content:       content,
+		TargetAll:     trans.Ptr(false),
+		TargetUserIds: adminIDs,
+		SendUserId:    trans.Ptr(int64(0)),
+	})
+	if sendErr != nil {
+		s.log.Errorf("send stock alert internal message failed: %v", sendErr)
+		return sendErr
+	}
+
+	s.log.Infow("msg", "stock alert notification sent", "recipients", len(adminIDs), "low_stock_count", len(items))
 	return nil
 }

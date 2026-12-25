@@ -259,19 +259,14 @@ func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.Update
 			}
 
 			// 库存回补：退款成功后，把下单时扣减的 SKU 库存加回。
-			// 取关联支付流水携带的 order_id，经 transactionService 转发到
-			// OrderService.RestoreStockForRefund（事务内遍历 OrderItem +
-			// AddStockQty，与超时取消同模式，不改订单状态）。
-			//
-			// 回补失败补偿：与流水翻 REFUNDED 失败同模式——退款记录已 SUCCEEDED
-			// 但库存未回补属持久不一致，回滚退款记录为 PENDING。orderId 为 0
-			// （流水无关联订单）时跳过回补。
+			// 注意：此时 payment_transaction 已不可逆地翻为 REFUNDED，若回补失败
+			// 绝不能再把退款单回滚为 PENDING（否则重试时必然因流水已是 REFUNDED 而死锁）。
+			// 因此保持退款单 SUCCEEDED，记录 CRITICAL 告警并透出错误，交由人工/补偿任务补回库存。
 			orderId := tx.GetOrderId()
 			if orderId != 0 {
 				if rErr := s.transactionService.RestoreOrderStockForRefund(ctx, orderId); rErr != nil {
-					s.log.Errorf("restore stock for order [%d] during refund [%d] failed: %v", orderId, req.GetId(), rErr)
-					rollbackToPending("stock-restore failure")
-					return nil, rErr
+					s.log.Errorf("CRITICAL REFUND_STOCK_RESTORE_PENDING: refund [%d] tx [%d] order [%d] is REFUNDED/SUCCEEDED but stock restore failed (manual/retry restore required): %v", req.GetId(), txId, orderId, rErr)
+					return nil, paymentV1.ErrorInternalServerError("refund succeeded but stock restore failed; retry stock restore manually")
 				}
 
 				// 退款成功通知（best-effort）：站内信告知买家实际退款金额。

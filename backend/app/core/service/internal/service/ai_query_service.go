@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -107,6 +108,37 @@ var aiQueryTenantTableWhitelist = map[string]string{
 // tenantIDPatternFor 构造"tenant_id = {id}"存在性校验的正则（容忍别名与空白）。
 func tenantIDPatternFor(tenantID int64) *regexp.Regexp {
 	return regexp.MustCompile(`(?i)\btenant_id\s*=\s*` + fmt.Sprintf("%d", tenantID) + `\b`)
+}
+
+var (
+	reAnyTenantEq     = regexp.MustCompile(`(?i)\btenant_id\s*=\s*(\d+)\b`)
+	reTenantBypassOp  = regexp.MustCompile(`(?i)\btenant_id\s*(!=|<>|\bin\b|\bis\s+null\b)`)
+	reOrTautology     = regexp.MustCompile(`(?i)\bor\s+(1\s*=\s*1|true|'1'\s*=\s*'1'|tenant_id\b)`)
+)
+
+// validateTenantSQLFilter 纵深校验租户问数 SQL：
+//   - 必须至少包含一条 tenant_id = {tenantID}
+//   - 拒绝任何指向其他租户的 tenant_id = {other}
+//   - 拒绝 tenant_id != / <> / IN / IS NULL 等放宽过滤的算子
+//   - 拒绝 OR 1=1 / OR true / OR tenant_id ... 等永真绕过
+func validateTenantSQLFilter(sqlText string, tenantID int64) error {
+	if !tenantIDPatternFor(tenantID).MatchString(sqlText) {
+		return fmt.Errorf("missing mandatory tenant_id filter")
+	}
+	if reTenantBypassOp.MatchString(sqlText) {
+		return fmt.Errorf("forbidden tenant_id operator detected")
+	}
+	if reOrTautology.MatchString(sqlText) {
+		return fmt.Errorf("forbidden OR tautology or tenant bypass detected")
+	}
+	matches := reAnyTenantEq.FindAllStringSubmatch(sqlText, -1)
+	want := strconv.FormatInt(tenantID, 10)
+	for _, m := range matches {
+		if m[1] != want {
+			return fmt.Errorf("cross-tenant tenant_id filter %s is not allowed", m[1])
+		}
+	}
+	return nil
 }
 
 // aiQueryForbiddenPatterns 生成 SQL 的硬拒绝模式：写操作与危险语句。
@@ -379,8 +411,24 @@ func sanitizeSQLFor(raw string, whitelist map[string]string, tenantPattern *rege
 			return corrected
 		})
 	}
-	if tenantPattern != nil && !tenantPattern.MatchString(sqlText) {
-		return "", fmt.Errorf("missing mandatory tenant_id filter")
+	if tenantPattern != nil {
+		if !tenantPattern.MatchString(sqlText) {
+			return "", fmt.Errorf("missing mandatory tenant_id filter")
+		}
+		if reTenantBypassOp.MatchString(sqlText) {
+			return "", fmt.Errorf("forbidden tenant_id operator detected")
+		}
+		if reOrTautology.MatchString(sqlText) {
+			return "", fmt.Errorf("forbidden OR tautology or tenant bypass detected")
+		}
+		if matches := reAnyTenantEq.FindAllStringSubmatch(sqlText, -1); len(matches) > 0 {
+			first := matches[0][1]
+			for _, m := range matches[1:] {
+				if m[1] != first {
+					return "", fmt.Errorf("cross-tenant tenant_id filter %s is not allowed", m[1])
+				}
+			}
+		}
 	}
 	// LIMIT 钳制：无 LIMIT 补 aiQueryRowLimit；LIMIT N>上限改写
 	lower := strings.ToLower(sqlText)

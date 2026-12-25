@@ -17,7 +17,10 @@ import (
 
 	"go-wind-shop/app/core/service/internal/data/ent"
 	"go-wind-shop/app/core/service/internal/data/ent/predicate"
+	"go-wind-shop/app/core/service/internal/data/ent/role"
 	"go-wind-shop/app/core/service/internal/data/ent/stockalert"
+	"go-wind-shop/app/core/service/internal/data/ent/userrole"
+	"go-wind-shop/pkg/constants"
 
 	catalogV1 "go-wind-shop/api/gen/go/catalog/service/v1"
 )
@@ -198,4 +201,37 @@ func (r *StockAlertRepo) CreateAlertIfNotOpen(ctx context.Context, skuId int64, 
 	}
 
 	return nil
+}
+
+// ListAdminUserIDs 查询拥有平台管理员或租户管理员角色的用户 ID 列表（去重）。
+// 供库存预警等内部运维通知定向投递，避免 TargetAll 将内部告警广播给 C 端买家。
+func (r *StockAlertRepo) ListAdminUserIDs(ctx context.Context) ([]int64, error) {
+	roleIDs, err := r.entClient.Client().Role.Query().
+		Where(role.CodeIn(constants.PlatformAdminRoleCode, constants.TenantAdminRoleCode)).
+		IDs(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if len(roleIDs) == 0 {
+		return nil, nil
+	}
+	rows, err := r.entClient.Client().UserRole.Query().
+		Where(userrole.RoleIDIn(roleIDs...)).
+		All(ctx)
+	if err != nil {
+		return nil, err
+	}
+	seen := make(map[int64]struct{}, len(rows))
+	out := make([]int64, 0, len(rows))
+	for _, row := range rows {
+		if row.UserID == nil || *row.UserID == 0 {
+			continue
+		}
+		if _, dup := seen[*row.UserID]; dup {
+			continue
+		}
+		seen[*row.UserID] = struct{}{}
+		out = append(out, *row.UserID)
+	}
+	return out, nil
 }

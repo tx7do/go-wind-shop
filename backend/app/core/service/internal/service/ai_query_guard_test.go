@@ -53,4 +53,19 @@ func TestAiQuery_SanitizeSQLFor(t *testing.T) {
 	sqlText, err = sanitizeSQLFor("SELECT id FROM mall_orders WHERE tenant_id = 7 LIMIT 10", aiQueryTenantTableWhitelist, tPat)
 	require.NoError(t, err)
 	assert.Contains(t, sqlText, "tenant_id = 7")
+
+	// Cross-tenant / OR tautology bypass attempts must be rejected
+	bypasses := []string{
+		"SELECT id FROM mall_orders WHERE tenant_id = 7 OR tenant_id = 8 LIMIT 10",
+		"SELECT id FROM mall_orders WHERE tenant_id = 7 OR 1=1 LIMIT 10",
+		"SELECT id FROM mall_orders WHERE tenant_id = 7 OR true LIMIT 10",
+		"SELECT id FROM mall_orders WHERE tenant_id = 7 AND tenant_id != 8 LIMIT 10",
+		"SELECT id FROM mall_orders WHERE tenant_id = 7 AND tenant_id = 9 LIMIT 10",
+	}
+	for _, raw := range bypasses {
+		_, err := sanitizeSQLFor(raw, aiQueryTenantTableWhitelist, tPat)
+		assert.Error(t, err, "expected bypass error for: %s", raw)
+		assert.Error(t, validateTenantSQLFilter(raw, 7), "expected validateTenantSQLFilter error for: %s", raw)
+	}
+	assert.NoError(t, validateTenantSQLFilter("SELECT id FROM mall_orders WHERE tenant_id = 7 LIMIT 10", 7))
 }
