@@ -90,23 +90,8 @@ func (s *AiChatService) execShopTool(ctx context.Context, userId, tenantId int64
 		if keyword == "" {
 			return "keyword 不能为空", true, nil
 		}
-		sqlText := `SELECT p.id, COALESCE(t.name, '') AS name, COALESCE(t.short_description, '') AS short_desc
-			FROM mall_products p
-			LEFT JOIN mall_product_translations t ON t.product_id = p.id AND t.language_code = 'zh-CN'
-			WHERE p.status = 'PRODUCT_STATUS_ACTIVE' AND (t.name ILIKE $1 OR COALESCE(t.short_description, '') ILIKE $1`
-		args := []any{"%" + keyword + "%"}
-		if tenantId != 0 {
-			sqlText += " OR p.tenant_id = $" + strconv.Itoa(len(args)+1)
-			args = append(args, tenantId)
-		}
-		sqlText += ")"
-		if tenantId != 0 {
-			sqlText += " AND p.tenant_id = $" + strconv.Itoa(len(args)+1)
-			args = append(args, tenantId)
-		}
-		sqlText += " ORDER BY p.id DESC LIMIT $" + strconv.Itoa(len(args)+1)
-		args = append(args, limit)
-		out, err := s.queryRowsAsString(ctx, db, sqlText, args...)
+		sqlText, qArgs := buildSearchProductsSQL(keyword, tenantId, limit)
+		out, err := s.queryRowsAsString(ctx, db, sqlText, qArgs...)
 		if err != nil {
 			return "", true, err
 		}
@@ -240,4 +225,20 @@ func (s *AiChatService) queryRowsAsString(ctx context.Context, db *sql.DB, query
 		return "", err
 	}
 	return strings.TrimRight(sb.String(), "\n"), nil
+}
+
+// buildSearchProductsSQL 构造商城商品关键词搜索 SQL（参数化 + 可选租户 AND 隔离）。
+func buildSearchProductsSQL(keyword string, tenantId int64, limit int) (string, []any) {
+	sqlText := `SELECT p.id, COALESCE(t.name, '') AS name, COALESCE(t.short_description, '') AS short_desc
+			FROM mall_products p
+			LEFT JOIN mall_product_translations t ON t.product_id = p.id AND t.language_code = 'zh-CN'
+			WHERE p.status = 'PRODUCT_STATUS_ACTIVE' AND (t.name ILIKE $1 OR COALESCE(t.short_description, '') ILIKE $1)`
+	args := []any{"%" + keyword + "%"}
+	if tenantId != 0 {
+		sqlText += " AND p.tenant_id = $" + strconv.Itoa(len(args)+1)
+		args = append(args, tenantId)
+	}
+	sqlText += " ORDER BY p.id DESC LIMIT $" + strconv.Itoa(len(args)+1)
+	args = append(args, limit)
+	return sqlText, args
 }
