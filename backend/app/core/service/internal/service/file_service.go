@@ -65,6 +65,10 @@ func (s *FileService) Update(ctx context.Context, req *storageV1.UpdateFileReque
 }
 
 func (s *FileService) Delete(ctx context.Context, req *storageV1.DeleteFileRequest) (*emptypb.Empty, error) {
+	if req == nil || req.GetId() == 0 {
+		return nil, storageV1.ErrorBadRequest("invalid parameter")
+	}
+
 	f, err := s.fileRepo.Get(ctx, &storageV1.GetFileRequest{
 		QueryBy: &storageV1.GetFileRequest_Id{Id: req.GetId()},
 	})
@@ -72,14 +76,18 @@ func (s *FileService) Delete(ctx context.Context, req *storageV1.DeleteFileReque
 		return nil, err
 	}
 
-	if err = s.fileRepo.Delete(ctx, req); err != nil {
-		return nil, err
+	// 先删对象存储再删 DB 记录：若对象删除失败，DB 记录保留可供重试，
+	// 避免先删 DB 后对象删除失败产生永久孤儿对象。
+	if s.mc != nil {
+		if err = s.mc.DeleteFile(ctx,
+			f.GetBucketName(),
+			f.GetFileDirectory()+"/"+f.GetSaveFileName(),
+		); err != nil {
+			return nil, err
+		}
 	}
 
-	if err = s.mc.DeleteFile(ctx,
-		f.GetBucketName(),
-		f.GetFileDirectory()+"/"+f.GetSaveFileName(),
-	); err != nil {
+	if err = s.fileRepo.Delete(ctx, req); err != nil {
 		return nil, err
 	}
 

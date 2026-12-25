@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/wechatpay-apiv3/wechatpay-go/core"
 	"github.com/wechatpay-apiv3/wechatpay-go/core/auth/verifiers"
@@ -205,8 +206,12 @@ func (g *WechatGateway) QueryOrder(ctx context.Context, outTradeNo string) (*Ord
 		Mchid:      core.String(g.base.mchID),
 	})
 	if err != nil {
-		// 订单不存在（从未支付过）是常态而非错误，交由调用方按未支付处理
-		return &OrderQueryResult{TradeState: "NOT_FOUND"}, nil
+		// 仅当渠道明确返回订单不存在（ORDERNOTEXIST）时按未支付处理；
+		// 网络超时/证书异常/限流等故障必须透出，避免对账静默掩盖渠道故障。
+		if isWechatOrderNotExist(err) {
+			return &OrderQueryResult{TradeState: "NOT_FOUND"}, nil
+		}
+		return nil, fmt.Errorf("wechat query order [%s] failed: %w", outTradeNo, err)
 	}
 
 	if tx == nil {
@@ -230,6 +235,13 @@ func deref(s *string) string {
 		return ""
 	}
 	return *s
+}
+
+func isWechatOrderNotExist(err error) bool {
+	if err == nil {
+		return false
+	}
+	return strings.Contains(err.Error(), "ORDERNOTEXIST")
 }
 
 // QueryRefund 查询微信退款单状态（按商户退款单号）。

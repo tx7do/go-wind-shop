@@ -9,6 +9,7 @@ import (
 	"crypto/x509"
 	"encoding/base64"
 	"encoding/pem"
+	"errors"
 	"net/http"
 	"net/url"
 	"sort"
@@ -49,6 +50,18 @@ func TestCentsYuanRoundTrip(t *testing.T) {
 	}
 	if got, err := YuanStringToCents("12.3"); err != nil || got != 1230 {
 		t.Errorf("YuanStringToCents(%q) = (%d, %v), want (1230, nil)", "12.3", got, err)
+	}
+}
+
+func TestIsWechatOrderNotExist(t *testing.T) {
+	if isWechatOrderNotExist(nil) {
+		t.Error("nil error must not match ORDERNOTEXIST")
+	}
+	if isWechatOrderNotExist(errors.New("context deadline exceeded")) {
+		t.Error("timeout error must not match ORDERNOTEXIST")
+	}
+	if !isWechatOrderNotExist(errors.New("status=404 code=ORDERNOTEXIST message=订单不存在")) {
+		t.Error("ORDERNOTEXIST error must match")
 	}
 }
 
