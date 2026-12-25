@@ -102,6 +102,7 @@ func (s *NotificationChannelService) Create(ctx context.Context, req *notifyV1.C
 	if err != nil {
 		return nil, err
 	}
+	s.sanitizeSettings(created)
 
 	return created, nil
 }
