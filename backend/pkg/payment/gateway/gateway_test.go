@@ -65,6 +65,18 @@ func TestIsWechatOrderNotExist(t *testing.T) {
 	}
 }
 
+func TestIsAlipayTradeNotExist(t *testing.T) {
+	if isAlipayTradeNotExist("") {
+		t.Error("empty sub_code must not match ACQ.TRADE_NOT_EXIST")
+	}
+	if isAlipayTradeNotExist("ACQ.SYSTEM_ERROR") {
+		t.Error("system error must not match ACQ.TRADE_NOT_EXIST")
+	}
+	if !isAlipayTradeNotExist("ACQ.TRADE_NOT_EXIST") {
+		t.Error("ACQ.TRADE_NOT_EXIST must match")
+	}
+}
+
 // generateTestRSAKeyPair 生成测试用密钥对：私钥 PKCS8 PEM（支付宝格式）+
 // 对应公钥 PEM（充当「支付宝公钥」）。
 func generateTestRSAKeyPair(t *testing.T) (privPEM, pubPEM string) {

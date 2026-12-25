@@ -110,6 +110,10 @@ func (g *AlipayPageGateway) Refund(ctx context.Context, req RefundRequest) error
 	return nil
 }
 
+func isAlipayTradeNotExist(subCode string) bool {
+	return subCode == "ACQ.TRADE_NOT_EXIST"
+}
+
 // QueryOrder 主动查询支付宝订单状态（对账兜底；alipay.trade.query 同步查询）。
 func (g *AlipayPageGateway) QueryOrder(ctx context.Context, outTradeNo string) (*OrderQueryResult, error) {
 	rsp, err := g.client.TradeQuery(ctx, alipay.TradeQuery{
@@ -119,8 +123,12 @@ func (g *AlipayPageGateway) QueryOrder(ctx context.Context, outTradeNo string) (
 		return nil, fmt.Errorf("alipay query order [%s] failed: %w", outTradeNo, err)
 	}
 	if rsp != nil && !rsp.Error.IsSuccess() {
-		// 交易不存在 = 从未支付过，按未支付状态返回（非错误）
-		return &OrderQueryResult{TradeState: "NOT_FOUND"}, nil
+		// 仅当渠道明确返回交易不存在（ACQ.TRADE_NOT_EXIST）时按未支付处理；
+		// 其他网关错误（限流/验签/系统异常）必须透出，避免对账掩盖故障。
+		if isAlipayTradeNotExist(rsp.Error.SubCode) {
+			return &OrderQueryResult{TradeState: "NOT_FOUND"}, nil
+		}
+		return nil, fmt.Errorf("alipay query order [%s] rejected: %s", outTradeNo, rsp.Error.Error())
 	}
 	if rsp == nil {
 		return nil, fmt.Errorf("alipay query order [%s] returned empty response", outTradeNo)
