@@ -216,9 +216,10 @@ func (s *PaymentChannelConfigService) validateAndEncrypt(ctx context.Context, da
 		data.Credentials = nil
 		return nil
 
-	case paymentV1.PaymentChannelType_PAYMENT_CHANNEL_WECHAT_NATIVE:
+	case paymentV1.PaymentChannelType_PAYMENT_CHANNEL_WECHAT_NATIVE,
+		paymentV1.PaymentChannelType_PAYMENT_CHANNEL_WECHAT_H5:
 		if data.GetAppId() == "" || data.GetMchId() == "" {
-			return paymentV1.ErrorBadRequest("wechat native channel requires app_id and mch_id")
+			return paymentV1.ErrorBadRequest("wechat channel requires app_id and mch_id")
 		}
 		if _, pErr := payment.ParseWechatCredentials(raw); pErr != nil {
 			return paymentV1.ErrorBadRequest("%v", pErr.Error())
