@@ -274,9 +274,16 @@ func (s *PaymentTransactionService) CreatePaymentIntent(ctx context.Context, req
 	if order.GetUserId() != req.GetUserId() {
 		return nil, paymentV1.ErrorForbidden("order does not belong to current user")
 	}
+	if order.GetTotalAmount() <= 0 {
+		return nil, paymentV1.ErrorBadRequest("order [%d] has non-positive payable amount", order.GetId())
+	}
 
-	// 幂等：同租户同幂等键已有流水（重试/回调竞态）直接返回既有流水。
+	// 幂等：同租户同幂等键已有流水（重试/回调竞态）须校验归属一致后返回既有流水，
+	// 防止猜测他人 idempotency_key 越权读取他人支付流水。
 	if existing := s.findByIdempotencyKey(ctx, req.GetIdempotencyKey()); existing != nil {
+		if err := validateIdempotentIntentOwner(existing, req.GetUserId(), req.GetOrderId()); err != nil {
+			return nil, err
+		}
 		return &paymentV1.CreatePaymentIntentResponse{
 			Transaction: existing,
 			Channel:     cfg,
@@ -416,6 +423,17 @@ func (s *PaymentTransactionService) ConfirmPayment(ctx context.Context, req *pay
 		OrderId:       tx.GetOrderId(),
 		FirstSuccess:  true,
 	}, nil
+}
+
+// validateIdempotentIntentOwner 校验幂等命中的既有支付流水与本次请求归属一致。
+func validateIdempotentIntentOwner(existing *paymentV1.PaymentTransaction, userId, orderId int64) error {
+	if existing == nil {
+		return nil
+	}
+	if existing.GetUserId() != userId || existing.GetOrderId() != orderId {
+		return paymentV1.ErrorConflict("idempotency_key already used for another payment intent")
+	}
+	return nil
 }
 
 // buildIdempotencyKeyQuery 使用 json.Marshal 安全构造查询 JSON，防止特殊字符注入。

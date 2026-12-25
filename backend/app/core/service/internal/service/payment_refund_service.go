@@ -171,21 +171,41 @@ func (s *PaymentRefundService) buildRefundFilterQuery(txId int64) string {
 	return fmt.Sprintf(`{"transaction_id":%d}`, txId)
 }
 
+// validateRefundImmutableFields 校验退款更新不得篡改关联支付流水或退款金额。
+func validateRefundImmutableFields(existing *paymentV1.PaymentRefund, update *paymentV1.PaymentRefund) error {
+	if existing == nil || update == nil {
+		return paymentV1.ErrorBadRequest("invalid parameter")
+	}
+	if update.TransactionId != nil && update.GetTransactionId() != existing.GetTransactionId() {
+		return paymentV1.ErrorBadRequest("refund transaction_id cannot be modified")
+	}
+	if update.Amount != nil && update.GetAmount() != existing.GetAmount() {
+		return paymentV1.ErrorBadRequest("refund amount cannot be modified")
+	}
+	return nil
+}
+
 func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.UpdatePaymentRefundRequest) (*emptypb.Empty, error) {
 	if req == nil || req.Data == nil {
 		return nil, paymentV1.ErrorBadRequest("invalid parameter")
 	}
 
-	// 退款状态机校验：仅允许 PENDING→SUCCEEDED 与 PENDING→FAILED。
-	// 退款记录当前状态需先查库。
+	// 资金安全：禁止通过 Update 篡改已创建退款单的 transaction_id 或 amount，
+	// 并严格校验状态机仅允许 PENDING→SUCCEEDED 与 PENDING→FAILED。
 	targetStatus := req.Data.GetStatus()
-	if targetStatus != paymentV1.PaymentRefund_STATUS_UNSPECIFIED {
-		existing, gErr := s.repo.Get(ctx, &paymentV1.GetPaymentRefundRequest{
-			QueryBy: &paymentV1.GetPaymentRefundRequest_Id{Id: req.GetId()},
-		})
+	existing, gErr := s.repo.Get(ctx, &paymentV1.GetPaymentRefundRequest{
+		QueryBy: &paymentV1.GetPaymentRefundRequest_Id{Id: req.GetId()},
+	})
+	if gErr != nil || existing == nil {
 		if gErr != nil {
 			return nil, gErr
 		}
+		return nil, paymentV1.ErrorBadRequest("refund record not found")
+	}
+	if err := validateRefundImmutableFields(existing, req.Data); err != nil {
+		return nil, err
+	}
+	if targetStatus != paymentV1.PaymentRefund_STATUS_UNSPECIFIED {
 		if existing.GetStatus() != paymentV1.PaymentRefund_PENDING {
 			return nil, paymentV1.ErrorBadRequest("refund cannot transition from %v to %v", existing.GetStatus(), targetStatus)
 		}
@@ -203,8 +223,19 @@ func (s *PaymentRefundService) Update(ctx context.Context, req *paymentV1.Update
 		}
 	}
 
-	if err := s.repo.Update(ctx, req); err != nil {
-		return nil, err
+	// 状态变更走 SQL 级 CAS（WHERE id=? AND status=PENDING），防并发重复推进/覆盖终态。
+	if targetStatus != paymentV1.PaymentRefund_STATUS_UNSPECIFIED {
+		updated, err := s.repo.UpdateStatusWithExpected(ctx, req.GetId(), paymentV1.PaymentRefund_PENDING, targetStatus, req.Data.UpdatedBy)
+		if err != nil {
+			return nil, err
+		}
+		if !updated {
+			return nil, paymentV1.ErrorConflict("refund status precondition failed")
+		}
+	} else {
+		if err := s.repo.Update(ctx, req); err != nil {
+			return nil, err
+		}
 	}
 
 	// 退款成功联动：将关联的支付流水翻为 REFUNDED。

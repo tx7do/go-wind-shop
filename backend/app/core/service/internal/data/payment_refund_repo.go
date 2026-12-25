@@ -208,6 +208,38 @@ func (r *PaymentRefundRepo) Update(ctx context.Context, req *paymentV1.UpdatePay
 	return err
 }
 
+// UpdateStatusWithExpected 以 SQL 级 CAS 条件更新退款状态（WHERE id=? AND status=from）。
+// 返回 updated=true 表示当前请求成功抢占状态迁移；updated=false 表示状态已被并发推进。
+func (r *PaymentRefundRepo) UpdateStatusWithExpected(
+	ctx context.Context,
+	id int64,
+	from, to paymentV1.PaymentRefund_Status,
+	updatedBy *int64,
+) (bool, error) {
+	fromEnt := r.statusConverter.ToEntity(&from)
+	toEnt := r.statusConverter.ToEntity(&to)
+	if fromEnt == nil || toEnt == nil {
+		return false, paymentV1.ErrorBadRequest("invalid refund status")
+	}
+
+	affected, err := r.entClient.Client().PaymentRefund.Update().
+		SetStatus(*toEnt).
+		SetNillableUpdatedBy(updatedBy).
+		SetUpdatedAt(time.Now()).
+		Where(
+			paymentrefund.IDEQ(id),
+			paymentrefund.StatusEQ(*fromEnt),
+		).
+		Save(ctx)
+	if err != nil {
+		if ent.IsNotFound(err) {
+			return false, nil
+		}
+		return false, err
+	}
+	return affected > 0, nil
+}
+
 func (r *PaymentRefundRepo) Delete(ctx context.Context, req *paymentV1.DeletePaymentRefundRequest) error {
 	if req == nil {
 		return paymentV1.ErrorBadRequest("invalid parameter")

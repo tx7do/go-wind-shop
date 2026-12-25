@@ -124,3 +124,36 @@ func TestSummarizeRefundsAndFullCoverage(t *testing.T) {
 	assert.Equal(t, int64(450), total)
 	assert.True(t, hasPending)
 }
+
+func TestValidateRefundImmutableFields(t *testing.T) {
+	existing := &paymentV1.PaymentRefund{
+		TransactionId: trans.Ptr(int64(10)),
+		Amount:        trans.Ptr(int64(500)),
+	}
+
+	assert.NoError(t, validateRefundImmutableFields(existing, &paymentV1.PaymentRefund{
+		Status: paymentV1.PaymentRefund_SUCCEEDED.Enum(),
+	}))
+	assert.NoError(t, validateRefundImmutableFields(existing, &paymentV1.PaymentRefund{
+		TransactionId: trans.Ptr(int64(10)),
+		Amount:        trans.Ptr(int64(500)),
+	}))
+	assert.Error(t, validateRefundImmutableFields(existing, &paymentV1.PaymentRefund{
+		TransactionId: trans.Ptr(int64(99)),
+	}))
+	assert.Error(t, validateRefundImmutableFields(existing, &paymentV1.PaymentRefund{
+		Amount: trans.Ptr(int64(999)),
+	}))
+}
+
+func TestValidateIdempotentIntentOwner(t *testing.T) {
+	existing := &paymentV1.PaymentTransaction{
+		UserId:  trans.Ptr(int64(42)),
+		OrderId: trans.Ptr(int64(100)),
+	}
+
+	assert.NoError(t, validateIdempotentIntentOwner(nil, 42, 100))
+	assert.NoError(t, validateIdempotentIntentOwner(existing, 42, 100))
+	assert.Error(t, validateIdempotentIntentOwner(existing, 99, 100))
+	assert.Error(t, validateIdempotentIntentOwner(existing, 42, 200))
+}

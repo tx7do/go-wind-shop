@@ -13,6 +13,7 @@ import (
 	"go-wind-shop/app/core/service/internal/data/ent"
 	"go-wind-shop/app/core/service/internal/data/ent/coupontemplate"
 	"go-wind-shop/app/core/service/internal/data/ent/pointsledger"
+	"go-wind-shop/app/core/service/internal/data/ent/user"
 	"go-wind-shop/app/core/service/internal/data/ent/usercoupon"
 
 	catalogV1 "go-wind-shop/api/gen/go/catalog/service/v1"
@@ -351,6 +352,16 @@ func (s *PointsLedgerService) ExchangePointsForCoupon(ctx context.Context, req *
 	if isCouponRedemptionLimitReached(tmpl.MaxRedemptions, tmpl.RedeemedCount) {
 		tx.Rollback()
 		return nil, catalogV1.ErrorBadRequest("coupon template fully redeemed")
+	}
+
+	// 对用户行加 ForUpdate 锁，串行化同一用户的并发积分兑换事务，防止 SUM(delta)
+	// 快照读导致并发超扣为负余额。（若测试环境无 sys_users 行则跳过。）
+	if _, uLockErr := tx.User.Query().
+		Where(user.IDEQ(userId)).
+		ForUpdate().
+		Only(ctx); uLockErr != nil && !ent.IsNotFound(uLockErr) {
+		tx.Rollback()
+		return nil, catalogV1.ErrorInternalServerError("lock user for points exchange failed")
 	}
 
 	// 余额校验（事务内查）
