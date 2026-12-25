@@ -171,7 +171,7 @@ func extractAndStripKeyword(req *paginationV1.PagingRequest) string {
 		return ""
 	}
 	var keyword string
-	for _, key := range []string{"keyword", "q"} {
+	for _, key := range []string{"name", "keyword", "q"} {
 		if v, ok := m[key]; ok {
 			s, ok2 := v.(string)
 			if !ok2 {

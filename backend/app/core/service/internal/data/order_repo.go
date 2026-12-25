@@ -161,6 +161,9 @@ func (r *OrderRepo) Create(ctx context.Context, req *orderV1.CreateOrderRequest)
 		SetNillableTotalAmount(req.Data.TotalAmount).
 		SetNillableOriginalAmount(req.Data.OriginalAmount).
 		SetNillableDiscountAmount(req.Data.DiscountAmount).
+		SetNillableShippingFee(req.Data.ShippingFee).
+		SetNillableTaxAmount(req.Data.TaxAmount).
+		SetNillableShippingRegion(req.Data.ShippingRegion).
 		SetNillableCurrency(req.Data.Currency).
 		SetNillableStatus(r.statusConverter.ToEntity(req.Data.Status)).
 		SetNillableBusinessRefID(req.Data.BusinessRefId).
@@ -225,6 +228,9 @@ func (r *OrderRepo) Update(ctx context.Context, req *orderV1.UpdateOrderRequest)
 				SetNillableTotalAmount(req.Data.TotalAmount).
 				SetNillableOriginalAmount(req.Data.OriginalAmount).
 				SetNillableDiscountAmount(req.Data.DiscountAmount).
+				SetNillableShippingFee(req.Data.ShippingFee).
+				SetNillableTaxAmount(req.Data.TaxAmount).
+				SetNillableShippingRegion(req.Data.ShippingRegion).
 				SetNillableCurrency(req.Data.Currency).
 				SetNillableStatus(r.statusConverter.ToEntity(req.Data.Status)).
 				SetNillableBusinessRefID(req.Data.BusinessRefId).

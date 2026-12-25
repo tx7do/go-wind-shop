@@ -41,14 +41,11 @@ func TestUserFieldMask(t *testing.T) {
 			Address: trans.String("Address1"),
 		},
 		UpdateMask: &field_mask.FieldMask{
-			Paths: []string{"userName", "realName", "avatar", "roleId"},
+			Paths: []string{"username", "realname", "avatar", "role_id"},
 		},
 	}
 	updateUserReq.UpdateMask.Normalize()
-	if !updateUserReq.UpdateMask.IsValid(u) {
-		// Return an error.
-		panic("invalid field mask")
-	}
+	assert.True(t, updateUserReq.UpdateMask.IsValid(u), "expected snake_case field mask to be valid for User proto")
 
 	fieldmaskutil.Filter(updateUserReq.GetData(), updateUserReq.UpdateMask.GetPaths())
 	proto.Merge(u, updateUserReq.GetData())
@@ -97,15 +94,9 @@ func TestMessageNil(t *testing.T) {
 
 	pr := u.ProtoReflect()
 	md := pr.Descriptor()
-	fd := md.Fields().ByName("userName")
-	if fd == nil {
-
-	} else {
-		fmt.Println(fd, fd.Name())
-	}
-
-	v := pr.Get(fd)
-	fmt.Println(v)
+	fd := md.Fields().ByName("username")
+	assert.NotNil(t, fd)
+	assert.Equal(t, "name 2", pr.Get(fd).String())
 }
 
 func TestAuthEnum(t *testing.T) {
@@ -163,7 +154,7 @@ func TestCopier(t *testing.T) {
 		assert.Equal(t, protoMsg.GetNickname(), *entMsg.Nickname)
 		assert.Equal(t, protoMsg.GetRealname(), *entMsg.Realname)
 		assert.Equal(t, protoMsg.GetEmail(), *entMsg.Email)
-		assert.Equal(t, protoMsg.GetTenantId(), entMsg.TenantID)
+		assert.Equal(t, protoMsg.GetTenantId(), *entMsg.TenantID)
 		assert.Equal(t, protoMsg.GetId(), entMsg.ID)
 	}
 
