@@ -50,7 +50,7 @@ func (s *ProductService) Get(ctx context.Context, req *catalogV1.GetProductReque
 }
 
 func (s *ProductService) Create(ctx context.Context, req *catalogV1.CreateProductRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 
@@ -66,7 +66,7 @@ func (s *ProductService) Create(ctx context.Context, req *catalogV1.CreateProduc
 }
 
 func (s *ProductService) Update(ctx context.Context, req *catalogV1.UpdateProductRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
 	}
 

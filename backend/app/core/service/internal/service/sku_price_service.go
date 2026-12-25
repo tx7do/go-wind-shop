@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"strconv"
 
 	paginationV1 "github.com/tx7do/go-crud/api/gen/go/pagination/v1"
 	"github.com/tx7do/kratos-bootstrap/bootstrap"
@@ -36,9 +37,22 @@ func (s *SkuPriceService) Get(ctx context.Context, req *catalogV1.GetSkuPriceReq
 	return s.repo.Get(ctx, req)
 }
 
+func validateSkuPrice(data *catalogV1.SkuPrice) error {
+	if data.Amount != nil {
+		v, err := strconv.ParseInt(*data.Amount, 10, 64)
+		if err != nil || v <= 0 {
+			return catalogV1.ErrorBadRequest("sku price amount must be a positive integer string")
+		}
+	}
+	return nil
+}
+
 func (s *SkuPriceService) Create(ctx context.Context, req *catalogV1.CreateSkuPriceRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
+	}
+	if err := validateSkuPrice(req.Data); err != nil {
+		return nil, err
 	}
 
 	if err := s.repo.Create(ctx, req); err != nil {
@@ -49,8 +63,11 @@ func (s *SkuPriceService) Create(ctx context.Context, req *catalogV1.CreateSkuPr
 }
 
 func (s *SkuPriceService) Update(ctx context.Context, req *catalogV1.UpdateSkuPriceRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, catalogV1.ErrorBadRequest("invalid parameter")
+	}
+	if err := validateSkuPrice(req.Data); err != nil {
+		return nil, err
 	}
 
 	if err := s.repo.Update(ctx, req); err != nil {

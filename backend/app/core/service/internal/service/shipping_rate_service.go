@@ -47,9 +47,22 @@ func (s *ShippingRateService) Get(ctx context.Context, req *shippingV1.GetShippi
 	return s.repo.Get(ctx, req)
 }
 
+func validateShippingRate(data *shippingV1.ShippingRate) error {
+	if data.BaseFee != nil && *data.BaseFee < 0 {
+		return shippingV1.ErrorBadRequest("base_fee must be non-negative")
+	}
+	if data.PerUnitFee != nil && *data.PerUnitFee < 0 {
+		return shippingV1.ErrorBadRequest("per_unit_fee must be non-negative")
+	}
+	return nil
+}
+
 func (s *ShippingRateService) Create(ctx context.Context, req *shippingV1.CreateShippingRateRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, shippingV1.ErrorBadRequest("invalid parameter")
+	}
+	if err := validateShippingRate(req.Data); err != nil {
+		return nil, err
 	}
 
 	if err := s.repo.Create(ctx, req); err != nil {
@@ -60,8 +73,11 @@ func (s *ShippingRateService) Create(ctx context.Context, req *shippingV1.Create
 }
 
 func (s *ShippingRateService) Update(ctx context.Context, req *shippingV1.UpdateShippingRateRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, shippingV1.ErrorBadRequest("invalid parameter")
+	}
+	if err := validateShippingRate(req.Data); err != nil {
+		return nil, err
 	}
 
 	if err := s.repo.Update(ctx, req); err != nil {

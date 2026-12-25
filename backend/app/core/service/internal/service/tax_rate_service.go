@@ -47,9 +47,19 @@ func (s *TaxRateService) Get(ctx context.Context, req *taxV1.GetTaxRateRequest) 
 	return s.repo.Get(ctx, req)
 }
 
+func validateTaxRate(data *taxV1.TaxRate) error {
+	if data.TaxRate != nil && (*data.TaxRate < 0 || *data.TaxRate > 100) {
+		return taxV1.ErrorBadRequest("tax_rate must be between 0 and 100")
+	}
+	return nil
+}
+
 func (s *TaxRateService) Create(ctx context.Context, req *taxV1.CreateTaxRateRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, taxV1.ErrorBadRequest("invalid parameter")
+	}
+	if err := validateTaxRate(req.Data); err != nil {
+		return nil, err
 	}
 
 	if err := s.repo.Create(ctx, req); err != nil {
@@ -60,8 +70,11 @@ func (s *TaxRateService) Create(ctx context.Context, req *taxV1.CreateTaxRateReq
 }
 
 func (s *TaxRateService) Update(ctx context.Context, req *taxV1.UpdateTaxRateRequest) (*emptypb.Empty, error) {
-	if req.Data == nil {
+	if req == nil || req.Data == nil {
 		return nil, taxV1.ErrorBadRequest("invalid parameter")
+	}
+	if err := validateTaxRate(req.Data); err != nil {
+		return nil, err
 	}
 
 	if err := s.repo.Update(ctx, req); err != nil {
