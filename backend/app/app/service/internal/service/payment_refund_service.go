@@ -56,6 +56,8 @@ func (s *PaymentRefundService) Create(ctx context.Context, req *paymentV1.Create
 	}
 
 	req.Data.CreatedBy = trans.Ptr(operator.UserId)
+	// 安全防护：强制初始状态为 PENDING，严禁买家伪造 SUCCEEDED 跳过审批与网关退款。
+	req.Data.Status = paymentV1.PaymentRefund_PENDING.Enum()
 
 	return s.paymentRefundServiceClient.Create(ctx, req)
 }

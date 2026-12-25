@@ -129,10 +129,8 @@ func (s *PaymentRefundService) Create(ctx context.Context, req *paymentV1.Create
 	}
 
 	// 状态机只认 PENDING 起步（Update 白名单仅 PENDING→SUCCEEDED/FAILED），
-	// 裸建记录缺省 STATUS_UNSPECIFIED 会永远无法推进，故强制补默认初始态。
-	if req.Data.GetStatus() == paymentV1.PaymentRefund_STATUS_UNSPECIFIED {
-		req.Data.Status = paymentV1.PaymentRefund_PENDING.Enum()
-	}
+	// 强制覆盖初始态为 PENDING，禁止任何调用方直接创建 SUCCEEDED 退款单绕过审批与网关退款。
+	req.Data.Status = paymentV1.PaymentRefund_PENDING.Enum()
 
 	if err := s.repo.Create(ctx, req); err != nil {
 		return nil, err
