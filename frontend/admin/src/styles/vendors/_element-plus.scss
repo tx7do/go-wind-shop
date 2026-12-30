@@ -201,10 +201,20 @@ body,
   padding-left: 36px !important;
 }
 
-// 菜单内文字 span 统一继承 normal 行高
+// 菜单内文字 span 统一继承 normal 行高，并在超长时省略截断
 .el-menu-item .menu-title,
 .el-sub-menu__title .menu-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
   line-height: normal !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 预留右侧折叠箭头空间，防止菜单文字与箭头重叠
+.el-sub-menu__title {
+  padding-right: 36px !important;
 }
 
 // --- 表格单元格：flex 居中 ---

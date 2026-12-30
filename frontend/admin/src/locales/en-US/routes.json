@@ -5,33 +5,33 @@
     "workspace": "Workbench"
   },
   "opm": {
-    "moduleName": "Organizational Personnel Management",
-    "orgUnit": "Organization Structure",
-    "position": "Position Management",
-    "user": "User Management",
+    "moduleName": "Organization",
+    "orgUnit": "Org Units",
+    "position": "Positions",
+    "user": "Users",
     "userDetail": "User Detail"
   },
   "permission": {
-    "moduleName": "Permission Management",
-    "code": "Permission Point Management",
-    "role": "Role Management",
-    "menu": "Menu Management",
-    "api": "API Management"
+    "moduleName": "Permissions",
+    "code": "Permission Codes",
+    "role": "Roles",
+    "menu": "Menus",
+    "api": "APIs"
   },
   "internalMessage": {
-    "moduleName": "Internal Message Management",
-    "internalMessage": "Message List",
-    "internalMessageCategory": "Message Category"
+    "moduleName": "Messages",
+    "internalMessage": "Messages",
+    "internalMessageCategory": "Categories"
   },
   "log": {
-    "moduleName": "Log Audit Management",
-    "loginAuditLog": "Login Audit Log",
-    "apiAuditLog": "API Audit Log",
-    "operationAuditLog": "Operation Audit Log",
-    "dataAccessAuditLog": "Data Access Audit Log",
-    "permissionAuditLog": "Permission Audit Log",
-    "policyEvaluationLog": "Policy Evaluation Log",
-    "redisCacheMonitor": "Redis Cache Monitor"
+    "moduleName": "Audit Logs",
+    "loginAuditLog": "Login Logs",
+    "apiAuditLog": "API Logs",
+    "operationAuditLog": "Operation Logs",
+    "dataAccessAuditLog": "Data Access Logs",
+    "permissionAuditLog": "Permission Logs",
+    "policyEvaluationLog": "Policy Eval Logs",
+    "redisCacheMonitor": "Redis Monitor"
   },
   "ai": {
     "moduleName": "AI Assistant",
@@ -43,35 +43,35 @@
     "usage": "Usage"
   },
   "system": {
-    "moduleName": "System Management",
-    "dict": "Dictionary Management",
-    "file": "File Management",
-    "task": "Task Management",
+    "moduleName": "System",
+    "dict": "Dictionaries",
+    "file": "Files",
+    "task": "Tasks",
     "loginPolicy": "Login Policy",
-    "language": "Language Management",
+    "language": "Languages",
     "onlineSessions": "Online Users",
     "serverMonitor": "Server Monitor",
     "scripts": "Scripts",
-    "config": "Config Management",
-    "accessKeys": "OpenAPI Credentials",
+    "config": "Configs",
+    "accessKeys": "API Credentials",
     "monitorAlerts": "Monitor Alerts",
-    "backupArchives": "Backup Archives"
+    "backupArchives": "Backups"
   },
   "notification": {
     "moduleName": "Notifications",
-    "channels": "Notification Channels",
-    "rules": "Notification Routing Rules",
-    "deliveries": "Notification Deliveries",
+    "channels": "Channels",
+    "rules": "Routing Rules",
+    "deliveries": "Deliveries",
     "templates": "Templates"
   },
   "tenant": {
-    "moduleName": "Tenant Management",
-    "member": "Tenant Member",
-    "plan": "Subscription Plans"
+    "moduleName": "Tenants",
+    "member": "Tenant List",
+    "plan": "Plans"
   },
   "profile": {
-    "settings": "Profile Center",
-    "internalMessage": "Internal Message"
+    "settings": "Profile",
+    "internalMessage": "Messages"
   },
   "mall": {
     "moduleName": "Catalog",
@@ -87,10 +87,10 @@
   },
   "trade": {
     "moduleName": "Commerce",
-    "orderFulfillment": "Orders & Fulfillment",
-    "paymentFinance": "Payments & Finance",
-    "marketingMember": "Marketing & Loyalty",
-    "inventoryLogistics": "Inventory & Shipping",
+    "orderFulfillment": "Fulfillment",
+    "paymentFinance": "Finance",
+    "marketingMember": "Marketing",
+    "inventoryLogistics": "Inventory",
     "order": "Orders",
     "paymentTransaction": "Transactions",
     "refund": "Refunds",
