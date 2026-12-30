@@ -43,5 +43,9 @@
     "payFailed": "Payment failed. Please try again later.",
     "noTransaction": "No payment transaction found; refund cannot be requested."
   },
-  "title": "Order Details"
+  "title": "Order Details",
+  "orderNoDesc": "Order #{id}",
+  "itemCount": "{count} items",
+  "subtotal": "Subtotal",
+  "discount": "Discount"
 }

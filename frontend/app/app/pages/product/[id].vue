@@ -769,14 +769,85 @@ const commentQueryParams = computed(() => ({
   sorting: [{ field: 'id', direction: 'DESC' }],
 }));
 const commentsQuery = useListComments(commentQueryParams, {
-  enabled: isLogin,
+  enabled: computed(() => productId.value > 0),
 });
-const commentsLoading = computed(() => isLogin.value && commentsQuery.isPending.value);
-const commentsError = computed(() => isLogin.value && commentsQuery.isError.value);
+const commentsLoading = computed(() => commentsQuery.isPending.value);
+const commentsError = computed(() => commentsQuery.isError.value);
 const topLevelComments = computed<commentservicev1_Comment[]>(() => {
   const items = (commentsQuery.data?.value as any)?.items ?? [];
-  return (items as commentservicev1_Comment[]).filter((c) => !c.parentId || c.parentId === 0);
+  return (items as commentservicev1_Comment[]).filter((c) => !c.parentId || Number(c.parentId) === 0);
 });
+
+// 评论星级筛选与分布条
+const commentFilter = ref<'all' | 'positive' | 'negative'>('all');
+
+const positiveCount = computed(() =>
+  topLevelComments.value.filter((c) => Number(c.rating ?? 0) >= 4).length,
+);
+const negativeCount = computed(() =>
+  topLevelComments.value.filter((c) => Number(c.rating ?? 0) > 0 && Number(c.rating ?? 0) <= 3).length,
+);
+
+const COMMENT_PAGE_STEP = 5;
+const visibleCommentCount = ref(COMMENT_PAGE_STEP);
+
+const filteredComments = computed(() => {
+  if (commentFilter.value === 'positive') {
+    return topLevelComments.value.filter((c) => Number(c.rating ?? 0) >= 4);
+  }
+  if (commentFilter.value === 'negative') {
+    return topLevelComments.value.filter((c) => Number(c.rating ?? 0) > 0 && Number(c.rating ?? 0) <= 3);
+  }
+  return topLevelComments.value;
+});
+
+const displayedComments = computed(() =>
+  filteredComments.value.slice(0, visibleCommentCount.value),
+);
+const remainingCommentCount = computed(() =>
+  Math.max(0, filteredComments.value.length - visibleCommentCount.value),
+);
+
+watch([productId, commentFilter], () => {
+  visibleCommentCount.value = COMMENT_PAGE_STEP;
+});
+
+const ratingHistogram = computed(() => {
+  const counts = [0, 0, 0, 0, 0]; // index 0 = 5★, index 4 = 1★
+  let total = 0;
+  for (const c of topLevelComments.value) {
+    const r = Math.round(Number(c.rating ?? 0));
+    if (r >= 1 && r <= 5) {
+      counts[5 - r] += 1;
+      total += 1;
+    }
+  }
+  return [5, 4, 3, 2, 1].map((star, idx) => ({
+    star,
+    count: counts[idx],
+    pct: total > 0 ? Math.round((counts[idx] / total) * 100) : 0,
+  }));
+});
+
+const AVATAR_TONES = [
+  'bg-emerald-500/15 text-emerald-400',
+  'bg-blue-500/15 text-blue-400',
+  'bg-amber-500/15 text-amber-400',
+  'bg-violet-500/15 text-violet-400',
+  'bg-rose-500/15 text-rose-400',
+];
+function avatarTone(userId?: number | string): string {
+  const n = Math.abs(Number(userId ?? 0)) || 0;
+  return AVATAR_TONES[n % AVATAR_TONES.length]!;
+}
+function avatarText(userId?: number | string): string {
+  const id = String(userId ?? '').trim();
+  return id ? id.slice(-2) : 'U';
+}
+function shortCommentTime(ts?: string): string {
+  if (!ts) return '';
+  return String(ts).replace('T', ' ').slice(0, 16);
+}
 
 const allCommentIds = computed<number[]>(() => {
   const ids: number[] = [];
@@ -1252,30 +1323,85 @@ onBeforeUnmount(() => sentinelObserver?.disconnect());
 
     <div
       v-if="hasRating || reviewSummary"
-      class="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 shadow-card md:flex-row md:items-center md:gap-6 md:p-5"
+      class="flex flex-col gap-5 rounded-xl border border-border bg-card p-4 shadow-card md:flex-row md:items-center md:gap-8 md:p-5"
     >
-      <div v-if="hasRating" class="flex items-center gap-3 md:min-w-56">
+      <div v-if="hasRating" class="flex items-center gap-3.5 md:min-w-48 md:shrink-0">
         <span class="flex items-baseline gap-1 text-foreground">
-          <span class="text-3xl font-bold tabular-nums">{{ ratingAverage.toFixed(1) }}</span>
+          <span class="text-4xl font-bold leading-none tabular-nums">{{ ratingAverage.toFixed(1) }}</span>
           <span class="text-sm text-muted-foreground">/ 5</span>
         </span>
-        <span class="flex flex-col gap-1">
-          <UiRatingStars :value="ratingAverage" />
+        <span class="flex flex-col gap-1.5">
+          <UiRatingStars :value="ratingAverage" :size="15" />
           <span class="text-xs text-muted-foreground">
-            {{ t('mall.productRating.average') }} · {{ t('mall.productRating.count') }} {{ ratingCount }}
+            {{ t('mall.productRating.count') }} <span class="font-medium tabular-nums text-foreground">{{ ratingCount }}</span>
           </span>
         </span>
       </div>
 
+      <!-- 5★ -> 1★ 星级分布进度条 -->
+      <div
+        v-if="topLevelComments.length > 0"
+        class="flex flex-1 flex-col gap-1.5 md:max-w-xs"
+      >
+        <div
+          v-for="row in ratingHistogram"
+          :key="row.star"
+          class="flex items-center gap-2 text-[11px]"
+        >
+          <span class="w-6 shrink-0 text-right tabular-nums text-muted-foreground">{{ row.star }}★</span>
+          <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary">
+            <div
+              class="h-full rounded-full bg-amber-400 transition-all"
+              :style="{ width: `${row.pct}%` }"
+            />
+          </div>
+          <span class="w-6 shrink-0 tabular-nums text-muted-foreground">{{ row.count }}</span>
+        </div>
+      </div>
+
       <div
         v-if="reviewSummary"
-        class="flex items-start gap-2 rounded-lg bg-secondary px-3 py-2.5 md:flex-1"
+        class="flex items-start gap-2 rounded-lg bg-secondary/60 px-3.5 py-2.5 md:flex-1"
       >
         <XIcon icon="lucide:sparkles" :size="14" class="mt-0.5 shrink-0 text-primary" />
         <p class="text-xs leading-relaxed text-muted-foreground">
           <span class="font-medium text-foreground">{{ t('mall.productRating.aiSummary') }}：</span>{{ reviewSummary }}
         </p>
       </div>
+    </div>
+
+    <!-- 快捷筛选栏 -->
+    <div v-if="topLevelComments.length > 0" class="mt-3 flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        class="rounded-full border px-3 py-1 text-xs transition-colors"
+        :class="commentFilter === 'all'
+          ? 'border-primary bg-primary-soft font-medium text-primary-soft-foreground'
+          : 'border-border bg-card text-muted-foreground hover:text-foreground'"
+        @click="commentFilter = 'all'"
+      >
+        {{ t('comment.filterAll') }} <span class="ml-0.5 tabular-nums opacity-80">({{ topLevelComments.length }})</span>
+      </button>
+      <button
+        type="button"
+        class="rounded-full border px-3 py-1 text-xs transition-colors"
+        :class="commentFilter === 'positive'
+          ? 'border-primary bg-primary-soft font-medium text-primary-soft-foreground'
+          : 'border-border bg-card text-muted-foreground hover:text-foreground'"
+        @click="commentFilter = 'positive'"
+      >
+        {{ t('comment.filterPositive') }} <span class="ml-0.5 tabular-nums opacity-80">({{ positiveCount }})</span>
+      </button>
+      <button
+        type="button"
+        class="rounded-full border px-3 py-1 text-xs transition-colors"
+        :class="commentFilter === 'negative'
+          ? 'border-primary bg-primary-soft font-medium text-primary-soft-foreground'
+          : 'border-border bg-card text-muted-foreground hover:text-foreground'"
+        @click="commentFilter = 'negative'"
+      >
+        {{ t('comment.filterNegative') }} <span class="ml-0.5 tabular-nums opacity-80">({{ negativeCount }})</span>
+      </button>
     </div>
 
     <div v-if="commentsLoading" class="mt-3">
@@ -1292,41 +1418,60 @@ onBeforeUnmount(() => sentinelObserver?.disconnect());
       </UiAppEmpty>
     </div>
 
-    <div v-else-if="topLevelComments.length === 0" class="mt-3 rounded-xl border border-border bg-card">
-      <UiAppEmpty variant="noData" :description="t('comment.empty')" class="py-9" />
+    <div v-else-if="filteredComments.length === 0" class="mt-3 rounded-xl border border-border bg-card">
+      <UiAppEmpty
+        variant="noData"
+        :description="commentFilter === 'all' ? t('comment.empty') : t('comment.emptyFiltered')"
+        class="py-9"
+      />
     </div>
 
     <ul v-else class="mt-3 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
-      <li v-for="c in topLevelComments" :key="c.id" class="p-4 md:p-5">
-        <div class="flex items-start gap-3">
-          <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground">
-            <XIcon icon="lucide:user" :size="16" />
+      <li v-for="c in displayedComments" :key="c.id" class="p-4 md:p-5">
+        <div class="flex items-start gap-3.5">
+          <span
+            :class="cn(
+              'flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums',
+              avatarTone(c.createdBy),
+            )"
+          >
+            {{ avatarText(c.createdBy) }}
           </span>
           <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span class="text-sm font-medium text-foreground">
-                {{ t('comment.author') }} #{{ c.createdBy ?? '?' }}
-              </span>
-              <span class="text-xs text-muted-foreground">{{ formatCommentTime(c.createdAt) }}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                <span class="text-sm font-medium text-foreground">
+                  {{ t('comment.author') }} #{{ c.createdBy ?? '?' }}
+                </span>
+                <UiRatingStars v-if="c.rating && c.rating > 0" :value="c.rating" :size="12" />
+              </div>
+              <span class="text-xs tabular-nums text-muted-foreground">{{ shortCommentTime(c.createdAt) }}</span>
             </div>
 
-            <div v-if="c.rating && c.rating > 0" class="mt-1">
-              <UiRatingStars :value="c.rating" :size="12" />
-            </div>
-
-            <p class="mt-1.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
+            <p class="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
               {{ c.content || '' }}
             </p>
 
-            <div class="mt-2 flex items-center gap-4">
+            <div class="mt-2.5 flex items-center gap-4">
               <button
                 type="button"
-                class="inline-flex items-center gap-1 text-xs transition-colors"
-                :class="commentLiked(c.id) ? 'text-destructive' : 'text-muted-foreground hover:text-primary'"
+                class="inline-flex items-center gap-1.5 text-xs transition-colors"
+                :class="commentLiked(c.id) ? 'text-rose-400' : 'text-muted-foreground hover:text-foreground'"
                 :aria-pressed="commentLiked(c.id)"
                 @click="toggleCommentLike(c)"
               >
-                <XIcon icon="lucide:heart" :size="14" :class="commentLiked(c.id) ? 'fill-current' : ''" />
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  :fill="commentLiked(c.id) ? 'currentColor' : 'none'"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
                 <span class="tabular-nums">{{ commentLikeCount(c.id) }}</span>
               </button>
               <button
@@ -1357,26 +1502,46 @@ onBeforeUnmount(() => sentinelObserver?.disconnect());
 
             <ul
               v-if="c.children && c.children.length > 0"
-              class="mt-3 flex flex-col gap-3 border-l border-border pl-3 md:pl-4"
+              class="mt-3 flex flex-col gap-2"
             >
-              <li v-for="child in c.children" :key="child.id" class="min-w-0">
-                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <span class="text-xs font-medium text-foreground">
-                    {{ t('comment.author') }} #{{ child.createdBy ?? '?' }}
-                  </span>
-                  <span class="text-xs text-muted-foreground">{{ formatCommentTime(child.createdAt) }}</span>
+              <li
+                v-for="child in c.children"
+                :key="child.id"
+                class="min-w-0 rounded-lg border-l-2 border-primary/50 bg-secondary/45 px-3.5 py-2.5"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="rounded bg-primary-soft px-1.5 py-0.5 text-[10px] font-semibold text-primary-soft-foreground">
+                      {{ t('comment.replyTag') }}
+                    </span>
+                    <span class="text-xs font-medium text-foreground">
+                      {{ t('comment.author') }} #{{ child.createdBy ?? '?' }}
+                    </span>
+                  </div>
+                  <span class="text-[11px] tabular-nums text-muted-foreground">{{ shortCommentTime(child.createdAt) }}</span>
                 </div>
-                <p class="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
+                <p class="mt-1.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/90">
                   {{ child.content || '' }}
                 </p>
                 <button
                   type="button"
                   class="mt-1.5 inline-flex items-center gap-1 text-xs transition-colors"
-                  :class="commentLiked(child.id) ? 'text-destructive' : 'text-muted-foreground hover:text-primary'"
+                  :class="commentLiked(child.id) ? 'text-rose-400' : 'text-muted-foreground hover:text-foreground'"
                   :aria-pressed="commentLiked(child.id)"
                   @click="toggleCommentLike(child)"
                 >
-                  <XIcon icon="lucide:heart" :size="14" :class="commentLiked(child.id) ? 'fill-current' : ''" />
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    :fill="commentLiked(child.id) ? 'currentColor' : 'none'"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
                   <span class="tabular-nums">{{ commentLikeCount(child.id) }}</span>
                 </button>
               </li>
@@ -1385,6 +1550,29 @@ onBeforeUnmount(() => sentinelObserver?.disconnect());
         </div>
       </li>
     </ul>
+
+    <!-- 分批加载更多评论 -->
+    <div
+      v-if="!commentsLoading && !commentsError && filteredComments.length > COMMENT_PAGE_STEP"
+      class="mt-3 flex items-center justify-center gap-3"
+    >
+      <UiButton
+        v-if="remainingCommentCount > 0"
+        variant="outline"
+        size="sm"
+        @click="visibleCommentCount += COMMENT_PAGE_STEP"
+      >
+        {{ t('comment.loadMore', { count: remainingCommentCount }) }}
+      </UiButton>
+      <UiButton
+        v-else
+        variant="ghost"
+        size="sm"
+        @click="visibleCommentCount = COMMENT_PAGE_STEP"
+      >
+        {{ t('comment.collapse') }}
+      </UiButton>
+    </div>
 
     <div
       v-if="isLogin"

@@ -161,11 +161,7 @@ function statusTone(s: OrderStatus | undefined): BadgeTone {
 
 function formatCreatedAt(ts: string | undefined): string {
   if (!ts) return '—';
-  try {
-    return new Date(ts).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-  } catch {
-    return '—';
-  }
+  return String(ts).replace('T', ' ').slice(0, 16);
 }
 
 // PII 脱敏：手机号中间四位、地址只保留前段
@@ -187,6 +183,14 @@ function toFen(v: number | undefined): number {
 }
 
 const orderTotalFen = computed(() => toFen(order.value?.totalAmount));
+const itemsSubtotalFen = computed(() =>
+  orderItems.value.reduce((sum, item) => sum + toFen(item.subtotal), 0),
+);
+const discountFen = computed(() =>
+  itemsSubtotalFen.value > orderTotalFen.value && orderTotalFen.value > 0
+    ? itemsSubtotalFen.value - orderTotalFen.value
+    : 0,
+);
 
 // ---------- 订单操作 ----------
 // 状态机：PENDING_PAYMENT → PAID → FULFILLED → CLOSED；PENDING_PAYMENT → CANCELLED
@@ -385,11 +389,17 @@ const hasAnyAction = computed(
 <template>
   <LayoutPageHero
     :title="t('orderDetail.title')"
+    :description="order?.id ? t('orderDetail.orderNoDesc', { id: order.id }) : undefined"
     icon="carbon:document"
     size="sm"
-  />
+  >
+    <UiButton variant="outline" size="sm" @click="navigateTo(localePath('/orders'))">
+      <XIcon icon="lucide:arrow-left" :size="14" />
+      {{ t('orderDetail.backToList') }}
+    </UiButton>
+  </LayoutPageHero>
 
-  <LayoutSectionContainer max-width="narrow">
+  <LayoutSectionContainer>
     <UiAuthGate v-if="!isLogin" />
 
     <UiListSkeleton v-else-if="orderLoading" :rows="3" variant="row" />
@@ -409,218 +419,229 @@ const hasAnyAction = computed(
       :description="t('orderDetail.notFound')"
     />
 
-    <div v-else class="flex flex-col gap-3 md:gap-4">
-      <!-- 状态摘要 -->
-      <section class="rounded-lg border border-border bg-card p-4 shadow-card md:p-5">
-        <div class="flex items-start justify-between gap-3">
-          <div class="min-w-0">
-            <p class="text-[11px] text-muted-foreground">{{ t('orderDetail.orderId') }}</p>
-            <p class="mt-0.5 text-base font-semibold tabular-nums text-foreground">
-              #{{ order.id ?? '—' }}
-            </p>
-          </div>
-          <UiStatusBadge
-            size="md"
-            dot
-            :tone="statusTone(order.status)"
-            :label="statusLabel(order.status)"
-          />
-        </div>
-
-        <div class="mt-3.5 grid grid-cols-2 gap-3 border-t border-border pt-3.5">
-          <div class="min-w-0">
-            <p class="text-[11px] text-muted-foreground">{{ t('orderDetail.createdAt') }}</p>
-            <p class="mt-0.5 truncate text-xs tabular-nums text-foreground">
-              {{ formatCreatedAt(order.createdAt) }}
-            </p>
-          </div>
-          <div class="min-w-0">
-            <p class="text-right text-[11px] text-muted-foreground">{{ t('orderDetail.total') }}</p>
-            <div class="mt-0.5 flex justify-end">
-              <UiPriceTag v-if="orderTotalFen > 0" :amount="orderTotalFen" size="md" />
-              <span v-else class="text-sm tabular-nums text-muted-foreground">¥0.00</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 收货信息 -->
-      <section class="rounded-lg border border-border bg-card p-4 shadow-card md:p-5">
-        <h2 class="text-sm font-semibold text-foreground">{{ t('orderDetail.recipientTitle') }}</h2>
-        <dl class="mt-3 flex flex-col gap-2.5">
-          <div class="flex items-start justify-between gap-4">
-            <dt class="shrink-0 text-xs text-muted-foreground">{{ t('orderDetail.recipientName') }}</dt>
-            <dd class="min-w-0 text-right text-sm text-foreground">{{ order.recipientName || '—' }}</dd>
-          </div>
-          <div class="flex items-start justify-between gap-4">
-            <dt class="shrink-0 text-xs text-muted-foreground">{{ t('orderDetail.recipientPhone') }}</dt>
-            <dd class="min-w-0 text-right text-sm tabular-nums text-foreground">{{ maskPhone(order.recipientPhone) }}</dd>
-          </div>
-          <div class="flex items-start justify-between gap-4">
-            <dt class="shrink-0 text-xs text-muted-foreground">{{ t('orderDetail.shippingAddress') }}</dt>
-            <dd class="min-w-0 break-words text-right text-sm text-foreground">{{ maskAddress(order.shippingAddress) }}</dd>
-          </div>
-        </dl>
-      </section>
-
-      <!-- 物流信息（仅已发货/已关闭订单展示） -->
-      <section v-if="showShipment" class="rounded-lg border border-border bg-card p-4 shadow-card md:p-5">
-        <h2 class="text-sm font-semibold text-foreground">{{ t('shipment.title') }}</h2>
-
-        <dl class="mt-3 flex flex-col gap-2.5">
-          <div class="flex items-start justify-between gap-4">
-            <dt class="shrink-0 text-xs text-muted-foreground">{{ t('shipment.carrier') }}</dt>
-            <dd class="min-w-0 text-right text-sm text-foreground">{{ shipment?.carrier || '—' }}</dd>
-          </div>
-          <div class="flex items-start justify-between gap-4">
-            <dt class="shrink-0 text-xs text-muted-foreground">{{ t('shipment.trackingNumber') }}</dt>
-            <dd class="min-w-0 break-all text-right text-sm tabular-nums text-foreground">
-              {{ shipment?.trackingNumber || '—' }}
-            </dd>
-          </div>
-        </dl>
-
-        <h3 class="mt-4 text-xs font-semibold text-muted-foreground">{{ t('shipment.timeline.title') }}</h3>
-
-        <!-- 物流轨迹时间线 -->
-        <ol v-if="trackingEvents.length > 0" class="mt-3">
-          <li
-            v-for="(ev, idx) in trackingEvents"
-            :key="idx"
-            class="flex gap-3"
-          >
-            <div class="flex flex-col items-center">
-              <span
-                class="mt-1 size-2 shrink-0 rounded-full"
-                :class="idx === 0 ? 'bg-primary' : 'bg-border'"
-              />
-              <span v-if="idx < trackingEvents.length - 1" class="w-px flex-1 bg-border" />
-            </div>
-            <div class="min-w-0 flex-1 pb-4">
-              <p class="text-[11px] tabular-nums text-muted-foreground">{{ ev.timestamp || '—' }}</p>
-              <p class="mt-0.5 text-sm text-foreground">{{ ev.location || '—' }}</p>
-              <p v-if="ev.description" class="mt-0.5 text-xs text-muted-foreground">{{ ev.description }}</p>
-            </div>
-          </li>
-        </ol>
-
-        <UiAppEmpty
-          v-else
-          variant="noData"
-          :description="t('shipment.noTrackingDesc')"
-          class="py-6"
-        />
-      </section>
-
-      <!-- 订单项 -->
-      <section class="overflow-hidden rounded-lg border border-border bg-card shadow-card">
-        <h2 class="border-b border-border px-4 py-3 text-sm font-semibold text-foreground md:px-5">
-          {{ t('orderDetail.table.item') }}
-        </h2>
-
-        <div v-if="itemsLoading" class="flex flex-col gap-3 p-4 md:p-5">
-          <div v-for="i in 3" :key="i" class="flex items-center gap-3">
-            <UiSkeleton class="size-14 shrink-0 rounded-md" />
-            <div class="flex-1 space-y-2">
-              <UiSkeleton class="h-3.5 w-1/2" />
-              <UiSkeleton class="h-3 w-1/3" />
-            </div>
-          </div>
-        </div>
-
-        <UiAppEmpty v-else-if="itemsError" variant="error" in-container>
-          <template #action>
-            <UiButton variant="outline" size="sm" @click="orderItemsQuery.refetch()">
-              {{ t('ui.button.retry') }}
-            </UiButton>
-          </template>
-        </UiAppEmpty>
-
-        <UiAppEmpty
-          v-else-if="orderItems.length === 0"
-          variant="noData"
-          :description="t('orderDetail.noItems')"
-          class="py-8"
-        />
-
-        <ul v-else>
-          <li
-            v-for="item in orderItems"
-            :key="item.id"
-            class="flex gap-3 border-b border-border px-4 py-3.5 last:border-b-0 md:px-5"
-          >
-            <UiImage class="size-14 shrink-0 rounded-md border border-border object-cover md:size-16" />
-            <div class="min-w-0 flex-1">
-              <p class="truncate text-sm font-medium text-foreground">
-                {{ t('orderDetail.skuId') }} #{{ item.skuId ?? '—' }}
+    <div v-else class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <!-- 左栏：订单状态 + 商品与金额明细 + 操作 -->
+      <div class="flex flex-col gap-5 lg:col-span-7">
+        <!-- 状态摘要 -->
+        <section class="rounded-xl border border-border bg-card p-5 shadow-card">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs text-muted-foreground">{{ t('orderDetail.orderId') }}</p>
+              <p class="mt-0.5 text-lg font-bold tabular-nums text-foreground">
+                #{{ order.id ?? '—' }}
               </p>
-              <div class="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <div class="flex items-center gap-2">
-                  <UiPriceTag v-if="toFen(item.unitPrice) > 0" :amount="toFen(item.unitPrice)" size="sm" />
-                  <span v-else class="text-xs tabular-nums text-muted-foreground">¥0.00</span>
-                  <span class="text-xs tabular-nums text-muted-foreground">×{{ item.quantity ?? 0 }}</span>
-                </div>
-                <UiPriceTag v-if="toFen(item.subtotal) > 0" :amount="toFen(item.subtotal)" size="sm" />
-                <span v-else class="text-xs tabular-nums text-muted-foreground">¥0.00</span>
+            </div>
+            <UiStatusBadge
+              size="md"
+              dot
+              :tone="statusTone(order.status)"
+              :label="statusLabel(order.status)"
+            />
+          </div>
+
+          <div class="mt-4 flex items-center justify-between gap-3 border-t border-border pt-3.5 text-xs">
+            <span class="text-muted-foreground">{{ t('orderDetail.createdAt') }}</span>
+            <span class="tabular-nums text-foreground">{{ formatCreatedAt(order.createdAt) }}</span>
+          </div>
+        </section>
+
+        <!-- 订单商品与金额汇总 -->
+        <section class="overflow-hidden rounded-xl border border-border bg-card shadow-card">
+          <div class="flex items-center justify-between border-b border-border px-5 py-3.5">
+            <h2 class="text-sm font-semibold text-foreground">{{ t('orderDetail.table.item') }}</h2>
+            <span v-if="orderItems.length > 0" class="text-xs text-muted-foreground tabular-nums">
+              {{ t('orderDetail.itemCount', { count: orderItems.length }) }}
+            </span>
+          </div>
+
+          <div v-if="itemsLoading" class="flex flex-col gap-3 p-5">
+            <div v-for="i in 3" :key="i" class="flex items-center gap-3">
+              <UiSkeleton class="size-12 shrink-0 rounded-lg" />
+              <div class="flex-1 space-y-2">
+                <UiSkeleton class="h-3.5 w-1/2" />
+                <UiSkeleton class="h-3 w-1/3" />
               </div>
             </div>
-          </li>
-        </ul>
-      </section>
+          </div>
 
-      <!-- 合计 -->
-      <section class="flex items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 py-4 shadow-card md:px-5">
-        <span class="text-sm text-muted-foreground">{{ t('orderDetail.total') }}</span>
-        <UiPriceTag v-if="orderTotalFen > 0" :amount="orderTotalFen" size="lg" />
-        <span v-else class="text-lg font-bold tabular-nums text-muted-foreground">¥0.00</span>
-      </section>
+          <UiAppEmpty v-else-if="itemsError" variant="error" in-container>
+            <template #action>
+              <UiButton variant="outline" size="sm" @click="orderItemsQuery.refetch()">
+                {{ t('ui.button.retry') }}
+              </UiButton>
+            </template>
+          </UiAppEmpty>
 
-      <!-- 订单操作 -->
-      <section
-        v-if="hasAnyAction"
-        class="rounded-lg border border-border bg-card p-4 shadow-card md:p-5"
-      >
-        <p class="text-sm font-semibold text-foreground">{{ t('orderDetail.actions.title') }}</p>
-        <div class="mt-3 flex flex-wrap items-center gap-2">
-          <UiButton
-            v-if="canPay"
-            :disabled="anyActionPending"
-            @click="handlePayNow"
-          >
-            {{ t('orderDetail.actions.payNow') }}
-          </UiButton>
-          <UiButton
-            v-if="canConfirm"
-            :disabled="anyActionPending"
-            @click="handleConfirmReceipt"
-          >
-            {{ t('orderDetail.actions.confirmReceipt') }}
-          </UiButton>
-          <UiButton
-            v-if="canRefund"
-            variant="outline"
-            :disabled="anyActionPending"
-            @click="handleRequestRefund"
-          >
-            {{ t('orderDetail.actions.requestRefund') }}
-          </UiButton>
-          <UiButton
-            v-if="canCancel"
-            variant="ghost"
-            class="text-destructive hover:text-destructive"
-            :disabled="anyActionPending"
-            @click="handleCancel"
-          >
-            {{ t('orderDetail.actions.cancel') }}
-          </UiButton>
-        </div>
-      </section>
+          <UiAppEmpty
+            v-else-if="orderItems.length === 0"
+            variant="noData"
+            :description="t('orderDetail.noItems')"
+            class="py-8"
+          />
 
-      <div class="flex justify-center pt-1">
-        <UiButton variant="outline" size="sm" @click="navigateTo(localePath('/orders'))">
-          <XIcon icon="lucide:arrow-left" :size="14" />
-          {{ t('orderDetail.backToList') }}
-        </UiButton>
+          <ul v-else class="divide-y divide-border">
+            <li
+              v-for="item in orderItems"
+              :key="item.id"
+              class="flex items-center gap-3.5 px-5 py-4"
+            >
+              <span class="flex size-12 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary/50 text-muted-foreground">
+                <XIcon icon="lucide:package" :size="20" />
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-sm font-medium text-foreground">
+                  {{ t('orderDetail.skuId') }} #{{ item.skuId ?? '—' }}
+                </p>
+                <div class="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                  <UiPriceTag v-if="toFen(item.unitPrice) > 0" :amount="toFen(item.unitPrice)" size="sm" />
+                  <span v-else class="tabular-nums">¥0.00</span>
+                  <span class="tabular-nums">× {{ item.quantity ?? 0 }}</span>
+                </div>
+              </div>
+              <div class="shrink-0 text-right">
+                <UiPriceTag v-if="toFen(item.subtotal) > 0" :amount="toFen(item.subtotal)" size="sm" />
+                <span v-else class="text-sm tabular-nums text-muted-foreground">¥0.00</span>
+              </div>
+            </li>
+          </ul>
+
+          <!-- 金额明细（小计 / 优惠 / 实付） -->
+          <div class="space-y-2 border-t border-border bg-secondary/25 px-5 py-4">
+            <div v-if="itemsSubtotalFen > 0 && discountFen > 0" class="flex items-center justify-between text-xs">
+              <span class="text-muted-foreground">{{ t('orderDetail.subtotal') }}</span>
+              <UiPriceTag :amount="itemsSubtotalFen" size="sm" />
+            </div>
+            <div v-if="discountFen > 0" class="flex items-center justify-between text-xs">
+              <span class="text-muted-foreground">{{ t('orderDetail.discount') }}</span>
+              <span class="font-medium tabular-nums text-destructive">
+                -¥{{ (discountFen / 100).toFixed(2) }}
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <span class="text-sm font-medium text-foreground">{{ t('orderDetail.total') }}</span>
+              <UiPriceTag v-if="orderTotalFen > 0" :amount="orderTotalFen" size="lg" />
+              <span v-else class="text-lg font-bold tabular-nums text-muted-foreground">¥0.00</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 订单操作 -->
+        <section
+          v-if="hasAnyAction"
+          class="rounded-xl border border-border bg-card p-5 shadow-card"
+        >
+          <p class="text-sm font-semibold text-foreground">{{ t('orderDetail.actions.title') }}</p>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <UiButton
+              v-if="canPay"
+              :disabled="anyActionPending"
+              @click="handlePayNow"
+            >
+              {{ t('orderDetail.actions.payNow') }}
+            </UiButton>
+            <UiButton
+              v-if="canConfirm"
+              :disabled="anyActionPending"
+              @click="handleConfirmReceipt"
+            >
+              {{ t('orderDetail.actions.confirmReceipt') }}
+            </UiButton>
+            <UiButton
+              v-if="canRefund"
+              variant="outline"
+              :disabled="anyActionPending"
+              @click="handleRequestRefund"
+            >
+              {{ t('orderDetail.actions.requestRefund') }}
+            </UiButton>
+            <UiButton
+              v-if="canCancel"
+              variant="ghost"
+              class="text-destructive hover:text-destructive"
+              :disabled="anyActionPending"
+              @click="handleCancel"
+            >
+              {{ t('orderDetail.actions.cancel') }}
+            </UiButton>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右栏：收货信息 + 物流轨迹 -->
+      <div class="flex flex-col gap-5 lg:col-span-5">
+        <!-- 收货信息 -->
+        <section class="rounded-xl border border-border bg-card p-5 shadow-card">
+          <div class="flex items-center gap-2 border-b border-border pb-3">
+            <XIcon icon="lucide:map-pin" :size="16" class="text-primary" />
+            <h2 class="text-sm font-semibold text-foreground">{{ t('orderDetail.recipientTitle') }}</h2>
+          </div>
+          <dl class="mt-3.5 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-4">
+              <dt class="shrink-0 text-xs text-muted-foreground">{{ t('orderDetail.recipientName') }}</dt>
+              <dd class="min-w-0 text-right text-sm text-foreground">{{ order.recipientName || '—' }}</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <dt class="shrink-0 text-xs text-muted-foreground">{{ t('orderDetail.recipientPhone') }}</dt>
+              <dd class="min-w-0 text-right text-sm tabular-nums text-foreground">{{ maskPhone(order.recipientPhone) }}</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <dt class="shrink-0 text-xs text-muted-foreground">{{ t('orderDetail.shippingAddress') }}</dt>
+              <dd class="min-w-0 break-words text-right text-sm text-foreground">{{ maskAddress(order.shippingAddress) }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- 物流信息（仅已发货/已关闭订单展示） -->
+        <section v-if="showShipment" class="rounded-xl border border-border bg-card p-5 shadow-card">
+          <div class="flex items-center gap-2 border-b border-border pb-3">
+            <XIcon icon="lucide:truck" :size="16" class="text-primary" />
+            <h2 class="text-sm font-semibold text-foreground">{{ t('shipment.title') }}</h2>
+          </div>
+
+          <dl class="mt-3.5 flex flex-col gap-2.5">
+            <div class="flex items-start justify-between gap-4">
+              <dt class="shrink-0 text-xs text-muted-foreground">{{ t('shipment.carrier') }}</dt>
+              <dd class="min-w-0 text-right text-sm text-foreground">{{ shipment?.carrier || '—' }}</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <dt class="shrink-0 text-xs text-muted-foreground">{{ t('shipment.trackingNumber') }}</dt>
+              <dd class="min-w-0 break-all text-right text-sm tabular-nums text-foreground">
+                {{ shipment?.trackingNumber || '—' }}
+              </dd>
+            </div>
+          </dl>
+
+          <h3 class="mt-4 text-xs font-semibold text-muted-foreground">{{ t('shipment.timeline.title') }}</h3>
+
+          <!-- 物流轨迹时间线 -->
+          <ol v-if="trackingEvents.length > 0" class="mt-3">
+            <li
+              v-for="(ev, idx) in trackingEvents"
+              :key="idx"
+              class="flex gap-3"
+            >
+              <div class="flex flex-col items-center">
+                <span
+                  class="mt-1 size-2 shrink-0 rounded-full"
+                  :class="idx === 0 ? 'bg-primary' : 'bg-border'"
+                />
+                <span v-if="idx < trackingEvents.length - 1" class="w-px flex-1 bg-border" />
+              </div>
+              <div class="min-w-0 flex-1 pb-4">
+                <p class="text-[11px] tabular-nums text-muted-foreground">{{ ev.timestamp || '—' }}</p>
+                <p class="mt-0.5 text-sm text-foreground">{{ ev.location || '—' }}</p>
+                <p v-if="ev.description" class="mt-0.5 text-xs text-muted-foreground">{{ ev.description }}</p>
+              </div>
+            </li>
+          </ol>
+
+          <UiAppEmpty
+            v-else
+            variant="noData"
+            :description="t('shipment.noTrackingDesc')"
+            class="py-6"
+          />
+        </section>
       </div>
     </div>
   </LayoutSectionContainer>

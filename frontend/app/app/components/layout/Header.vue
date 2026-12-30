@@ -10,8 +10,10 @@ const { t } = useI18n()
 const { themePreferences: themePref, setTheme: setThemeMode } = usePreferences()
 const currentMode = computed(() => themePref.value.mode)
 
+const route = useRoute()
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
+const isSearchPage = computed(() => /\/search(\/|$)/.test(route.path))
 
 const changeLocale = (code: 'zh-CN' | 'en-US' | 'ja-JP') => {
   navigateTo(switchLocalePath(code))
@@ -100,13 +102,13 @@ const handleClickLogout = async () => {
         @click="handleClickLogo"
       >
         <LayoutBrandLogo class="h-9 w-9 shrink-0 max-md:h-8 max-md:w-8" />
-        <span class="text-lg font-bold text-primary whitespace-nowrap max-md:hidden">
+        <span class="text-lg font-bold tracking-tight text-foreground whitespace-nowrap max-md:hidden">
           {{ t('app.title') }}
         </span>
       </button>
 
-      <!-- 全局搜索（桌面端；移动端首页顶部有搜索入口） -->
-      <LayoutSearchBar />
+      <!-- 全局搜索（桌面端；在搜索页隐藏避免出现上下两个重复搜索框） -->
+      <LayoutSearchBar v-if="!isSearchPage" />
 
       <!-- 功能按钮区：ml-auto 吸收搜索框 max-w-80 封顶后的剩余空间，始终贴右缘 -->
       <div class="ml-auto flex shrink-0 items-center gap-1">
@@ -212,7 +214,8 @@ const handleClickLogout = async () => {
         <UiDropdownMenu :modal="false">
           <UiDropdownMenuTrigger as-child>
             <UiButton variant="ghost" size="icon" aria-label="Toggle theme" class="max-md:hidden">
-              <XIcon                 :icon="currentMode === 'dark' ? 'lucide:moon' : currentMode === 'light' ? 'lucide:sun' : 'lucide:monitor'"
+              <XIcon
+                :icon="currentMode === 'dark' ? 'lucide:moon' : currentMode === 'light' ? 'lucide:sun' : 'lucide:sun-moon'"
                 width="16" height="16"
                 class="theme-icon-animate"
               />
@@ -228,7 +231,7 @@ const handleClickLogout = async () => {
               {{ t('navbar.theme.light') }}
             </UiDropdownMenuItem>
             <UiDropdownMenuItem @click="setThemeMode('auto')">
-              <XIcon icon="lucide:monitor" width="16" height="16" />
+              <XIcon icon="lucide:sun-moon" width="16" height="16" />
               {{ t('navbar.theme.system') }}
             </UiDropdownMenuItem>
           </UiDropdownMenuContent>

@@ -43,5 +43,9 @@
     "payFailed": "お支払いに失敗しました。しばらくしてからもう一度お試しください。",
     "noTransaction": "決済記録が見つからないため、返金を申請できません。"
   },
-  "title": "注文詳細"
+  "title": "注文詳細",
+  "orderNoDesc": "注文番号 #{id}",
+  "itemCount": "全 {count} 点",
+  "subtotal": "小計",
+  "discount": "割引"
 }

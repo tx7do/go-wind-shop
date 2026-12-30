@@ -127,11 +127,7 @@ function statusTone(s: OrderStatus | undefined): BadgeTone {
 
 function formatCreatedAt(ts: string | undefined): string {
   if (!ts) return '—';
-  try {
-    return new Date(ts).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-  } catch {
-    return '—';
-  }
+  return String(ts).replace('T', ' ').slice(0, 16);
 }
 
 // 后端金额为最小货币单位（分），且 uint64 经 JSON 是字符串，先 Number 再交给价格标签。
@@ -175,24 +171,29 @@ const isDetailRoute = computed(() => route.params.id !== undefined);
     <UiAuthGate v-if="!isLogin" />
 
     <template v-else>
-      <!-- 状态筛选：窄屏横向滚动，不做换行挤压 -->
-      <div class="-mx-4 mb-4 overflow-x-auto px-4 md:mx-0 md:mb-6 md:px-0">
-        <div class="flex w-max items-center gap-1.5 rounded-full border border-border bg-card p-1">
-          <button
-            v-for="key in FILTER_TABS"
-            :key="key"
-            type="button"
-            :class="[
-              'whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-              activeFilter === key
-                ? 'bg-primary text-primary-foreground'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-            ]"
-            @click="activeFilter = key"
-          >
-            {{ filterLabel(key) }}
-          </button>
+      <!-- 状态筛选 + 总数 -->
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
+          <div class="flex w-max items-center gap-2">
+            <button
+              v-for="key in FILTER_TABS"
+              :key="key"
+              type="button"
+              :class="[
+                'whitespace-nowrap rounded-full border px-3 py-1 text-xs transition-colors',
+                activeFilter === key
+                  ? 'border-primary bg-primary-soft font-medium text-primary-soft-foreground'
+                  : 'border-border bg-card text-muted-foreground hover:text-foreground',
+              ]"
+              @click="activeFilter = key"
+            >
+              {{ filterLabel(key) }}
+            </button>
+          </div>
         </div>
+        <span v-if="!ordersLoading && totalCount > 0" class="shrink-0 text-xs text-muted-foreground tabular-nums">
+          {{ t('orders.totalCount', { count: totalCount }) }}
+        </span>
       </div>
 
       <UiListSkeleton v-if="ordersLoading" :rows="6" variant="row" />
@@ -255,9 +256,9 @@ const isDetailRoute = computed(() => route.params.id !== undefined);
         </div>
 
         <!-- 桌面端：行式列表 -->
-        <div class="hidden overflow-hidden rounded-lg border border-border bg-card shadow-card md:block">
+        <div class="hidden overflow-hidden rounded-xl border border-border bg-card shadow-card md:block">
           <div
-            class="grid grid-cols-[110px_1fr_140px_170px_70px] items-center gap-4 border-b border-border px-5 py-2.5 text-xs font-medium text-muted-foreground"
+            class="grid grid-cols-[1.1fr_1fr_1.1fr_1.4fr_0.7fr] items-center gap-4 border-b border-border bg-secondary/25 px-5 py-3 text-xs font-medium text-muted-foreground"
           >
             <span>{{ t('orders.table.id') }}</span>
             <span>{{ t('orders.table.status') }}</span>
@@ -270,7 +271,7 @@ const isDetailRoute = computed(() => route.params.id !== undefined);
             v-for="order in orders"
             :key="order.id"
             :to="localePath('/orders/' + order.id)"
-            class="grid grid-cols-[110px_1fr_140px_170px_70px] items-center gap-4 border-b border-border px-5 py-3.5 transition-colors last:border-b-0 hover:bg-muted"
+            class="grid grid-cols-[1.1fr_1fr_1.1fr_1.4fr_0.7fr] items-center gap-4 border-b border-border px-5 py-3.5 transition-colors last:border-b-0 hover:bg-secondary/40"
           >
             <span class="text-sm font-medium tabular-nums text-foreground">
               #{{ order.id ?? '—' }}

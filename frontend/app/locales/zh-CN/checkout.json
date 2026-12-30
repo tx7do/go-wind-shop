@@ -55,5 +55,9 @@
     "laterHint": "订单已保留，可稍后在「我的订单」中继续支付。",
     "timeout": "等待支付超时，订单仍在待支付，可稍后继续。",
     "failed": "支付未完成，请重试。"
-  }
+  },
+  "manageAddresses": "管理地址",
+  "subtotal": "商品小计",
+  "amountDue": "应付金额",
+  "orderNo": "订单 #{id}"
 }

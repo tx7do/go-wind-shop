@@ -22,5 +22,11 @@
     "updateFailed": "Failed to update quantity. Please try again later.",
     "removeFailed": "Failed to remove item. Please try again later.",
     "empty": "Your cart is empty; checkout is unavailable."
-  }
+  },
+  "subtotal": "Subtotal",
+  "selectedSummary": "{qty} items ({kinds} SKUs)",
+  "selectedItems": "Selected items",
+  "qtyUnit": "{count}",
+  "shipping": "Shipping",
+  "shippingCalc": "Calculated at checkout"
 }

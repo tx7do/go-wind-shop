@@ -18,5 +18,6 @@
     "action": "操作"
   },
   "title": "我的订单",
-  "subtitle": "查看你的全部订单记录"
+  "subtitle": "查看你的全部订单记录",
+  "totalCount": "共 {count} 笔订单"
 }

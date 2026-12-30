@@ -7,5 +7,12 @@
   "postPlaceholder": "Share your thoughts about this product...",
   "submit": "Post",
   "pendingApproval": "Your comment has been submitted and is pending review.",
-  "loginToPost": "Please log in to post a comment."
+  "loginToPost": "Please log in to post a comment.",
+  "filterAll": "All",
+  "filterPositive": "Positive",
+  "filterNegative": "Critical",
+  "emptyFiltered": "No reviews match this filter",
+  "replyTag": "Reply",
+  "loadMore": "Load more reviews ({count} remaining)",
+  "collapse": "Collapse reviews"
 }

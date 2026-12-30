@@ -217,20 +217,17 @@ function maskPhone(phone: string | undefined): string {
     :description="t('addresses.subtitle')"
     icon="carbon:location"
     size="sm"
-  />
+  >
+    <UiButton v-if="isLogin" size="sm" @click="openCreate">
+      <XIcon icon="carbon:add" :size="16" />
+      {{ t('addresses.add') }}
+    </UiButton>
+  </LayoutPageHero>
 
   <LayoutSectionContainer>
     <UiAuthGate v-if="!isLogin" />
 
     <div v-else class="flex flex-col gap-4">
-      <!-- 工具栏：空态时只保留空态里的新增入口，避免两个同名按钮 -->
-      <div v-if="sortedAddresses.length > 0" class="flex justify-end">
-        <UiButton @click="openCreate">
-          <XIcon icon="carbon:add" :size="16" />
-          {{ t('addresses.add') }}
-        </UiButton>
-      </div>
-
       <!-- 加载中 -->
       <UiListSkeleton v-if="loading" :rows="3" :header="false" />
 
@@ -260,32 +257,37 @@ function maskPhone(phone: string | undefined): string {
       </UiAppEmpty>
 
       <!-- 地址列表 -->
-      <div v-else class="grid gap-3 md:grid-cols-2 md:gap-4">
+      <div v-else class="grid gap-4 md:grid-cols-2">
         <article
           v-for="addr in sortedAddresses"
           :key="addr.id"
-          class="flex flex-col gap-3 rounded-lg border bg-card p-4 shadow-card md:p-5"
-          :class="addr.isDefault ? 'border-primary/40' : 'border-border'"
+          class="flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-card transition-colors"
+          :class="addr.isDefault ? 'border-primary/45' : 'border-border hover:border-border/80'"
         >
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-sm font-semibold text-foreground">
-              {{ addr.recipientName || '—' }}
-            </span>
-            <span class="text-xs tabular-nums text-muted-foreground">
-              {{ maskPhone(addr.recipientPhone) }}
-            </span>
-            <UiStatusBadge
-              v-if="addr.isDefault"
-              tone="primary"
-              size="sm"
-              :label="t('addresses.defaultBadge')"
-            />
-            <UiStatusBadge
-              v-if="addr.tag"
-              tone="neutral"
-              size="sm"
-              :label="addr.tag"
-            />
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-semibold text-foreground">
+                {{ addr.recipientName || '—' }}
+              </span>
+              <span class="text-xs tabular-nums text-muted-foreground">
+                {{ maskPhone(addr.recipientPhone) }}
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <UiStatusBadge
+                v-if="addr.tag"
+                tone="neutral"
+                size="sm"
+                :label="addr.tag"
+              />
+              <UiStatusBadge
+                v-if="addr.isDefault"
+                tone="primary"
+                size="sm"
+                dot
+                :label="t('addresses.defaultBadge')"
+              />
+            </div>
           </div>
 
           <p class="text-sm leading-relaxed text-foreground">
@@ -297,30 +299,46 @@ function maskPhone(phone: string | undefined): string {
           </p>
 
           <!-- 操作 -->
-          <div class="mt-auto flex flex-wrap items-center justify-end gap-2 border-t border-border pt-3">
-            <UiButton
+          <div class="mt-auto flex flex-wrap items-center justify-end gap-1 border-t border-border pt-3">
+            <button
               v-if="!addr.isDefault"
-              variant="ghost"
-              size="sm"
+              type="button"
               :disabled="anyPending"
+              class="rounded-md px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-primary-soft hover:text-primary"
               @click="handleSetDefault(addr)"
             >
               {{ t('addresses.setDefault') }}
-            </UiButton>
-            <UiButton variant="outline" size="sm" :disabled="anyPending" @click="openEdit(addr)">
-              {{ t('addresses.edit') }}
-            </UiButton>
-            <UiButton
-              variant="ghost"
-              size="sm"
-              class="text-destructive hover:text-destructive"
+            </button>
+            <button
+              type="button"
               :disabled="anyPending"
+              class="rounded-md px-2.5 py-1 text-xs text-foreground transition-colors hover:bg-secondary"
+              @click="openEdit(addr)"
+            >
+              {{ t('addresses.edit') }}
+            </button>
+            <button
+              type="button"
+              :disabled="anyPending"
+              class="rounded-md px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-destructive-soft hover:text-destructive"
               @click="handleDelete(addr)"
             >
               {{ t('addresses.delete') }}
-            </UiButton>
+            </button>
           </div>
         </article>
+
+        <!-- 新增地址虚线占位卡 -->
+        <button
+          type="button"
+          class="flex min-h-[160px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-card/40 p-5 text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary-soft/30 hover:text-primary"
+          @click="openCreate"
+        >
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-secondary/70">
+            <XIcon icon="carbon:add" :size="20" />
+          </span>
+          <span class="text-xs font-medium">{{ t('addresses.add') }}</span>
+        </button>
       </div>
     </div>
 
@@ -328,46 +346,88 @@ function maskPhone(phone: string | undefined): string {
     <UiSheet :open="showForm" @update:open="(v: boolean) => (showForm = v)">
       <UiSheetContent
         side="right"
-        class="flex w-full flex-col gap-0 overflow-y-auto p-0 sm:max-w-md"
+        class="flex w-full flex-col gap-0 p-0 sm:max-w-md"
       >
-        <UiSheetHeader class="border-b border-border px-5 py-4 text-left md:px-6">
-          <UiSheetTitle class="text-lg font-bold text-foreground">{{ formTitle }}</UiSheetTitle>
+        <UiSheetHeader class="shrink-0 border-b border-border px-5 py-4 text-left md:px-6">
+          <UiSheetTitle class="text-base font-bold text-foreground">{{ formTitle }}</UiSheetTitle>
         </UiSheetHeader>
 
-        <div class="flex flex-col gap-4 px-5 py-5 md:px-6">
-          <div class="flex flex-col gap-2">
-            <UiLabel class="text-xs text-foreground">{{ t('addresses.form.recipientName') }}</UiLabel>
-            <UiInput v-model="form.recipientName" :placeholder="t('addresses.form.recipientNamePlaceholder')" />
+        <div class="flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-5 md:px-6">
+          <div class="flex flex-col gap-1.5">
+            <UiLabel class="text-xs font-medium text-foreground">
+              {{ t('addresses.form.recipientName') }} <span class="text-destructive">*</span>
+            </UiLabel>
+            <UiInput
+              v-model="form.recipientName"
+              class="bg-secondary/35"
+              :placeholder="t('addresses.form.recipientNamePlaceholder')"
+            />
           </div>
-          <div class="flex flex-col gap-2">
-            <UiLabel class="text-xs text-foreground">{{ t('addresses.form.recipientPhone') }}</UiLabel>
-            <UiInput v-model="form.recipientPhone" :placeholder="t('addresses.form.recipientPhonePlaceholder')" />
+          <div class="flex flex-col gap-1.5">
+            <UiLabel class="text-xs font-medium text-foreground">
+              {{ t('addresses.form.recipientPhone') }} <span class="text-destructive">*</span>
+            </UiLabel>
+            <UiInput
+              v-model="form.recipientPhone"
+              class="bg-secondary/35"
+              :placeholder="t('addresses.form.recipientPhonePlaceholder')"
+            />
           </div>
-          <div class="flex flex-col gap-2">
-            <UiLabel class="text-xs text-foreground">{{ t('addresses.form.region') }}</UiLabel>
-            <UiInput v-model="form.region" :placeholder="t('addresses.form.regionPlaceholder')" />
+          <div class="flex flex-col gap-1.5">
+            <UiLabel class="text-xs font-medium text-foreground">{{ t('addresses.form.region') }}</UiLabel>
+            <UiInput
+              v-model="form.region"
+              class="bg-secondary/35"
+              :placeholder="t('addresses.form.regionPlaceholder')"
+            />
           </div>
-          <div class="flex flex-col gap-2">
-            <UiLabel class="text-xs text-foreground">{{ t('addresses.form.detailAddress') }}</UiLabel>
-            <UiTextarea v-model="form.detailAddress" :placeholder="t('addresses.form.detailAddressPlaceholder')" class="min-h-[80px]" />
+          <div class="flex flex-col gap-1.5">
+            <UiLabel class="text-xs font-medium text-foreground">
+              {{ t('addresses.form.detailAddress') }} <span class="text-destructive">*</span>
+            </UiLabel>
+            <UiTextarea
+              v-model="form.detailAddress"
+              class="min-h-[88px] resize-none bg-secondary/35"
+              :placeholder="t('addresses.form.detailAddressPlaceholder')"
+            />
           </div>
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div class="flex flex-col gap-2">
-              <UiLabel class="text-xs text-foreground">{{ t('addresses.form.postalCode') }}</UiLabel>
-              <UiInput v-model="form.postalCode" :placeholder="t('addresses.form.postalCodePlaceholder')" />
+          <div class="flex flex-col gap-1.5">
+            <UiLabel class="text-xs font-medium text-foreground">{{ t('addresses.form.postalCode') }}</UiLabel>
+            <UiInput
+              v-model="form.postalCode"
+              class="bg-secondary/35"
+              :placeholder="t('addresses.form.postalCodePlaceholder')"
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <UiLabel class="text-xs font-medium text-foreground">{{ t('addresses.form.tag') }}</UiLabel>
+            <UiInput
+              v-model="form.tag"
+              class="bg-secondary/35"
+              :placeholder="t('addresses.form.tagPlaceholder')"
+            />
+            <div class="mt-0.5 flex flex-wrap items-center gap-1.5">
+              <button
+                v-for="preset in [t('addresses.tagPresets.home'), t('addresses.tagPresets.company'), t('addresses.tagPresets.school')]"
+                :key="preset"
+                type="button"
+                class="rounded-full border px-2.5 py-0.5 text-[11px] transition-colors"
+                :class="form.tag === preset
+                  ? 'border-primary bg-primary-soft font-medium text-primary-soft-foreground'
+                  : 'border-border bg-secondary/35 text-muted-foreground hover:text-foreground'"
+                @click="form.tag = form.tag === preset ? '' : preset"
+              >
+                {{ preset }}
+              </button>
             </div>
-            <div class="flex flex-col gap-2">
-              <UiLabel class="text-xs text-foreground">{{ t('addresses.form.tag') }}</UiLabel>
-              <UiInput v-model="form.tag" :placeholder="t('addresses.form.tagPlaceholder')" />
-            </div>
           </div>
-          <div class="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted p-3">
+          <div class="flex items-center justify-between gap-3 rounded-lg border border-border bg-secondary/35 p-3">
             <span class="text-sm text-foreground">{{ t('addresses.form.isDefault') }}</span>
             <UiSwitch v-model="form.isDefault" />
           </div>
         </div>
 
-        <div class="mt-auto flex justify-end gap-3 border-t border-border px-5 py-4 md:px-6">
+        <div class="shrink-0 flex justify-end gap-3 border-t border-border px-5 py-4 md:px-6">
           <UiButton variant="outline" :disabled="anyPending" @click="closeForm">
             {{ t('addresses.form.cancel') }}
           </UiButton>

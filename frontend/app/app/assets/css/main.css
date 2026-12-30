@@ -222,6 +222,8 @@
     /* 暗色的徽标底是"深一档的同色"，墨字必须反过来变亮。
        原来徽标写 bg-warning/15 + text-warning-foreground：透明度叠在深卡上仍是深色，
        深墨落深底，实机复量只有 1.34（拼团角标在暗色下几乎读不出）。 */
+    --hero-gradient: linear-gradient(to bottom, hsl(var(--card) / 0.38), hsl(var(--background)));
+
     --success-soft: 155 32% 14%;
     --success-soft-foreground: 157.5 50.4% 49.8%; /* 7.47 */
     --warning-soft: 36 45% 16%;
@@ -276,7 +278,14 @@
 html {
     overflow-y: scroll;
     overflow-x: hidden;
+    scrollbar-gutter: stable;
     scroll-behavior: smooth;
+}
+
+/* html 已始终保留纵向滚动条，防止 reka-ui useBodyScrollLock 给 body 重复加 padding-right/margin-right 导致内容向左推 */
+body {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
 }
 
 @layer base {

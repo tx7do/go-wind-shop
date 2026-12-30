@@ -8,5 +8,17 @@
   "exchange": "{points}ポイントで交換",
   "exchanging": "交換中…",
   "exchangeSuccess": "交換しました！クーポンが付与されました",
-  "exchangeFailed": "交換に失敗しました"
+  "exchangeFailed": "交換に失敗しました",
+  "subtitle": "ポイントでクーポンを交換または利用可能な特典を確認",
+  "filterAll": "すべて",
+  "filterPoints": "ポイント交換",
+  "filterFixed": "定額割引",
+  "filterPercent": "パーセント割引",
+  "totalCount": "全 {count} 枚",
+  "emptyFiltered": "このカテゴリにクーポンはありません",
+  "fixedTitle": "定額クーポン",
+  "percentTitle": "割引クーポン",
+  "discountTag": "割引",
+  "pointsShort": "あと {count} pt",
+  "autoApplyHint": "決済時に利用可能"
 }

@@ -59,7 +59,8 @@
     },
     "errors": {
       "removeFailed": "お気に入りの解除に失敗しました。しばらくしてからもう一度お試しください。"
-    }
+    },
+    "totalCount": "全 {count} 件"
   },
   "productRating": {
     "average": "平均評価",
@@ -127,5 +128,14 @@
     "category": "カテゴリ",
     "cart": "カート",
     "mine": "マイページ"
+  },
+  "profile": {
+    "subtitle": "プロフィール・ポイント・ショートカットを管理",
+    "pointsHint": "ポイントはクーポンに交換できます",
+    "goRedeem": "交換する",
+    "quickServices": "よく使う機能",
+    "pointsLedger": "ポイント履歴",
+    "recentCount": "最新 {count} 件",
+    "emptyLedger": "ポイント履歴はありません"
   }
 }

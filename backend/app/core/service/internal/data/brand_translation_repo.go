@@ -126,6 +126,9 @@ func (r *BrandTranslationRepo) GetTranslation(ctx context.Context, brandID int64
 
 	entity, err := q.Only(ctx)
 	if err != nil {
+		if ent.IsNotFound(err) {
+			return nil, nil
+		}
 		r.log.Errorf("query translation by brand id and language code failed: %s", err.Error())
 		return nil, catalogV1.ErrorInternalServerError("query translation by brand id and language code failed")
 	}

@@ -3,7 +3,8 @@ definePageMeta({
   layout: 'account',
   middleware: 'auth',
 })
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import { XIcon } from '@/plugins/xicon';
 import { useListPaymentRefunds } from '@/api/composables';
 import { useAccessStore } from '@/stores/modules/core/access.state';
 import { useUserStore } from '@/stores/modules/core/user.state';
@@ -24,22 +25,21 @@ const isLogin = computed(() => {
 const currentUserId = computed(() => userStore.user?.id ?? 0);
 
 type RefundStatus = 'PENDING' | 'SUCCEEDED' | 'FAILED' | 'STATUS_UNSPECIFIED';
+type FilterKey = 'all' | 'PENDING' | 'SUCCEEDED' | 'FAILED';
 type RefundEntity = {
-  id?: number;
-  transactionId?: number;
-  amount?: number;
+  id?: number | string;
+  transactionId?: number | string;
+  amount?: number | string;
   currency?: string;
   status?: RefundStatus;
   reason?: string;
   createdAt?: string;
 };
 
-// 退款单按 created_by 过滤（创建者即本人）。退款实体无 UserPrivacy 策略，
-// 故 created_by 是该接口唯一的用户行级隔离条件 —— 必须带且不可由客户端绕过。
-// enabled 守卫：未登录 / currentUserId 尚未 hydrate（=0）时不发请求，
-// 避免预 hydrate 窗口以 createdBy:0 发出无过滤请求拉到他人退款。
 const PAGE_SIZE = 10;
 const page = ref(1);
+const activeFilter = ref<FilterKey>('all');
+
 const refundsQuery = useListPaymentRefunds(
   computed(() => ({
     page: page.value,
@@ -54,10 +54,14 @@ const refunds = computed<RefundEntity[]>(() => {
   const items = (refundsQuery.data?.value as any)?.items ?? [];
   return (items as RefundEntity[]) ?? [];
 });
+const filteredRefunds = computed(() => {
+  if (activeFilter.value === 'all') return refunds.value;
+  return refunds.value.filter((r) => r.status === activeFilter.value);
+});
 const refundsLoading = computed(() => refundsQuery.isPending.value);
 const refundsError = computed(() => refundsQuery.isError.value);
 
-const totalCount = computed(() => (refundsQuery.data?.value as any)?.total ?? 0);
+const totalCount = computed(() => Number((refundsQuery.data?.value as any)?.total ?? refunds.value.length));
 const totalPages = computed(() => Math.max(1, Math.ceil(totalCount.value / PAGE_SIZE)));
 
 function goToPage(p: number) {
@@ -88,17 +92,26 @@ function statusTone(s: RefundStatus | undefined): BadgeTone {
   return STATUS_TONE[s ?? 'STATUS_UNSPECIFIED'];
 }
 
-function formatCreatedAt(ts: string | undefined): string {
-  if (!ts) return '—';
-  try {
-    return new Date(ts).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-  } catch {
-    return '—';
-  }
+function statusVisual(s: RefundStatus | undefined): { icon: string; cls: string } {
+  if (s === 'SUCCEEDED') return { icon: 'lucide:check-circle-2', cls: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400' };
+  if (s === 'PENDING') return { icon: 'lucide:clock', cls: 'bg-amber-500/12 text-amber-600 dark:text-amber-400' };
+  if (s === 'FAILED') return { icon: 'lucide:x-circle', cls: 'bg-rose-500/12 text-rose-500 dark:text-rose-400' };
+  return { icon: 'lucide:rotate-ccw', cls: 'bg-secondary text-muted-foreground' };
 }
 
-// 退款金额单位「分」，uint64 经 JSON 下成字符串，先 Number 再交给价格标签。
-function toFen(v: number | undefined): number {
+const FILTER_TABS = computed<Array<{ key: FilterKey; label: string }>>(() => [
+  { key: 'all', label: t('refunds.filterAll') },
+  { key: 'PENDING', label: t('refunds.status.pending') },
+  { key: 'SUCCEEDED', label: t('refunds.status.succeeded') },
+  { key: 'FAILED', label: t('refunds.status.failed') },
+]);
+
+function formatCreatedAt(ts: string | undefined): string {
+  if (!ts) return '—';
+  return String(ts).replace('T', ' ').slice(0, 16);
+}
+
+function toFen(v: number | string | undefined): number {
   const fen = Number(v ?? 0);
   return Number.isFinite(fen) ? fen : 0;
 }
@@ -126,48 +139,89 @@ function toFen(v: number | undefined): number {
       </template>
     </UiAppEmpty>
 
-    <UiAppEmpty
-      v-else-if="refunds.length === 0"
-      variant="noData"
-      :description="t('refunds.empty')"
-    />
-
     <template v-else>
-      <div class="overflow-hidden rounded-lg border border-border bg-card shadow-card">
+      <!-- 筛选栏 + 总数 -->
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            v-for="tab in FILTER_TABS"
+            :key="tab.key"
+            type="button"
+            :class="[
+              'whitespace-nowrap rounded-full border px-3 py-1 text-xs transition-colors',
+              activeFilter === tab.key
+                ? 'border-primary bg-primary-soft font-medium text-primary-soft-foreground'
+                : 'border-border bg-card text-muted-foreground hover:text-foreground',
+            ]"
+            @click="activeFilter = tab.key"
+          >
+            {{ tab.label }}
+          </button>
+        </div>
+        <span v-if="totalCount > 0" class="shrink-0 text-xs tabular-nums text-muted-foreground">
+          {{ t('refunds.totalCount', { count: totalCount }) }}
+        </span>
+      </div>
+
+      <UiAppEmpty
+        v-if="filteredRefunds.length === 0"
+        variant="noData"
+        :description="activeFilter === 'all' ? t('refunds.empty') : t('refunds.emptyFiltered')"
+      />
+
+      <div v-else class="overflow-hidden rounded-xl border border-border bg-card shadow-card">
         <div
-          class="hidden grid-cols-[1fr_140px_170px] items-center gap-4 border-b border-border px-5 py-2.5 text-xs font-medium text-muted-foreground md:grid"
+          class="hidden grid-cols-[1.8fr_0.8fr_0.9fr_1.1fr] items-center gap-4 border-b border-border bg-secondary/25 px-5 py-3 text-xs font-medium text-muted-foreground md:grid"
         >
+          <span>{{ t('refunds.infoCol') }}</span>
           <span>{{ t('refunds.table.status') }}</span>
           <span class="text-right">{{ t('refunds.table.amount') }}</span>
           <span class="text-right">{{ t('refunds.table.createdAt') }}</span>
         </div>
 
         <div
-          v-for="refund in refunds"
+          v-for="refund in filteredRefunds"
           :key="refund.id"
-          class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 border-b border-border px-4 py-3.5 last:border-b-0 md:grid-cols-[1fr_140px_170px] md:gap-x-4 md:px-5"
+          class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 border-b border-border px-4 py-3.5 transition-colors last:border-b-0 hover:bg-secondary/40 md:grid-cols-[1.8fr_0.8fr_0.9fr_1.1fr] md:gap-x-4 md:px-5"
         >
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span class="text-sm font-semibold tabular-nums text-foreground">
-                #{{ refund.id ?? '—' }}
-              </span>
-              <UiStatusBadge size="sm" dot :tone="statusTone(refund.status)" :label="statusLabel(refund.status)" />
-            </div>
-            <p class="mt-1 truncate text-[11px] text-muted-foreground md:text-xs">
-              {{ t('refunds.table.transactionId') }} #{{ refund.transactionId ?? '—' }}
-            </p>
-            <p
-              v-if="refund.reason"
-              class="mt-0.5 line-clamp-2 break-words text-[11px] text-muted-foreground md:text-xs"
+          <div class="flex min-w-0 items-start gap-3">
+            <span
+              :class="['mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full', statusVisual(refund.status).cls]"
             >
-              {{ t('refunds.table.reason') }}：{{ refund.reason }}
-            </p>
+              <XIcon :icon="statusVisual(refund.status).icon" :size="16" />
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold tabular-nums text-foreground">
+                  {{ t('refunds.refundNo', { id: refund.id ?? '—' }) }}
+                </span>
+                <span class="text-xs tabular-nums text-muted-foreground">
+                  {{ t('refunds.table.transactionId') }} #{{ refund.transactionId ?? '—' }}
+                </span>
+              </div>
+              <p
+                v-if="refund.reason"
+                class="mt-0.5 line-clamp-2 break-words text-xs text-muted-foreground"
+              >
+                {{ t('refunds.table.reason') }}：{{ refund.reason }}
+              </p>
+            </div>
           </div>
 
-          <div class="flex justify-end">
-            <UiPriceTag v-if="toFen(refund.amount) > 0" :amount="toFen(refund.amount)" size="md" />
+          <div class="hidden md:block">
+            <UiStatusBadge size="sm" dot :tone="statusTone(refund.status)" :label="statusLabel(refund.status)" />
+          </div>
+
+          <div class="flex flex-col items-end gap-1">
+            <UiPriceTag v-if="toFen(refund.amount) > 0" :amount="toFen(refund.amount)" size="sm" />
             <span v-else class="text-sm tabular-nums text-muted-foreground">¥0.00</span>
+            <UiStatusBadge
+              class="md:hidden"
+              size="sm"
+              dot
+              :tone="statusTone(refund.status)"
+              :label="statusLabel(refund.status)"
+            />
           </div>
 
           <p class="col-span-2 text-[11px] tabular-nums text-muted-foreground md:col-span-1 md:text-right md:text-xs">
@@ -177,6 +231,7 @@ function toFen(v: number | undefined): number {
       </div>
 
       <UiPager
+        v-if="totalPages > 1"
         :page="page"
         :total-pages="totalPages"
         class="mt-5"

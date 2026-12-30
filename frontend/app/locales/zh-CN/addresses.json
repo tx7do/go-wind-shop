@@ -40,5 +40,10 @@
     "createFailed": "添加地址失败，请稍后重试。",
     "updateFailed": "更新地址失败，请稍后重试。",
     "deleteFailed": "删除地址失败，请稍后重试。"
+  },
+  "tagPresets": {
+    "home": "家",
+    "company": "公司",
+    "school": "学校"
   }
 }

@@ -96,7 +96,9 @@ const results = computed<SearchResultItem[]>(() => {
 
 // 搜索结果不含价格：用两次批量查询补「起」价与活动价（与首页同一套口径）。
 const resultIds = computed(() =>
-  results.value.map((r) => r.productId).filter((id): id is number => id !== undefined),
+  results.value
+    .map((r) => Number(r.productId))
+    .filter((id): id is number => Number.isFinite(id) && id > 0),
 );
 const { priceByProductId, skuIdsByProduct } = useProductPrices(resultIds);
 const { promoByProductId } = useProductPromos(resultIds, priceByProductId, skuIdsByProduct);
@@ -104,11 +106,12 @@ const { promoByProductId } = useProductPromos(resultIds, priceByProductId, skuId
 const cards = computed(() =>
   results.value
     .map((r) => {
-      if (r.productId === undefined) return undefined;
-      const base = priceByProductId.value.get(r.productId);
-      const promo = promoByProductId.value.get(r.productId);
+      const id = Number(r.productId);
+      if (!Number.isFinite(id) || id <= 0) return undefined;
+      const base = priceByProductId.value.get(id);
+      const promo = promoByProductId.value.get(id);
       return {
-        id: r.productId,
+        id,
         name: r.name,
         image: r.imageUrl,
         priceFen: promo?.fen ?? base?.fen ?? null,
@@ -175,55 +178,72 @@ function onSuggestInputBlur() {
 </script>
 
 <template>
-  <LayoutPageHero
-    :title="t('search.title')"
-    icon="carbon:search"
-    size="sm"
-  >
-    <!-- 搜索框（带输入联想下拉） -->
-    <div class="w-full max-w-xl">
-      <div class="flex items-center gap-2">
-        <div class="relative min-w-0 flex-1">
-          <XIcon
-            icon="lucide:search"
-            :size="16"
-            class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-          />
-          <UiInput
-            v-model="searchInput"
-            class="h-11 rounded-full border-border bg-card pl-9 pr-3"
-            :placeholder="t('search.placeholder')"
-            @keyup.enter="submitSearch"
-            @blur="onSuggestInputBlur"
-          />
-          <div
-            v-if="showSuggest"
-            class="absolute inset-x-0 top-[calc(100%+0.25rem)] z-30 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-pop"
-          >
-            <button
-              v-for="s in suggestions"
-              :key="s.productId"
-              type="button"
-              class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors hover:bg-secondary"
-              @mousedown.prevent="pickSuggestion(s)"
-            >
-              <UiImage
-                v-if="s.imageUrl"
-                :src="s.imageUrl"
-                :alt="s.name"
-                class="size-8 shrink-0 rounded object-cover"
+  <section class="border-b border-border bg-card/60">
+    <LayoutSectionContainer no-padding class="py-5 md:py-7">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
+        <div class="shrink-0">
+          <h1 class="text-xl font-bold tracking-tight text-foreground md:text-2xl">
+            {{ t('search.title') }}
+          </h1>
+          <p v-if="keyword" class="mt-0.5 text-xs text-muted-foreground tabular-nums">
+            “{{ keyword }}” · 找到 {{ totalCount }} 个商品
+          </p>
+        </div>
+
+        <!-- 搜索框（带输入联想下拉） -->
+        <div class="w-full max-w-xl">
+          <div class="flex items-center gap-2">
+            <div class="relative min-w-0 flex-1">
+              <XIcon
+                icon="lucide:search"
+                :size="16"
+                class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
               />
-              <span class="line-clamp-1">{{ s.name }}</span>
-            </button>
+              <UiInput
+                v-model="searchInput"
+                class="h-11 rounded-full border-border bg-card pl-10 pr-9"
+                :placeholder="t('search.placeholder')"
+                @keyup.enter="submitSearch"
+                @blur="onSuggestInputBlur"
+              />
+              <button
+                v-if="searchInput"
+                type="button"
+                aria-label="清空"
+                class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                @click="searchInput = ''"
+              >
+                <XIcon icon="lucide:x" :size="14" />
+              </button>
+              <div
+                v-if="showSuggest"
+                class="absolute inset-x-0 top-[calc(100%+0.25rem)] z-30 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-pop"
+              >
+                <button
+                  v-for="s in suggestions"
+                  :key="s.productId"
+                  type="button"
+                  class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors hover:bg-secondary"
+                  @mousedown.prevent="pickSuggestion(s)"
+                >
+                  <UiImage
+                    v-if="s.imageUrl"
+                    :src="s.imageUrl"
+                    :alt="s.name"
+                    class="size-8 shrink-0 rounded object-cover"
+                  />
+                  <span class="line-clamp-1">{{ s.name }}</span>
+                </button>
+              </div>
+            </div>
+            <UiButton class="h-11 shrink-0 rounded-full px-6" @click="submitSearch">
+              {{ t('search.submitSearch') }}
+            </UiButton>
           </div>
         </div>
-        <UiButton class="h-11 shrink-0 rounded-full" @click="submitSearch">
-          <XIcon icon="carbon:search" :size="16" />
-          {{ t('search.submitSearch') }}
-        </UiButton>
       </div>
-    </div>
-  </LayoutPageHero>
+    </LayoutSectionContainer>
+  </section>
 
   <LayoutSectionContainer>
     <!-- AI 搜索改写提示条 -->

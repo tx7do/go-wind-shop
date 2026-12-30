@@ -59,7 +59,8 @@
     },
     "errors": {
       "removeFailed": "取消收藏失败，请稍后重试。"
-    }
+    },
+    "totalCount": "共 {count} 件"
   },
   "productRating": {
     "average": "平均评分",
@@ -127,5 +128,14 @@
     "category": "分类",
     "cart": "购物车",
     "mine": "我的"
+  },
+  "profile": {
+    "subtitle": "管理个人资料、积分与常用快捷入口",
+    "pointsHint": "积分可用于兑换优惠券",
+    "goRedeem": "去兑换",
+    "quickServices": "常用服务",
+    "pointsLedger": "积分明细",
+    "recentCount": "最近 {count} 条",
+    "emptyLedger": "暂无积分记录"
   }
 }

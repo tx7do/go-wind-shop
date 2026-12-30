@@ -68,7 +68,7 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 
 	crypto := data.NewPasswordCrypto()
 	minIOClient := data.NewMinIoClient(ctx)
-	elasticsearchClient, cleanupSearch, err := data.NewElasticSearchClient(ctx)
+	searchBackend, cleanupSearch, err := data.NewProductSearchBackend(ctx)
 	if err != nil {
 		rollback()
 		return nil, nil, err
@@ -117,7 +117,7 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 	brandRepo := data.NewBrandRepo(ctx, entClient, brandTranslationRepo)
 	productTranslationRepo := data.NewProductTranslationRepo(ctx, entClient)
 	productRepo := data.NewProductRepo(ctx, entClient, productTranslationRepo)
-	productSearchRepo := data.NewProductSearchRepo(ctx, elasticsearchClient)
+	productSearchRepo := data.NewProductSearchRepo(ctx, searchBackend)
 	productAttributeTranslationRepo := data.NewProductAttributeTranslationRepo(ctx, entClient)
 	productAttributeRepo := data.NewProductAttributeRepo(ctx, entClient, productAttributeTranslationRepo)
 	productAttributeValueTranslationRepo := data.NewProductAttributeValueTranslationRepo(ctx, entClient)

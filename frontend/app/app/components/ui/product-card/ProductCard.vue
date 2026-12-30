@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
  * 标题两行占位用 min-h 固定，价格才不会因为标题一行的卡片错位。
  */
 const props = withDefaults(defineProps<{
-  productId?: number
+  productId?: number | string
   /** 覆盖默认跳转（默认跳 /product/:id） */
   to?: string
   name?: string

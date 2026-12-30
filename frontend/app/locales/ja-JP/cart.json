@@ -22,5 +22,11 @@
     "updateFailed": "数量の更新に失敗しました。しばらくしてからもう一度お試しください。",
     "removeFailed": "商品の削除に失敗しました。しばらくしてからもう一度お試しください。",
     "empty": "カートが空のため、購入手続きに進めません。"
-  }
+  },
+  "subtotal": "小計",
+  "selectedSummary": "{qty} 点（{kinds} 種類）",
+  "selectedItems": "選択商品",
+  "qtyUnit": "{count} 点",
+  "shipping": "送料",
+  "shippingCalc": "決済時に計算"
 }

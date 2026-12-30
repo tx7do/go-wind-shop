@@ -8,5 +8,17 @@
   "exchange": "{points} 积分兑换",
   "exchanging": "兑换中…",
   "exchangeSuccess": "兑换成功！优惠券已到账",
-  "exchangeFailed": "兑换失败"
+  "exchangeFailed": "兑换失败",
+  "subtitle": "使用积分兑换或了解当前可用优惠券",
+  "filterAll": "全部",
+  "filterPoints": "积分兑换",
+  "filterFixed": "满减券",
+  "filterPercent": "折扣券",
+  "totalCount": "共 {count} 张",
+  "emptyFiltered": "当前分类暂无优惠券",
+  "fixedTitle": "满减优惠券",
+  "percentTitle": "折扣优惠券",
+  "discountTag": "折扣",
+  "pointsShort": "差 {count} 积分",
+  "autoApplyHint": "结算时自动可用"
 }

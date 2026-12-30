@@ -60,7 +60,10 @@
     "hide_sensitive_content": "Hide Sensitive Content",
     "compact_mode": "Compact Mode",
     "reset_defaults": "Reset to Defaults",
-    "reset": "Reset"
+    "reset": "Reset",
+    "theme_light_desc": "Bright and clear daytime interface",
+    "theme_dark_desc": "Soft, low-glare dark interface",
+    "theme_auto_desc": "Match your operating system appearance"
   },
   "help": {
     "title": "FAQ",
@@ -77,4 +80,3 @@
     "q7_link": "Delete Account"
   }
 }
-

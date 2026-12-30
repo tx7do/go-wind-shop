@@ -59,7 +59,8 @@
     },
     "errors": {
       "removeFailed": "Failed to remove from wishlist. Please try again later."
-    }
+    },
+    "totalCount": "{count} items"
   },
   "productRating": {
     "average": "Average Rating",
@@ -127,5 +128,14 @@
     "category": "Category",
     "cart": "Cart",
     "mine": "Mine"
+  },
+  "profile": {
+    "subtitle": "Manage your profile, points, and shortcuts",
+    "pointsHint": "Redeem points for coupons",
+    "goRedeem": "Redeem",
+    "quickServices": "Quick Services",
+    "pointsLedger": "Points History",
+    "recentCount": "Latest {count}",
+    "emptyLedger": "No points history yet"
   }
 }

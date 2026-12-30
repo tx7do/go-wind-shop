@@ -105,9 +105,43 @@ function toggleBrand(brandId?: number) {
 // []*Sorting 切片不匹配，排序参数会丢失）。
 const PAGE_SIZE = 48;
 const page = ref(1);
+// 递归收集当前分类及其所有子分类 ID（解决父分类本身不直接挂商品、商品在叶子类目下的问题）
+function collectCategoryIds(rootId: number, nodes: any[]): number[] {
+  const result = new Set<number>([rootId]);
+  const walk = (list: any[], insideTarget: boolean) => {
+    for (const node of list) {
+      const id = Number(node?.id);
+      const matched = insideTarget || id === rootId;
+      if (matched && Number.isFinite(id) && id > 0) {
+        result.add(id);
+      }
+      if (Array.isArray(node?.children) && node.children.length > 0) {
+        walk(node.children, matched);
+      }
+    }
+  };
+  walk(nodes, false);
+  // 兼容后端返回扁平列表的场景
+  let added = true;
+  while (added) {
+    added = false;
+    for (const node of nodes) {
+      const id = Number(node?.id);
+      const pid = Number(node?.parentId);
+      if (Number.isFinite(id) && id > 0 && result.has(pid) && !result.has(id)) {
+        result.add(id);
+        added = true;
+      }
+    }
+  }
+  return Array.from(result);
+}
+
 const productsQuery = useListProducts(
   computed(() => {
-    const q: Record<string, unknown> = { categoryId: categoryId.value };
+    const ids = collectCategoryIds(categoryId.value, categories.value);
+    const q: Record<string, unknown> =
+      ids.length > 1 ? { categoryId__in: ids } : { categoryId: categoryId.value };
     if (selectedBrandId.value !== undefined) {
       q.brandId = selectedBrandId.value;
     }
@@ -118,7 +152,7 @@ const productsQuery = useListProducts(
       paging: { page: page.value, pageSize: PAGE_SIZE },
       formValues: q,
       orderBy,
-    });
+    }).toRawParams();
   }),
   { enabled: computed(() => categoryId.value > 0) },
 );
@@ -135,7 +169,9 @@ const totalPages = computed(() => Math.max(1, Math.ceil(totalCount.value / PAGE_
 // 商品实体里没有价格字段（价格在 SkuPrice，按 SKU 存「分」），
 // 两次批量查询拿整屏商品的「起」价与活动价，避免每商品各发两次请求。
 const productIds = computed(() =>
-  products.value.map((p) => p.id).filter((id): id is number => id !== undefined),
+  products.value
+    .map((p) => Number(p.id))
+    .filter((id): id is number => Number.isFinite(id) && id > 0),
 );
 const { priceByProductId, skuIdsByProduct } = useProductPrices(productIds);
 const { promoByProductId } = useProductPromos(productIds, priceByProductId, skuIdsByProduct);
@@ -143,11 +179,12 @@ const { promoByProductId } = useProductPromos(productIds, priceByProductId, skuI
 const cards = computed(() =>
   products.value
     .map((p) => {
-      if (p.id === undefined) return undefined;
-      const base = priceByProductId.value.get(p.id);
-      const promo = promoByProductId.value.get(p.id);
+      const id = Number(p.id);
+      if (!Number.isFinite(id) || id <= 0) return undefined;
+      const base = priceByProductId.value.get(id);
+      const promo = promoByProductId.value.get(id);
       return {
-        id: p.id,
+        id,
         name: translationName(p.translations),
         image: p.imageUrl,
         priceFen: promo?.fen ?? base?.fen ?? null,

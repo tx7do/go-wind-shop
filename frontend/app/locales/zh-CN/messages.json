@@ -23,5 +23,14 @@
   "errors": {
     "markReadFailed": "标记已读失败，请稍后重试。",
     "deleteFailed": "删除失败，请稍后重试。"
-  }
+  },
+  "filterAll": "全部",
+  "filterUnread": "未读",
+  "filterRead": "已读",
+  "markAllRead": "全部标记已读",
+  "emptyUnread": "没有未读消息",
+  "unreadAria": "未读",
+  "markReadShort": "已读",
+  "loadMore": "加载更多消息（剩余 {count} 条）",
+  "collapse": "收起消息"
 }

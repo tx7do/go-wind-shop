@@ -8,5 +8,17 @@
   "exchange": "{points} pts exchange",
   "exchanging": "Exchanging…",
   "exchangeSuccess": "Exchange successful! Coupon added",
-  "exchangeFailed": "Exchange failed"
+  "exchangeFailed": "Exchange failed",
+  "subtitle": "Redeem coupons with points or browse available offers",
+  "filterAll": "All",
+  "filterPoints": "Points",
+  "filterFixed": "Fixed Off",
+  "filterPercent": "Discount",
+  "totalCount": "{count} coupons",
+  "emptyFiltered": "No coupons in this category",
+  "fixedTitle": "Cash Coupon",
+  "percentTitle": "Discount Coupon",
+  "discountTag": "Off",
+  "pointsShort": "{count} more pts needed",
+  "autoApplyHint": "Applied at checkout"
 }

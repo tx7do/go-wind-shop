@@ -5,8 +5,8 @@ definePageMeta({
 });
 import { computed, ref, watch, reactive } from 'vue';
 import { XIcon } from '@/plugins/xicon';
-import { useListWishlist, useDeleteWishlist } from '@/api/composables';
-import { fetchGetProductStore } from '@/api/composables';
+import { useListWishlist, useDeleteWishlist, fetchGetProductStore } from '@/api/composables';
+import { useProductPrices } from '@/api/composables/product-price';
 import { useAccessStore } from '@/stores/modules/core/access.state';
 import { translationName } from '@/utils/translation';
 
@@ -23,15 +23,14 @@ const isLogin = computed(() => {
 });
 
 type WishlistEntity = {
-  id?: number;
-  productId?: number;
+  id?: number | string;
+  productId?: number | string;
   createdAt?: string;
 };
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 12;
 const page = ref(1);
 
-// 收藏列表：按 viewer user_id 行级隔离由后端 UserPrivacy 强制，前端无需带 userId。
 const wishlistQuery = useListWishlist(
   computed(() => ({
     page: page.value,
@@ -49,11 +48,17 @@ const wishlistItems = computed<WishlistEntity[]>(() => {
 const wishlistLoading = computed(() => wishlistQuery.isPending.value);
 const wishlistError = computed(() => wishlistQuery.isError.value);
 
-const totalCount = computed(() => (wishlistQuery.data?.value as any)?.total ?? 0);
+const totalCount = computed(() => Number((wishlistQuery.data?.value as any)?.total ?? wishlistItems.value.length));
 const totalPages = computed(() => Math.max(1, Math.ceil(totalCount.value / PAGE_SIZE)));
 
+const productIds = computed<number[]>(() =>
+  wishlistItems.value
+    .map((item) => Number(item.productId))
+    .filter((id) => Number.isFinite(id) && id > 0),
+);
+const { priceByProductId } = useProductPrices(productIds);
+
 // ---------- 商品名 / 商品图片：productId → Product ----------
-// productInfoMap: productId → { name, imageUrl }
 const productInfoMap = reactive<Record<number, { name: string; imageUrl: string }>>({});
 
 watch(
@@ -63,8 +68,8 @@ watch(
     if (!items || items.length === 0) return;
     await Promise.all(
       items.map(async (item) => {
-        const productId = item.productId;
-        if (productId === undefined) return;
+        const productId = Number(item.productId);
+        if (!Number.isFinite(productId) || productId <= 0) return;
         try {
           const product: any = await fetchGetProductStore(productId);
           productInfoMap[productId] = {
@@ -86,10 +91,11 @@ const deleteMutation = useDeleteWishlist({
   },
 });
 
-async function handleRemove(id: number | undefined) {
-  if (id === undefined) return;
+async function handleRemove(id: number | string | undefined) {
+  const numId = Number(id);
+  if (!Number.isFinite(numId) || numId <= 0) return;
   try {
-    await deleteMutation.mutateAsync(id);
+    await deleteMutation.mutateAsync(numId);
   } catch {
     // 忽略——错误态由 query 的 error 体现
   }
@@ -109,7 +115,13 @@ function goToPage(p: number) {
     :description="t('mall.wishlist.subtitle')"
     icon="lucide:heart"
     size="sm"
-  />
+  >
+    <UiStatusBadge
+      v-if="isLogin && !wishlistLoading && totalCount > 0"
+      tone="neutral"
+      :label="t('mall.wishlist.totalCount', { count: totalCount })"
+    />
+  </LayoutPageHero>
 
   <LayoutSectionContainer>
     <UiAuthGate v-if="!isLogin" />
@@ -155,27 +167,29 @@ function goToPage(p: number) {
           <div
             v-for="item in wishlistItems"
             :key="item.id"
-            class="relative"
+            class="group relative"
           >
             <UiProductCard
-              :product-id="item.productId"
-              :name="productInfoMap[item.productId ?? -1]?.name"
-              :image="productInfoMap[item.productId ?? -1]?.imageUrl"
+              :product-id="Number(item.productId)"
+              :name="productInfoMap[Number(item.productId)]?.name"
+              :image="productInfoMap[Number(item.productId)]?.imageUrl"
+              :price-fen="priceByProductId.get(Number(item.productId))?.fen"
             />
             <button
               type="button"
-              class="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-card transition-colors hover:text-destructive"
+              class="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-black/10 bg-white/85 text-slate-600 shadow-sm backdrop-blur-sm transition-colors hover:bg-rose-50 hover:text-rose-600"
               :aria-label="t('common.delete')"
               :title="t('common.delete')"
               @click.stop="handleRemove(item.id)"
             >
-              <XIcon icon="lucide:trash-2" :size="15" />
+              <XIcon icon="lucide:trash-2" :size="14" />
             </button>
           </div>
         </div>
 
         <!-- 分页 -->
         <UiPager
+          v-if="totalPages > 1"
           :page="page"
           :total-pages="totalPages"
           @update:page="goToPage"

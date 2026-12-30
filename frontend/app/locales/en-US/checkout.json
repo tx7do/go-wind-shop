@@ -55,5 +55,9 @@
     "laterHint": "Your order is saved. You can pay later from \"My Orders\".",
     "timeout": "Timed out waiting for payment. The order stays pending; you can pay later.",
     "failed": "Payment was not completed. Please try again."
-  }
+  },
+  "manageAddresses": "Manage addresses",
+  "subtotal": "Subtotal",
+  "amountDue": "Amount due",
+  "orderNo": "Order #{id}"
 }

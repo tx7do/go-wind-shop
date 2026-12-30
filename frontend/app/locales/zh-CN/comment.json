@@ -7,5 +7,12 @@
   "postPlaceholder": "分享你对这件商品的看法...",
   "submit": "发表",
   "pendingApproval": "你的评论已提交，正在等待审核。",
-  "loginToPost": "请登录后发表评论。"
+  "loginToPost": "请登录后发表评论。",
+  "filterAll": "全部",
+  "filterPositive": "好评",
+  "filterNegative": "中差评",
+  "emptyFiltered": "该筛选下暂无评论",
+  "replyTag": "回复",
+  "loadMore": "加载更多评论（剩余 {count} 条）",
+  "collapse": "收起评论"
 }

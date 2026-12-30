@@ -15,5 +15,10 @@
     "succeeded": "Refunded",
     "failed": "Failed",
     "status_unspecified": "Unknown"
-  }
+  },
+  "filterAll": "All",
+  "totalCount": "{count} records",
+  "emptyFiltered": "No refunds match this filter",
+  "infoCol": "Refund Info",
+  "refundNo": "Refund #{id}"
 }

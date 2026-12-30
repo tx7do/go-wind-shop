@@ -15,9 +15,22 @@ data:
     read_timeout: 0.4s
     write_timeout: 0.6s
 
-  # OpenSearch（与 go-wind-cms 一致；compose 里服务名/初始密码见 docker-compose*.yaml 的 opensearch）
-  opensearch:
-    addresses:
-      - "http://localhost:9200"
-    username: "admin"
-    password: "@Abcd#123456"
+  # 搜索引擎：默认使用 meilisearch，支持 meilisearch / opensearch / typesense 三种互相切换。
+  # 可通过环境变量 SEARCH_ENGINE=meilisearch|opensearch|typesense 显式指定；
+  # 未指定时按本文件中已启用的配置节点自动选择（优先级：meilisearch → opensearch → typesense）。
+  meilisearch:
+    host: "http://127.0.0.1:7700"
+    api_key: "*Abcd123456"
+    primary_key: "id"
+    wait_for_write: true
+
+  # opensearch:
+  #   addresses:
+  #     - "http://localhost:9200"
+  #   username: "admin"
+  #   password: "@Abcd#123456"
+
+  # typesense:
+  #   host: "http://127.0.0.1:8108"
+  #   api_key: "*Abcd123456"
+  #   connection_timeout: 5s

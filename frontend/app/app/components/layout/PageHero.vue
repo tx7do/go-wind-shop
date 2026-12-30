@@ -19,7 +19,11 @@ const props = defineProps<{
 }>()
 
 const padding = computed(() =>
-  props.size === 'sm' ? 'py-5' : props.size === 'lg' ? 'py-9' : 'py-7',
+  props.size === 'sm'
+    ? 'min-h-[88px] py-4'
+    : props.size === 'lg'
+      ? 'min-h-[124px] py-8'
+      : 'min-h-[104px] py-6',
 )
 const titleClass = computed(() =>
   props.size === 'lg'
@@ -33,41 +37,43 @@ const titleClass = computed(() =>
 <template>
   <section
     :class="cn(
-      'hero-band w-full border-b border-border',
+      'hero-band flex w-full items-center border-b border-border',
       padding,
       props.class,
     )"
   >
-    <div class="mx-auto flex w-full max-w-(--layout-max-width) items-start gap-4 px-4 md:px-8">
-      <span
-        v-if="icon"
-        class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-soft-foreground"
-      >
-        <XIcon :icon="icon" :size="22" />
-      </span>
-
-      <div class="min-w-0 flex-1">
-        <p
-          v-if="subtitle"
-          class="text-xs font-semibold uppercase tracking-wider text-primary"
+    <div class="mx-auto flex w-full max-w-(--layout-max-width) flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between md:px-8">
+      <div class="flex min-w-0 items-center gap-3.5">
+        <span
+          v-if="icon"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-soft-foreground"
         >
-          {{ subtitle }}
-        </p>
+          <XIcon :icon="icon" :size="20" />
+        </span>
 
-        <h1 :class="cn('font-bold leading-tight text-foreground', titleClass)">
-          {{ title }}
-        </h1>
+        <div class="min-w-0 flex-1">
+          <p
+            v-if="subtitle"
+            class="text-xs font-semibold uppercase tracking-wider text-primary"
+          >
+            {{ subtitle }}
+          </p>
 
-        <p
-          v-if="description"
-          class="mt-1 max-w-2xl text-[13px] leading-relaxed text-muted-foreground md:text-sm"
-        >
-          {{ description }}
-        </p>
+          <h1 :class="cn('font-bold leading-tight text-foreground', titleClass)">
+            {{ title }}
+          </h1>
 
-        <div v-if="$slots.default" class="mt-4 flex flex-wrap items-center gap-3">
-          <slot />
+          <p
+            v-if="description"
+            class="mt-0.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground"
+          >
+            {{ description }}
+          </p>
         </div>
+      </div>
+
+      <div v-if="$slots.default" class="flex shrink-0 flex-wrap items-center gap-2.5">
+        <slot />
       </div>
     </div>
   </section>

@@ -86,7 +86,7 @@ const localePath = useLocalePath();
 const accessStore = useAccessStore();
 
 const props = defineProps<{
-  productId: number;
+  productId: number | string;
 }>();
 
 const isLogin = computed(() => {

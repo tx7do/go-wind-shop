@@ -40,5 +40,10 @@
     "createFailed": "Failed to add address. Please try again later.",
     "updateFailed": "Failed to update address. Please try again later.",
     "deleteFailed": "Failed to delete address. Please try again later."
+  },
+  "tagPresets": {
+    "home": "Home",
+    "company": "Work",
+    "school": "School"
   }
 }

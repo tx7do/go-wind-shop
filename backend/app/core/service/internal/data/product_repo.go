@@ -295,6 +295,13 @@ func (r *ProductRepo) populateTranslations(
 			r.log.Errorf("query translation failed: %s", err.Error())
 			return catalogV1.ErrorInternalServerError("query translation failed")
 		}
+		if translation == nil && len(languages) > 0 {
+			translation, err = r.productTranslationRepo.GetTranslation(ctx, dto.GetId(), languages[0])
+			if err != nil {
+				r.log.Errorf("query fallback translation failed: %s", err.Error())
+				return catalogV1.ErrorInternalServerError("query translation failed")
+			}
+		}
 		if translation != nil {
 			dto.Translations = append(dto.Translations, translation)
 		}

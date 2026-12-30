@@ -44,8 +44,8 @@ const DISPLAY_CURRENCY = 'CNY';
 // 网格页最多 48 个商品、每商品按 10 个 SKU 估算。
 const BATCH_PAGE_SIZE = 500;
 
-type SkuRow = { id?: number; productId?: number };
-type PriceRow = { skuId?: number; currency?: string; amount?: string | number };
+type SkuRow = { id?: number | string; productId?: number | string };
+type PriceRow = { skuId?: number | string; currency?: string; amount?: string | number };
 
 function rowsOf<T>(data: unknown): T[] {
   return ((data as any)?.items ?? []) as T[];
@@ -72,27 +72,32 @@ function minFenOfSku(rows: PriceRow[]): { fen: number; currency: string } | unde
 function buildPriceMap(skuRows: SkuRow[], priceRows: PriceRow[]) {
   const bySku = new Map<number, PriceRow[]>();
   for (const p of priceRows) {
-    if (p.skuId === undefined) continue;
-    const list = bySku.get(p.skuId);
+    const skuId = Number(p.skuId);
+    if (!Number.isFinite(skuId) || skuId <= 0) continue;
+    const list = bySku.get(skuId);
     if (list) list.push(p);
-    else bySku.set(p.skuId, [p]);
+    else bySku.set(skuId, [p]);
   }
 
   const price = new Map<number, ProductPrice>();
   const skuIds = new Map<number, number[]>();
   for (const sku of skuRows) {
-    if (sku.id === undefined || sku.productId === undefined) continue;
-    const ids = skuIds.get(sku.productId);
-    if (ids) ids.push(sku.id);
-    else skuIds.set(sku.productId, [sku.id]);
+    const skuId = Number(sku.id);
+    const productId = Number(sku.productId);
+    if (!Number.isFinite(skuId) || skuId <= 0 || !Number.isFinite(productId) || productId <= 0) {
+      continue;
+    }
+    const ids = skuIds.get(productId);
+    if (ids) ids.push(skuId);
+    else skuIds.set(productId, [skuId]);
 
-    const rows = bySku.get(sku.id);
+    const rows = bySku.get(skuId);
     if (!rows || rows.length === 0) continue;
     const min = minFenOfSku(rows);
     if (!min) continue;
-    const current = price.get(sku.productId);
+    const current = price.get(productId);
     if (!current || min.fen < current.fen) {
-      price.set(sku.productId, { fen: min.fen, currency: min.currency });
+      price.set(productId, { fen: min.fen, currency: min.currency });
     }
   }
   return { price, skuIds };

@@ -342,6 +342,15 @@ const selectedAmountFen = computed(() => Math.round(Number(selectedAmount.value)
 const selectedAmountText = computed(() => formatFen(selectedAmountFen.value));
 
 const selectedCount = computed(() => selectedIds.size);
+const selectedQuantity = computed(() =>
+  cartItems.value
+    .filter((item) => item.id !== undefined && selectedIds.has(item.id))
+    .reduce((sum, item) => sum + Number(item.quantity ?? 0), 0),
+);
+function lineSubtotalFen(item: { skuId?: number; quantity?: number }): number {
+  const unit = unitPriceFen(item.skuId) ?? 0;
+  return unit * Number(item.quantity ?? 0);
+}
 
 const showContent = computed(
   () => isLogin.value && !itemsLoading.value && !itemsError.value && cartItems.value.length > 0,
@@ -571,9 +580,9 @@ function goCheckout() {
         </ul>
 
         <!-- 桌面端：行式列表 -->
-        <div class="hidden overflow-hidden rounded-lg border border-border bg-card shadow-card md:block">
+        <div class="hidden overflow-hidden rounded-xl border border-border bg-card shadow-card md:block">
           <div
-            class="grid grid-cols-[24px_minmax(0,1fr)_120px_132px_40px] items-center gap-4 border-b border-border px-4 py-2.5 text-xs font-medium text-muted-foreground"
+            class="grid grid-cols-[24px_minmax(0,1fr)_96px_124px_104px_40px] items-center gap-4 border-b border-border bg-secondary/25 px-4 py-3 text-xs font-medium text-muted-foreground"
           >
             <span class="relative flex size-4 items-center justify-center">
               <input
@@ -592,13 +601,14 @@ function goCheckout() {
             <span>{{ t('cart.table.item') }}</span>
             <span class="text-right">{{ t('cart.table.unitPrice') }}</span>
             <span class="text-center">{{ t('cart.table.quantity') }}</span>
+            <span class="text-right">{{ t('cart.subtotal') }}</span>
             <span class="text-right">{{ t('cart.table.action') }}</span>
           </div>
 
           <div
             v-for="item in cartItems"
             :key="item.id"
-            class="grid grid-cols-[24px_minmax(0,1fr)_120px_132px_40px] items-center gap-4 border-b border-border px-4 py-3 transition-colors last:border-b-0 hover:bg-secondary"
+            class="grid grid-cols-[24px_minmax(0,1fr)_96px_124px_104px_40px] items-center gap-4 border-b border-border px-4 py-3.5 transition-colors last:border-b-0 hover:bg-secondary/40"
           >
             <span class="relative flex size-4 items-center justify-center">
               <input
@@ -666,10 +676,15 @@ function goCheckout() {
             </div>
 
             <div class="flex justify-end">
+              <UiPriceTag v-if="lineSubtotalFen(item) > 0" :amount="lineSubtotalFen(item)" size="sm" />
+              <span v-else class="text-sm text-muted-foreground">—</span>
+            </div>
+
+            <div class="flex justify-end">
               <UiButton
                 variant="ghost"
                 size="icon"
-                class="size-8 text-muted-foreground"
+                class="size-8 text-muted-foreground hover:text-destructive"
                 :disabled="deleteMutation.isPending.value"
                 :aria-label="t('cart.table.action')"
                 @click="removeItem(item)"
@@ -684,42 +699,35 @@ function goCheckout() {
       <!-- 桌面端：右侧结算汇总 -->
       <aside class="hidden md:col-span-4 md:block">
         <div class="md:sticky md:top-24">
-          <div class="rounded-lg border border-border bg-card p-5 shadow-card">
+          <div class="rounded-xl border border-border bg-card p-5 shadow-card">
             <h2 class="text-base font-bold text-foreground">{{ t('cart.checkout') }}</h2>
 
-            <div class="mt-4 rounded-lg bg-primary-soft px-4 py-3.5">
+            <div class="mt-4 rounded-xl bg-primary-soft px-4 py-3.5">
               <p class="text-xs text-primary-soft-foreground">{{ t('cart.selectedAmount') }}</p>
               <p class="mt-1 text-2xl font-extrabold tabular-nums text-primary-soft-foreground">
                 {{ t('mall.product.currencyCny') }}{{ selectedAmountText }}
               </p>
-              <p class="mt-1 text-[11px] text-primary-soft-foreground">
-                {{ selectedCount }} {{ t('cart.table.item') }}
+              <p class="mt-1 text-[11px] tabular-nums text-primary-soft-foreground/85">
+                {{ t('cart.selectedSummary', { qty: selectedQuantity, kinds: selectedCount }) }}
               </p>
             </div>
 
-            <label class="mt-4 flex cursor-pointer items-center gap-2 text-sm text-foreground">
-              <span class="relative flex size-[18px] shrink-0 items-center justify-center">
-                <input
-                  type="checkbox"
-                  class="peer size-[18px] cursor-pointer appearance-none rounded-[5px] border border-border bg-card transition-colors checked:border-primary checked:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  :checked="allSelected"
-                  :aria-label="t('cart.selectAll')"
-                  @change="toggleSelectAll(($event.target as HTMLInputElement).checked)"
-                />
-                <XIcon
-                  icon="carbon:checkmark"
-                  :size="12"
-                  class="pointer-events-none absolute text-primary-foreground opacity-0 peer-checked:opacity-100"
-                />
-              </span>
-              {{ t('cart.selectAll') }}
-            </label>
+            <div class="mt-4 space-y-2 border-t border-border pt-3.5 text-xs">
+              <div class="flex items-center justify-between text-muted-foreground">
+                <span>{{ t('cart.selectedItems') }}</span>
+                <span class="tabular-nums text-foreground">{{ t('cart.qtyUnit', { count: selectedQuantity }) }}</span>
+              </div>
+              <div class="flex items-center justify-between text-muted-foreground">
+                <span>{{ t('cart.shipping') }}</span>
+                <span class="text-foreground">{{ t('cart.shippingCalc') }}</span>
+              </div>
+            </div>
 
-            <UiButton class="mt-4 w-full" size="lg" @click="goCheckout">
+            <UiButton class="mt-4 w-full" size="lg" :disabled="selectedCount === 0" @click="goCheckout">
               {{ t('cart.goCheckout') }}
             </UiButton>
 
-            <p class="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+            <p class="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
               {{ t('cart.totalNote') }}
             </p>
           </div>

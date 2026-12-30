@@ -43,5 +43,9 @@
     "payFailed": "支付失败，请稍后重试。",
     "noTransaction": "未找到支付流水，无法申请退款。"
   },
-  "title": "订单详情"
+  "title": "订单详情",
+  "orderNoDesc": "订单号 #{id}",
+  "itemCount": "共 {count} 项",
+  "subtotal": "商品小计",
+  "discount": "优惠减免"
 }

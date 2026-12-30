@@ -15,5 +15,10 @@
     "succeeded": "已到账",
     "failed": "已失败",
     "status_unspecified": "未知"
-  }
+  },
+  "filterAll": "全部",
+  "totalCount": "共 {count} 条记录",
+  "emptyFiltered": "当前筛选下暂无退款记录",
+  "infoCol": "退款信息",
+  "refundNo": "退款单 #{id}"
 }

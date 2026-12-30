@@ -86,7 +86,7 @@ const accessStore = useAccessStore();
 
 const props = defineProps<{
   comment: commentservicev1_Comment;
-  productId: number;
+  productId: number | string;
   isLogin: boolean;
   likeStatusMap: Record<number, boolean>;
   likeCountMap: Record<number, number>;

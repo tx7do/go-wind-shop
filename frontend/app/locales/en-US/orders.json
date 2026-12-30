@@ -18,5 +18,6 @@
     "action": "Action"
   },
   "title": "My Orders",
-  "subtitle": "View your complete order history"
+  "subtitle": "View your complete order history",
+  "totalCount": "{count} orders"
 }

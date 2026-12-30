@@ -50,7 +50,9 @@ const featuredError = computed(() => featuredQuery.isError.value);
 // 商品实体里没有价格字段（价格在 SkuPrice，按 SKU 存「分」），
 // 这里用两次批量查询拿到整屏商品的「起」价与活动价，而不是每商品发两次请求。
 const productIds = computed(() =>
-  featured.value.map((p) => p.id).filter((id): id is number => id !== undefined),
+  featured.value
+    .map((p) => Number(p.id))
+    .filter((id): id is number => Number.isFinite(id) && id > 0),
 );
 const { priceByProductId, skuIdsByProduct } = useProductPrices(productIds);
 const { promoByProductId } = useProductPromos(productIds, priceByProductId, skuIdsByProduct);
@@ -58,11 +60,12 @@ const { promoByProductId } = useProductPromos(productIds, priceByProductId, skuI
 const cards = computed(() =>
   featured.value
     .map((p) => {
-      if (p.id === undefined) return undefined;
-      const base = priceByProductId.value.get(p.id);
-      const promo = promoByProductId.value.get(p.id);
+      const id = Number(p.id);
+      if (!Number.isFinite(id) || id <= 0) return undefined;
+      const base = priceByProductId.value.get(id);
+      const promo = promoByProductId.value.get(id);
       return {
-        id: p.id,
+        id,
         name: translationName(p.translations),
         image: p.imageUrl,
         // 有活动时展示活动价，现价退成划线价——与详情页同一套口径
@@ -92,10 +95,10 @@ const cards = computed(() =>
       <LayoutCategorySideMenu
         v-if="categories.length > 0"
         :categories="categories"
-        class="hidden self-start md:col-span-1 md:block"
+        class="hidden self-stretch md:col-span-1 md:block"
       />
 
-      <LayoutHeroBanner class="md:col-span-4" />
+      <LayoutHeroBanner :class="categories.length > 0 ? 'md:col-span-4' : 'md:col-span-5'" />
 
       <LayoutCategoryQuickNav
         v-if="categories.length > 0"

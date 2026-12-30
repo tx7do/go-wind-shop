@@ -15,5 +15,10 @@
     "succeeded": "返金完了",
     "failed": "失敗",
     "status_unspecified": "不明"
-  }
+  },
+  "filterAll": "すべて",
+  "totalCount": "全 {count} 件",
+  "emptyFiltered": "該当する返金記録はありません",
+  "infoCol": "返金情報",
+  "refundNo": "返金 #{id}"
 }

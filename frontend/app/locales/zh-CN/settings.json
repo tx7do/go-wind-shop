@@ -60,7 +60,10 @@
     "hide_sensitive_content": "隐藏敏感内容",
     "compact_mode": "紧凑模式",
     "reset_defaults": "恢复默认设置",
-    "reset": "重置"
+    "reset": "重置",
+    "theme_light_desc": "明亮清晰的日间界面",
+    "theme_dark_desc": "柔和低眩光的暗夜界面",
+    "theme_auto_desc": "自动匹配操作系统外观"
   },
   "help": {
     "title": "常见问题",
@@ -77,4 +80,3 @@
     "q7_link": "账号注销"
   }
 }
-

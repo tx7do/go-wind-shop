@@ -126,6 +126,9 @@ func (r *CategoryTranslationRepo) GetTranslation(ctx context.Context, categoryID
 
 	entity, err := q.Only(ctx)
 	if err != nil {
+		if ent.IsNotFound(err) {
+			return nil, nil
+		}
 		r.log.Errorf("query translation by category id and language code failed: %s", err.Error())
 		return nil, catalogV1.ErrorInternalServerError("query translation by category id and language code failed")
 	}

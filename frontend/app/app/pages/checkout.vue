@@ -827,27 +827,45 @@ onUnmounted(stopPolling);
 
     <div v-else class="grid gap-6 pb-24 lg:grid-cols-[1fr_380px]">
       <!-- 收货信息 -->
-      <div class="rounded-2xl border border-border bg-card p-6">
-        <h2 class="mb-1 text-xl font-bold text-foreground">{{ t('checkout.recipientTitle') }}</h2>
-        <p class="mb-6 text-sm text-muted-foreground">{{ t('checkout.recipientDesc') }}</p>
+      <div class="rounded-xl border border-border bg-card p-6 shadow-card lg:self-start">
+        <h2 class="mb-1 text-lg font-bold text-foreground">{{ t('checkout.recipientTitle') }}</h2>
+        <p class="mb-5 text-xs text-muted-foreground">{{ t('checkout.recipientDesc') }}</p>
 
-        <!-- 地址簿快捷选择区：有地址则列按钮可点击填充；无地址则显示空态提示 -->
-        <h3 class="mb-3 text-sm font-semibold text-foreground">{{ t('checkout.useSavedAddress') }}</h3>
-        <div v-if="sortedSavedAddresses.length > 0" class="mb-5 flex flex-wrap gap-2">
+        <!-- 地址簿快捷选择区 -->
+        <div class="mb-2.5 flex items-center justify-between gap-2">
+          <h3 class="text-xs font-semibold text-foreground">{{ t('checkout.useSavedAddress') }}</h3>
+          <NuxtLink :to="localePath('/addresses')" class="text-xs text-primary hover:underline">
+            {{ t('checkout.manageAddresses') }}
+          </NuxtLink>
+        </div>
+        <div v-if="sortedSavedAddresses.length > 0" class="mb-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <button
             v-for="addr in sortedSavedAddresses"
             :key="addr.id"
             type="button"
-            class="flex items-center gap-2 rounded-lg border border-border bg-secondary px-3 py-2 text-left text-xs text-secondary-foreground transition-colors hover:border-primary/60"
+            :class="cn(
+              'flex flex-col gap-1 rounded-xl border p-3.5 text-left transition-colors',
+              selectedAddressId === addr.id
+                ? 'border-primary bg-primary-soft/50'
+                : 'border-border bg-secondary/35 hover:border-primary/45 hover:bg-secondary/60',
+            )"
             @click="useSavedAddress(addr)"
           >
-            <UiStatusBadge
-              v-if="addr.isDefault"
-              tone="primary"
-              size="sm"
-              :label="t('addresses.defaultBadge')"
-            />
-            <span>{{ addressLabel(addr) }}</span>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex min-w-0 items-center gap-2">
+                <span class="truncate text-sm font-semibold text-foreground">{{ addr.recipientName || '—' }}</span>
+                <span class="shrink-0 text-xs tabular-nums text-muted-foreground">{{ addr.recipientPhone || '' }}</span>
+              </div>
+              <UiStatusBadge
+                v-if="addr.isDefault"
+                tone="primary"
+                size="sm"
+                :label="t('addresses.defaultBadge')"
+              />
+            </div>
+            <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+              {{ [addr.region, addr.detailAddress].filter(Boolean).join(' ') }}
+            </p>
           </button>
         </div>
         <UiAppEmpty
@@ -856,40 +874,50 @@ onUnmounted(stopPolling);
           :description="t('checkout.noSavedAddress')"
         />
 
-        <div class="flex flex-col gap-5">
-          <div class="flex flex-col gap-2">
-            <UiLabel class="text-xs text-foreground">{{ t('checkout.recipientName') }}</UiLabel>
-            <UiInput
-              v-model="form.recipientName"
-              type="text"
-              autocomplete="name"
-              :placeholder="t('checkout.recipientNamePlaceholder')"
-            />
+        <div class="flex flex-col gap-4 border-t border-border pt-5">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="flex flex-col gap-1.5">
+              <UiLabel class="text-xs font-medium text-foreground">
+                {{ t('checkout.recipientName') }} <span class="text-destructive">*</span>
+              </UiLabel>
+              <UiInput
+                v-model="form.recipientName"
+                type="text"
+                autocomplete="name"
+                class="bg-secondary/35"
+                :placeholder="t('checkout.recipientNamePlaceholder')"
+              />
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <UiLabel class="text-xs font-medium text-foreground">
+                {{ t('checkout.recipientPhone') }} <span class="text-destructive">*</span>
+              </UiLabel>
+              <UiInput
+                v-model="form.recipientPhone"
+                type="tel"
+                autocomplete="tel"
+                class="bg-secondary/35"
+                :placeholder="t('checkout.recipientPhonePlaceholder')"
+              />
+            </div>
           </div>
-          <div class="flex flex-col gap-2">
-            <UiLabel class="text-xs text-foreground">{{ t('checkout.recipientPhone') }}</UiLabel>
-            <UiInput
-              v-model="form.recipientPhone"
-              type="tel"
-              autocomplete="tel"
-              :placeholder="t('checkout.recipientPhonePlaceholder')"
-            />
-          </div>
-          <div class="flex flex-col gap-2">
-            <UiLabel class="text-xs text-foreground">{{ t('checkout.shippingAddress') }}</UiLabel>
+          <div class="flex flex-col gap-1.5">
+            <UiLabel class="text-xs font-medium text-foreground">
+              {{ t('checkout.shippingAddress') }} <span class="text-destructive">*</span>
+            </UiLabel>
             <UiTextarea
               v-model="form.shippingAddress"
               autocomplete="street-address"
               :placeholder="t('checkout.shippingAddressPlaceholder')"
-              class="min-h-[96px]"
+              class="min-h-[96px] resize-none bg-secondary/35"
             />
           </div>
         </div>
       </div>
 
       <!-- 订单摘要 -->
-      <div class="rounded-2xl border border-border bg-card p-6 lg:sticky lg:top-24 lg:self-start">
-        <h2 class="mb-4 text-xl font-bold text-foreground">{{ t('checkout.summary') }}</h2>
+      <div class="rounded-xl border border-border bg-card p-6 shadow-card lg:sticky lg:top-24 lg:self-start">
+        <h2 class="mb-4 text-lg font-bold text-foreground">{{ t('checkout.summary') }}</h2>
 
         <UiListSkeleton v-if="itemsLoading" :rows="3" variant="row" :header="false" />
 
@@ -972,22 +1000,33 @@ onUnmounted(stopPolling);
           </UiSelect>
         </div>
 
+        <!-- 商品小计（有折扣时展示以便核对） -->
+        <div
+          v-if="promoDiscount > 0 || quoteApplicable"
+          class="flex items-center justify-between text-xs text-muted-foreground"
+        >
+          <span>{{ t('checkout.subtotal') }}</span>
+          <span class="tabular-nums text-foreground">
+            {{ t('mall.product.currencyCny') }}{{ formatFen(payableFen + (promoDiscount > 0 ? promoDiscountFen : 0) + (quoteApplicable ? quoteDiscountFen : 0)) }}
+          </span>
+        </div>
+
         <!-- 促销满减行（仅当试算命中时显示） -->
-        <div v-if="promoDiscount > 0" class="flex items-center justify-between">
-          <span class="text-sm text-muted-foreground">
+        <div v-if="promoDiscount > 0" class="mt-1.5 flex items-center justify-between text-xs">
+          <span class="text-muted-foreground">
             {{ promoMatchedName || t('checkout.promotion') }}
           </span>
-          <span class="text-sm font-medium tabular-nums text-destructive">-{{ t('mall.product.currencyCny') }}{{ formatFen(promoDiscountFen) }}</span>
+          <span class="font-medium tabular-nums text-destructive">-{{ t('mall.product.currencyCny') }}{{ formatFen(promoDiscountFen) }}</span>
         </div>
 
         <!-- 折扣行（仅当试算适用时显示） -->
-        <div v-if="quoteApplicable" class="flex items-center justify-between">
-          <span class="text-sm text-muted-foreground">{{ t('checkout.discount') }}</span>
-          <span class="text-sm font-medium tabular-nums text-destructive">-{{ t('mall.product.currencyCny') }}{{ formatFen(quoteDiscountFen) }}</span>
+        <div v-if="quoteApplicable" class="mt-1.5 flex items-center justify-between text-xs">
+          <span class="text-muted-foreground">{{ t('checkout.discount') }}</span>
+          <span class="font-medium tabular-nums text-destructive">-{{ t('mall.product.currencyCny') }}{{ formatFen(quoteDiscountFen) }}</span>
         </div>
 
-        <div class="mt-1 flex items-center justify-between">
-          <span class="text-sm text-muted-foreground">{{ t('cart.total') }}</span>
+        <div class="mt-2.5 flex items-center justify-between border-t border-border pt-3">
+          <span class="text-sm font-medium text-foreground">{{ t('cart.total') }}</span>
           <UiPriceTag :amount="payableFen" size="lg" />
         </div>
         <p class="mt-1 text-[10px] text-muted-foreground">{{ t('cart.totalNote') }}</p>
@@ -1051,25 +1090,37 @@ onUnmounted(stopPolling);
   <Teleport to="body">
     <div
       v-if="payDialogOpen"
-      class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/50 p-4"
+      class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/55 p-4 backdrop-blur-sm"
       @click.self="closePayDialog"
     >
-      <div class="my-auto w-full max-w-sm rounded-2xl border border-border bg-card p-5 shadow-xl sm:p-6">
-        <div class="mb-1 flex items-center justify-between">
-          <h3 class="text-lg font-bold text-foreground">{{ t('checkout.payDialog.title') }}</h3>
+      <div class="my-auto w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-xl">
+        <div class="mb-4 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-soft text-primary-soft-foreground">
+              <XIcon icon="lucide:wallet" :size="16" />
+            </span>
+            <h3 class="text-base font-bold text-foreground">{{ t('checkout.payDialog.title') }}</h3>
+          </div>
           <button
             type="button"
-            class="rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            class="rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             @click="closePayDialog"
           >
-            <XIcon icon="carbon:close" :size="18" />
+            <XIcon icon="lucide:x" :size="16" />
           </button>
         </div>
 
-        <div class="flex flex-col items-center gap-4 py-2">
-          <p class="text-2xl font-bold text-primary">
-            {{ t('mall.product.currencyCny') }}{{ formatFen(activeIntent?.amount) }}
-          </p>
+        <div class="flex flex-col items-center gap-4">
+          <!-- 应付金额汇总块 -->
+          <div class="w-full rounded-xl border border-border bg-secondary/40 px-4 py-4 text-center">
+            <p class="text-[11px] text-muted-foreground">{{ t('checkout.amountDue') }}</p>
+            <p class="mt-1 text-3xl font-extrabold tracking-tight tabular-nums text-foreground">
+              {{ t('mall.product.currencyCny') }}{{ formatFen(activeIntent?.amount) }}
+            </p>
+            <p v-if="pendingOrderId" class="mt-1 text-[11px] tabular-nums text-muted-foreground">
+              {{ t('checkout.orderNo', { id: pendingOrderId }) }}
+            </p>
+          </div>
 
           <!-- QR 扫码（微信 Native） -->
           <template v-if="activeIntent?.payType === 'PAY_TYPE_QR'">
@@ -1077,16 +1128,18 @@ onUnmounted(stopPolling);
               v-if="qrDataUrl"
               :src="qrDataUrl"
               :alt="t('checkout.payDialog.qrAlt')"
-              class="size-[220px] max-w-full rounded-lg border border-border bg-card p-1"
+              class="size-[220px] max-w-full rounded-xl border border-border bg-white p-2"
             />
-            <UiSkeleton v-else class="size-[220px] max-w-full rounded-lg" />
-            <p class="text-center text-xs text-muted-foreground">{{ t('checkout.payDialog.qrHint') }}</p>
+            <UiSkeleton v-else class="size-[220px] max-w-full rounded-xl" />
+            <p class="text-center text-xs leading-relaxed text-muted-foreground">{{ t('checkout.payDialog.qrHint') }}</p>
           </template>
 
           <!-- 跳转等待（支付宝） -->
           <template v-else-if="activeIntent?.payType === 'PAY_TYPE_REDIRECT'">
-            <XIcon icon="carbon:login" :size="48" class="text-primary" />
-            <p class="text-center text-xs text-muted-foreground">{{ t('checkout.payDialog.redirectHint') }}</p>
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-soft-foreground">
+              <XIcon icon="lucide:external-link" :size="22" />
+            </span>
+            <p class="text-center text-xs leading-relaxed text-muted-foreground">{{ t('checkout.payDialog.redirectHint') }}</p>
             <UiButton variant="outline" size="sm" @click="reopenPayPage">
               {{ t('checkout.payDialog.reopenPayPage') }}
             </UiButton>
@@ -1094,10 +1147,15 @@ onUnmounted(stopPolling);
 
           <!-- 模拟确认（MOCK 渠道，开发/演示） -->
           <template v-else-if="activeIntent?.payType === 'PAY_TYPE_MOCK'">
-            <XIcon icon="carbon:debugger" :size="48" class="text-muted-foreground" />
-            <p class="text-center text-xs text-muted-foreground">{{ t('checkout.payDialog.mockHint') }}</p>
+            <div class="flex w-full items-start gap-2.5 rounded-xl border border-amber-500/25 bg-warning-soft/50 px-3.5 py-2.5 text-left">
+              <XIcon icon="lucide:flask-conical" :size="15" class="mt-0.5 shrink-0 text-warning-soft-foreground" />
+              <p class="text-xs leading-relaxed text-warning-soft-foreground">
+                {{ t('checkout.payDialog.mockHint') }}
+              </p>
+            </div>
             <UiButton
               class="w-full"
+              size="lg"
               :disabled="payDialogBusy"
               @click="confirmMockPay"
             >
@@ -1105,14 +1163,14 @@ onUnmounted(stopPolling);
             </UiButton>
           </template>
 
-          <p class="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+          <p class="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-primary"></span>
             {{ t('checkout.payDialog.polling') }}
           </p>
         </div>
 
-        <div class="mt-4 flex justify-center">
-          <UiButton variant="ghost" size="sm" @click="closePayDialog">
+        <div class="mt-4 flex justify-center border-t border-border pt-3">
+          <UiButton variant="ghost" size="sm" class="text-muted-foreground hover:text-foreground" @click="closePayDialog">
             {{ t('checkout.payDialog.payLater') }}
           </UiButton>
         </div>

@@ -22,5 +22,11 @@
     "updateFailed": "更新数量失败，请稍后重试。",
     "removeFailed": "移除商品失败，请稍后重试。",
     "empty": "购物车为空，无法结算。"
-  }
+  },
+  "subtotal": "小计",
+  "selectedSummary": "已选 {qty} 件（{kinds} 种）",
+  "selectedItems": "已选商品",
+  "qtyUnit": "{count} 件",
+  "shipping": "运费",
+  "shippingCalc": "结算时计算"
 }

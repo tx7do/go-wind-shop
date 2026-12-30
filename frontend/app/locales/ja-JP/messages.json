@@ -23,5 +23,14 @@
   "errors": {
     "markReadFailed": "既読への変更に失敗しました。しばらくしてからもう一度お試しください。",
     "deleteFailed": "削除に失敗しました。しばらくしてからもう一度お試しください。"
-  }
+  },
+  "filterAll": "すべて",
+  "filterUnread": "未読",
+  "filterRead": "既読",
+  "markAllRead": "すべて既読にする",
+  "emptyUnread": "未読メッセージはありません",
+  "unreadAria": "未読",
+  "markReadShort": "既読",
+  "loadMore": "メッセージをもっと見る（残り {count} 件）",
+  "collapse": "メッセージを閉じる"
 }

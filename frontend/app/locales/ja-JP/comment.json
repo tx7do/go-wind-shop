@@ -7,5 +7,12 @@
   "postPlaceholder": "この商品についての感想をシェア...",
   "submit": "投稿",
   "pendingApproval": "コメントを送信しました。承認後に表示されます。",
-  "loginToPost": "コメントを投稿するにはログインしてください。"
+  "loginToPost": "コメントを投稿するにはログインしてください。",
+  "filterAll": "すべて",
+  "filterPositive": "高評価",
+  "filterNegative": "低評価",
+  "emptyFiltered": "該当するレビューはありません",
+  "replyTag": "返信",
+  "loadMore": "レビューをもっと見る（残り {count} 件）",
+  "collapse": "レビューを閉じる"
 }

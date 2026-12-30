@@ -23,5 +23,14 @@
   "errors": {
     "markReadFailed": "Failed to mark as read. Please try again later.",
     "deleteFailed": "Failed to delete. Please try again later."
-  }
+  },
+  "filterAll": "All",
+  "filterUnread": "Unread",
+  "filterRead": "Read",
+  "markAllRead": "Mark all as read",
+  "emptyUnread": "No unread messages",
+  "unreadAria": "Unread",
+  "markReadShort": "Read",
+  "loadMore": "Load more messages ({count} remaining)",
+  "collapse": "Collapse messages"
 }

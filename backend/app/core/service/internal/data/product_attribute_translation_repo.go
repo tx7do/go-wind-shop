@@ -126,6 +126,9 @@ func (r *ProductAttributeTranslationRepo) GetTranslation(ctx context.Context, at
 
 	entity, err := q.Only(ctx)
 	if err != nil {
+		if ent.IsNotFound(err) {
+			return nil, nil
+		}
 		r.log.Errorf("query translation by product attribute id and language code failed: %s", err.Error())
 		return nil, catalogV1.ErrorInternalServerError("query translation by product attribute id and language code failed")
 	}

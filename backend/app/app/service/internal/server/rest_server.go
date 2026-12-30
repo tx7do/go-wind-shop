@@ -67,6 +67,8 @@ func NewRestMiddleware(
 
 		appV1.OperationInteractionServiceGetCounts,
 
+		appV1.OperationCommentServiceList,
+		appV1.OperationCommentServiceGet,
 		appV1.OperationCommentServiceGetProductRating,
 		appV1.OperationCommentServiceGetProductReviewSummary,
 		appV1.OperationAiChatServiceRewriteSearchQuery,

@@ -65,29 +65,62 @@ services:
 #    volumes:
 #      - ${APP_ROOT:-/root/app}/redis/data:/bitnami/redis/data
 
-  opensearch:
-    image: docker.io/opensearchproject/opensearch:latest
-    container_name: opensearch
-    hostname: opensearch
+  # 搜索引擎：默认启用 Meilisearch；如需切换 OpenSearch 或 Typesense，取消对应服务注释并注释其余搜索引擎
+  meilisearch:
+    image: docker.io/getmeili/meilisearch:latest
+    container_name: meilisearch
+    hostname: meilisearch
     restart: always
     ports:
-      - "9200:9200"
-      - "9600:9600"
+      - "7700:7700"
     networks:
       - app-tier
     environment:
-      - cluster.name=opensearch-cluster
-      - discovery.type=single-node
-      - plugins.security.disabled=false
-      - plugins.security.ssl.http.enabled=false
-      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=@Abcd#123456
-    ulimits:
-      memlock:
-        soft: -1
-        hard: -1
+      - MEILI_ENV=development
+      - MEILI_MASTER_KEY=*Abcd123456
+      - MEILI_NO_ANALYTICS=true
+#    volumes:
+#      - /data/meilisearch:/meili_data
+
+#  opensearch:
+#    image: docker.io/opensearchproject/opensearch:latest
+#    container_name: opensearch
+#    hostname: opensearch
+#    restart: always
+#    ports:
+#      - "9200:9200"
+#      - "9600:9600"
+#    networks:
+#      - app-tier
+#    environment:
+#      - cluster.name=opensearch-cluster
+#      - discovery.type=single-node
+#      - plugins.security.disabled=false
+#      - plugins.security.ssl.http.enabled=false
+#      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=@Abcd#123456
+#    ulimits:
+#      memlock:
+#        soft: -1
+#        hard: -1
 #    volumes:
 #      - /data/opensearch/data:/usr/share/opensearch/data
 #      - /data/opensearch/logs:/usr/share/opensearch/logs
+
+#  typesense:
+#    image: docker.io/typesense/typesense:29.0
+#    container_name: typesense
+#    hostname: typesense
+#    restart: always
+#    ports:
+#      - "8108:8108"
+#    networks:
+#      - app-tier
+#    environment:
+#      - TYPESENSE_API_KEY=*Abcd123456
+#      - TYPESENSE_DATA_DIR=/data
+#    command: "--data-dir /data --api-key=*Abcd123456 --enable-cors"
+#    volumes:
+#      - /data/typesense:/data
 
   # 对象存储：SeaweedFS（S3 兼容网关；MinIO 社区版已于 2026-04 停止维护、仓库归档）。
   # 服务名沿用 minio：oss.yaml 的 endpoint 与 hosts 映射零改动。

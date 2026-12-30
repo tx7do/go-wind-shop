@@ -60,7 +60,10 @@
     "hide_sensitive_content": "センシティブなコンテンツを非表示",
     "compact_mode": "コンパクトモード",
     "reset_defaults": "デフォルト設定に戻す",
-    "reset": "リセット"
+    "reset": "リセット",
+    "theme_light_desc": "明るく見やすいライトテーマ",
+    "theme_dark_desc": "目に優しいダークテーマ",
+    "theme_auto_desc": "OSの外観設定に自動で合わせる"
   },
   "help": {
     "title": "よくある質問",

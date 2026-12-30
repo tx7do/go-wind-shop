@@ -18,5 +18,6 @@
     "action": "操作"
   },
   "title": "注文履歴",
-  "subtitle": "すべての注文履歴を確認できます"
+  "subtitle": "すべての注文履歴を確認できます",
+  "totalCount": "全 {count} 件"
 }
