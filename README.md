@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/brand/vortex-tile.svg" width="120" alt="GoWind Shop｜风行商城" />
+<img src="docs/brand/vortex-tile.svg" width="120" alt="GoWind Shop" />
 
-# GoWind Shop｜风行商城
+# GoWind Shop
 
 [![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?logo=go)](https://go.dev/)
 [![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vuedotjs)](https://vuejs.org/)
@@ -10,254 +10,254 @@
 [![Last Commit](https://img.shields.io/github/last-commit/tx7do/go-wind-shop?style=flat-square)](https://github.com/tx7do/go-wind-shop/commits/main)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://makeapullrequest.com)
 
-[English](./README.en-US.md) | **中文** | [日本語](./README.ja-JP.md)
+**English** | [中文](./README.zh-CN.md) | [日本語](./README.ja-JP.md)
 
 </div>
 
 ---
 
-## 项目简介
+## Introduction
 
-GoWind Shop（风行商城）是一套面向出海场景的企业级多语言电商平台，采用 API 优先、前后端分离架构，提供多语言原生内容分发、多币种商品展示与单一结算币种能力。后端基于 [golang](https://go.dev/) + [go-kratos](https://go-kratos.dev/) 微服务框架，采用 Protobuf-first（契约驱动）工作流；前端后台基于 [Vue.js 3](https://vuejs.org/) + [TypeScript](https://www.typescriptlang.org/)，店铺前台基于 [Nuxt](https://nuxt.com/) + Vue 3。
+GoWind Shop is an enterprise-grade multi-language e-commerce platform built for cross-border scenarios. It adopts an API-first, front-end/back-end separated architecture, providing native multi-language content distribution, multi-currency product display, and a single settlement currency. The backend is built on [golang](https://go.dev/) + the [go-kratos](https://go-kratos.dev/) microservice framework with a Protobuf-first (contract-driven) workflow; the admin frontend is built with [Vue.js 3](https://vuejs.org/) + [TypeScript](https://www.typescriptlang.org/), and the storefront with [Nuxt](https://nuxt.com/) + Vue 3.
 
-## 项目亮点
+## Highlights
 
-- **多语言原生支持**：基于 i18n 的多语言内容分发，面向出海场景
-- **契约驱动（Protobuf-first）**：接口、数据模型、错误码均以 proto 为单一事实源，自动生成 Go / TypeScript / OpenAPI
-- **三服务 BFF 架构**：`admin` / `app` 瘦网关 + `core` 核心实现，业务逻辑与传输层解耦
-- **全栈代码生成**：Ent Schema → ORM，一键 CRUD 脚手架
-- **店铺前台全站重写**：20 个页面统一设计基元，亮暗双主题、移动端吸底导航
-- **生产就绪**：JWT 鉴权、Casbin / OPA 授权、SSE 推送、Asynq 异步任务、OpenTelemetry 链路追踪、Swagger 文档、Docker 一键部署
+- **Multi-language native support**: i18n-based multi-language content distribution, designed for cross-border scenarios.
+- **Contract-driven (Protobuf-first)**: interfaces, data models, and error codes use proto as the single source of truth, auto-generating Go / TypeScript / OpenAPI.
+- **Three-service BFF architecture**: `admin` / `app` thin gateways plus a `core` implementation, decoupling business logic from the transport layer.
+- **Full-stack code generation**: Ent schema → ORM, one-click CRUD scaffolding.
+- **Storefront rewrite**: 20 pages rebuilt on a unified design system with light/dark themes and a mobile sticky navigation.
+- **Production-ready**: JWT authentication, Casbin / OPA authorization, SSE push, Asynq async tasks, OpenTelemetry tracing, Swagger docs, one-click Docker deployment.
 
 ---
 
-## 系统架构
+## System Architecture
 
-GoWind Shop 采用三服务 BFF 架构：`admin` 与 `app` 为瘦网关，仅做参数校验与 gRPC 转发；`core` 为核心实现，所有数据访问集中于此。
+GoWind Shop uses a three-service BFF architecture: `admin` and `app` are thin gateways that only perform parameter validation and gRPC forwarding; `core` is the core implementation, where all data access is centralized.
 
 ```
-HTTP/REST 请求
-  └─ admin-service  (后台网关 BFF，REST:10600 / SSE:10601 / gRPC)
-       └─ gRPC → core-service  (核心业务 + 数据落点)
+HTTP/REST request
+  └─ admin-service  (admin gateway BFF, REST:10600 / SSE:10601 / gRPC)
+       └─ gRPC → core-service  (core business + data persistence)
 
-app-service (前台网关 BFF，REST:10700) ──gRPC──→ core-service
-core-service (gRPC，业务实现与数据访问)
+app-service (storefront gateway BFF, REST:10700) ──gRPC──→ core-service
+core-service (gRPC, business implementation and data access)
 ```
 
-| 服务 | 角色 | 是否访问 DB |
+| Service | Role | DB Access |
 |------|------|:---:|
-| `app/admin/service` | 后台网关 BFF（接收 REST，转发 gRPC 到 core） | ❌ |
-| `app/app/service` | 前台网关 BFF | ❌ |
-| `app/core/service` | 核心业务实现（持久化、真实逻辑） | ✅ |
+| `app/admin/service` | Admin gateway BFF (receives REST, forwards gRPC to core) | ❌ |
+| `app/app/service` | Storefront gateway BFF | ❌ |
+| `app/core/service` | Core business implementation (persistence, real logic) | ✅ |
 
 ---
 
-## 技术栈
+## Tech Stack
 
 <table>
-<tr><th>层级</th><th>技术</th></tr>
-<tr><td><strong>后端框架</strong></td><td><code>Golang</code> · <code>go-kratos v2</code> · <code>Protobuf / Buf</code></td></tr>
+<tr><th>Layer</th><th>Technology</th></tr>
+<tr><td><strong>Backend framework</strong></td><td><code>Golang</code> · <code>go-kratos v2</code> · <code>Protobuf / Buf</code></td></tr>
 <tr><td><strong>ORM</strong></td><td><code>entgo.io/ent</code> · <code>PostgreSQL</code> · <code>MySQL</code></td></tr>
-<tr><td><strong>中间件</strong></td><td><code>Redis</code> · <code>SeaweedFS</code>（S3 兼容对象存储，MinIO 社区版停维护后的替代，容器服务名沿用 minio） · <code>ElasticSearch / OpenSearch</code> · <code>etcd</code>（服务发现）</td></tr>
-<tr><td><strong>认证授权</strong></td><td><code>kratos-authn</code>（JWT HS256） · <code>kratos-authz</code>（Casbin / OPA）</td></tr>
-<tr><td><strong>实时通信</strong></td><td><code>SSE</code>（服务端推送） · <code>Asynq</code>（异步任务）</td></tr>
-<tr><td><strong>分布式</strong></td><td><code>OpenTelemetry + Jaeger</code>（链路追踪） · <code>DTM</code>（分布式事务）</td></tr>
-<tr><td><strong>后台前端</strong></td><td><code>Vue 3</code> · <code>TypeScript</code> · <code>Vite</code> · <code>Element Plus</code></td></tr>
-<tr><td><strong>店铺前端</strong></td><td><code>Nuxt</code> · <code>Vue 3</code> · <code>TypeScript</code> · <code>Tailwind CSS</code> · <code>i18n</code></td></tr>
-<tr><td><strong>部署运维</strong></td><td><code>Docker</code> · <code>Docker Compose</code> · <code>PM2</code> · <code>Swagger UI</code></td></tr>
+<tr><td><strong>Middleware</strong></td><td><code>Redis</code> · <code>SeaweedFS</code> (S3-compatible object storage — the replacement after MinIO Community went unmaintained; the container service name stays minio) · <code>ElasticSearch / OpenSearch</code> · <code>etcd</code> (service discovery)</td></tr>
+<tr><td><strong>Authentication & Authorization</strong></td><td><code>kratos-authn</code> (JWT HS256) · <code>kratos-authz</code> (Casbin / OPA)</td></tr>
+<tr><td><strong>Real-time communication</strong></td><td><code>SSE</code> (server push) · <code>Asynq</code> (async tasks)</td></tr>
+<tr><td><strong>Distributed</strong></td><td><code>OpenTelemetry + Jaeger</code> (tracing) · <code>DTM</code> (distributed transactions)</td></tr>
+<tr><td><strong>Admin frontend</strong></td><td><code>Vue 3</code> · <code>TypeScript</code> · <code>Vite</code> · <code>Element Plus</code></td></tr>
+<tr><td><strong>Storefront frontend</strong></td><td><code>Nuxt</code> · <code>Vue 3</code> · <code>TypeScript</code> · <code>Tailwind CSS</code> · <code>i18n</code></td></tr>
+<tr><td><strong>Deployment & Operations</strong></td><td><code>Docker</code> · <code>Docker Compose</code> · <code>PM2</code> · <code>Swagger UI</code></td></tr>
 </table>
 
 ---
 
-## 在线演示
+## Online Demo
 
-| 站点 | 地址 |
+| Site | URL |
 |------|------|
-| 店铺前台 | <https://shop.gowind.cloud> |
-| 管理后台 | <https://admin.shop.gowind.cloud> |
+| Storefront | <https://shop.gowind.cloud> |
+| Admin Console | <https://admin.shop.gowind.cloud> |
 
 ---
 
-## 快速开始
+## Quick Start
 
-### 环境要求
+### Environment Requirements
 
-| 工具 | 版本 |
+| Tool | Version |
 |------|------|
 | Go | 1.25+ |
 | Node.js | >= 20.10.0 |
 | pnpm | >= 10.0.0 |
 | Docker | 20.0+ |
 
-### 环境脚本选型
+### Environment Script Selection
 
-- Linux / macOS 开发环境：`backend/scripts/env/install_unix_dev.sh`
-- Linux / macOS 生产环境：`backend/scripts/env/install_unix_prod.sh`
-- Windows 开发环境：`backend/scripts/env/install_windows_dev.ps1`
+- Linux / macOS Development: `backend/scripts/env/install_unix_dev.sh`
+- Linux / macOS Production: `backend/scripts/env/install_unix_prod.sh`
+- Windows Development: `backend/scripts/env/install_windows_dev.ps1`
 
-### Docker 两种部署模式
+### Docker Deployment Modes
 
-- **full_deploy 完整模式**：同步启动中间件+后端应用，适用于一键演示、生产部署
-- **libs_only 依赖模式（推荐开发）**：仅启动中间件，应用本地 IDE 运行调试
+- **full_deploy (full mode)**: Starts middleware + backend application, suitable for one-click demo or production deployment.
+- **libs_only (Recommended)**: Starts middleware only; run the application locally in your IDE for daily development.
 
-### 后端启动
+### Backend Startup
 
-**Linux / macOS：**
+**Linux / macOS:**
 
 ```shell
-# 赋予脚本执行权限
+# Grant script execution permissions
 chmod +x backend/scripts/**/*.sh
 
-# 开发环境（推荐）
+# Development (Recommended)
 ./backend/scripts/env/install_unix_dev.sh
 ./backend/scripts/docker/libs_only.sh
 cd backend/app/<admin|app|core>/service
 make run
 
-# 生产环境
+# Production
 ./backend/scripts/env/install_unix_prod.sh
 ./backend/scripts/docker/full_deploy.sh
 
-# PM2 进程托管（生产进阶）
+# PM2 Process Management (Advanced Production)
 ./backend/scripts/deploy/pm2_service.sh
 ```
 
-**Windows（PowerShell 管理员）：**
+**Windows (PowerShell Administrator):**
 
 ```powershell
-# 放行脚本策略（首次仅需执行一次）
+# Allow script execution (only needed once)
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# 初始化环境
+# Initialize environment
 .\backend\scripts\env\install_windows_dev.ps1
 
-# 本地开发
+# Local development
 .\backend\scripts\docker\libs_only.ps1
 cd backend/app/<admin|app|core>/service
 make run
 
-# 一键完整部署
+# One-click full deployment
 .\backend\scripts\docker\full_deploy.ps1
 ```
 
-### 前端启动
+### Frontend Startup
 
-前端项目统一存放于 `frontend` 目录，依赖安装命令一致：
+Frontend projects are located in the `frontend` directory. Dependency installation is unified:
 
-| 前端 | 目录 | 启动命令 |
-|------|------|---------|
-| 后台管理 | `frontend/admin` | `pnpm dev` |
-| 店铺前台 | `frontend/app` | `pnpm dev` |
+| Frontend | Directory | Command |
+|----------|-----------|---------|
+| Admin | `frontend/admin` | `pnpm dev` |
+| Storefront | `frontend/app` | `pnpm dev` |
 
 ```shell
-# 安装依赖
+# Install dependencies
 pnpm install
 
-# 后台管理（Vue3 + Element Plus）
+# Admin (Vue3 + Element Plus)
 cd frontend/admin && pnpm dev
 
-# 店铺前台（Nuxt + Vue 3）
+# Storefront (Nuxt + Vue 3)
 cd frontend/app && pnpm dev
 ```
 
-> 具体监听端口见各前端目录下的 `.env.development`。
+> Listening ports are configured in each frontend's `.env.development`.
 
 ---
 
-## 功能列表
+## Features
 
-### 界面预览
+### Screenshots
 
-| 管理后台 | 店铺前台 |
+| Admin Console | Storefront |
 |:---:|:---:|
-| ![促销活动管理](docs/screenshots/admin-promotions.png) | ![店铺首页](docs/screenshots/app-home.png) |
-| **促销活动管理**（商品专价 / 店铺满减） | **店铺首页**（消息未读徽标 · AI 导购助手） |
-| ![库存操作流水](docs/screenshots/admin-stock-op-logs.png) | ![我的消息](docs/screenshots/app-messages.png) |
-| **库存操作流水**（append-only 审计） | **消息中心**（订单状态通知 · 未读标记） |
-| ![订单管理](docs/screenshots/admin-orders.png) | ![我的订单](docs/screenshots/app-orders.png) |
-| **订单管理**（状态机 + 取消/关闭） | **我的订单**（全生命周期状态） |
-| ![商品详情](docs/screenshots/app-product-promo.png) | ![店铺首页 · 暗色主题](docs/screenshots/app-home-dark.png) |
-| **商品详情**（拼团价划线 · 拼团角标 · 评论区） | **店铺首页 · 暗色主题**（一键切换） |
+| ![Promotion Management](docs/screenshots/admin-promotions.png) | ![Storefront Home](docs/screenshots/app-home.png) |
+| **Promotion Management** (special price / full reduction) | **Storefront Home** (unread badge · AI shopping assistant) |
+| ![Stock Operation Logs](docs/screenshots/admin-stock-op-logs.png) | ![My Messages](docs/screenshots/app-messages.png) |
+| **Stock Operation Logs** (append-only audit) | **Message Center** (order notifications · unread marks) |
+| ![Order Management](docs/screenshots/admin-orders.png) | ![My Orders](docs/screenshots/app-orders.png) |
+| **Order Management** (state machine + cancel/close) | **My Orders** (full lifecycle states) |
+| ![Product Detail](docs/screenshots/app-product-promo.png) | ![Storefront Home · Dark Theme](docs/screenshots/app-home-dark.png) |
+| **Product Detail** (groupon price strike-through · promo badge · reviews) | **Storefront Home · Dark Theme** (one-click toggle) |
 
-### 商品与交易
+### Commerce
 
-| 功能 | 说明 |
+| Feature | Description |
 |------|-----|
-| 商品管理 | 商品与 SKU 的发布、上下架与维护 |
-| 商品属性 | 商品属性与属性值管理 |
-| 类目管理 | 商品类目管理，支持树形结构 |
-| 品牌管理 | 品牌信息管理 |
-| SKU 与定价 | SKU、属性组合与价格管理 |
-| 购物车 | 购物车与购物车项管理 |
-| 订单管理 | 订单与订单明细管理，含订单状态机（乐观并发推进） |
-| 订单自动化 | 超时未支付自动取消（延时任务 + 周期兜底清扫）、发货超期自动确认收货 |
-| 订单通知 | 支付/发货/取消/确认收货/退款全链路站内信通知买家 |
-| 搜索 | OpenSearch 全文检索 + 输入联想（商品名前缀短语匹配）+ AI 查询改写（自然语言→检索关键词组），ReindexAll 周期全量重索引双向收敛兜底 |
-| 促销活动 | 商品专价、店铺满减、秒杀、拼团——下单事务内统一计价，优先级拼团 > 秒杀 > 专价，与优惠券叠加封顶 |
-| 库存操作流水 | append-only 审计：下单扣减、取消/退款回补、手动调整全留痕 |
-| 秒杀 | SKU 级限时限量抢购，秒杀价最高优先级覆盖结算价，行锁防超卖 + 每人限购 |
-| 拼团 | 成团价抢购（group_size 人支付成团），到期未成团自动退款关闭成员订单（groupon_sweep 周期任务） |
-| 会员积分 | 消费入账（1 积分/元，等级倍率放大）+ 退款回冲 + 每日签到（+5/天，幂等）+ 积分兑换优惠券，append-only 台账 + 余额快照 |
-| 会员等级 | 按累计已支付金额自动分层（level 降序匹配），积分入账按等级倍率放大 |
-| 售后退款 | 买家发起 → 管理端审批 → 渠道退款（微信/支付宝 API）+ 流水 REFUNDED + 库存回补 + 站内信 + 积分回冲 |
-| 对账自愈 | 周期扫描陈旧 PENDING 流水主动查渠道——回调丢失补确认推进订单，渠道已关闭收敛 FAILED；退款漂移检测告警 |
-| 关单联动 | 订单取消/超时后 best-effort 关闭渠道预支付单，让旧二维码/收银台链接失效 |
-| 商品评论 | 树形评论 + 点赞 + 商家回复 + AI 反垃圾（可选开关） |
-| AI 导购 | Function Call 工具循环（找商品/查价/查订单/查优惠），C端悬浮助手 |
-| 支付与退款 | 微信 Native/H5、支付宝、Mock 三渠道适配器；意图/回调两段式；对账自愈；退款漂移检测；关单联动；退款自动化（渠道退款→库存回补→站内信→积分回冲）；部署方自带商户资质，平台不经手资金 |
-| 物流发货 | 订单履约与物流发货管理，含发货状态机与订单联动 |
-| 优惠券系统 | 优惠券模板与用户优惠券管理，含定价折扣引擎与下单核销/退款返还 |
-| 财务导出 | 订单明细服务端 XLSX 导出（对账用，突破客户端聚合上限） |
-| 文件传输 | 商品图片与资源上传传输 |
+| Product Management | Publishing, listing/delisting, and maintenance of products and SKUs. |
+| Product Attributes | Management of product attributes and attribute values. |
+| Category Management | Product category management with tree structure. |
+| Brand Management | Brand information management. |
+| SKU & Pricing | Management of SKUs, attribute combinations, and prices. |
+| Shopping Cart | Shopping cart and cart item management. |
+| Order Management | Order and order detail management, with an optimistic-concurrency order state machine. |
+| Order Automation | Auto-cancel of unpaid orders after timeout (delayed task + periodic sweep) and auto-confirm receipt after the shipment window. |
+| Order Notifications | In-app notifications to buyers across the full lifecycle: payment, shipment, cancellation, receipt confirmation, and refund. |
+| Search | OpenSearch full-text search with type-ahead suggestions (product name prefix phrase matching) and AI query rewriting (natural language → retrieval keyword groups); a periodic ReindexAll full re-index keeps the index convergent. |
+| Promotions | Product special prices, store-wide full reductions, flash sales (seckill), and group buying (groupon) — unified pricing within the checkout transaction with priority groupon > seckill > special price, stackable with coupons up to a floor of zero. |
+| Stock Operation Logs | Append-only audit: order deductions, cancel/refund restorations, and manual adjustments are all traced. |
+| Flash Sale (Seckill) | SKU-level limited-time flash sales with seckill price as the highest-priority override, row-level locking to prevent overselling, and per-user purchase limits. |
+| Group Buying (Groupon) | Group-price purchases requiring `group_size` paid members to form a group; expired groups automatically refund paid member orders via the `groupon_sweep` periodic task. |
+| Loyalty Points | Earn 1 point per CNY on purchase (amplified by tier multiplier) + refund reversal + daily check-in (+5/day, idempotent) + points-to-coupon exchange. Append-only ledger with balance snapshots. |
+| Membership Tiers | Automatic tier assignment based on cumulative paid spend (highest level matched first); points accrual amplified by tier multiplier. |
+| Refund (Aftersale) | Buyer initiates → admin approves → gateway refund (WeChat/Alipay API) + transaction REFUNDED + stock restoration + in-app notification + points reversal. |
+| Reconciliation Self-Healing | Periodic scan of stale PENDING transactions that actively queries the gateway — confirms paid orders lost to callback failures; marks closed transactions as FAILED. Includes refund drift detection alerts. |
+| Order Close Linkage | Best-effort gateway close-order after cancellation/timeout so stale QR codes and cashier links become invalid. |
+| Product Reviews | Tree-structured reviews with likes, merchant replies, and optional AI anti-spam. |
+| AI Shopping Assistant | Function-call tool loop (find products, check prices, look up orders and coupons) with a floating storefront assistant. |
+| Payment & Refund | WeChat Native/H5, Alipay, and Mock gateway adapters with intent/callback two-phase flow, reconciliation self-healing, refund drift detection, order-close linkage, and refund automation (gateway refund → stock restoration → in-app notification → points reversal). Merchants bring their own credentials; the platform never touches funds. |
+| Logistics & Shipment | Order fulfillment and shipment management, including shipment state machine and order-status linkage. |
+| Coupon System | Coupon template and user-coupon management, including a pricing discount engine with redemption at checkout and restoration on refund. |
+| Finance Export | Server-side XLSX export of order details for reconciliation. |
+| File Transfer | Upload and transfer of product images and resources. |
 
-### 平台与系统
+### Platform & System
 
-| 功能 | 说明 |
+| Feature | Description |
 |------|-----|
-| 用户档案 | 用户档案信息管理 |
-| 租户管理 | 多租户管理与初始化 |
-| 角色管理 | 角色与角色分组管理 |
-| 权限管理 | 权限分组与权限点管理 |
-| 菜单管理 | 系统菜单与按钮权限配置 |
-| 组织管理 | 组织、部门、职位管理 |
-| 接口管理 | 接口注册与同步 |
-| 字典与多语言 | 数据字典与多语言内容管理 |
-| 任务调度 | 异步任务与调度日志管理 |
-| 文件管理 | 文件上传与对象存储管理 |
-| 内部消息 | 站内消息与消息分类管理 |
-| 审计日志 | 登录、操作、权限与数据访问审计日志 |
-| 找回密码 | 邮箱验证码找回密码流程 |
-| 登录策略 | 登录策略配置管理 |
+| User Profile | User profile information management. |
+| Tenant Management | Multi-tenant management and initialization. |
+| Role Management | Role and role group management. |
+| Permission Management | Permission group and permission point management. |
+| Menu Management | System menu and button permission configuration. |
+| Organization Management | Organization, department, and position management. |
+| API Management | API registration and synchronization. |
+| Dictionary & i18n | Data dictionary and multi-language content management. |
+| Task Scheduling | Async task and scheduling log management. |
+| File Management | File upload and object storage management. |
+| Internal Message | In-app message and message category management. |
+| Audit Logs | Login, operation, permission, and data access audit logs. |
+| Forgot Password | Email verification code based password recovery flow. |
+| Login Policy | Login policy configuration and management. |
 
 ---
 
-## 项目结构
+## Project Structure
 
 ```
 go-wind-shop/
-├── backend/                        # 后端项目
-│   ├── api/                        # Protobuf API 定义与生成代码
-│   │   ├── protos/                 # .proto 源文件（按领域分层）
-│   │   └── gen/go/                 # buf 生成的 Go 代码
-│   ├── app/                        # 应用实现层（admin / app / core 三个微服务）
+├── backend/                        # Backend project
+│   ├── api/                        # Protobuf API definitions and generated code
+│   │   ├── protos/                 # .proto source files (layered by domain)
+│   │   └── gen/go/                 # buf-generated Go code
+│   ├── app/                        # Application layer (admin / app / core microservices)
 │   │   └── <admin|app|core>/service/
-│   │       ├── cmd/server/         # 入口 + 手写依赖装配
-│   │       ├── configs/            # 运行时配置（YAML）
-│   │       └── internal/           # 业务核心（server / service / data）
-│   ├── pkg/                        # 跨服务公共库
-│   ├── scripts/                    # 部署与环境脚本（env / docker / deploy）
-│   ├── sql/                        # 数据库种子 / 演示数据脚本
-│   └── Makefile / app.mk           # 构建编排
-├── frontend/                       # 前端项目
-│   ├── admin/                      # Vue 3 + Element Plus 后台
-│   ├── app/                        # Nuxt + Vue 3 店铺前台
-│   └── deploy/nginx/               # 生产部署（nginx 同源反代配置）
-├── docs/                           # 文档与界面截图
+│   │       ├── cmd/server/         # Entry point + hand-written assembly
+│   │       ├── configs/            # Runtime configuration (YAML)
+│   │       └── internal/           # Business core (server / service / data)
+│   ├── pkg/                        # Cross-service shared libraries
+│   ├── scripts/                    # Deployment and environment scripts (env / docker / deploy)
+│   ├── sql/                        # Database seed / demo data scripts
+│   └── Makefile / app.mk           # Build orchestration
+├── frontend/                       # Frontend project
+│   ├── admin/                      # Vue 3 + Element Plus admin
+│   ├── app/                        # Nuxt + Vue 3 storefront
+│   └── deploy/nginx/               # Production deployment (same-origin nginx reverse proxy configs)
+├── docs/                           # Docs and UI screenshots
 └── README.md
 ```
 
 ---
 
-## 联系我们
+## Contact
 
-- 微信个人号：`yang_lin_bo`（备注：`go-wind-shop`）
+- WeChat: `yang_lin_bo` (note: `go-wind-shop`)
