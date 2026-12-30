@@ -106,8 +106,6 @@ const props = defineProps<{
 const emit = defineEmits<{ change: [] }>();
 
 const { mutateAsync: createAttributeValue } = useCreateProductAttributeValue();
-const { mutateAsync: createAttributeValueTranslation } =
-  useCreateProductAttributeValueTranslation();
 const { locale } = useI18n();
 
 const creatingValueFor = ref<number>();
@@ -157,8 +155,12 @@ async function handleAddValue(spec: SpecRow) {
     if (!displayName) return;
 
     creatingValueFor.value = spec.attributeId;
-    // 属性值 + 当前语言翻译（Create 返回 Empty：随后按名反查 ID）
-    await createAttributeValue({ attributeId: spec.attributeId } as Record<string, any>);
+    const languageCode = locale.value || "zh-CN";
+    // 随 Create 一并提交当前语言翻译，避免后端 "at least one translation is required"
+    await createAttributeValue({
+      attributeId: spec.attributeId,
+      translations: [{ languageCode, displayName }],
+    } as Record<string, any>);
     const q = new PaginationQuery({
       paging: { page: 1, pageSize: 200 },
       formValues: { attributeId: spec.attributeId },
@@ -173,14 +175,6 @@ async function handleAddValue(spec: SpecRow) {
     );
     if (!hit) throw new Error("created value not found");
     const valueId = Number(hit.id);
-
-    await createAttributeValueTranslation({
-      data: {
-        valueId: String(valueId),
-        languageCode: locale.value || "zh-CN",
-        displayName,
-      },
-    });
 
     // 本地字典补一条并自动勾选（不重拉整表）
     valuesOf(spec.attributeId).push({ id: valueId, name: displayName });

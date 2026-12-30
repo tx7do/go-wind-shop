@@ -13,8 +13,8 @@ func TestOnServerStartScript(t *testing.T) {
 	engine := NewEngine(config, bLogger.GetLogger())
 	defer engine.Close()
 
-	// Load the on_server_start.lua script
-	scriptPath := "../../app/admin/service/scripts/on_server_start.lua"
+	// Load the self-contained on_server_start.lua fixture
+	scriptPath := "testdata/on_server_start.lua"
 	err := engine.LoadScriptFile(context.Background(), scriptPath)
 	if err != nil {
 		t.Fatalf("Failed to load on_server_start.lua: %v", err)

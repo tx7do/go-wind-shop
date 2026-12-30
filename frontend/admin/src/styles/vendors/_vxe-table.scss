@@ -353,7 +353,7 @@
 // 空状态样式：居中图标 + 文本
 // ============================================
 
-.vxe-table {
+.vxe-table.is--empty {
   .vxe-table--empty-block {
     display: flex;
     flex-direction: column;

@@ -26,6 +26,7 @@ import (
 
 	"go-wind-shop/pkg/metadata"
 	"go-wind-shop/pkg/middleware/auth"
+	"go-wind-shop/pkg/middleware/cors"
 	applogging "go-wind-shop/pkg/middleware/logging"
 )
 
@@ -208,6 +209,9 @@ func NewRestServer(
 	// 全站请求体护栏包在最外层（CORS/pprof 过滤器与路由都在其内层），
 	// 使 401/413 的判定发生在任何 body 读取之前。
 	srv.Handler = requestBodyGuard(accessTokenChecker)(srv.Handler)
+	// Wrap CORS outside requestBodyGuard to ensure preflight OPTIONS succeeds even when
+	// kratos-bootstrap/rpc's pprof filter overwrites its internal CORS filter.
+	srv.Handler = cors.Wrap(cfg.Server.Rest.Cors, srv.Handler)
 
 	adminV1.RegisterAuthenticationServiceHTTPServer(srv, authenticationService)
 	adminV1.RegisterLoginPolicyServiceHTTPServer(srv, loginPolicyService)

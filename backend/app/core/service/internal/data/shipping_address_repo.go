@@ -372,19 +372,21 @@ func (r *ShippingAddressRepo) Update(ctx context.Context, req *addressV1.UpdateS
 }
 
 func (r *ShippingAddressRepo) Delete(ctx context.Context, req *addressV1.DeleteShippingAddressRequest) error {
-	if req == nil {
+	if req == nil || req.GetId() <= 0 {
 		return addressV1.ErrorBadRequest("invalid parameter")
 	}
 
 	builder := r.entClient.Client().ShippingAddress.Delete()
 
-	var err error
-	_, err = r.repository.Delete(ctx, builder, func(s *sql.Selector) {
+	affected, err := r.repository.Delete(ctx, builder, func(s *sql.Selector) {
 		s.Where(sql.EQ(shippingaddress.FieldID, req.GetId()))
 	})
 	if err != nil {
 		r.log.Errorf("delete shipping address failed: %s", err.Error())
 		return addressV1.ErrorInternalServerError("delete shipping address failed")
+	}
+	if affected == 0 {
+		return addressV1.ErrorNotFound("shipping address not found")
 	}
 
 	return nil

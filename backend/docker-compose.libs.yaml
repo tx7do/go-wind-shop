@@ -82,6 +82,7 @@ services:
 #    volumes:
 #      - /data/meilisearch:/meili_data
 
+  # 启用 OpenSearch 时需先安装中文分词插件：bin/opensearch-plugin install analysis-smartcn --batch
 #  opensearch:
 #    image: docker.io/opensearchproject/opensearch:latest
 #    container_name: opensearch

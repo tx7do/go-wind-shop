@@ -2,8 +2,12 @@ package oss
 
 import (
 	"fmt"
-	bLogger "github.com/tx7do/kratos-bootstrap/logger"
+	"net"
+	"os"
 	"testing"
+	"time"
+
+	bLogger "github.com/tx7do/kratos-bootstrap/logger"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/tx7do/go-utils/trans"
@@ -13,22 +17,37 @@ import (
 	conf "github.com/tx7do/kratos-bootstrap/api/gen/go/conf/v1"
 )
 
-func createTestClient() *MinIOClient {
+func envOrDefault(key, fallback string) string {
+	if v := os.Getenv(key); v != "" {
+		return v
+	}
+	return fallback
+}
+
+func createTestClient(t *testing.T) *MinIOClient {
+	t.Helper()
+	endpoint := envOrDefault("OSS_TEST_ENDPOINT", "127.0.0.1:9000")
+	conn, err := net.DialTimeout("tcp", endpoint, 500*time.Millisecond)
+	if err != nil {
+		t.Skipf("skipping MinIO test: %s unreachable (%v)", endpoint, err)
+	}
+	_ = conn.Close()
+
 	return NewMinIoClient(&conf.Bootstrap{
 		Oss: &conf.OSS{
 			Minio: &conf.OSS_MinIO{
-				Endpoint:     "127.0.0.1:9000",
-				UploadHost:   "127.0.0.1:9000",
-				DownloadHost: "127.0.0.1:9000",
-				AccessKey:    "root",
-				SecretKey:    "*Abcd123456",
+				Endpoint:     endpoint,
+				UploadHost:   endpoint,
+				DownloadHost: endpoint,
+				AccessKey:    envOrDefault("OSS_TEST_ACCESS_KEY", "root"),
+				SecretKey:    envOrDefault("OSS_TEST_SECRET_KEY", "*Abcd123456"),
 			},
 		},
 	}, bLogger.GetLogger())
 }
 
 func TestMinIoClient(t *testing.T) {
-	cli := createTestClient()
+	cli := createTestClient(t)
 	assert.NotNil(t, cli)
 
 	resp, err := cli.GetUploadPresignedUrl(t.Context(), &storageV1.GetUploadPresignedUrlRequest{
@@ -42,7 +61,7 @@ func TestMinIoClient(t *testing.T) {
 }
 
 func TestListFile(t *testing.T) {
-	cli := createTestClient()
+	cli := createTestClient(t)
 	assert.NotNil(t, cli)
 
 	req := &storageV1.ListOssFileRequest{
@@ -56,14 +75,18 @@ func TestListFile(t *testing.T) {
 }
 
 func TestDownloadFile(t *testing.T) {
-	cli := createTestClient()
+	objectName := os.Getenv("OSS_TEST_DOWNLOAD_OBJECT")
+	if objectName == "" {
+		t.Skip("skipping download test: set OSS_TEST_DOWNLOAD_OBJECT to an existing object in bucket images")
+	}
+	cli := createTestClient(t)
 	assert.NotNil(t, cli)
 
 	resp, err := cli.DownloadFile(t.Context(), &storageV1.DownloadFileRequest{
 		Selector: &storageV1.DownloadFileRequest_StorageObject{
 			StorageObject: &storageV1.StorageObject{
-				BucketName: trans.Ptr("images"),
-				ObjectName: trans.Ptr("DateTimePicker.png"),
+				BucketName: trans.Ptr(envOrDefault("OSS_TEST_DOWNLOAD_BUCKET", "images")),
+				ObjectName: trans.Ptr(objectName),
 			},
 		},
 		PreferPresignedUrl: trans.Ptr(false),
