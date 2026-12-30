@@ -19,7 +19,7 @@
         <div
           class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
         >
-          发票信息
+          {{ $t("pages.trade.invoice.sectionInfo") }}
         </div>
 
         <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
@@ -33,7 +33,7 @@
         </div>
 
         <ElFormItem :label="$t('pages.mall.invoice.invoiceNumber')" prop="invoiceNumber">
-          <ElInput v-model="formData.invoiceNumber" placeholder="如 INV-2026-10006" clearable />
+          <ElInput v-model="formData.invoiceNumber" :placeholder="$t('pages.trade.invoice.invoiceNumberPlaceholder')" clearable />
         </ElFormItem>
 
         <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
@@ -45,7 +45,7 @@
             </ElSelect>
           </ElFormItem>
 
-          <ElFormItem label="开票金额 (元)" prop="amountYuan">
+          <ElFormItem :label="$t('pages.trade.invoice.amountYuan')" prop="amountYuan">
             <ElInputNumber
               v-model="formData.amountYuan"
               :min="0"
@@ -81,25 +81,25 @@
         <div
           class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
         >
-          购方抬头
+          {{ $t("pages.trade.invoice.sectionBuyer") }}
         </div>
 
         <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
           <ElFormItem :label="$t('pages.mall.invoice.buyerName')" prop="buyerName">
-            <ElInput v-model="formData.buyerName" placeholder="个人姓名或公司全称" clearable />
+            <ElInput v-model="formData.buyerName" :placeholder="$t('pages.trade.invoice.buyerNamePlaceholder')" clearable />
           </ElFormItem>
 
           <ElFormItem :label="$t('pages.mall.invoice.buyerPhone')" prop="buyerPhone">
-            <ElInput v-model="formData.buyerPhone" placeholder="联系电话" clearable />
+            <ElInput v-model="formData.buyerPhone" :placeholder="$t('pages.trade.invoice.buyerPhonePlaceholder')" clearable />
           </ElFormItem>
         </div>
 
         <ElFormItem :label="$t('pages.mall.invoice.buyerTaxId')" prop="buyerTaxId">
-          <ElInput v-model="formData.buyerTaxId" placeholder="企业纳税人识别号（选填）" clearable />
+          <ElInput v-model="formData.buyerTaxId" :placeholder="$t('pages.trade.invoice.buyerTaxIdPlaceholder')" clearable />
         </ElFormItem>
 
         <ElFormItem :label="$t('pages.mall.invoice.buyerAddress')" prop="buyerAddress">
-          <ElInput v-model="formData.buyerAddress" placeholder="单位注册地址（选填）" clearable />
+          <ElInput v-model="formData.buyerAddress" :placeholder="$t('pages.trade.invoice.buyerAddressPlaceholder')" clearable />
         </ElFormItem>
       </div>
     </ElForm>
@@ -110,7 +110,7 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ isCreate ? "创建发票" : "保存修改" }}
+          {{ isCreate ? $t("pages.trade.invoice.createButton") : $t("pages.trade.common.saveChanges") }}
         </ElButton>
       </div>
     </template>
@@ -166,12 +166,12 @@ const formData = reactive<{
   currency: "CNY",
 });
 
-const formRules: FormRules = {
-  invoiceNumber: [{ required: true, message: "请输入发票号", trigger: "blur" }],
+const formRules = computed<FormRules>(() => ({
+  invoiceNumber: [{ required: true, message: $t("pages.trade.invoice.invoiceNumberRequired"), trigger: "blur" }],
   invoiceType: [{ required: true, message: $t("common.validate.required"), trigger: "change" }],
   status: [{ required: true, message: $t("common.validate.required"), trigger: "change" }],
   currency: [{ required: true, message: $t("common.validate.required"), trigger: "change" }],
-};
+}));
 
 const title = computed(() =>
   isCreate.value ? $t("pages.mall.invoice.button.create") : $t("pages.mall.invoice.button.update")

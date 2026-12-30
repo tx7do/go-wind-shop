@@ -45,7 +45,7 @@
               </div>
               <ElInput
                 v-model="formData.logoUrl"
-                placeholder="输入图片 URL 或站内路径，如 /demo-images/brand-100.webp"
+                :placeholder="$t('pages.mall.brand.logoUrlPlaceholder')"
                 clearable
                 @input="imgBroken = false"
               />
@@ -70,7 +70,7 @@
         <div
           class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
         >
-          多语言信息
+          {{ $t("pages.mall.common.multilingual") }}
         </div>
 
         <TranslationTabs
@@ -88,7 +88,7 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ isCreate ? "创建品牌" : "保存修改" }}
+          {{ isCreate ? $t("pages.mall.brand.button.create") : $t("pages.mall.common.saveChanges") }}
         </ElButton>
       </div>
     </template>
@@ -128,15 +128,17 @@ const formData = reactive<{ logoUrl: string; sortOrder: number; translations: an
   translations: [],
 });
 
-const formRules: FormRules = {
-  sortOrder: [{ required: true, message: "请输入排序值", trigger: "change" }],
-};
+const formRules = computed<FormRules>(() => ({
+  sortOrder: [
+    { required: true, message: $t("pages.mall.common.sortOrderRequired"), trigger: "change" },
+  ],
+}));
 
-const translationFields: TranslationFieldConfig[] = [
+const translationFields = computed<TranslationFieldConfig[]>(() => [
   { prop: "name", label: $t("pages.mall.brand.name"), type: "input" },
   { prop: "slug", label: $t("pages.mall.brand.slug"), type: "input" },
   { prop: "description", label: $t("pages.mall.brand.description"), type: "textarea" },
-];
+]);
 
 const title = computed(() =>
   isCreate.value ? $t("pages.mall.brand.button.create") : $t("pages.mall.brand.button.update")

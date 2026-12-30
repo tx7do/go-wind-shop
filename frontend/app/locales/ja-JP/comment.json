@@ -1,0 +1,11 @@
+{
+  "sectionTitle": "コメント",
+  "empty": "まだコメントがありません。最初のコメントを投稿してみましょう。",
+  "author": "ユーザー",
+  "reply": "返信",
+  "replyPlaceholder": "返信を入力...",
+  "postPlaceholder": "この商品についての感想をシェア...",
+  "submit": "投稿",
+  "pendingApproval": "コメントを送信しました。承認後に表示されます。",
+  "loginToPost": "コメントを投稿するにはログインしてください。"
+}

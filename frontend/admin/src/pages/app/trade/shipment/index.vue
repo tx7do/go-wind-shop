@@ -29,7 +29,7 @@
           <button
             type="button"
             class="ship-tracking__copy"
-            title="复制运单号"
+            :title="$t('pages.trade.shipment.copyTrackingTitle')"
             @click="copyTracking(scope.row.trackingNumber)"
           >
             <Icon icon="lucide:copy" width="12" height="12" />
@@ -75,19 +75,19 @@ const shipmentStatusTagTypeMap: Record<
   STATUS_UNSPECIFIED: "info",
 };
 
-const shipmentStatusLabelMap: Record<string, string> = {
+const shipmentStatusLabelMap = computed<Record<string, string>>(() => ({
   STATUS_UNSPECIFIED: $t("pages.mall.shipment.statusLabel.STATUS_UNSPECIFIED"),
   PENDING: $t("pages.mall.shipment.statusLabel.PENDING"),
   SHIPPED: $t("pages.mall.shipment.statusLabel.SHIPPED"),
   DELIVERED: $t("pages.mall.shipment.statusLabel.DELIVERED"),
-};
+}));
 
 async function copyTracking(text: string) {
   try {
     await navigator.clipboard.writeText(text);
-    ElMessage.success("已复制运单号");
+    ElMessage.success($t("pages.trade.shipment.copyTrackingSuccess"));
   } catch {
-    ElMessage.warning("复制失败，请手动复制");
+    ElMessage.warning($t("pages.trade.common.copyFailed"));
   }
 }
 
@@ -100,23 +100,23 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.shipment.orderId"),
         field: "orderId",
-        attrs: { placeholder: "请输入订单ID，如 110", clearable: true },
+        attrs: { placeholder: $t("pages.trade.shipment.searchOrderPlaceholder"), clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.shipment.carrier"),
         field: "carrier",
-        attrs: { placeholder: "请输入承运商，如 顺丰速运", clearable: true },
+        attrs: { placeholder: $t("pages.trade.shipment.searchCarrierPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.shipment.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: shipmentStatusLabelMap.PENDING, value: "PENDING" },
-          { label: shipmentStatusLabelMap.SHIPPED, value: "SHIPPED" },
-          { label: shipmentStatusLabelMap.DELIVERED, value: "DELIVERED" },
+          { label: shipmentStatusLabelMap.value.PENDING, value: "PENDING" },
+          { label: shipmentStatusLabelMap.value.SHIPPED, value: "SHIPPED" },
+          { label: shipmentStatusLabelMap.value.DELIVERED, value: "DELIVERED" },
         ],
       },
     ],
@@ -176,7 +176,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: shipmentStatusTagTypeMap,
-        labelMap: shipmentStatusLabelMap,
+        labelMap: shipmentStatusLabelMap.value,
       },
       {
         prop: "createdAt",

@@ -9,7 +9,7 @@
     viewBox="0 0 560 560"
     xmlns="http://www.w3.org/2000/svg"
     role="img"
-    aria-label="GoWind 风行商城"
+    :aria-label="$t('core.login.brandTitle')"
   >
     <defs>
       <linearGradient

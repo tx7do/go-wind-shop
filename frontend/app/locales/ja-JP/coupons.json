@@ -1,0 +1,12 @@
+{
+  "title": "クーポンセンター",
+  "myPoints": "保有ポイント",
+  "empty": "現在取得可能なクーポンはありません",
+  "off": "OFF",
+  "validUntil": "有効期限：",
+  "redeemed": "取得済み",
+  "exchange": "{points}ポイントで交換",
+  "exchanging": "交換中…",
+  "exchangeSuccess": "交換しました！クーポンが付与されました",
+  "exchangeFailed": "交換に失敗しました"
+}

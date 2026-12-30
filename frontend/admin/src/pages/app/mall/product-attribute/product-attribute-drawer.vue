@@ -41,7 +41,7 @@
         <div
           class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
         >
-          多语言信息
+          {{ $t("pages.mall.common.multilingual") }}
         </div>
 
         <TranslationTabs
@@ -59,7 +59,11 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ isCreate ? "创建属性" : "保存修改" }}
+          {{
+            isCreate
+              ? $t("pages.mall.productAttribute.button.create")
+              : $t("pages.mall.common.saveChanges")
+          }}
         </ElButton>
       </div>
     </template>
@@ -100,13 +104,15 @@ const formData = reactive<{ sortOrder: number; translations: any[] }>({
   translations: [],
 });
 
-const formRules: FormRules = {
-  sortOrder: [{ required: true, message: "请输入排序值", trigger: "change" }],
-};
+const formRules = computed<FormRules>(() => ({
+  sortOrder: [
+    { required: true, message: $t("pages.mall.common.sortOrderRequired"), trigger: "change" },
+  ],
+}));
 
-const translationFields: TranslationFieldConfig[] = [
+const translationFields = computed<TranslationFieldConfig[]>(() => [
   { prop: "name", label: $t("pages.mall.productAttribute.name"), type: "input" },
-];
+]);
 
 const title = computed(() =>
   isCreate.value

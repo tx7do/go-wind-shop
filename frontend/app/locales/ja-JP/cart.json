@@ -1,0 +1,26 @@
+{
+  "empty": "カートに商品は入っていません。",
+  "continueShopping": "買い物を続ける",
+  "skuId": "SKU",
+  "lineItemNote": "カート内の商品のみを表示しています。正確な商品情報は購入手続きページでご確認ください。",
+  "total": "合計",
+  "totalNote": "最終的な金額は購入手続きページの計算結果が適用されます。",
+  "checkout": "購入手続き",
+  "goCheckout": "レジへ進む",
+  "selectAll": "すべて選択",
+  "selectedAmount": "選択商品の合計",
+  "emptySelected": "商品を選択してから購入手続きへお進みください",
+  "decreaseQty": "数量を減らす",
+  "increaseQty": "数量を増やす",
+  "table": {
+    "item": "商品",
+    "unitPrice": "単価",
+    "quantity": "数量",
+    "action": "操作"
+  },
+  "errors": {
+    "updateFailed": "数量の更新に失敗しました。しばらくしてからもう一度お試しください。",
+    "removeFailed": "商品の削除に失敗しました。しばらくしてからもう一度お試しください。",
+    "empty": "カートが空のため、購入手続きに進めません。"
+  }
+}

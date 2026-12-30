@@ -55,8 +55,8 @@
                   <Icon icon="lucide:package" width="18" height="18" />
                 </div>
                 <div class="brand-cap-card__body">
-                  <div class="brand-cap-card__title">多规格商品与库存</div>
-                  <div class="brand-cap-card__desc">SKU 矩阵、多语言目录与实时库存预警</div>
+                  <div class="brand-cap-card__title">{{ t("core.login.capSkuTitle") }}</div>
+                  <div class="brand-cap-card__desc">{{ t("core.login.capSkuDesc") }}</div>
                 </div>
               </div>
 
@@ -65,8 +65,8 @@
                   <Icon icon="lucide:credit-card" width="18" height="18" />
                 </div>
                 <div class="brand-cap-card__body">
-                  <div class="brand-cap-card__title">多币种交易履约</div>
-                  <div class="brand-cap-card__desc">订单、支付、退款与跨境物流闭环</div>
+                  <div class="brand-cap-card__title">{{ t("core.login.capTradeTitle") }}</div>
+                  <div class="brand-cap-card__desc">{{ t("core.login.capTradeDesc") }}</div>
                 </div>
               </div>
 
@@ -75,8 +75,8 @@
                   <Icon icon="lucide:sparkles" width="18" height="18" />
                 </div>
                 <div class="brand-cap-card__body">
-                  <div class="brand-cap-card__title">智能营销与会员</div>
-                  <div class="brand-cap-card__desc">促销、秒杀、拼团、优惠券与积分体系</div>
+                  <div class="brand-cap-card__title">{{ t("core.login.capMarketingTitle") }}</div>
+                  <div class="brand-cap-card__desc">{{ t("core.login.capMarketingDesc") }}</div>
                 </div>
               </div>
 
@@ -85,8 +85,8 @@
                   <Icon icon="lucide:shield-check" width="18" height="18" />
                 </div>
                 <div class="brand-cap-card__body">
-                  <div class="brand-cap-card__title">企业级权限与审计</div>
-                  <div class="brand-cap-card__desc">多租户隔离、细粒度 RBAC 与全链路追踪</div>
+                  <div class="brand-cap-card__title">{{ t("core.login.capSecurityTitle") }}</div>
+                  <div class="brand-cap-card__desc">{{ t("core.login.capSecurityDesc") }}</div>
                 </div>
               </div>
             </div>
@@ -94,18 +94,18 @@
             <!-- 底部能力标签栏 -->
             <div class="brand-stats">
               <div class="brand-stat">
-                <span class="brand-stat__value">多语言</span>
-                <span class="brand-stat__label">原生国际化管理</span>
+                <span class="brand-stat__value">{{ t("core.login.statLangValue") }}</span>
+                <span class="brand-stat__label">{{ t("core.login.statLangLabel") }}</span>
               </div>
               <div class="brand-stat__divider" />
               <div class="brand-stat">
-                <span class="brand-stat__value">多币种</span>
+                <span class="brand-stat__value">{{ t("core.login.statCurrencyValue") }}</span>
                 <span class="brand-stat__label">CNY · USD · EUR</span>
               </div>
               <div class="brand-stat__divider" />
               <div class="brand-stat">
-                <span class="brand-stat__value">AI 赋能</span>
-                <span class="brand-stat__label">智能问数与导购</span>
+                <span class="brand-stat__value">{{ t("core.login.statAiValue") }}</span>
+                <span class="brand-stat__label">{{ t("core.login.statAiLabel") }}</span>
               </div>
             </div>
           </div>

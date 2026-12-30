@@ -63,5 +63,28 @@
   "quota_API_CALL": "API calls",
   "quota_AI_TOKENS": "AI tokens",
   "name": "Task Name",
-  "namePlaceholder": "Defaults to task key if empty"
+  "namePlaceholder": "Defaults to task key if empty",
+  "formatJson": "Format JSON",
+  "preview": "Preview",
+  "invalidJson": "Current payload is not valid JSON",
+  "cron": {
+    "weekdays": {
+      "0": "Sun",
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat",
+      "7": "Sun"
+    },
+    "everyMinute": "Every minute",
+    "everyNMinutes": "Every {n} minutes",
+    "everyHourAtMin": "Hourly at :{min}",
+    "everyNHoursOnHour": "Every {n} hours",
+    "everyNHoursAtMin": "Every {n} hours at :{min}",
+    "dailyAt": "Daily at {hour}:{min}",
+    "weeklyAt": "Every {weekday} at {hour}:{min}",
+    "monthlyAt": "Monthly on day {day} at {hour}:{min}"
+  }
 }

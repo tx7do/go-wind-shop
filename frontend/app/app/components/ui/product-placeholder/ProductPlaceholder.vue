@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
  *
  * 后端补齐图片字段后应替换为真实图片。
  */
+const { t } = useI18n()
 const props = withDefaults(defineProps<{
   /** 用于生成确定性配色的种子，通常是商品 id 或名称。 */
   seed?: string | number
@@ -79,7 +80,7 @@ const rings = computed(() => {
 <template>
   <div
     :class="cn('flex items-center justify-center overflow-hidden', props.class)"
-    aria-label="商品示意图占位"
+    :aria-label="t('component.productPlaceholder.ariaLabel')"
     role="img"
   >
     <svg

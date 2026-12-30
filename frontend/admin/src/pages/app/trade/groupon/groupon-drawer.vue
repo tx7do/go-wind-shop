@@ -26,7 +26,7 @@
           <ElFormItem :label="$t('pages.mall.groupon.name')" prop="name">
             <ElInput
               v-model="formData.name"
-              placeholder="请输入拼团活动名称"
+              :placeholder="$t('pages.trade.groupon.namePlaceholder')"
               clearable
             />
           </ElFormItem>
@@ -60,7 +60,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            成团规则与有效期
+            {{ $t("pages.trade.groupon.ruleSection") }}
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -75,7 +75,7 @@
               />
             </ElFormItem>
 
-            <ElFormItem label="成团价（元）" prop="groupPriceYuan">
+            <ElFormItem :label="$t('pages.trade.groupon.groupPriceYuan')" prop="groupPriceYuan">
               <ElInputNumber
                 v-model="formData.groupPriceYuan"
                 :min="0.01"
@@ -98,7 +98,7 @@
               />
             </ElFormItem>
 
-            <ElFormItem label="成团时限（小时）" prop="groupValidHours">
+            <ElFormItem :label="$t('pages.trade.groupon.groupValidHours')" prop="groupValidHours">
               <ElInputNumber
                 v-model="formData.groupValidHours"
                 :min="1"
@@ -118,8 +118,8 @@
               value-format="YYYY-MM-DDTHH:mm:ss[Z]"
               format="YYYY-MM-DD HH:mm"
               :shortcuts="ACTIVITY_DATE_RANGE_SHORTCUTS"
-              start-placeholder="开始时间"
-              end-placeholder="结束时间"
+              :start-placeholder="$t('pages.trade.common.startTime')"
+              :end-placeholder="$t('pages.trade.common.endTime')"
               style="width: 100%"
             />
           </ElFormItem>

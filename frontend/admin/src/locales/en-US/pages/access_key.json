@@ -11,6 +11,7 @@
   },
   "expiresAt": "Expires At",
   "expiresAtHint": "Leave empty for no expiry",
+  "expired": "Expired",
   "lastUsedAt": "Last Used",
   "secretDialogTitle": "Save your Secret now",
   "secretDialogHint": "The secret is shown only once; the server stores only its SHA-256 digest.",

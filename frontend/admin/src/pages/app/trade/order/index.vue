@@ -13,7 +13,7 @@
 
       <template #userId="scope: any">
         <span class="order-user tabular-nums">
-          {{ scope.row.userId ? `用户 #${scope.row.userId}` : "-" }}
+          {{ scope.row.userId ? $t("pages.trade.common.userWithId", { id: scope.row.userId }) : "-" }}
         </span>
       </template>
 
@@ -82,14 +82,14 @@ const orderStatusTagTypeMap: Record<string, "success" | "primary" | "warning" | 
   STATUS_UNSPECIFIED: "info",
 };
 
-const orderStatusLabelMap: Record<string, string> = {
+const orderStatusLabelMap = computed<Record<string, string>>(() => ({
   STATUS_UNSPECIFIED: $t("pages.mall.order.statusLabel.STATUS_UNSPECIFIED"),
   PENDING_PAYMENT: $t("pages.mall.order.statusLabel.PENDING_PAYMENT"),
   PAID: $t("pages.mall.order.statusLabel.PAID"),
   CANCELLED: $t("pages.mall.order.statusLabel.CANCELLED"),
   FULFILLED: $t("pages.mall.order.statusLabel.FULFILLED"),
   CLOSED: $t("pages.mall.order.statusLabel.CLOSED"),
-};
+}));
 
 const pageConfig = computed<ProPageConfig>(() => ({
   skeleton: true,
@@ -100,25 +100,25 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.order.id"),
         field: "id",
-        attrs: { placeholder: "请输入订单ID，如 111", clearable: true },
+        attrs: { placeholder: $t("pages.trade.order.idPlaceholder"), clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.order.userId"),
         field: "userId",
-        attrs: { placeholder: "请输入用户ID，如 1", clearable: true },
+        attrs: { placeholder: $t("pages.trade.order.userIdPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.order.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: orderStatusLabelMap.PENDING_PAYMENT, value: "PENDING_PAYMENT" },
-          { label: orderStatusLabelMap.PAID, value: "PAID" },
-          { label: orderStatusLabelMap.FULFILLED, value: "FULFILLED" },
-          { label: orderStatusLabelMap.CANCELLED, value: "CANCELLED" },
-          { label: orderStatusLabelMap.CLOSED, value: "CLOSED" },
+          { label: orderStatusLabelMap.value.PENDING_PAYMENT, value: "PENDING_PAYMENT" },
+          { label: orderStatusLabelMap.value.PAID, value: "PAID" },
+          { label: orderStatusLabelMap.value.FULFILLED, value: "FULFILLED" },
+          { label: orderStatusLabelMap.value.CANCELLED, value: "CANCELLED" },
+          { label: orderStatusLabelMap.value.CLOSED, value: "CLOSED" },
         ],
       },
     ],
@@ -150,7 +150,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "userId",
-        label: "买家",
+        label: $t("pages.trade.common.buyer"),
         width: 110,
         align: "center",
         slotName: "userId",
@@ -183,7 +183,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: orderStatusTagTypeMap,
-        labelMap: orderStatusLabelMap,
+        labelMap: orderStatusLabelMap.value,
       },
       {
         prop: "createdAt",

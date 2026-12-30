@@ -8,7 +8,7 @@
             <ArrowLeft />
           </template>
         </ElButton>
-        <span class="page-title">用户详情</span>
+        <span class="page-title">{{ $t("pages.user.detail.pageTitle") }}</span>
       </div>
       <div class="header-right">
         <ElButton
@@ -16,7 +16,7 @@
           :loading="statusUpdating"
           @click="handleToggleAccountStatus"
         >
-          {{ isDisabled ? "启用账户" : $t("pages.user.button.banAccount") }}
+          {{ isDisabled ? $t("pages.user.button.enableAccount") : $t("pages.user.button.banAccount") }}
         </ElButton>
         <ElButton type="primary" @click="handleEditPassword">
           {{ $t("pages.user.button.editPassword") }}
@@ -40,7 +40,7 @@
             <template #label>
               <span class="inline-flex items-center gap-1.5">
                 <ElIcon><Key /></ElIcon>
-                <span>登录日志</span>
+                <span>{{ $t("pages.user.detail.tab.loginLog") }}</span>
               </span>
             </template>
           </ElTabPane>
@@ -139,7 +139,7 @@ async function loadUserStatus() {
   try {
     userData.value = await fetchUser({ id: userId.value });
   } catch (error) {
-    console.error("加载用户信息失败", error);
+    console.error("Failed to load user info:", error);
   }
 }
 
@@ -170,8 +170,8 @@ async function handleToggleAccountStatus() {
         ? $t("common.text.do_you_want_disable", {
             moduleName: $t("pages.user.moduleName"),
           })
-        : "启用后该用户可恢复正常登录。",
-      disabling ? $t("common.dialog.confirm") : "确定启用该账户吗？",
+        : $t("pages.user.detail.enableAccountDesc"),
+      disabling ? $t("common.dialog.confirm") : $t("pages.user.detail.enableAccountConfirm"),
       {
         confirmButtonText: $t("common.button.ok"),
         cancelButtonText: $t("common.button.cancel"),
@@ -195,7 +195,7 @@ async function handleToggleAccountStatus() {
   } catch (error) {
     // 用户取消是 ElMessageBox 的正常拒绝路径；其余错误留痕
     if (error !== "cancel" && error !== "close") {
-      console.error(disabling ? "禁用用户失败" : "启用用户失败", error);
+      console.error(disabling ? "Failed to disable user:" : "Failed to enable user:", error);
     }
   }
 }

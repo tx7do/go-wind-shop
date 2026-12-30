@@ -7,7 +7,7 @@
       <div
         class="mb-4 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
       >
-        个人资料
+        {{ $t("pages.user.profile.section.personalInfo") }}
       </div>
 
       <ElForm ref="formRef" :model="formData" label-position="top">
@@ -94,6 +94,7 @@
             >
               <ElOption label="中文" value="zh-CN" />
               <ElOption label="English" value="en-US" />
+              <ElOption label="日本語" value="ja-JP" />
             </ElSelect>
           </ElFormItem>
         </div>
@@ -137,7 +138,7 @@
           v-if="userInfo?.username"
           type="button"
           class="mt-1 inline-flex cursor-pointer items-center gap-1.5 rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs text-slate-600 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-[#2a394f] dark:bg-[#131c2e] dark:text-slate-300 dark:hover:border-blue-400/60 dark:hover:text-blue-300"
-          :title="copiedKey === 'username' ? '已复制' : '点击复制'"
+          :title="copiedKey === 'username' ? $t('common.notification.copy_success') : $t('pages.user.profile.copy.clickToCopy')"
           @click="copyText(userInfo.username, 'username')"
         >
           <span>@{{ userInfo.username }}</span>
@@ -259,7 +260,7 @@
               v-if="userInfo?.lastLoginIp"
               type="button"
               class="inline-flex cursor-pointer items-center gap-1 font-mono text-xs tabular-nums text-slate-800 transition-colors hover:text-blue-600 dark:text-slate-200 dark:hover:text-blue-400"
-              :title="copiedKey === 'lastLoginIp' ? '已复制' : '点击复制'"
+              :title="copiedKey === 'lastLoginIp' ? $t('common.notification.copy_success') : $t('pages.user.profile.copy.clickToCopy')"
               @click="copyText(userInfo.lastLoginIp, 'lastLoginIp')"
             >
               <span>{{ userInfo.lastLoginIp }}</span>
@@ -345,9 +346,9 @@ const genderOptions = computed(() => {
     return mapped.map((item) => ({ value: String(item.value), label: item.label }));
   }
   return [
-    { value: "MALE", label: "男" },
-    { value: "FEMALE", label: "女" },
-    { value: "SECRET", label: "保密" },
+    { value: "MALE", label: $t("pages.user.profile.gender.male") },
+    { value: "FEMALE", label: $t("pages.user.profile.gender.female") },
+    { value: "SECRET", label: $t("pages.user.profile.gender.secret") },
   ];
 });
 
@@ -357,13 +358,13 @@ async function copyText(text: string, key: string) {
   try {
     await navigator.clipboard.writeText(text);
     copiedKey.value = key;
-    ElMessage.success("已复制");
+    ElMessage.success($t("common.notification.copy_success"));
     window.setTimeout(() => {
       if (copiedKey.value === key) copiedKey.value = null;
     }, 1500);
   } catch (error) {
     console.error("Failed to copy text:", error);
-    ElMessage.error("复制失败");
+    ElMessage.error($t("pages.user.profile.copy.failed"));
   }
 }
 

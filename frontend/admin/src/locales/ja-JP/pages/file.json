@@ -1,0 +1,17 @@
+{
+  "moduleName": "ファイル",
+  "fileName": "ファイル名",
+  "saveFileName": "保存ファイル名",
+  "fileDirectory": "ファイルディレクトリ",
+  "size": "ファイルサイズ",
+  "provider": "ストレージプロバイダー",
+  "createdAt": "作成日時",
+  "remark": "備考",
+  "button": {
+    "upload": "ファイルをアップロード"
+  },
+  "notification": {
+    "upload_success": "アップロードしました",
+    "upload_failed": "アップロードに失敗しました"
+  }
+}

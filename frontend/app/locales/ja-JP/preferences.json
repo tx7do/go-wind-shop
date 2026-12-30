@@ -1,0 +1,27 @@
+{
+  "title": "環境設定",
+  "subtitle": "閲覧体験をカスタマイズします",
+  "themeMode": "テーマモード",
+  "themeColor": "テーマカラー",
+  "language": "言語",
+  "transition": "ページ遷移アニメーション",
+  "transitionPlaceholder": "アニメーション効果を選択",
+  "transitions": {
+    "fade": "フェード",
+    "fadeDown": "上からスライド",
+    "fadeSlide": "スライド",
+    "fadeUp": "下からスライド"
+  },
+  "theme": {
+    "light": "ライト",
+    "dark": "ダーク",
+    "auto": "自動"
+  },
+  "content": {
+    "hide_sensitive": "センシティブなコンテンツを非表示",
+    "compact_mode": "コンパクトモード",
+    "show_recommendations": "おすすめコンテンツを表示"
+  },
+  "reset": "デフォルト設定に戻す",
+  "reset_btn": "リセット"
+}

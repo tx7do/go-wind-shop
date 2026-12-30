@@ -18,7 +18,7 @@
           @click="router.push(`/mall/products/${scope.row.productId}/edit?step=1`)"
         >
           <span>
-            {{ productNameMap.get(Number(scope.row.productId)) || `商品 #${scope.row.productId}` }}
+            {{ productNameMap.get(Number(scope.row.productId)) || $t("pages.trade.common.productWithId", { id: scope.row.productId }) }}
           </span>
           <Icon icon="lucide:arrow-up-right" width="12" height="12" class="ls-product-link__icon" />
         </button>
@@ -32,7 +32,7 @@
           :type="Number(scope.row.stockQty ?? 0) <= 0 ? 'danger' : 'warning'"
           class="tabular-nums"
         >
-          {{ Number(scope.row.stockQty ?? 0) <= 0 ? "缺货 · 0" : `偏低 · ${scope.row.stockQty}` }}
+          {{ Number(scope.row.stockQty ?? 0) <= 0 ? $t("pages.trade.lowStock.outOfStock") : $t("pages.trade.lowStock.lowLevel", { qty: scope.row.stockQty }) }}
         </el-tag>
       </template>
     </ProPage>
@@ -112,7 +112,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "select",
         label: $t("pages.mall.sku.productId"),
         field: "productId",
-        attrs: { placeholder: "全部商品", clearable: true, filterable: true },
+        attrs: { placeholder: $t("pages.trade.common.allProducts"), clearable: true, filterable: true },
         options: productOptions.value,
       },
     ],
@@ -177,7 +177,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         buttons: [
           {
             name: "restock",
-            label: "补货",
+            label: $t("pages.trade.lowStock.restock"),
             icon: "lucide:package-plus",
             attrs: { type: "primary" },
           },

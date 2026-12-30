@@ -147,8 +147,7 @@
               v-model="selectedNode.data.config.userPrompt"
               type="textarea"
               :rows="4"
-              placeholder="资料：{{kb_1.context}}
-问题：{{start_1.question}}"
+              :placeholder="t('pages.ai_agent.canvas.userPromptPlaceholder')"
             />
           </ElFormItem>
           <ElFormItem label="temperature">
@@ -170,7 +169,7 @@
               type="textarea"
               :rows="3"
               style="font-family: monospace"
-              placeholder='llm_1.output contains "退款"'
+              :placeholder="t('pages.ai_agent.canvas.expressionPlaceholder')"
             />
           </ElFormItem>
         </template>

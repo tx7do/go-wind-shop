@@ -12,6 +12,9 @@
   },
   "viewer": {
     "title": "内容查看器"
+  },
+  "productPlaceholder": {
+    "ariaLabel": "商品示意图占位"
   }
 }
 

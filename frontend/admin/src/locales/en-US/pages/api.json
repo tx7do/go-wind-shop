@@ -13,5 +13,7 @@
   "notification": {
     "sync_success": "Sync successful",
     "sync_failed": "Sync failed"
-  }
+  },
+  "sectionDefinition": "API Definition",
+  "sectionModule": "Module"
 }

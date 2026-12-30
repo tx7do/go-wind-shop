@@ -75,17 +75,35 @@
     "today": "Today is {date}",
     "quickAccess": {
       "title": "Quick Access",
-      "subtitle": "One-click access to common pages"
+      "subtitle": "Direct shortcuts to store operations and system management",
+      "links": {
+        "products": { "label": "Products", "desc": "SKU and listing management" },
+        "orders": { "label": "Orders", "desc": "Order lookup and fulfillment" },
+        "refunds": { "label": "Refunds", "desc": "After-sales review and refund status" },
+        "financeOverview": { "label": "Finance Overview", "desc": "Revenue, payouts, and trends" },
+        "promotions": { "label": "Promotions", "desc": "Discounts and marketing campaigns" },
+        "comments": { "label": "Reviews", "desc": "Product reviews and moderation" },
+        "users": { "label": "Users", "desc": "Accounts and organization structure" },
+        "analytics": { "label": "Analytics", "desc": "Business data overview" }
+      }
+    },
+    "stats": {
+      "pendingFulfill": "To Ship",
+      "pendingRefund": "Pending Refunds",
+      "unreadMessages": "Unread Messages",
+      "activeSessions": "Active Sessions"
     },
     "myMessages": {
       "title": "My Messages",
       "viewAll": "View all",
-      "empty": "No messages"
+      "empty": "No messages",
+      "unreadBadge": "{count} unread"
     },
     "mySessions": {
       "title": "My Active Sessions",
       "manage": "Manage sessions",
-      "empty": "No active sessions"
+      "empty": "No active sessions",
+      "localNetwork": "Local / Intranet"
     },
     "myTodos": {
       "title": "My Pending Tasks",
@@ -140,5 +158,50 @@
   "topActiveUsers": "Top Active Users",
   "topFailedIps": "Top Failed Login IPs",
   "timesUnit": "{count}",
-  "failedBadge": "{count} failed"
+  "failedBadge": "{count} failed",
+  "analyticsPage": {
+    "chartOrderTrendTitle": "Orders & GMV Trend",
+    "chartOrderTrendDesc": "Daily aggregated order amount and count ({count} sample orders)",
+    "goFinanceOverview": "Finance Overview",
+    "chartOrderStatusDesc": "Order share by fulfillment status",
+    "allOrders": "All Orders",
+    "chartPaymentMethodDesc": "Transaction distribution by payment channel",
+    "goPaymentTransactions": "Transactions",
+    "paymentCountLabel": "Payments",
+    "chartRefundStatusDesc": "Current progress of refund requests",
+    "goRefunds": "Refunds",
+    "refundCountLabel": "Refunds",
+    "recentOrdersDesc": "Latest 10 order details",
+    "todoSnapshotTitle": "Operations Snapshot",
+    "todoSnapshotDesc": "Quick access to pending orders, refunds, and catalog",
+    "amountAxisLabel": "Amount (¥)",
+    "ordersCount": "{count}",
+    "seriesOrderAmount": "Order Amount",
+    "seriesOrderCount": "Orders",
+    "kpiGmvTitle": "Valid GMV",
+    "kpiGmvSubLeft": "{count} valid orders",
+    "kpiGmvSubRight": "AOV {value}",
+    "kpiOrdersSubLeft": "Shipped {fulfilled} · To ship {toFulfill}",
+    "kpiOrdersPendingPay": "Pending pay {count}",
+    "kpiOrdersNoPendingPay": "No pending pay",
+    "kpiRefundsTitle": "Total Refunds",
+    "kpiRefundsSubLeft": "{count} refund records",
+    "kpiRefundsPending": "{count} pending",
+    "kpiRefundsAllHandled": "All handled",
+    "kpiCatalogTitle": "Products",
+    "kpiCatalogSubLeft": "Brands {brands} · Categories {categories}",
+    "kpiCatalogSubRight": "{count} transactions",
+    "todoPendingFulfillLabel": "Orders to Ship",
+    "todoPendingFulfillDesc": "Paid and awaiting shipment",
+    "todoPendingPayLabel": "Pending Payment",
+    "todoPendingPayDesc": "Orders awaiting payment completion",
+    "todoPendingRefundLabel": "Pending Refunds",
+    "todoPendingRefundDesc": "Refunds awaiting review or payout",
+    "todoFulfilledLabel": "Shipped Orders",
+    "todoFulfilledDesc": "Orders fulfilled and shipped",
+    "todoPaymentsLabel": "Payment Reconciliation",
+    "todoPaymentsDesc": "Review channel transactions and status",
+    "todoCatalogLabel": "Catalog Management",
+    "todoCatalogDesc": "{brands} brands / {categories} categories"
+  }
 }

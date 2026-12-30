@@ -17,7 +17,7 @@
           class="cmt-product-link"
           @click="goProduct(scope.row.objectId)"
         >
-          <span>{{ productNameMap.get(Number(scope.row.objectId)) || `商品 #${scope.row.objectId}` }}</span>
+          <span>{{ productNameMap.get(Number(scope.row.objectId)) || $t("pages.mall.common.productRef", { id: scope.row.objectId }) }}</span>
           <Icon icon="lucide:arrow-up-right" width="12" height="12" class="cmt-product-link__icon" />
         </button>
         <span v-else class="cmt-muted">#{{ scope.row.objectId ?? "-" }}</span>
@@ -29,7 +29,7 @@
 
       <template #createdBy="scope: any">
         <span class="cmt-author tabular-nums">
-          {{ scope.row.createdBy ? `用户 #${scope.row.createdBy}` : "-" }}
+          {{ scope.row.createdBy ? $t("pages.mall.common.userRef", { id: scope.row.createdBy }) : "-" }}
         </span>
       </template>
     </ProPage>
@@ -97,11 +97,11 @@ onMounted(() => {
   loadProducts();
 });
 
-const commentTypeLabelMap: Record<string, string> = {
+const commentTypeLabelMap = computed<Record<string, string>>(() => ({
   CONTENT_TYPE_PRODUCT: $t("pages.mall.comment.typeLabel.CONTENT_TYPE_PRODUCT"),
   CONTENT_TYPE_SHOP: $t("pages.mall.comment.typeLabel.CONTENT_TYPE_SHOP"),
   CONTENT_TYPE_POST: $t("pages.mall.comment.typeLabel.CONTENT_TYPE_POST"),
-};
+}));
 
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const commentTypeTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
@@ -110,12 +110,12 @@ const commentTypeTagTypeMap: Record<string, "success" | "primary" | "warning" | 
   CONTENT_TYPE_POST: "info",
 };
 
-const commentStatusLabelMap: Record<string, string> = {
+const commentStatusLabelMap = computed<Record<string, string>>(() => ({
   STATUS_PENDING: $t("pages.mall.comment.statusLabel.STATUS_PENDING"),
   STATUS_APPROVED: $t("pages.mall.comment.statusLabel.STATUS_APPROVED"),
   STATUS_REJECTED: $t("pages.mall.comment.statusLabel.STATUS_REJECTED"),
   STATUS_SPAM: $t("pages.mall.comment.statusLabel.STATUS_SPAM"),
-};
+}));
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const commentStatusTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
   STATUS_PENDING: "warning",
@@ -133,30 +133,30 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "select",
         label: $t("pages.mall.comment.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.mall.common.allStatus"), clearable: true },
         options: [
-          { label: commentStatusLabelMap.STATUS_PENDING, value: "STATUS_PENDING" },
-          { label: commentStatusLabelMap.STATUS_APPROVED, value: "STATUS_APPROVED" },
-          { label: commentStatusLabelMap.STATUS_REJECTED, value: "STATUS_REJECTED" },
-          { label: commentStatusLabelMap.STATUS_SPAM, value: "STATUS_SPAM" },
+          { label: commentStatusLabelMap.value.STATUS_PENDING, value: "STATUS_PENDING" },
+          { label: commentStatusLabelMap.value.STATUS_APPROVED, value: "STATUS_APPROVED" },
+          { label: commentStatusLabelMap.value.STATUS_REJECTED, value: "STATUS_REJECTED" },
+          { label: commentStatusLabelMap.value.STATUS_SPAM, value: "STATUS_SPAM" },
         ],
       },
       {
         type: "select",
         label: $t("pages.mall.comment.contentType"),
         field: "contentType",
-        attrs: { placeholder: "全部类型", clearable: true },
+        attrs: { placeholder: $t("pages.mall.comment.allTypes"), clearable: true },
         options: [
-          { label: commentTypeLabelMap.CONTENT_TYPE_PRODUCT, value: "CONTENT_TYPE_PRODUCT" },
-          { label: commentTypeLabelMap.CONTENT_TYPE_SHOP, value: "CONTENT_TYPE_SHOP" },
-          { label: commentTypeLabelMap.CONTENT_TYPE_POST, value: "CONTENT_TYPE_POST" },
+          { label: commentTypeLabelMap.value.CONTENT_TYPE_PRODUCT, value: "CONTENT_TYPE_PRODUCT" },
+          { label: commentTypeLabelMap.value.CONTENT_TYPE_SHOP, value: "CONTENT_TYPE_SHOP" },
+          { label: commentTypeLabelMap.value.CONTENT_TYPE_POST, value: "CONTENT_TYPE_POST" },
         ],
       },
       {
         type: "select",
-        label: "关联商品",
+        label: $t("pages.mall.comment.relatedProduct"),
         field: "objectId",
-        attrs: { placeholder: "全部商品", clearable: true, filterable: true },
+        attrs: { placeholder: $t("pages.mall.common.allProducts"), clearable: true, filterable: true },
         options: productOptions.value,
       },
     ],
@@ -191,11 +191,11 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: commentTypeTagTypeMap,
-        labelMap: commentTypeLabelMap,
+        labelMap: commentTypeLabelMap.value,
       },
       {
         prop: "objectId",
-        label: "关联对象",
+        label: $t("pages.mall.comment.relatedObject"),
         minWidth: 180,
         align: "left",
         slotName: "objectId",
@@ -214,11 +214,11 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: commentStatusTagTypeMap,
-        labelMap: commentStatusLabelMap,
+        labelMap: commentStatusLabelMap.value,
       },
       {
         prop: "createdBy",
-        label: "作者",
+        label: $t("pages.mall.comment.author"),
         width: 100,
         align: "center",
         slotName: "createdBy",
@@ -237,7 +237,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         width: 100,
         cellType: "tool",
         buttons: [
-          { name: "review", label: "审核", icon: "lucide:shield-check" },
+          { name: "review", label: $t("pages.mall.comment.review"), icon: "lucide:shield-check" },
         ],
       },
     ],

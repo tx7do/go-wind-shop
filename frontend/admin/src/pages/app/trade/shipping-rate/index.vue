@@ -20,7 +20,7 @@
 
       <template #perUnitFee="scope: any">
         <span class="sr-unit-fee tabular-nums">
-          +{{ formatMoney(scope.row.perUnitFee, scope.row.currency) }} / 件
+          {{ $t("pages.trade.shippingRate.perUnitValue", { amount: formatMoney(scope.row.perUnitFee, scope.row.currency) }) }}
         </span>
       </template>
 
@@ -65,11 +65,11 @@ function formatMoney(fen: any, currency?: string): string {
 }
 
 // @ts-ignore - intentional incomplete record mirroring existing convention
-const shippingRateStatusLabelMap: Record<string, string> = {
+const shippingRateStatusLabelMap = computed<Record<string, string>>(() => ({
   STATUS_UNSPECIFIED: $t("pages.mall.shippingRate.statusLabel.STATUS_UNSPECIFIED"),
   ACTIVE: $t("pages.mall.shippingRate.statusLabel.ACTIVE"),
   INACTIVE: $t("pages.mall.shippingRate.statusLabel.INACTIVE"),
-};
+}));
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const shippingRateStatusTagTypeMap: Record<
   string,
@@ -88,23 +88,23 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.shippingRate.region"),
         field: "region",
-        attrs: { placeholder: "请输入目的区域，如 广东", clearable: true },
+        attrs: { placeholder: $t("pages.trade.shippingRate.searchRegionPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.shippingRate.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: shippingRateStatusLabelMap.ACTIVE, value: "ACTIVE" },
-          { label: shippingRateStatusLabelMap.INACTIVE, value: "INACTIVE" },
+          { label: shippingRateStatusLabelMap.value.ACTIVE, value: "ACTIVE" },
+          { label: shippingRateStatusLabelMap.value.INACTIVE, value: "INACTIVE" },
         ],
       },
       {
         type: "select",
         label: $t("pages.mall.shippingRate.currency"),
         field: "currency",
-        attrs: { placeholder: "全部币种", clearable: true, filterable: true },
+        attrs: { placeholder: $t("pages.trade.common.allCurrencies"), clearable: true, filterable: true },
         options: CURRENCY_OPTIONS.map((c) => ({ label: c.label, value: c.value })),
       },
     ],
@@ -151,14 +151,14 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "baseFee",
-        label: "基础运费",
+        label: $t("pages.trade.shippingRate.baseFee"),
         width: 120,
         align: "right",
         slotName: "baseFee",
       },
       {
         prop: "perUnitFee",
-        label: "按件加收",
+        label: $t("pages.trade.shippingRate.perUnitFee"),
         width: 132,
         align: "right",
         slotName: "perUnitFee",
@@ -177,7 +177,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: shippingRateStatusTagTypeMap,
-        labelMap: shippingRateStatusLabelMap,
+        labelMap: shippingRateStatusLabelMap.value,
       },
       {
         prop: "createdAt",

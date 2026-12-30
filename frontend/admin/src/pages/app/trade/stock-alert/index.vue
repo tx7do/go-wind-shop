@@ -41,7 +41,7 @@
             height="14"
             class="mr-1"
           />
-          {{ scope.row.status === "RESOLVED" ? "详情" : "处理" }}
+          {{ scope.row.status === "RESOLVED" ? $t("pages.trade.stockAlert.actionDetail") : $t("pages.trade.stockAlert.actionHandle") }}
         </el-button>
       </template>
     </ProPage>
@@ -65,10 +65,10 @@ import { $t } from "@/core/i18n";
 const pageRef = ref();
 const drawerRef = ref();
 
-const statusLabelMap: Record<string, string> = {
+const statusLabelMap = computed<Record<string, string>>(() => ({
   OPEN: $t("pages.mall.stockAlert.statusLabel.OPEN"),
   RESOLVED: $t("pages.mall.stockAlert.statusLabel.RESOLVED"),
-};
+}));
 
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const statusTagTypeMap: Record<string, "success" | "warning" | "info"> = {
@@ -85,16 +85,16 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.stockAlert.skuId"),
         field: "skuId",
-        attrs: { placeholder: "请输入 SKU ID", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.skuIdPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.stockAlert.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: statusLabelMap.OPEN, value: "OPEN" },
-          { label: statusLabelMap.RESOLVED, value: "RESOLVED" },
+          { label: statusLabelMap.value.OPEN, value: "OPEN" },
+          { label: statusLabelMap.value.RESOLVED, value: "RESOLVED" },
         ],
       },
     ],
@@ -150,7 +150,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: statusTagTypeMap,
-        labelMap: statusLabelMap,
+        labelMap: statusLabelMap.value,
       },
       {
         prop: "createdAt",

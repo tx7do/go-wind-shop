@@ -55,5 +55,13 @@
   "channelMap": {
     "EMAIL": "邮件",
     "WEBHOOK": "Webhook"
+  },
+  "totalCount": "共 {count} 条",
+  "reasonMap": {
+    "noStateChange": "状态无变化",
+    "cooldownElapsed": "冷却已到，已重发告警",
+    "inCooldown": "冷却期内，暂不重发",
+    "firstFiring": "首次触发告警",
+    "recovered": "已恢复正常"
   }
 }

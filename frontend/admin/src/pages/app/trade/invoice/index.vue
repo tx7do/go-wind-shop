@@ -24,7 +24,7 @@
           <button
             type="button"
             class="inv-num__copy"
-            title="复制发票号"
+            :title="$t('pages.trade.invoice.copyTitle')"
             @click="copyText(scope.row.invoiceNumber)"
           >
             <Icon icon="lucide:copy" width="12" height="12" />
@@ -90,25 +90,25 @@ function hasInvoiceType(t?: string): boolean {
 async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text);
-    ElMessage.success("已复制发票号");
+    ElMessage.success($t("pages.trade.invoice.copySuccess"));
   } catch {
-    ElMessage.warning("复制失败，请手动复制");
+    ElMessage.warning($t("pages.trade.common.copyFailed"));
   }
 }
 
-const invoiceTypeLabelMap: Record<string, string> = {
+const invoiceTypeLabelMap = computed<Record<string, string>>(() => ({
   INVOICE_TYPE_UNSPECIFIED: $t("pages.mall.invoice.typeLabel.INVOICE_TYPE_UNSPECIFIED"),
   VAT_GENERAL: $t("pages.mall.invoice.typeLabel.VAT_GENERAL"),
   VAT_SPECIAL: $t("pages.mall.invoice.typeLabel.VAT_SPECIAL"),
   ELECTRONIC: $t("pages.mall.invoice.typeLabel.ELECTRONIC"),
-};
+}));
 
-const invoiceStatusLabelMap: Record<string, string> = {
+const invoiceStatusLabelMap = computed<Record<string, string>>(() => ({
   STATUS_UNSPECIFIED: $t("pages.mall.invoice.statusLabel.STATUS_UNSPECIFIED"),
   PENDING: $t("pages.mall.invoice.statusLabel.PENDING"),
   ISSUED: $t("pages.mall.invoice.statusLabel.ISSUED"),
   CANCELLED: $t("pages.mall.invoice.statusLabel.CANCELLED"),
-};
+}));
 
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const invoiceStatusTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
@@ -126,29 +126,29 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.invoice.invoiceNumber"),
         field: "invoiceNumber",
-        attrs: { placeholder: "如 INV-2026-10005", clearable: true },
+        attrs: { placeholder: $t("pages.trade.invoice.searchNumberPlaceholder"), clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.invoice.orderId"),
         field: "orderId",
-        attrs: { placeholder: "请输入订单ID，如 104", clearable: true },
+        attrs: { placeholder: $t("pages.trade.invoice.searchOrderPlaceholder"), clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.invoice.buyerName"),
         field: "buyerName",
-        attrs: { placeholder: "请输入购方名称", clearable: true },
+        attrs: { placeholder: $t("pages.trade.invoice.searchBuyerPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.invoice.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: invoiceStatusLabelMap.PENDING, value: "PENDING" },
-          { label: invoiceStatusLabelMap.ISSUED, value: "ISSUED" },
-          { label: invoiceStatusLabelMap.CANCELLED, value: "CANCELLED" },
+          { label: invoiceStatusLabelMap.value.PENDING, value: "PENDING" },
+          { label: invoiceStatusLabelMap.value.ISSUED, value: "ISSUED" },
+          { label: invoiceStatusLabelMap.value.CANCELLED, value: "CANCELLED" },
         ],
       },
     ],
@@ -214,7 +214,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: invoiceStatusTagTypeMap,
-        labelMap: invoiceStatusLabelMap,
+        labelMap: invoiceStatusLabelMap.value,
       },
       {
         prop: "buyerName",
@@ -224,7 +224,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "amount",
-        label: "开票金额",
+        label: $t("pages.trade.invoice.colAmount"),
         minWidth: 125,
         align: "right",
         slotName: "amount",

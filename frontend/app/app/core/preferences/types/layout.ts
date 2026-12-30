@@ -2,7 +2,7 @@
  * 支持的语言类型
  * 与应用使用的语言值保持一致
  */
-export type SupportedLanguagesType = "zh-CN" | "en-US";
+export type SupportedLanguagesType = "zh-CN" | "en-US" | "ja-JP";
 
 /**
  * 页面切换动画

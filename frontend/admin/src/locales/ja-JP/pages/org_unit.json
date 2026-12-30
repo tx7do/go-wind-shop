@@ -1,0 +1,25 @@
+{
+  "moduleName": "組織単位",
+  "name": "組織名",
+  "code": "組織コード",
+  "parentId": "上位組織",
+  "leaderId": "責任者",
+  "leaderName": "責任者名",
+  "type": "組織種別",
+  "sortOrder": "並び順",
+  "status": "ステータス",
+  "isLegalEntity": "法人エンティティ",
+  "registrationNumber": "法人番号／登録番号",
+  "taxId": "納税者番号",
+  "address": "住所",
+  "description": "説明",
+  "remark": "備考",
+  "createdAt": "作成日時",
+  "legalEntity": "法人情報",
+  "currentSelection": "現在の選択",
+  "allUnits": "すべての組織",
+  "section": {
+    "business": "登記情報",
+    "descriptionRemark": "説明と備考"
+  }
+}

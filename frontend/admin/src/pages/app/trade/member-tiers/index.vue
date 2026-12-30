@@ -54,10 +54,10 @@ const { mutateAsync: deleteTier } = useDeleteMemberTier();
 const pageRef = ref();
 const drawerRef = ref();
 
-const statusLabelMap: Record<string, string> = {
-  ACTIVE: "生效",
-  INACTIVE: "停用",
-};
+const statusLabelMap = computed<Record<string, string>>(() => ({
+  ACTIVE: $t("pages.trade.common.active"),
+  INACTIVE: $t("pages.trade.common.inactive"),
+}));
 
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const statusTagTypeMap: Record<string, "success" | "info"> = {
@@ -74,16 +74,16 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.memberTier.name"),
         field: "name",
-        attrs: { placeholder: "请输入等级名称", clearable: true },
+        attrs: { placeholder: $t("pages.trade.memberTier.searchNamePlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.memberTier.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: "生效", value: "ACTIVE" },
-          { label: "停用", value: "INACTIVE" },
+          { label: $t("pages.trade.common.active"), value: "ACTIVE" },
+          { label: $t("pages.trade.common.inactive"), value: "INACTIVE" },
         ],
       },
     ],
@@ -155,7 +155,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: statusTagTypeMap,
-        labelMap: statusLabelMap,
+        labelMap: statusLabelMap.value,
       },
       {
         prop: "action",

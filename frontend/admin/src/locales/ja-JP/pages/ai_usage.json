@@ -1,0 +1,13 @@
+{
+  "model": "モデル",
+  "promptTokens": "入力 tokens",
+  "completionTokens": "出力 tokens",
+  "totalTokens": "合計 tokens",
+  "duration": "所要時間",
+  "time": "呼び出し日時",
+  "monthTokens": "今月の消費 tokens",
+  "monthCalls": "今月の呼び出し回数",
+  "quota": "クォータ使用量",
+  "exportServerSuccess": "ダウンロードを開始しました",
+  "exportServerFailed": "サーバー側エクスポートに失敗しました"
+}

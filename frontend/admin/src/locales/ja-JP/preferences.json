@@ -1,0 +1,188 @@
+{
+  "title": "環境設定",
+  "subtitle": "利用環境をカスタマイズします",
+  "actions": {
+    "clearCacheAndLogout": "キャッシュをクリアしてログアウト",
+    "close": "閉じる",
+    "copySettings": "設定をコピー",
+    "reset": "リセット",
+    "copySuccess": "環境設定をクリップボードにコピーしました",
+    "copyFailed": "コピーに失敗しました",
+    "copyPreferencesSuccess": "コピーしました。設定の差分がクリップボードに保存されました",
+    "copyPreferencesFailed": "コピーに失敗しました。クリップボードを利用できません"
+  },
+  "appearance": {
+    "theme": "テーマ",
+    "lightMode": "ライトモード",
+    "darkMode": "ダークモード",
+    "followSystem": "システムに従う",
+    "darkSidebar": "ダークサイドバー",
+    "darkHeader": "ダークヘッダー",
+    "builtinThemes": "組み込みテーマ",
+    "radius": "角丸",
+    "other": "その他",
+    "colorWeakMode": "色弱モード",
+    "colorGrayMode": "グレースケールモード",
+    "themes": {
+      "default": "デフォルトブルー",
+      "violet": "バイオレット",
+      "pink": "ピンク",
+      "yellow": "イエロー",
+      "skyBlue": "スカイブルー",
+      "green": "グリーン",
+      "zinc": "ジンク",
+      "deepGreen": "ディープグリーン",
+      "deepBlue": "ディープブルー",
+      "orange": "オレンジ",
+      "rose": "ローズ",
+      "neutral": "ニュートラル",
+      "slate": "スレート",
+      "gray": "グレー",
+      "red": "レッド",
+      "stone": "ストーン",
+      "custom": "カスタム"
+    }
+  },
+  "general": {
+    "general": "一般",
+    "language": "言語",
+    "loading": "ページ読み込みアニメーション",
+    "dynamicTitle": "動的タイトル",
+    "pageTransition": "ページ遷移アニメーション",
+    "progressBar": "上部プログレスバー",
+    "animation": "アニメーション効果",
+    "watermark": "ウォーターマーク",
+    "checkUpdates": "更新を確認",
+    "transitions": {
+      "fade": "フェード",
+      "fadeDown": "上からフェードイン",
+      "fadeSlide": "スライドフェード",
+      "fadeUp": "下からフェードイン"
+    },
+    "languages": {
+      "zhCN": "简体中文",
+      "enUS": "English",
+      "jaJP": "日本語"
+    },
+    "checkUpdatesTitle": "新しいバージョンが利用可能です",
+    "checkUpdatesDescription": "更新して最新バージョンを取得してください"
+  },
+  "layout": {
+    "mode": "レイアウト",
+    "modes": {
+      "title": "レイアウトモード",
+      "sidebarNav": "サイドバーナビ",
+      "sidebarMixedNav": "サイドバー混合ナビ",
+      "headerNav": "トップナビ",
+      "mixedNav": "混合ナビ",
+      "fullContent": "フルコンテンツ"
+    },
+    "navigationMenu": "ナビゲーションメニュー",
+    "menuSplit": "メニュー分割",
+    "accordionMode": "アコーディオンモード",
+    "header": "ヘッダー",
+    "showHeader": "ヘッダーを表示",
+    "headerModes": {
+      "fixed": "固定",
+      "auto": "自動",
+      "static": "静的"
+    },
+    "sidebar": "サイドバー",
+    "showSidebar": "サイドバーを表示",
+    "collapseMenu": "メニューを折りたたむ",
+    "collapseShowTitle": "折りたたみ時にタイトルを表示",
+    "menuStyle": "メニュースタイル",
+    "menuStyles": {
+      "plain": "シンプル",
+      "rounded": "ラウンド"
+    },
+    "width": "メニュー幅",
+    "tabbar": "タブバー",
+    "enableTabbar": "タブバーを有効化",
+    "persistTabs": "タブを保持",
+    "showTabbarIcon": "タブアイコンを表示",
+    "showMaximizeButton": "最大化ボタンを表示",
+    "showMoreButton": "その他ボタンを表示",
+    "draggableSort": "ドラッグ並べ替え",
+    "tabbarStyle": "タブバースタイル",
+    "tabbarStyles": {
+      "plain": "シンプル",
+      "card": "カード",
+      "chrome": "Chrome",
+      "brisk": "ブリスク"
+    },
+    "breadcrumb": "パンくずリスト",
+    "enableBreadcrumb": "パンくずリストを有効化",
+    "breadcrumbStyle": "パンくずスタイル",
+    "breadcrumbStyles": {
+      "normal": "シンプル",
+      "background": "背景あり"
+    },
+    "showHomeButton": "ホームボタンを表示",
+    "showIcon": "アイコンを表示",
+    "hideWhenOnlyOne": "1件のみの場合非表示",
+    "footer": "フッター",
+    "showFooter": "フッターを表示",
+    "fixedAtBottom": "下部に固定",
+    "enableCopyright": "著作権情報を有効化",
+    "copyright": "著作権情報",
+    "widgets": "ウィジェット",
+    "contentModes": {
+      "title": "コンテンツ領域",
+      "wide": "ワイド",
+      "compact": "コンパクト"
+    },
+    "positions": {
+      "fixed": "固定",
+      "auto": "自動",
+      "hidden": "非表示"
+    },
+    "preferencesPosition": "設定ボタンの位置",
+    "globalSearch": "グローバル検索",
+    "themeToggle": "テーマ切替",
+    "languageToggle": "言語切替",
+    "fullscreen": "全画面",
+    "notification": "通知",
+    "lockScreen": "画面ロック",
+    "sidebarToggle": "サイドバー切替",
+    "refresh": "更新",
+    "companyName": "会社名",
+    "companySite": "会社サイト",
+    "date": "日付",
+    "icpNumber": "ICP番号",
+    "icpLink": "ICPリンク"
+  },
+  "shortcut": {
+    "shortcutKeys": "ショートカットキー",
+    "global": "グローバル",
+    "globalSearch": "グローバル検索",
+    "lockScreen": "画面ロック",
+    "logout": "ログアウト"
+  },
+  "tabbar": {
+    "contextMenu": {
+      "reload": "再読み込み",
+      "close": "閉じる",
+      "pin": "ピン留め",
+      "unpin": "ピン留め解除",
+      "maximize": "最大化",
+      "restoreMaximize": "最大化を解除",
+      "closeLeft": "左側を閉じる",
+      "closeRight": "右側を閉じる",
+      "closeOther": "その他を閉じる",
+      "closeAll": "すべて閉じる",
+      "openInNewWindow": "新しいウィンドウで開く"
+    }
+  },
+  "theme": {
+    "light": "ライト",
+    "dark": "ダーク",
+    "auto": "自動"
+  },
+  "tabs": {
+    "appearance": "外観",
+    "layout": "レイアウト",
+    "shortcut": "ショートカット",
+    "general": "一般"
+  }
+}

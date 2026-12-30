@@ -54,13 +54,56 @@
       "saveFailed": "Failed to save notification preferences",
       "transactionalNote": "Transactional emails such as verification codes are not affected by this page and are always sent.",
       "on": "On",
-      "off": "Off"
+      "off": "Off",
+      "overnightHint": "Supports overnight spans (e.g., 22:00 → 08:00)",
+      "clearAll": "Clear"
+    },
+    "section": {
+      "personalInfo": "Personal Profile"
+    },
+    "copy": {
+      "clickToCopy": "Click to copy",
+      "failed": "Failed to copy"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female",
+      "secret": "Secret"
+    },
+    "password": {
+      "title": "Change Login Password",
+      "strength": "Password Strength",
+      "reloginHint": "You will need to sign in again after changing your password",
+      "ruleMinLen": "At least 8 characters",
+      "ruleLetter": "Contains a letter",
+      "ruleDigit": "Contains a number",
+      "ruleSpecial": "Contains a special character",
+      "strengthWeak": "Weak",
+      "strengthFair": "Fair",
+      "strengthStrong": "Strong",
+      "strengthVeryStrong": "Very Strong"
+    },
+    "sessions": {
+      "revokeAll": "Sign Out All Others",
+      "revokeAllConfirm": "Sign out of the other {count} session(s)?",
+      "revokeAllSuccess": "Signed out of all other sessions"
     }
   },
   "detail": {
     "title": "User {userId} Details",
+    "pageTitle": "User Details",
+    "enableAccountConfirm": "Enable this account?",
+    "enableAccountDesc": "Once enabled, this user will be able to sign in normally again.",
+    "noRemark": "No remark",
+    "section": {
+      "accountContact": "Account & Contact",
+      "orgPermission": "Organization & Permissions",
+      "loginTime": "Login & Timestamps",
+      "remark": "Remark"
+    },
     "tab": {
       "basicInfo": "Basic Info",
+      "loginLog": "Login Log",
       "apiAuditLog": "API Audit Log",
       "internalMessage": "Internal Message"
     },
@@ -115,15 +158,23 @@
     "description": "Description",
     "avatar": "Avatar"
   },
+  "drawer": {
+    "section": {
+      "account": "Account Information",
+      "orgPermission": "Organization & Permissions"
+    }
+  },
   "button": {
     "updatePassword": "Update Password",
     "updateUserInfo": "Update Profile",
     "editPassword": "Edit Password",
     "banAccount": "Ban Account",
+    "enableAccount": "Enable Account",
     "uploadAvatar": "Upload Avatar",
     "deleteAvatar": "Delete Avatar"
   },
   "secureSetting": {
+    "mfaSection": "Multi-Factor Authentication",
     "accountPassword": "Login Password",
     "accountPasswordDesc": "Change your password regularly and pair it with MFA for better security",
     "modify": "Modify",
@@ -153,6 +204,8 @@
     "phone": "Phone Number",
     "bound": "Bound: {value}",
     "unbound": "Not bound; fill it in Basic Settings",
+    "statusBound": "Bound",
+    "statusUnbound": "Unbound",
     "modify": "Modify",
     "bindNow": "Bind Now",
     "rebind": "Rebind",

@@ -16,5 +16,9 @@
   "selectAll": "Select All",
   "clearAll": "Clear",
   "selectedCount": "{selected} / {total} selected",
-  "daysUnit": "days"
+  "daysUnit": "days",
+  "unitStorage": "Unit: Bytes (quick presets available below)",
+  "unitUserLimit": "Unit: users",
+  "unitApiCall": "Unit: calls",
+  "unitAiTokens": "Unit: Tokens"
 }

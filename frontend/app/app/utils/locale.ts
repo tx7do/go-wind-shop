@@ -10,7 +10,7 @@ export function getCurrentLocale(): SupportedLanguagesType {
     const nuxtApp = useNuxtApp();
     const locale = (nuxtApp.$i18n as any)?.locale?.value as string;
     if (locale?.includes('-')) return locale as SupportedLanguagesType;
-    const map: Record<string, SupportedLanguagesType> = { zh: 'zh-CN', en: 'en-US' };
+    const map: Record<string, SupportedLanguagesType> = { zh: 'zh-CN', en: 'en-US', ja: 'ja-JP' };
     return (map[locale] || 'zh-CN') as SupportedLanguagesType;
   } catch {
     return 'zh-CN';

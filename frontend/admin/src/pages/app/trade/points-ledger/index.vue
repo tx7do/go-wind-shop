@@ -7,7 +7,7 @@
 
       <template #userId="scope: any">
         <span class="pl-user tabular-nums">
-          {{ scope.row.userId ? `用户 #${scope.row.userId}` : "—" }}
+          {{ scope.row.userId ? $t("pages.trade.common.userWithId", { id: scope.row.userId }) : "—" }}
         </span>
       </template>
 
@@ -57,7 +57,7 @@ import { $t } from "@/core/i18n";
 const router = useRouter();
 const pageRef = ref();
 
-const pointsTypeLabelMap: Record<string, string> = {
+const pointsTypeLabelMap = computed<Record<string, string>>(() => ({
   EARN: $t("pages.mall.points.typeLabel.earn"),
   POINTS_TYPE_EARN: $t("pages.mall.points.typeLabel.earn"),
   POINTS_TYPE_CHECK_IN: $t("pages.mall.points.typeLabel.checkIn"),
@@ -65,7 +65,7 @@ const pointsTypeLabelMap: Record<string, string> = {
   POINTS_TYPE_DEDUCT: $t("pages.mall.points.typeLabel.deduct"),
   REDEEM: $t("pages.mall.points.typeLabel.redeem"),
   ADJUST: $t("pages.mall.points.typeLabel.adjust"),
-};
+}));
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const pointsTypeTagTypeMap: Record<
   string,
@@ -89,13 +89,13 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.points.userId"),
         field: "userId",
-        attrs: { placeholder: "请输入用户 ID", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.userIdPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.points.type"),
         field: "type",
-        attrs: { placeholder: "全部类型", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allTypes"), clearable: true },
         options: [
           { label: $t("pages.mall.points.typeLabel.earn"), value: "POINTS_TYPE_EARN" },
           { label: $t("pages.mall.points.typeLabel.checkIn"), value: "POINTS_TYPE_CHECK_IN" },
@@ -106,7 +106,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.points.refOrderId"),
         field: "refOrderId",
-        attrs: { placeholder: "请输入关联订单 ID", clearable: true },
+        attrs: { placeholder: $t("pages.trade.pointsLedger.refOrderPlaceholder"), clearable: true },
       },
     ],
   },
@@ -136,7 +136,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "userId",
-        label: "用户",
+        label: $t("pages.trade.pointsLedger.colUser"),
         width: 104,
         align: "center",
         slotName: "userId",
@@ -148,7 +148,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: pointsTypeTagTypeMap,
-        labelMap: pointsTypeLabelMap,
+        labelMap: pointsTypeLabelMap.value,
       },
       {
         prop: "delta",

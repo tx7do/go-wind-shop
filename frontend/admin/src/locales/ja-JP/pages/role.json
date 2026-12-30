@@ -1,0 +1,39 @@
+{
+  "moduleName": "ロール",
+  "name": "ロール名",
+  "code": "ロールコード",
+  "reservedCode": "このロールコードはシステム予約（platform: / template: / tenant:manager）のため使用できません",
+  "tenantName": "所属テナント",
+  "permissions": "権限設定",
+  "sortOrder": "並び順",
+  "status": "ステータス",
+  "description": "説明",
+  "remark": "備考",
+  "createdAt": "作成日時",
+  "dataScope": "データ権限範囲",
+  "orgUnits": "許可組織単位",
+  "noOrgUnitData": "組織単位データがありません",
+  "fieldPerm": {
+    "title": "フィールド権限",
+    "hint": "チェックしたフィールドはこのロールのユーザーから非表示になります（一覧／詳細で非表示になり、作成／編集での書き込みも不可。再ログイン後に反映されます）。",
+    "field": {
+      "email": "メールアドレス",
+      "mobile": "携帯電話番号",
+      "telephone": "固定電話",
+      "address": "住所",
+      "region": "地域",
+      "lastLoginAt": "最終ログイン日時",
+      "lastLoginIp": "最終ログイン IP"
+    }
+  },
+  "parentName": "親ロール",
+  "parentId": "親ロール",
+  "parentIdPlaceholder": "親ロールを選択（任意）",
+  "permCapHint": "選択可能な権限は親ロールの権限範囲に絞り込まれています",
+  "permTrimConfirmTitle": "権限縮小の確認",
+  "permTrimConfirmContent": "このロールには親ロールの権限範囲を超える {count} 件の権限が含まれており、保存後に削除されます。続行しますか？",
+  "homePath": "デフォルトホームルート",
+  "homePathPlaceholder": "ログイン後の遷移先（例：/dashboard）。空欄の場合はシステムデフォルト",
+  "searchPermPlaceholder": "権限グループまたは権限名を検索...",
+  "onlySelected": "選択済みのみ ({count})"
+}

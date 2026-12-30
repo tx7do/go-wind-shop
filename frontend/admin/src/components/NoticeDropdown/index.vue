@@ -85,8 +85,9 @@
 import { ref } from "vue";
 import { Check } from "@element-plus/icons-vue";
 import type { ElDropdown } from "element-plus";
-// dayjs 语言包按需显式加载：不 import 时 locale("zh-cn") 静默无效，相对时间回落英文
+// dayjs 语言包按需显式加载：不 import 时 locale("zh-cn") / locale("ja") 静默无效，相对时间回落英文
 import "dayjs/locale/zh-cn";
+import "dayjs/locale/ja";
 import "dayjs/plugin/relativeTime";
 import SvgIcon from "@/components/SvgIcon/index.vue";
 import { dateUtil } from "@/utils";
@@ -121,9 +122,10 @@ function fromNow(value?: string): string {
   if (!value) return "";
   const d = dateUtil(value);
   if (!d.isValid()) return "";
-  return String(locale.value).startsWith("zh")
-    ? d.locale("zh-cn").fromNow()
-    : d.fromNow();
+  const current = String(locale.value).toLowerCase();
+  if (current.startsWith("zh")) return d.locale("zh-cn").fromNow();
+  if (current.startsWith("ja")) return d.locale("ja").fromNow();
+  return d.fromNow();
 }
 
 /** 跳转收件箱页，并收起浮层（自定义面板点击不会随路由跳转自动关闭） */

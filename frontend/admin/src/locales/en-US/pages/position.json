@@ -10,5 +10,8 @@
   "status": "Status",
   "description": "Description",
   "remark": "Remark",
-  "createdAt": "Created At"
+  "createdAt": "Created At",
+  "section": {
+    "descriptionRemark": "Description & Remark"
+  }
 }

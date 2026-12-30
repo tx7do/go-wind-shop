@@ -26,7 +26,7 @@
           <ElFormItem :label="$t('pages.mall.promotion.name')" prop="name">
             <ElInput
               v-model="formData.name"
-              placeholder="请输入活动名称，如 店铺满300减40"
+              :placeholder="$t('pages.trade.promotion.namePlaceholder')"
               clearable
             />
           </ElFormItem>
@@ -81,7 +81,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            优惠规则与有效期
+            {{ $t("pages.trade.promotion.ruleAndValidity") }}
           </div>
 
           <template v-if="formData.promoType === 'SPECIAL_PRICE'">
@@ -90,7 +90,7 @@
                 v-model="formData.productId"
                 :min="1"
                 :controls="false"
-                placeholder="请输入商品 ID"
+                :placeholder="$t('pages.trade.promotion.productIdPlaceholder')"
                 class="!w-full"
               />
               <div class="form-tip">{{ $t("pages.mall.promotion.productIdTip") }}</div>

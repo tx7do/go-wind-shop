@@ -25,7 +25,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            账号信息
+            {{ $t("pages.user.drawer.section.account") }}
           </div>
           <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
             <ElFormItem :label="$t('pages.user.table.username')" prop="username">
@@ -105,7 +105,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            归属与权限
+            {{ $t("pages.user.drawer.section.orgPermission") }}
           </div>
           <ElFormItem :label="$t('pages.user.form.role')" prop="roleIds">
             <ElTreeSelect
@@ -167,7 +167,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            其他信息
+            {{ $t("common.section.other") }}
           </div>
           <div class="mb-4 flex flex-col gap-4">
             <ElFormItem :label="$t('pages.user.table.gender')" prop="gender" class="!mb-0">
@@ -296,7 +296,7 @@ const formData = reactive({
 });
 
 // 表单验证规则
-const formRules = {
+const formRules = computed(() => ({
   username: [{ required: true, message: $t("common.validation.required"), trigger: "blur" }],
   password: [{ required: true, message: $t("common.validation.required"), trigger: "blur" }],
   nickname: [{ required: true, message: $t("common.validation.required"), trigger: "blur" }],
@@ -306,7 +306,7 @@ const formRules = {
   ],
   gender: [{ required: true, message: $t("common.validation.selectRequired"), trigger: "change" }],
   status: [{ required: true, message: $t("common.validation.selectRequired"), trigger: "change" }],
-};
+}));
 
 // 标题
 const title = computed(() =>

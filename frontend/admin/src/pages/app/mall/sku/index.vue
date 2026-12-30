@@ -23,7 +23,7 @@
           @click="goProductSales(scope.row.productId)"
         >
           <span class="sku-product-link__name">
-            {{ productNameMap.get(Number(scope.row.productId)) || `商品 #${scope.row.productId}` }}
+            {{ productNameMap.get(Number(scope.row.productId)) || $t("pages.mall.common.productRef", { id: scope.row.productId }) }}
           </span>
           <Icon icon="lucide:arrow-up-right" width="12" height="12" class="sku-product-link__icon" />
         </button>
@@ -111,8 +111,8 @@ function stockTagType(qty: number): "danger" | "warning" | "success" {
 }
 
 function stockBadgeText(qty: number): string {
-  if (qty <= 0) return "缺货 · 0";
-  if (qty <= 10) return `偏低 · ${qty}`;
+  if (qty <= 0) return $t("pages.mall.sku.outOfStock");
+  if (qty <= 10) return $t("pages.mall.sku.lowStockBadge", { qty });
   return String(qty);
 }
 
@@ -133,13 +133,13 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.sku.skuCode"),
         field: "skuCode",
-        attrs: { placeholder: "请输入编码，如 VISTA-1115", clearable: true },
+        attrs: { placeholder: $t("pages.mall.sku.skuCodePlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.sku.productId"),
         field: "productId",
-        attrs: { placeholder: "全部商品", clearable: true, filterable: true },
+        attrs: { placeholder: $t("pages.mall.common.allProducts"), clearable: true, filterable: true },
         options: productOptions.value,
       },
     ],

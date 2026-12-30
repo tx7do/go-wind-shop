@@ -1,0 +1,27 @@
+{
+  "title": "メッセージ",
+  "subtitle": "サイト内通知を確認できます",
+  "empty": "メッセージはありません。",
+  "markRead": "既読にする",
+  "delete": "削除",
+  "viewDetail": "詳細を見る",
+  "unread": "未読 {count}",
+  "status": {
+    "sent": "未読",
+    "received": "未読",
+    "read": "既読",
+    "revoked": "取り消し済み",
+    "deleted": "削除済み"
+  },
+  "confirm": {
+    "delete": "このメッセージを削除してもよろしいですか？"
+  },
+  "result": {
+    "markedRead": "既読にしました。",
+    "deleted": "メッセージを削除しました。"
+  },
+  "errors": {
+    "markReadFailed": "既読への変更に失敗しました。しばらくしてからもう一度お試しください。",
+    "deleteFailed": "削除に失敗しました。しばらくしてからもう一度お試しください。"
+  }
+}

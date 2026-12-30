@@ -25,7 +25,7 @@
                 v-model="formData.parentId"
                 :data="parentTreeData"
                 :props="{ label: 'label', children: 'children' }"
-                placeholder="不选则为顶级类目"
+                :placeholder="$t('pages.mall.category.parentPlaceholder')"
                 clearable
                 check-strictly
                 :render-after-expand="false"
@@ -38,7 +38,7 @@
                 v-model="formData.sortOrder"
                 :min="1"
                 :max="9999"
-                placeholder="数字越小越靠前"
+                :placeholder="$t('pages.mall.category.sortOrderPlaceholder')"
                 style="width: 100%"
               />
             </ElFormItem>
@@ -64,7 +64,7 @@
               </div>
               <ElInput
                 v-model="formData.imageUrl"
-                placeholder="输入图片 URL 或站内路径，如 /demo-images/cat-home.webp"
+                :placeholder="$t('pages.mall.category.imageUrlPlaceholder')"
                 clearable
                 @input="imgBroken = false"
               />
@@ -76,7 +76,7 @@
       <!-- 多语言翻译分区卡片 -->
       <section class="drawer-section">
         <div class="drawer-section__header">
-          <h4 class="drawer-section__title">多语言信息</h4>
+          <h4 class="drawer-section__title">{{ $t("pages.mall.common.multilingual") }}</h4>
         </div>
 
         <TranslationTabs
@@ -94,7 +94,7 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ isCreate ? "创建类目" : "保存修改" }}
+          {{ isCreate ? $t("pages.mall.category.button.create") : $t("pages.mall.common.saveChanges") }}
         </ElButton>
       </div>
     </template>
@@ -149,16 +149,18 @@ const formData = reactive<{
   translations: [],
 });
 
-const formRules: FormRules = {
-  sortOrder: [{ required: true, message: "请输入排序值", trigger: "change" }],
-};
+const formRules = computed<FormRules>(() => ({
+  sortOrder: [
+    { required: true, message: $t("pages.mall.common.sortOrderRequired"), trigger: "change" },
+  ],
+}));
 
-const translationFields: TranslationFieldConfig[] = [
+const translationFields = computed<TranslationFieldConfig[]>(() => [
   { prop: "name", label: $t("pages.mall.category.name"), type: "input" },
   { prop: "slug", label: $t("pages.mall.category.slug"), type: "input" },
   { prop: "description", label: $t("pages.mall.category.description"), type: "textarea" },
   { prop: "fullPath", label: $t("pages.mall.category.fullPath"), type: "input" },
-];
+]);
 
 const title = computed(() =>
   isCreate.value ? $t("pages.mall.category.button.create") : $t("pages.mall.category.button.update")

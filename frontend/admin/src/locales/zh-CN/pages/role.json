@@ -33,5 +33,7 @@
   "permTrimConfirmTitle": "权限收敛确认",
   "permTrimConfirmContent": "该角色有 {count} 个权限点超出父角色的授权范围，保存后将被移除。是否继续？",
   "homePath": "默认首页路由",
-  "homePathPlaceholder": "该角色用户登录后的落地页，如 /dashboard；留空为系统默认"
+  "homePathPlaceholder": "该角色用户登录后的落地页，如 /dashboard；留空为系统默认",
+  "searchPermPlaceholder": "搜索权限分组或名称...",
+  "onlySelected": "只看已选 ({count})"
 }

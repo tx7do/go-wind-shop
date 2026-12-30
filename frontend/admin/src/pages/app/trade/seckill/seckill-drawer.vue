@@ -26,7 +26,7 @@
           <ElFormItem :label="$t('pages.mall.seckill.name')" prop="name">
             <ElInput
               v-model="formData.name"
-              placeholder="请输入秒杀活动名称"
+              :placeholder="$t('pages.trade.seckill.namePlaceholder')"
               clearable
             />
           </ElFormItem>
@@ -60,7 +60,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            价格、库存与时间
+            {{ $t("pages.trade.seckill.ruleSection") }}
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -75,7 +75,7 @@
               />
             </ElFormItem>
 
-            <ElFormItem label="秒杀价（元）" prop="seckillPriceYuan">
+            <ElFormItem :label="$t('pages.trade.seckill.priceYuan')" prop="seckillPriceYuan">
               <ElInputNumber
                 v-model="formData.seckillPriceYuan"
                 :min="0.01"
@@ -118,8 +118,8 @@
               value-format="YYYY-MM-DDTHH:mm:ss[Z]"
               format="YYYY-MM-DD HH:mm"
               :shortcuts="ACTIVITY_DATE_RANGE_SHORTCUTS"
-              start-placeholder="开始时间"
-              end-placeholder="结束时间"
+              :start-placeholder="$t('pages.trade.common.startTime')"
+              :end-placeholder="$t('pages.trade.common.endTime')"
               style="width: 100%"
             />
           </ElFormItem>

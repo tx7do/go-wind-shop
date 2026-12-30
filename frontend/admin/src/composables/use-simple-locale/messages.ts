@@ -1,4 +1,4 @@
-export type Locale = "en-US" | "zh-CN";
+export type Locale = "en-US" | "ja-JP" | "zh-CN";
 
 export const messages: Record<Locale, Record<string, string>> = {
   "en-US": {
@@ -8,6 +8,14 @@ export const messages: Record<Locale, Record<string, string>> = {
     expand: "Expand",
     reset: "Reset",
     submit: "Submit",
+  },
+  "ja-JP": {
+    cancel: "キャンセル",
+    collapse: "折りたたむ",
+    confirm: "確認",
+    expand: "展開",
+    reset: "リセット",
+    submit: "送信",
   },
   "zh-CN": {
     cancel: "取消",

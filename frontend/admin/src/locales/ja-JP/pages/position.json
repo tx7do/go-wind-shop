@@ -1,0 +1,17 @@
+{
+  "moduleName": "役職",
+  "name": "役職名",
+  "code": "役職コード",
+  "type": "役職種別",
+  "orgUnit": "所属組織",
+  "orgUnitName": "所属組織",
+  "headcount": "定員人数",
+  "sortOrder": "並び順",
+  "status": "ステータス",
+  "description": "役職説明",
+  "remark": "備考",
+  "createdAt": "作成日時",
+  "section": {
+    "descriptionRemark": "説明と備考"
+  }
+}

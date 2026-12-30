@@ -237,10 +237,11 @@ const allAttributeValues = computed<AttributeValueEntity[]>(() => {
 const valuesByAttribute = computed(() => {
   const map = new Map<number, AttributeEntity[]>();
   for (const v of allAttributeValues.value) {
-    if (v.attributeId === undefined) continue;
-    const arr = map.get(v.attributeId) ?? [];
+    const attrId = Number(v.attributeId);
+    if (!Number.isFinite(attrId) || attrId <= 0) continue;
+    const arr = map.get(attrId) ?? [];
     arr.push(v);
-    map.set(v.attributeId, arr);
+    map.set(attrId, arr);
   }
   return map;
 });
@@ -274,21 +275,28 @@ const selectableAttributes = computed<AttributeEntity[]>(() => {
   const attrIds = productAttributeIds.value;
   const valIds = productValueIds.value;
   if (attrIds.size === 0 || valIds.size === 0) return [];
-  return attributes.value.filter(
-    (attr) =>
-      attr.id !== undefined
-      && attrIds.has(attr.id)
-      && (valuesByAttribute.value.get(attr.id) ?? []).some(
-        (v) => v.id !== undefined && valIds.has(v.id),
-      ),
-  );
+  return attributes.value.filter((attr) => {
+    const attrId = Number(attr.id);
+    return (
+      Number.isFinite(attrId)
+      && attrId > 0
+      && attrIds.has(attrId)
+      && (valuesByAttribute.value.get(attrId) ?? []).some((v) => {
+        const valId = Number(v.id);
+        return Number.isFinite(valId) && valId > 0 && valIds.has(valId);
+      })
+    );
+  });
 });
 
 const productValuesByAttribute = computed(() => {
   const valIds = productValueIds.value;
   const map = new Map<number, AttributeEntity[]>();
   for (const [attrId, vals] of valuesByAttribute.value) {
-    const kept = vals.filter((v) => v.id !== undefined && valIds.has(v.id));
+    const kept = vals.filter((v) => {
+      const valId = Number(v.id);
+      return Number.isFinite(valId) && valId > 0 && valIds.has(valId);
+    });
     if (kept.length > 0) map.set(attrId, kept);
   }
   return map;
@@ -308,13 +316,14 @@ function clearSelections() {
 // 改选本品第一个可用值，保证首屏就能匹配到 SKU 并展示价格。
 function applyDefaultSelections() {
   for (const attr of selectableAttributes.value) {
-    if (attr.id === undefined) continue;
-    const vals = productValuesByAttribute.value.get(attr.id);
+    const attrId = Number(attr.id);
+    if (!Number.isFinite(attrId) || attrId <= 0) continue;
+    const vals = productValuesByAttribute.value.get(attrId);
     if (!vals || vals.length === 0) continue;
-    if (vals.some((v) => String(v.id) === selections[attr.id])) continue;
+    if (vals.some((v) => String(v.id) === selections[attrId])) continue;
     const first = vals[0];
     if (first?.id !== undefined) {
-      selections[attr.id] = String(first.id);
+      selections[attrId] = String(first.id);
     }
   }
 }
@@ -323,7 +332,7 @@ function applyDefaultSelections() {
 watch(
   [selectableAttributes, productValuesByAttribute],
   () => {
-    const available = new Set(selectableAttributes.value.map((a) => a.id));
+    const available = new Set(selectableAttributes.value.map((a) => Number(a.id)));
     for (const key of Object.keys(selections)) {
       if (!available.has(Number(key))) delete selections[Number(key)];
     }
@@ -346,21 +355,24 @@ watch(
     await Promise.all(
       list.map(async (sku) => {
         if (sku.id === undefined) return;
+        const skuIdNum = Number(sku.id);
         try {
           const combosResp: any = await fetchListSkuAttributeCombinationsStore({
             page: 1,
             pageSize: 100,
             noPaging: false,
-            query: JSON.stringify({ skuId: sku.id }),
+            query: JSON.stringify({ skuId: skuIdNum }),
           });
           const combos = (combosResp?.items ?? []) as SkuCombinationEntity[];
           const map = new Map<number, number>();
           for (const c of combos) {
-            if (c.attributeId !== undefined && c.attributeValueId !== undefined) {
-              map.set(c.attributeId, c.attributeValueId);
+            const attrId = Number(c.attributeId);
+            const valId = Number(c.attributeValueId);
+            if (Number.isFinite(attrId) && attrId > 0 && Number.isFinite(valId) && valId > 0) {
+              map.set(attrId, valId);
             }
           }
-          skuCombinationsMap[sku.id] = map;
+          skuCombinationsMap[skuIdNum] = map;
         } catch (e) {
           // ignore
         }
@@ -369,10 +381,10 @@ watch(
             page: 1,
             pageSize: 100,
             noPaging: false,
-            query: JSON.stringify({ skuId: sku.id }),
+            query: JSON.stringify({ skuId: skuIdNum }),
           });
           const prices = (pricesResp?.items ?? []) as SkuPriceEntity[];
-          skuPricesMap[sku.id] = prices;
+          skuPricesMap[skuIdNum] = prices;
         } catch (e) {
           // ignore
         }
@@ -388,7 +400,7 @@ const allAttributesSelected = computed(() => {
   if (selectableAttributes.value.length === 0) return true;
   for (const attr of selectableAttributes.value) {
     if (attr.id === undefined) continue;
-    if (selections[attr.id] === undefined) return false;
+    if (selections[Number(attr.id)] === undefined) return false;
   }
   return true;
 });
@@ -1037,14 +1049,31 @@ onBeforeUnmount(() => sentinelObserver?.disconnect());
       <div class="flex flex-col md:col-span-7">
         <div
           v-if="hasPrice"
-          class="rounded-xl border border-border bg-card px-4 py-3.5 shadow-card md:px-5"
+          class="rounded-xl border border-border bg-card px-4 py-3 shadow-card md:px-5"
         >
-          <UiPriceTag
-            :amount="effectivePriceFen"
-            :old-amount="hasActivePrice ? basePriceFen : null"
-            size="lg"
-          />
-          <div class="mt-2 flex flex-wrap items-center gap-1.5">
+          <div class="flex items-center justify-between gap-3">
+            <UiPriceTag
+              :amount="effectivePriceFen"
+              :old-amount="hasActivePrice ? basePriceFen : null"
+              size="lg"
+            />
+            <span
+              v-if="matchedSku && !isOutOfStock"
+              class="rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-medium text-success-soft-foreground tabular-nums"
+            >
+              {{ t('mall.product.inStockCount', { count: matchedSku.stockQty }) }}
+            </span>
+            <span
+              v-else-if="matchedSku && isOutOfStock"
+              class="rounded-full bg-destructive-soft px-2.5 py-0.5 text-xs font-medium text-destructive-soft-foreground"
+            >
+              {{ t('mall.product.temporarilyOutOfStock') }}
+            </span>
+          </div>
+          <div
+            v-if="activeGrouponForSku || activeSeckillForSku || specialPricePromo || fullReductionPromo"
+            class="mt-2 flex flex-wrap items-center gap-1.5"
+          >
             <UiStatusBadge v-if="activeGrouponForSku" tone="warning" size="sm">
               {{ grouponBadgeLabel }}
             </UiStatusBadge>
@@ -1119,21 +1148,21 @@ onBeforeUnmount(() => sentinelObserver?.disconnect());
                 role="radiogroup"
                 :aria-label="pickTranslation(attr.translations)?.name || ''"
                 class="flex flex-wrap gap-2"
-                @keydown="onRadioKeydown($event, attr.id!)"
+                @keydown="onRadioKeydown($event, Number(attr.id))"
               >
                 <button
-                  v-for="val in productValuesByAttribute.get(attr.id!) ?? []"
+                  v-for="val in productValuesByAttribute.get(Number(attr.id)) ?? []"
                   :key="val.id"
                   type="button"
                   role="radio"
-                  :aria-checked="selections[attr.id!] === String(val.id)"
+                  :aria-checked="selections[Number(attr.id)] === String(val.id)"
                   :class="cn(
                     'min-w-16 rounded-lg border px-4 py-2 text-sm transition-colors',
-                    selections[attr.id!] === String(val.id)
+                    selections[Number(attr.id)] === String(val.id)
                       ? 'border-primary bg-primary-soft font-medium text-primary-soft-foreground'
-                      : 'border-border bg-background text-foreground hover:border-primary',
+                      : 'border-border bg-secondary/50 text-foreground hover:border-primary/60 hover:bg-secondary/80',
                   )"
-                  @click="selections[attr.id!] = String(val.id)"
+                  @click="selections[Number(attr.id)] = String(val.id)"
                 >
                   {{ pickTranslation(val.translations)?.displayName || '—' }}
                 </button>
@@ -1149,7 +1178,7 @@ onBeforeUnmount(() => sentinelObserver?.disconnect());
           </p>
 
           <div class="mt-4 flex flex-wrap items-center gap-3">
-            <div class="flex items-center rounded-lg border border-border bg-background">
+            <div class="flex items-center rounded-lg border border-border bg-secondary/50">
               <button
                 type="button"
                 class="flex size-10 items-center justify-center text-foreground transition-colors hover:text-primary disabled:opacity-40"
@@ -1218,9 +1247,7 @@ onBeforeUnmount(() => sentinelObserver?.disconnect());
   >
     <UiSectionHeader
       :title="t('comment.sectionTitle')"
-      :description="hasRating
-        ? `${t('mall.productRating.average')} · ${t('mall.productRating.count')} ${ratingCount}`
-        : t('mall.productRating.noRating')"
+      :description="hasRating ? undefined : t('mall.productRating.noRating')"
     />
 
     <div

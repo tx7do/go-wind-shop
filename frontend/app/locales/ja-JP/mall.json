@@ -1,0 +1,131 @@
+{
+  "home": {
+    "title": "モール",
+    "subtitle": "厳選アイテムを、あなたのすぐそばに",
+    "featured": "おすすめ商品",
+    "categories": "カテゴリから探す",
+    "heroDescription": "さまざまなカテゴリの厳選アイテムを発見し、快適なショッピングをお楽しみください。",
+    "promoBanner": {
+      "title": "新規登録限定特典",
+      "subtitle": "初回注文割引＆厳選アイテムをご用意",
+      "cta": "今すぐチェック"
+    }
+  },
+  "category": {
+    "products": "このカテゴリの商品",
+    "empty": "このカテゴリにはまだ商品がありません。",
+    "notFound": "カテゴリが見つかりませんでした。",
+    "breadcrumbHome": "ホーム",
+    "filters": "絞り込み",
+    "filterCategories": "カテゴリ",
+    "filterBrands": "ブランド",
+    "sortBy": "並び替え",
+    "sortFeatured": "おすすめ順",
+    "sortLatest": "新着順",
+    "title": "カテゴリ"
+  },
+  "product": {
+    "addToCart": "カートに入れる",
+    "buyNow": "今すぐ購入",
+    "outOfStock": "売り切れ",
+    "inStockCount": "在庫あり · {count} 点",
+    "temporarilyOutOfStock": "一時在庫切れ",
+    "selectSku": "バリエーションを選択してください",
+    "description": "商品詳細",
+    "price": "価格",
+    "priceFrom": "〜",
+    "viewDetail": "詳細を見る",
+    "notFound": "商品が見つかりませんでした。",
+    "selectAttribute": "選択してください",
+    "skuUnavailable": "このバリエーションは現在購入できません。",
+    "currencyCny": "¥",
+    "serviceAuthentic": "正規品保証",
+    "serviceReturn": "7日間返品無料",
+    "serviceShipping": "スピード発送"
+  },
+  "loading": "読み込み中…",
+  "cart": {
+    "title": "カート",
+    "subtitle": "購入予定の商品を管理"
+  },
+  "wishlist": {
+    "title": "お気に入り",
+    "subtitle": "お気に入り登録した商品を管理",
+    "empty": "お気に入り登録された商品はまだありません。",
+    "table": {
+      "product": "商品",
+      "createdAt": "登録日時",
+      "action": "操作"
+    },
+    "errors": {
+      "removeFailed": "お気に入りの解除に失敗しました。しばらくしてからもう一度お試しください。"
+    }
+  },
+  "productRating": {
+    "average": "平均評価",
+    "count": "評価件数",
+    "noRating": "まだ評価がありません",
+    "selectRating": "評価を選択",
+    "aiSummary": "AIレビュー要約",
+    "aiSummaryEmpty": ""
+  },
+  "coupons": {
+    "title": "クーポンセンター",
+    "myPoints": "保有ポイント",
+    "empty": "現在取得可能なクーポンはありません",
+    "off": "OFF",
+    "validUntil": "有効期限",
+    "redeemed": "取得済み",
+    "exchange": "{points} ポイントで交換",
+    "exchanging": "交換中…",
+    "exchangeSuccess": "交換が完了しました！クーポンを付与しました",
+    "exchangeFailed": "交換に失敗しました"
+  },
+  "checkout": {
+    "title": "レジに進む",
+    "subtitle": "お届け先情報を確認して注文を確定してください"
+  },
+  "orderStatus": {
+    "status_unspecified": "不明",
+    "pending_payment": "支払い待ち",
+    "paid": "支払い済み",
+    "cancelled": "キャンセル済み",
+    "fulfilled": "発送済み",
+    "closed": "完了"
+  },
+  "promotion": {
+    "specialPriceTag": "期間限定特価",
+    "fullReductionTag": "{threshold} 以上で {reduction} 割引"
+  },
+  "orders": {
+    "title": "注文履歴"
+  },
+  "mall": {
+    "seckill": {
+      "tag": "タイムセール"
+    }
+  },
+  "points": {
+    "title": "マイポイント",
+    "reason": "ポイント履歴",
+    "checkIn": "チェックイン",
+    "checkedIn": "チェックイン済み",
+    "checkInSuccess": "チェックイン完了 +{awarded} ポイント",
+    "alreadyCheckedIn": "本日はすでにチェックイン済みです",
+    "checkInFailed": "チェックインに失敗しました。もう一度お試しください",
+    "consecutiveDays": "{days} 日連続チェックイン"
+  },
+  "seckill": {
+    "tag": "タイムセール"
+  },
+  "groupon": {
+    "tag": "グループ購入価格",
+    "tagSize": "{size}人で成立"
+  },
+  "tab": {
+    "home": "ホーム",
+    "category": "カテゴリ",
+    "cart": "カート",
+    "mine": "マイページ"
+  }
+}

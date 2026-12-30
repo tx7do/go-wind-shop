@@ -10,13 +10,13 @@
           v-if="scope.row.discountType === 'FIXED_AMOUNT'"
           class="ct-benefit ct-benefit--amount tabular-nums"
         >
-          立减 {{ formatYuan(scope.row.discountValue) }}
+          {{ $t("pages.trade.couponTemplate.instantOff", { amount: formatYuan(scope.row.discountValue) }) }}
         </span>
         <span
           v-else-if="scope.row.discountType === 'PERCENTAGE'"
           class="ct-benefit ct-benefit--pct tabular-nums"
         >
-          减免 {{ scope.row.discountPercentage ?? 0 }}%
+          {{ $t("pages.trade.couponTemplate.percentOff", { pct: scope.row.discountPercentage ?? 0 }) }}
         </span>
         <span v-else class="ct-muted">—</span>
       </template>
@@ -26,7 +26,7 @@
           <div class="ct-progress__top tabular-nums">
             <span>{{ scope.row.redeemedCount ?? 0 }} / {{ scope.row.maxRedemptions || "∞" }}</span>
             <span class="ct-progress__sub">
-              限 {{ scope.row.maxRedemptionsPerUser || "∞" }}/人
+              {{ $t("pages.trade.couponTemplate.perUserLimit", { count: scope.row.maxRedemptionsPerUser || "∞" }) }}
             </span>
           </div>
           <div v-if="Number(scope.row.maxRedemptions) > 0" class="ct-progress__track">
@@ -44,7 +44,7 @@
           <span class="ct-validity__sep">→</span>
           <span>{{ formatDate(scope.row.validUntil) }}</span>
         </div>
-        <span v-else class="ct-muted">长期有效</span>
+        <span v-else class="ct-muted">{{ $t("pages.trade.common.longTerm") }}</span>
       </template>
 
       <template #status="scope: any">
@@ -85,7 +85,7 @@ function formatYuan(fen: any): string {
 }
 
 function formatDate(ts?: string): string {
-  if (!ts) return "不限";
+  if (!ts) return $t("pages.trade.common.unlimited");
   return String(ts).replace("T", " ").slice(0, 16);
 }
 
@@ -106,16 +106,16 @@ function statusTagType(st?: string): "success" | "info" | "danger" | "warning" {
 function statusLabel(st?: string): string {
   if (st === "ACTIVE") return $t("pages.mall.couponTemplate.statusLabel.ACTIVE");
   if (st === "INACTIVE") return $t("pages.mall.couponTemplate.statusLabel.INACTIVE");
-  if (st === "EXPIRED") return "已过期";
+  if (st === "EXPIRED") return $t("pages.trade.couponTemplate.expired");
   if (st === "STATUS_UNSPECIFIED" || !st) return $t("pages.mall.couponTemplate.statusLabel.STATUS_UNSPECIFIED");
   return st;
 }
 
-const couponTypeLabelMap: Record<string, string> = {
+const couponTypeLabelMap = computed<Record<string, string>>(() => ({
   DISCOUNT_TYPE_UNSPECIFIED: $t("pages.mall.couponTemplate.typeLabel.DISCOUNT_TYPE_UNSPECIFIED"),
   FIXED_AMOUNT: $t("pages.mall.couponTemplate.typeLabel.FIXED_AMOUNT"),
   PERCENTAGE: $t("pages.mall.couponTemplate.typeLabel.PERCENTAGE"),
-};
+}));
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const couponTypeTagTypeMap: Record<
   string,
@@ -124,10 +124,10 @@ const couponTypeTagTypeMap: Record<
   FIXED_AMOUNT: "primary",
   PERCENTAGE: "warning",
 };
-const claimableLabelMap: Record<string, string> = {
+const claimableLabelMap = computed<Record<string, string>>(() => ({
   true: $t("pages.mall.couponTemplate.claimableLabel.true"),
   false: $t("pages.mall.couponTemplate.claimableLabel.false"),
-};
+}));
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const claimableTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
   true: "success",
@@ -143,17 +143,17 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "select",
         label: $t("pages.mall.couponTemplate.discountType"),
         field: "discountType",
-        attrs: { placeholder: "全部类型", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allTypes"), clearable: true },
         options: [
-          { label: couponTypeLabelMap.FIXED_AMOUNT, value: "FIXED_AMOUNT" },
-          { label: couponTypeLabelMap.PERCENTAGE, value: "PERCENTAGE" },
+          { label: couponTypeLabelMap.value.FIXED_AMOUNT, value: "FIXED_AMOUNT" },
+          { label: couponTypeLabelMap.value.PERCENTAGE, value: "PERCENTAGE" },
         ],
       },
       {
         type: "select",
         label: $t("pages.mall.couponTemplate.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
           { label: $t("pages.mall.couponTemplate.statusLabel.ACTIVE"), value: "ACTIVE" },
           { label: $t("pages.mall.couponTemplate.statusLabel.INACTIVE"), value: "INACTIVE" },
@@ -163,10 +163,10 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "select",
         label: $t("pages.mall.couponTemplate.claimable"),
         field: "claimable",
-        attrs: { placeholder: "全部", clearable: true },
+        attrs: { placeholder: $t("common.text.all"), clearable: true },
         options: [
-          { label: claimableLabelMap.true, value: true },
-          { label: claimableLabelMap.false, value: false },
+          { label: claimableLabelMap.value.true, value: true },
+          { label: claimableLabelMap.value.false, value: false },
         ],
       },
     ],
@@ -211,25 +211,25 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: couponTypeTagTypeMap,
-        labelMap: couponTypeLabelMap,
+        labelMap: couponTypeLabelMap.value,
       },
       {
         prop: "discountValue",
-        label: "优惠面额",
+        label: $t("pages.trade.couponTemplate.colBenefit"),
         minWidth: 132,
         align: "left",
         slotName: "benefit",
       },
       {
         prop: "redeemedCount",
-        label: "核销进度",
+        label: $t("pages.trade.couponTemplate.colRedemption"),
         minWidth: 168,
         align: "left",
         slotName: "redemption",
       },
       {
         prop: "validity",
-        label: "有效期限",
+        label: $t("pages.trade.couponTemplate.validity"),
         minWidth: 255,
         align: "left",
         slotName: "validity",
@@ -248,7 +248,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: claimableTagTypeMap,
-        labelMap: claimableLabelMap,
+        labelMap: claimableLabelMap.value,
       },
       {
         prop: "action",

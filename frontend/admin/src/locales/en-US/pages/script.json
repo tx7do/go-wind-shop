@@ -53,5 +53,8 @@
   "hookPointsTitle": "Registered Hook Points",
   "hookPointsEmpty": "No registered hook points",
   "hookPointScriptCount": "{count} script(s)",
-  "languages": "Languages"
+  "languages": "Languages",
+  "normal": "Normal",
+  "format": "Format",
+  "formatted": "Formatted"
 }

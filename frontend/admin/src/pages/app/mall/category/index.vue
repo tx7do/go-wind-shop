@@ -25,14 +25,14 @@
             v-if="Array.isArray(scope.row.children) && scope.row.children.length > 0"
             class="cat-child-badge tabular-nums"
           >
-            {{ scope.row.children.length }} 子项
+            {{ $t("pages.mall.category.subItemsCount", { count: scope.row.children.length }) }}
           </span>
         </div>
       </template>
 
       <template #slug="scope: any">
         <code v-if="hasSlug(scope.row)" class="cat-slug">{{ getTranslationField(scope.row, "slug") }}</code>
-        <span v-else class="cat-muted">未设置</span>
+        <span v-else class="cat-muted">{{ $t("pages.mall.common.unset") }}</span>
       </template>
 
       <template #locales="scope: any">
@@ -138,16 +138,16 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.category.name"),
         field: "name",
-        attrs: { placeholder: "请输入类目名称", clearable: true },
+        attrs: { placeholder: $t("pages.mall.category.namePlaceholder"), clearable: true },
       },
       {
         type: "select",
-        label: "类目层级",
+        label: $t("pages.mall.category.level"),
         field: "level",
-        attrs: { placeholder: "全部层级", clearable: true },
+        attrs: { placeholder: $t("pages.mall.category.levelAll"), clearable: true },
         options: [
-          { label: "顶级类目", value: "root" },
-          { label: "子类目", value: "child" },
+          { label: $t("pages.mall.category.levelRoot"), value: "root" },
+          { label: $t("pages.mall.category.levelChild"), value: "child" },
         ],
       },
     ],
@@ -187,12 +187,12 @@ const pageConfig = computed<ProPageConfig>(() => ({
     toolbar: [
       {
         name: "expandAll",
-        label: "展开全部",
+        label: $t("pages.mall.category.expandAll"),
         icon: "lucide:chevrons-down",
       },
       {
         name: "collapseAll",
-        label: "折叠全部",
+        label: $t("pages.mall.category.collapseAll"),
         icon: "lucide:chevrons-up",
       },
     ],
@@ -234,7 +234,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "locales",
-        label: "已配置语言",
+        label: $t("pages.mall.common.configuredLocales"),
         minWidth: 150,
         align: "left",
         slotName: "locales",
@@ -260,7 +260,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         width: 240,
         cellType: "tool",
         buttons: [
-          { name: "addChild", label: "子项", icon: "lucide:plus" },
+          { name: "addChild", label: $t("pages.mall.category.addChild"), icon: "lucide:plus" },
           { name: "edit", label: $t("common.button.edit"), icon: "lucide:pen-line" },
           {
             name: "delete",

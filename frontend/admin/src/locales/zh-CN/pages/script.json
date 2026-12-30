@@ -53,5 +53,8 @@
   "hookPointsTitle": "已注册钩子点",
   "hookPointsEmpty": "暂无已注册钩子点",
   "hookPointScriptCount": "{count} 个脚本",
-  "languages": "支持语言"
+  "languages": "支持语言",
+  "normal": "普通",
+  "format": "格式化",
+  "formatted": "已格式化"
 }

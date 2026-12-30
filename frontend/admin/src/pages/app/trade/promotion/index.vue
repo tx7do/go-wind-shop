@@ -19,17 +19,17 @@
           {{ $t("pages.mall.promotion.storeWide") }}
         </el-tag>
         <span v-else class="pm-product tabular-nums">
-          商品 #{{ scope.row.productId }}
+          {{ $t("pages.trade.common.productWithId", { id: scope.row.productId }) }}
         </span>
       </template>
 
       <template #rule="scope: any">
         <div v-if="scope.row.promoType === 'FULL_REDUCTION'" class="pm-rule tabular-nums">
-          <span>满 {{ formatYuan(scope.row.thresholdAmount) }}</span>
-          <span class="pm-rule__discount">减 {{ formatYuan(scope.row.reductionAmount) }}</span>
+          <span>{{ $t("pages.trade.promotion.fullLabel", { amount: formatYuan(scope.row.thresholdAmount) }) }}</span>
+          <span class="pm-rule__discount">{{ $t("pages.trade.promotion.reduceLabel", { amount: formatYuan(scope.row.reductionAmount) }) }}</span>
         </div>
         <div v-else-if="scope.row.promoType === 'SPECIAL_PRICE'" class="pm-rule tabular-nums">
-          <span class="pm-rule__special">专价 {{ formatYuan(scope.row.specialPrice) }}</span>
+          <span class="pm-rule__special">{{ $t("pages.trade.promotion.specialPriceLabel", { amount: formatYuan(scope.row.specialPrice) }) }}</span>
         </div>
         <span v-else class="pm-muted">—</span>
       </template>
@@ -40,7 +40,7 @@
           <span class="pm-validity__sep">→</span>
           <span>{{ formatDate(scope.row.validUntil) }}</span>
         </div>
-        <span v-else class="pm-muted">长期有效</span>
+        <span v-else class="pm-muted">{{ $t("pages.trade.common.longTerm") }}</span>
       </template>
 
       <template #priority="scope: any">
@@ -79,7 +79,7 @@ function formatYuan(fen: any): string {
 }
 
 function formatDate(ts?: string): string {
-  if (!ts) return "不限";
+  if (!ts) return $t("pages.trade.common.unlimited");
   return String(ts).replace("T", " ").slice(0, 16);
 }
 
@@ -88,20 +88,20 @@ const promoTypeTagMap: Record<string, "success" | "primary" | "warning" | "dange
   FULL_REDUCTION: "success",
 };
 
-const promoTypeLabelMap: Record<string, string> = {
+const promoTypeLabelMap = computed<Record<string, string>>(() => ({
   SPECIAL_PRICE: $t("pages.mall.promotion.promoTypeLabel.SPECIAL_PRICE"),
   FULL_REDUCTION: $t("pages.mall.promotion.promoTypeLabel.FULL_REDUCTION"),
-};
+}));
 
 const statusTagMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
   ACTIVE: "success",
   INACTIVE: "info",
 };
 
-const statusLabelMap: Record<string, string> = {
+const statusLabelMap = computed<Record<string, string>>(() => ({
   ACTIVE: $t("pages.mall.promotion.statusLabel.ACTIVE"),
   INACTIVE: $t("pages.mall.promotion.statusLabel.INACTIVE"),
-};
+}));
 
 const pageConfig = computed<ProPageConfig>(() => ({
   skeleton: true,
@@ -112,26 +112,26 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.promotion.name"),
         field: "name",
-        attrs: { placeholder: "请输入活动名称", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.activityNamePlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.promotion.promoType"),
         field: "promoType",
-        attrs: { placeholder: "全部类型", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allTypes"), clearable: true },
         options: [
-          { label: promoTypeLabelMap.SPECIAL_PRICE, value: "SPECIAL_PRICE" },
-          { label: promoTypeLabelMap.FULL_REDUCTION, value: "FULL_REDUCTION" },
+          { label: promoTypeLabelMap.value.SPECIAL_PRICE, value: "SPECIAL_PRICE" },
+          { label: promoTypeLabelMap.value.FULL_REDUCTION, value: "FULL_REDUCTION" },
         ],
       },
       {
         type: "select",
         label: $t("pages.mall.promotion.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: statusLabelMap.ACTIVE, value: "ACTIVE" },
-          { label: statusLabelMap.INACTIVE, value: "INACTIVE" },
+          { label: statusLabelMap.value.ACTIVE, value: "ACTIVE" },
+          { label: statusLabelMap.value.INACTIVE, value: "INACTIVE" },
         ],
       },
     ],
@@ -183,7 +183,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: promoTypeTagMap,
-        labelMap: promoTypeLabelMap,
+        labelMap: promoTypeLabelMap.value,
       },
       {
         prop: "productId",
@@ -194,7 +194,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "rule",
-        label: "优惠规则",
+        label: $t("pages.trade.promotion.colRule"),
         minWidth: 180,
         align: "left",
         slotName: "rule",
@@ -208,7 +208,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "validity",
-        label: "有效期限",
+        label: $t("pages.trade.promotion.colValidity"),
         minWidth: 255,
         align: "left",
         slotName: "validity",
@@ -220,7 +220,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: statusTagMap,
-        labelMap: statusLabelMap,
+        labelMap: statusLabelMap.value,
       },
       {
         prop: "action",

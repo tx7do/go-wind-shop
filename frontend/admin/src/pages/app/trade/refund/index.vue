@@ -30,7 +30,7 @@
           <button
             type="button"
             class="refund-ref__copy"
-            title="复制业务单号"
+            :title="$t('pages.trade.refund.copyRefTitle')"
             @click="copyText(scope.row.businessRefId)"
           >
             <Icon icon="lucide:copy" width="12" height="12" />
@@ -73,9 +73,9 @@ function formatCurrency(amount: any, currency?: string): string {
 async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text);
-    ElMessage.success("已复制业务单号");
+    ElMessage.success($t("pages.trade.refund.copyRefSuccess"));
   } catch {
-    ElMessage.warning("复制失败，请手动复制");
+    ElMessage.warning($t("pages.trade.common.copyFailed"));
   }
 }
 
@@ -89,12 +89,12 @@ const refundStatusTagTypeMap: Record<
   STATUS_UNSPECIFIED: "info",
 };
 
-const refundStatusLabelMap: Record<string, string> = {
+const refundStatusLabelMap = computed<Record<string, string>>(() => ({
   SUCCEEDED: $t("pages.mall.refund.statusLabel.SUCCEEDED"),
   PENDING: $t("pages.mall.refund.statusLabel.PENDING"),
   FAILED: $t("pages.mall.refund.statusLabel.FAILED"),
   STATUS_UNSPECIFIED: $t("pages.mall.refund.statusLabel.STATUS_UNSPECIFIED"),
-};
+}));
 
 const pageConfig = computed<ProPageConfig>(() => ({
   skeleton: true,
@@ -105,23 +105,23 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.refund.transactionId"),
         field: "transactionId",
-        attrs: { placeholder: "请输入流水ID，如 14", clearable: true },
+        attrs: { placeholder: $t("pages.trade.refund.txIdPlaceholder"), clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.refund.businessRefId"),
         field: "businessRefId",
-        attrs: { placeholder: "请输入业务单号", clearable: true },
+        attrs: { placeholder: $t("pages.trade.refund.refIdPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.refund.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: refundStatusLabelMap.PENDING, value: "PENDING" },
-          { label: refundStatusLabelMap.SUCCEEDED, value: "SUCCEEDED" },
-          { label: refundStatusLabelMap.FAILED, value: "FAILED" },
+          { label: refundStatusLabelMap.value.PENDING, value: "PENDING" },
+          { label: refundStatusLabelMap.value.SUCCEEDED, value: "SUCCEEDED" },
+          { label: refundStatusLabelMap.value.FAILED, value: "FAILED" },
         ],
       },
     ],
@@ -171,7 +171,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: refundStatusTagTypeMap,
-        labelMap: refundStatusLabelMap,
+        labelMap: refundStatusLabelMap.value,
       },
       {
         prop: "businessRefId",
@@ -195,14 +195,14 @@ const pageConfig = computed<ProPageConfig>(() => ({
         buttons: [
           {
             name: "approve",
-            label: "确认退款",
+            label: $t("pages.trade.refund.approve"),
             icon: "lucide:check-circle-2",
             attrs: { type: "success" },
             visible: (row: any) => row.status === "PENDING",
           },
           {
             name: "reject",
-            label: "拒绝",
+            label: $t("pages.trade.refund.reject"),
             icon: "lucide:x-circle",
             attrs: { type: "danger" },
             visible: (row: any) => row.status === "PENDING",
@@ -223,13 +223,16 @@ async function handleOperate(data: { name: string; row: any }) {
   const amountText = formatCurrency(row.amount, row.currency);
   const confirmMsg =
     target === "SUCCEEDED"
-      ? `确认通过退款单 #${row.id}（${amountText}）？通过后将更新状态为「成功」。`
-      : `确认拒绝退款单 #${row.id}（${amountText}）？拒绝后将更新状态为「失败」。`;
+      ? $t("pages.trade.refund.approveConfirm", { id: row.id, amount: amountText })
+      : $t("pages.trade.refund.rejectConfirm", { id: row.id, amount: amountText });
 
   try {
     await ElMessageBox.confirm(confirmMsg, $t("common.notification.confirmTitle"), {
       type: target === "SUCCEEDED" ? "success" : "warning",
-      confirmButtonText: target === "SUCCEEDED" ? "确认退款" : "确认拒绝",
+      confirmButtonText:
+        target === "SUCCEEDED"
+          ? $t("pages.trade.refund.confirmApprove")
+          : $t("pages.trade.refund.confirmReject"),
       cancelButtonText: $t("common.button.cancel"),
     });
   } catch {
@@ -241,7 +244,11 @@ async function handleOperate(data: { name: string; row: any }) {
       id: row.id,
       values: { status: target },
     });
-    ElMessage.success(target === "SUCCEEDED" ? "已确认退款成功" : "已拒绝该退款申请");
+    ElMessage.success(
+      target === "SUCCEEDED"
+        ? $t("pages.trade.refund.approveSuccess")
+        : $t("pages.trade.refund.rejectSuccess")
+    );
     pageRef.value?.refresh();
   } catch {
     ElMessage.error($t("common.notification.updateFailed"));

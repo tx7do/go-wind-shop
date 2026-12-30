@@ -14,7 +14,7 @@
           class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-[#243247]"
         >
           <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-            库存预览
+            {{ $t("pages.mall.stockAdjust.preview") }}
           </span>
           <code v-if="formData.skuCode" class="sku-pill">{{ formData.skuCode }}</code>
         </div>
@@ -25,11 +25,11 @@
             <span class="stock-stat__val tabular-nums">#{{ formData.skuId ?? "—" }}</span>
           </div>
           <div class="stock-stat">
-            <span class="stock-stat__label">当前库存</span>
+            <span class="stock-stat__label">{{ $t("pages.mall.stockAdjust.currentStock") }}</span>
             <span class="stock-stat__val tabular-nums">{{ formData.stockQty ?? 0 }}</span>
           </div>
           <div class="stock-stat">
-            <span class="stock-stat__label">预计结果</span>
+            <span class="stock-stat__label">{{ $t("pages.mall.stockAdjust.expectedStock") }}</span>
             <span
               class="stock-stat__val tabular-nums"
               :class="{
@@ -51,7 +51,7 @@
         <div
           class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
         >
-          库存调整
+          {{ $t("pages.mall.stockAdjust.sectionTitle") }}
         </div>
 
         <ElForm
@@ -86,14 +86,14 @@
                 class="quick-delta-btn"
                 @click="formData.delta = 0"
               >
-                清零
+                {{ $t("pages.mall.stockAdjust.clear") }}
               </button>
             </div>
 
             <div class="form-tip" :class="{ 'is-error': expectedStock < 0 }">
               {{
                 expectedStock < 0
-                  ? "调整后库存不能为负数，请检查出库数量"
+                  ? $t("pages.mall.stockAdjust.negativeError")
                   : $t("pages.mall.stockAdjust.deltaTip")
               }}
             </div>
@@ -105,7 +105,7 @@
               type="textarea"
               :rows="3"
               :maxlength="200"
-              placeholder="如：采购入库、盘点校正、售后退回..."
+              :placeholder="$t('pages.mall.stockAdjust.remarkPlaceholder')"
               show-word-limit
             />
           </ElFormItem>
@@ -126,9 +126,9 @@
         >
           {{
             formData.delta > 0
-              ? `确认入库 (+${formData.delta})`
+              ? $t("pages.mall.stockAdjust.confirmInbound", { delta: formData.delta })
               : formData.delta < 0
-                ? `确认出库 (${formData.delta})`
+                ? $t("pages.mall.stockAdjust.confirmOutbound", { delta: formData.delta })
                 : $t("common.button.confirm")
           }}
         </ElButton>
@@ -173,7 +173,7 @@ const formData = reactive<{
 
 const expectedStock = computed(() => Number(formData.stockQty ?? 0) + Number(formData.delta ?? 0));
 
-const formRules: FormRules = {
+const formRules = computed<FormRules>(() => ({
   delta: [
     { required: true, message: $t("common.validate.required"), trigger: "blur" },
     {
@@ -181,7 +181,7 @@ const formRules: FormRules = {
         if (!value || value === 0) {
           callback(new Error($t("pages.mall.stockAdjust.deltaZero")));
         } else if (Number(formData.stockQty ?? 0) + Number(value) < 0) {
-          callback(new Error("调整后库存不能小于 0"));
+          callback(new Error($t("pages.mall.stockAdjust.negativeRuleError")));
         } else {
           callback();
         }
@@ -189,7 +189,7 @@ const formRules: FormRules = {
       trigger: "change",
     },
   ],
-};
+}));
 
 const title = computed(() => $t("pages.mall.stockAdjust.title"));
 

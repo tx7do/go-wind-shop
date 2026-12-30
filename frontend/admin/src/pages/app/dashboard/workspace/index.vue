@@ -27,7 +27,7 @@
       <div class="welcome-metrics">
         <button
           v-for="stat in headerStats"
-          :key="stat.label"
+          :key="stat.key"
           type="button"
           class="welcome-stat"
           @click="router.push(stat.path)"
@@ -46,7 +46,7 @@
         <div class="pane-header">
           <div class="card-title-block">
             <span class="card-title">{{ $t("pages.dashboard.workspace.quickAccess.title") }}</span>
-            <span class="card-desc">高频商城运营与系统管理直达入口</span>
+            <span class="card-desc">{{ $t("pages.dashboard.workspace.quickAccess.subtitle") }}</span>
           </div>
         </div>
       </template>
@@ -79,7 +79,7 @@
             <div class="pane-title-row">
               <span class="card-title">{{ $t("pages.dashboard.workspace.myMessages.title") }}</span>
               <span v-if="unreadCount > 0" class="unread-pill tabular-nums">
-                {{ unreadCount }} 未读
+                {{ $t("pages.dashboard.workspace.myMessages.unreadBadge", { count: unreadCount }) }}
               </span>
             </div>
             <el-button link type="primary" @click="router.push('/internal-message/inbox')">
@@ -184,7 +184,7 @@
                   {{ $t("pages.online_session.currentSession") }}
                 </el-tag>
                 <span class="session-ip tabular-nums">
-                  {{ item.ipAddress || "本机 / 内网" }}
+                  {{ item.ipAddress || $t("pages.dashboard.workspace.mySessions.localNetwork") }}
                 </span>
               </div>
               <span class="list-row__time tabular-nums">
@@ -227,16 +227,64 @@ import {
   TELEGRAM_AVATAR_TEXT_SHADOW,
 } from "@/utils";
 
-const QUICK_LINKS = [
-  { path: "/mall/products", label: "商品列表", desc: "SKU 与上下架管理", icon: "lucide:package", tone: "blue" },
-  { path: "/trade/fulfillment/orders", label: "订单管理", desc: "订单查询与履约发货", icon: "lucide:shopping-bag", tone: "emerald" },
-  { path: "/trade/fulfillment/refunds", label: "退款管理", desc: "售后审核与退款进度", icon: "lucide:rotate-ccw", tone: "amber" },
-  { path: "/trade/finance/finance-overview", label: "财务总览", desc: "交易收支与趋势", icon: "lucide:wallet", tone: "violet" },
-  { path: "/trade/marketing/promotions", label: "促销活动", desc: "满减折扣与营销策略", icon: "lucide:sparkles", tone: "pink" },
-  { path: "/mall/comments", label: "评论审核", desc: "商品评价与内容治理", icon: "lucide:message-square-text", tone: "cyan" },
-  { path: "/opm/users", label: "用户管理", desc: "成员账号与组织架构", icon: "lucide:users", tone: "blue" },
-  { path: "/analytics", label: "分析页", desc: "经营数据全景看板", icon: "lucide:bar-chart-3", tone: "emerald" },
-];
+const QUICK_LINKS = computed(() => [
+  {
+    path: "/mall/products",
+    label: $t("pages.dashboard.workspace.quickAccess.links.products.label"),
+    desc: $t("pages.dashboard.workspace.quickAccess.links.products.desc"),
+    icon: "lucide:package",
+    tone: "blue",
+  },
+  {
+    path: "/trade/fulfillment/orders",
+    label: $t("pages.dashboard.workspace.quickAccess.links.orders.label"),
+    desc: $t("pages.dashboard.workspace.quickAccess.links.orders.desc"),
+    icon: "lucide:shopping-bag",
+    tone: "emerald",
+  },
+  {
+    path: "/trade/fulfillment/refunds",
+    label: $t("pages.dashboard.workspace.quickAccess.links.refunds.label"),
+    desc: $t("pages.dashboard.workspace.quickAccess.links.refunds.desc"),
+    icon: "lucide:rotate-ccw",
+    tone: "amber",
+  },
+  {
+    path: "/trade/finance/finance-overview",
+    label: $t("pages.dashboard.workspace.quickAccess.links.financeOverview.label"),
+    desc: $t("pages.dashboard.workspace.quickAccess.links.financeOverview.desc"),
+    icon: "lucide:wallet",
+    tone: "violet",
+  },
+  {
+    path: "/trade/marketing/promotions",
+    label: $t("pages.dashboard.workspace.quickAccess.links.promotions.label"),
+    desc: $t("pages.dashboard.workspace.quickAccess.links.promotions.desc"),
+    icon: "lucide:sparkles",
+    tone: "pink",
+  },
+  {
+    path: "/mall/comments",
+    label: $t("pages.dashboard.workspace.quickAccess.links.comments.label"),
+    desc: $t("pages.dashboard.workspace.quickAccess.links.comments.desc"),
+    icon: "lucide:message-square-text",
+    tone: "cyan",
+  },
+  {
+    path: "/opm/users",
+    label: $t("pages.dashboard.workspace.quickAccess.links.users.label"),
+    desc: $t("pages.dashboard.workspace.quickAccess.links.users.desc"),
+    icon: "lucide:users",
+    tone: "blue",
+  },
+  {
+    path: "/analytics",
+    label: $t("pages.dashboard.workspace.quickAccess.links.analytics.label"),
+    desc: $t("pages.dashboard.workspace.quickAccess.links.analytics.desc"),
+    icon: "lucide:bar-chart-3",
+    tone: "emerald",
+  },
+]);
 
 const router = useRouter();
 const userStore = useAppUserStore();
@@ -365,25 +413,29 @@ const sessionItems = computed(() => {
 
 const headerStats = computed(() => [
   {
-    label: "待发货订单",
+    key: "pending-fulfill",
+    label: $t("pages.dashboard.workspace.stats.pendingFulfill"),
     value: pendingFulfillCount.value,
     tone: pendingFulfillCount.value > 0 ? "primary" : "neutral",
     path: "/trade/fulfillment/orders",
   },
   {
-    label: "待处理退款",
+    key: "pending-refund",
+    label: $t("pages.dashboard.workspace.stats.pendingRefund"),
     value: pendingRefundCount.value,
     tone: pendingRefundCount.value > 0 ? "warning" : "neutral",
     path: "/trade/fulfillment/refunds",
   },
   {
-    label: "未读消息",
+    key: "unread-messages",
+    label: $t("pages.dashboard.workspace.stats.unreadMessages"),
     value: unreadCount.value,
     tone: unreadCount.value > 0 ? "danger" : "neutral",
     path: "/internal-message/inbox",
   },
   {
-    label: "活跃会话",
+    key: "active-sessions",
+    label: $t("pages.dashboard.workspace.stats.activeSessions"),
     value: sessionTotal.value,
     tone: "success",
     path: "/system/online-sessions",

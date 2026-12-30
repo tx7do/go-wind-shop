@@ -7,6 +7,7 @@ import type { EChartsOption } from "echarts";
 import { EchartsUI, EchartsUIType, useEcharts } from "@/plugins/echarts";
 import { usePreferences } from "@/core/preferences";
 import { computed, ref, watch } from "vue";
+import { $t } from "@/core/i18n";
 
 export interface OrderTrendPoint {
   date: string;
@@ -57,7 +58,7 @@ const chartOptions = computed<EChartsOption>(() => {
           const valStr =
             p.seriesIndex === 0
               ? `¥${Number(p.value ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-              : `${p.value ?? 0} 笔`;
+              : $t("pages.dashboard.analyticsPage.ordersCount", { count: p.value ?? 0 });
           lines.push(
             `<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:3px">` +
               `<span>${p.marker}${p.seriesName}</span>` +
@@ -88,7 +89,7 @@ const chartOptions = computed<EChartsOption>(() => {
     yAxis: [
       {
         type: "value",
-        name: "金额 (¥)",
+        name: $t("pages.dashboard.analyticsPage.amountAxisLabel"),
         nameTextStyle: { color: TEXT_SECONDARY.value, fontSize: 11, padding: [0, 0, 0, 10] },
         axisLabel: {
           color: TEXT_SECONDARY.value,
@@ -101,13 +102,17 @@ const chartOptions = computed<EChartsOption>(() => {
         type: "value",
         minInterval: 1,
         max: Math.max(3, Math.ceil(maxCount * 1.8)),
-        axisLabel: { color: TEXT_SECONDARY.value, fontSize: 11, formatter: "{value} 笔" },
+        axisLabel: {
+          color: TEXT_SECONDARY.value,
+          fontSize: 11,
+          formatter: (val: number) => $t("pages.dashboard.analyticsPage.ordersCount", { count: val }),
+        },
         splitLine: { show: false },
       },
     ],
     series: [
       {
-        name: "订单金额",
+        name: $t("pages.dashboard.analyticsPage.seriesOrderAmount"),
         type: "line",
         yAxisIndex: 0,
         smooth: true,
@@ -131,7 +136,7 @@ const chartOptions = computed<EChartsOption>(() => {
         data: amounts,
       },
       {
-        name: "订单数",
+        name: $t("pages.dashboard.analyticsPage.seriesOrderCount"),
         type: "bar",
         yAxisIndex: 1,
         barMaxWidth: 20,

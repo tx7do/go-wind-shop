@@ -1,7 +1,7 @@
 <template>
   <ProModal
     v-model:visible="visible"
-    :title="isResolved ? '预警详情' : $t('pages.mall.stockAlert.button.update')"
+    :title="isResolved ? $t('pages.trade.stockAlert.detailTitle') : $t('pages.mall.stockAlert.button.update')"
     :config="{ component: 'drawer', drawer: { size: DRAWER_WIDTH } }"
   >
     <div v-loading="loading" class="space-y-4">
@@ -12,7 +12,7 @@
           class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-[#243247]"
         >
           <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-            预警快照
+            {{ $t("pages.trade.stockAlert.snapshotTitle") }}
           </span>
           <el-tag size="small" effect="plain" :type="isResolved ? 'success' : 'warning'">
             {{ isResolved ? $t("pages.mall.stockAlert.statusLabel.RESOLVED") : $t("pages.mall.stockAlert.statusLabel.OPEN") }}
@@ -25,13 +25,13 @@
             <code class="snapshot-cell__value tabular-nums">#{{ formData.skuId || "—" }}</code>
           </div>
           <div class="snapshot-cell">
-            <span class="snapshot-cell__label">触发时库存</span>
+            <span class="snapshot-cell__label">{{ $t("pages.trade.stockAlert.stockAtTrigger") }}</span>
             <span class="snapshot-cell__value is-warning tabular-nums">
               {{ formData.stockQtyAtTrigger !== "" ? formData.stockQtyAtTrigger : "—" }}
             </span>
           </div>
           <div class="snapshot-cell">
-            <span class="snapshot-cell__label">预警阈值</span>
+            <span class="snapshot-cell__label">{{ $t("pages.trade.stockAlert.threshold") }}</span>
             <span class="snapshot-cell__value tabular-nums">
               ≤ {{ formData.threshold !== "" ? formData.threshold : "—" }}
             </span>
@@ -39,7 +39,7 @@
         </div>
 
         <div class="mt-3 flex items-center justify-between border-t border-slate-200 pt-3 text-xs text-slate-500 dark:border-[#243247] dark:text-slate-400">
-          <span>触发时间</span>
+          <span>{{ $t("pages.trade.stockAlert.triggerTime") }}</span>
           <span class="tabular-nums">{{ formatTime(formData.createdAt) }}</span>
         </div>
       </div>
@@ -51,10 +51,10 @@
         <div
           class="mb-2 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
         >
-          处理说明
+          {{ $t("pages.trade.stockAlert.handleSection") }}
         </div>
         <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-          确认已核查并完成补货后，可点击下方按钮将该条告警标记为「已解决」。告警状态更新后不可回退。
+          {{ $t("pages.trade.stockAlert.handleDesc") }}
         </p>
       </div>
     </div>
@@ -70,7 +70,7 @@
           :loading="submitLoading"
           @click="handleResolve"
         >
-          标记为已解决
+          {{ $t("pages.trade.stockAlert.markResolved") }}
         </ElButton>
       </div>
     </template>

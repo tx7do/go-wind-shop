@@ -54,6 +54,7 @@
     "language": "Language",
     "language_chinese": "简体中文",
     "language_english": "English",
+    "language_japanese": "日本語",
     "display_preferences": "Display Preferences",
     "display_desc": "Customize interface display options",
     "hide_sensitive_content": "Hide Sensitive Content",

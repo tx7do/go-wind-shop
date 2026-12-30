@@ -28,7 +28,7 @@
           effect="plain"
           type="info"
         >
-          无需凭据
+          {{ $t("pages.trade.paymentChannel.noCredentials") }}
         </el-tag>
         <el-tag
           v-else
@@ -95,19 +95,19 @@ const enabledTagTypeMap: Record<string, "success" | "primary" | "warning" | "dan
   true: "success",
   false: "info",
 };
-const enabledLabelMap: Record<string, string> = {
+const enabledLabelMap = computed<Record<string, string>>(() => ({
   true: $t("pages.mall.paymentChannel.enabledOn"),
   false: $t("pages.mall.paymentChannel.enabledOff"),
-};
+}));
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const sandboxTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
   true: "warning",
   false: "primary",
 };
-const sandboxLabelMap: Record<string, string> = {
+const sandboxLabelMap = computed<Record<string, string>>(() => ({
   true: $t("pages.mall.paymentChannel.sandboxOn"),
   false: $t("pages.mall.paymentChannel.sandboxOff"),
-};
+}));
 
 const pageConfig = computed<ProPageConfig>(() => ({
   skeleton: true,
@@ -118,13 +118,13 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.paymentChannel.name"),
         field: "name",
-        attrs: { placeholder: "请输入渠道名称", clearable: true },
+        attrs: { placeholder: $t("pages.trade.paymentChannel.namePlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.paymentChannel.channel"),
         field: "channel",
-        attrs: { placeholder: "全部渠道", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allChannels"), clearable: true },
         options: [
           { label: channelLabel("PAYMENT_CHANNEL_MOCK"), value: "PAYMENT_CHANNEL_MOCK" },
           { label: channelLabel("PAYMENT_CHANNEL_WECHAT_NATIVE"), value: "PAYMENT_CHANNEL_WECHAT_NATIVE" },
@@ -136,20 +136,20 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "select",
         label: $t("pages.mall.paymentChannel.enabled"),
         field: "enabled",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: enabledLabelMap.true, value: true },
-          { label: enabledLabelMap.false, value: false },
+          { label: enabledLabelMap.value.true, value: true },
+          { label: enabledLabelMap.value.false, value: false },
         ],
       },
       {
         type: "select",
         label: $t("pages.mall.paymentChannel.sandbox"),
         field: "sandbox",
-        attrs: { placeholder: "全部模式", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allModes"), clearable: true },
         options: [
-          { label: sandboxLabelMap.true, value: true },
-          { label: sandboxLabelMap.false, value: false },
+          { label: sandboxLabelMap.value.true, value: true },
+          { label: sandboxLabelMap.value.false, value: false },
         ],
       },
     ],
@@ -215,7 +215,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: sandboxTagTypeMap,
-        labelMap: sandboxLabelMap,
+        labelMap: sandboxLabelMap.value,
       },
       {
         prop: "enabled",
@@ -224,7 +224,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: enabledTagTypeMap,
-        labelMap: enabledLabelMap,
+        labelMap: enabledLabelMap.value,
       },
       {
         prop: "credentialsConfigured",

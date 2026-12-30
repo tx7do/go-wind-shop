@@ -16,5 +16,9 @@
   "selectAll": "全选",
   "clearAll": "清空",
   "selectedCount": "已选 {selected} / {total}",
-  "daysUnit": "天"
+  "daysUnit": "天",
+  "unitStorage": "单位：Bytes（支持下方快捷容量）",
+  "unitUserLimit": "单位：人 / 个用户",
+  "unitApiCall": "单位：次",
+  "unitAiTokens": "单位：Tokens"
 }

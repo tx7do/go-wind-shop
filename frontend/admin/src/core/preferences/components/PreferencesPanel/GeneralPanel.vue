@@ -135,6 +135,7 @@ const TRANSITION_OPTIONS = [
 const LANGUAGE_OPTIONS = [
   { label: "general.languages.zhCN", value: "zh-CN" },
   { label: "general.languages.enUS", value: "en-US" },
+  { label: "general.languages.jaJP", value: "ja-JP" },
 ];
 </script>
 

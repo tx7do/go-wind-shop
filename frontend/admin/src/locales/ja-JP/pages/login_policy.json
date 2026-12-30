@@ -1,0 +1,13 @@
+{
+  "moduleName": "ログインポリシー",
+  "targetId": "対象ID",
+  "type": "ポリシー種別",
+  "method": "ポリシー方式",
+  "value": "ポリシー値",
+  "reason": "理由",
+  "createdAt": "作成日時",
+  "button": {
+    "create": "ログインポリシーを作成",
+    "update": "ログインポリシーを更新"
+  }
+}

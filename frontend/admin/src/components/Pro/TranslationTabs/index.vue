@@ -15,7 +15,7 @@
             <ElInput
               v-if="field.type === 'input'"
               v-model="getOrCreateEntry(lang.languageCode!)![field.prop]"
-              :placeholder="`请输入${field.label}`"
+              :placeholder="$t('common.placeholder.inputField', { label: field.label })"
               clearable
             />
             <ElInput
@@ -23,14 +23,14 @@
               v-model="getOrCreateEntry(lang.languageCode!)![field.prop]"
               type="textarea"
               :rows="3"
-              :placeholder="`请输入${field.label}`"
+              :placeholder="$t('common.placeholder.inputField', { label: field.label })"
             />
             <Editor
               v-else-if="field.type === 'richtext'"
               v-model="getOrCreateEntry(lang.languageCode!)![field.prop]"
               :editor-type="EditorType.RICH_TEXT"
               :height="field.editorHeight ?? 240"
-              :placeholder="`请输入${field.label}`"
+              :placeholder="$t('common.placeholder.inputField', { label: field.label })"
             />
             <ElInputNumber
               v-else-if="field.type === 'input-number'"

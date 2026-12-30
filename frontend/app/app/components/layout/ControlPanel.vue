@@ -6,13 +6,14 @@ const { isDark, toggleTheme } = usePreferences()
 const { locale } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 
-const languageOptions: { key: 'zh-CN' | 'en-US'; label: string }[] = [
+const languageOptions: { key: 'zh-CN' | 'en-US' | 'ja-JP'; label: string }[] = [
   { key: 'zh-CN', label: '中文' },
   { key: 'en-US', label: 'English' },
+  { key: 'ja-JP', label: '日本語' },
 ]
 
 const handleSelectLanguage = (key: string) => {
-  navigateTo(switchLocalePath(key as 'zh-CN' | 'en-US'))
+  navigateTo(switchLocalePath(key as 'zh-CN' | 'en-US' | 'ja-JP'))
 }
 </script>
 

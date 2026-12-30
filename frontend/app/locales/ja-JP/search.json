@@ -1,0 +1,10 @@
+{
+  "title": "検索結果",
+  "resultFor": "「{q}」の検索結果",
+  "empty": "「{q}」に一致する商品は見つかりませんでした。",
+  "resultCount": "{count} 件の商品が見つかりました",
+  "submitSearch": "検索",
+  "placeholder": "商品キーワードを入力してください",
+  "aiOptimized": "AIがキーワードを最適化しました",
+  "aiRestore": "元のキーワードに戻す"
+}

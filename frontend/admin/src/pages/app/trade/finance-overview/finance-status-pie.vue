@@ -7,6 +7,7 @@ import type { EChartsOption } from "echarts";
 
 import { EchartsUI, EchartsUIType, useEcharts } from "@/plugins/echarts";
 import { usePreferences } from "@/core/preferences";
+import { $t } from "@/core/i18n";
 
 import { computed, ref, watch } from "vue";
 
@@ -89,7 +90,7 @@ const chartOptions = computed<EChartsOption>(() => {
     },
     title: {
       text: formatCompactMoney(total),
-      subtext: props.centerLabel || "总金额",
+      subtext: props.centerLabel || $t("pages.trade.financeOverview.centerDefault"),
       left: "center",
       top: "30%",
       itemGap: 4,

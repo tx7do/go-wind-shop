@@ -20,7 +20,7 @@
 
       <template #userId="scope: any">
         <span class="pt-user tabular-nums">
-          {{ scope.row.userId ? `用户 #${scope.row.userId}` : "—" }}
+          {{ scope.row.userId ? $t("pages.trade.common.userWithId", { id: scope.row.userId }) : "—" }}
         </span>
       </template>
 
@@ -70,27 +70,27 @@ const paymentStatusTagTypeMap: Record<
   STATUS_UNSPECIFIED: "info",
 };
 
-const paymentStatusLabelMap: Record<string, string> = {
+const paymentStatusLabelMap = computed<Record<string, string>>(() => ({
   SUCCEEDED: $t("pages.mall.paymentTransaction.statusLabel.SUCCEEDED"),
   PENDING: $t("pages.mall.paymentTransaction.statusLabel.PENDING"),
   FAILED: $t("pages.mall.paymentTransaction.statusLabel.FAILED"),
   REFUNDED: $t("pages.mall.paymentTransaction.statusLabel.REFUNDED"),
   STATUS_UNSPECIFIED: $t("pages.mall.paymentTransaction.statusLabel.STATUS_UNSPECIFIED"),
-};
+}));
 
-const paymentMethodLabelMap: Record<string, string> = {
+const paymentMethodLabelMap = computed<Record<string, string>>(() => ({
   ALIPAY: $t("pages.mall.paymentTransaction.methodLabel.ALIPAY"),
   WECHAT: $t("pages.mall.paymentTransaction.methodLabel.WECHAT"),
   BALANCE: $t("pages.mall.paymentTransaction.methodLabel.BALANCE"),
   CARD: $t("pages.mall.paymentTransaction.methodLabel.CARD"),
   MOCK: $t("pages.mall.paymentTransaction.methodLabel.MOCK"),
-};
+}));
 
-const businessTypeLabelMap: Record<string, string> = {
+const businessTypeLabelMap = computed<Record<string, string>>(() => ({
   BUSINESS_TYPE_CONSUME: $t("pages.mall.paymentTransaction.businessTypeLabel.BUSINESS_TYPE_CONSUME"),
   BUSINESS_TYPE_REFUND: $t("pages.mall.paymentTransaction.businessTypeLabel.BUSINESS_TYPE_REFUND"),
   BUSINESS_TYPE_RECHARGE: $t("pages.mall.paymentTransaction.businessTypeLabel.BUSINESS_TYPE_RECHARGE"),
-};
+}));
 
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const paymentMethodTagTypeMap: Record<
@@ -123,36 +123,36 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.paymentTransaction.orderId"),
         field: "orderId",
-        attrs: { placeholder: "请输入订单ID，如 110", clearable: true },
+        attrs: { placeholder: $t("pages.trade.paymentTransaction.orderPlaceholder"), clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.paymentTransaction.userId"),
         field: "userId",
-        attrs: { placeholder: "请输入用户ID，如 1", clearable: true },
+        attrs: { placeholder: $t("pages.trade.paymentTransaction.userPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.paymentTransaction.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: paymentStatusLabelMap.SUCCEEDED, value: "SUCCEEDED" },
-          { label: paymentStatusLabelMap.PENDING, value: "PENDING" },
-          { label: paymentStatusLabelMap.FAILED, value: "FAILED" },
-          { label: paymentStatusLabelMap.REFUNDED, value: "REFUNDED" },
+          { label: paymentStatusLabelMap.value.SUCCEEDED, value: "SUCCEEDED" },
+          { label: paymentStatusLabelMap.value.PENDING, value: "PENDING" },
+          { label: paymentStatusLabelMap.value.FAILED, value: "FAILED" },
+          { label: paymentStatusLabelMap.value.REFUNDED, value: "REFUNDED" },
         ],
       },
       {
         type: "select",
         label: $t("pages.mall.paymentTransaction.paymentMethod"),
         field: "paymentMethod",
-        attrs: { placeholder: "全部方式", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allMethods"), clearable: true },
         options: [
-          { label: paymentMethodLabelMap.ALIPAY, value: "ALIPAY" },
-          { label: paymentMethodLabelMap.WECHAT, value: "WECHAT" },
-          { label: paymentMethodLabelMap.BALANCE, value: "BALANCE" },
-          { label: paymentMethodLabelMap.CARD, value: "CARD" },
+          { label: paymentMethodLabelMap.value.ALIPAY, value: "ALIPAY" },
+          { label: paymentMethodLabelMap.value.WECHAT, value: "WECHAT" },
+          { label: paymentMethodLabelMap.value.BALANCE, value: "BALANCE" },
+          { label: paymentMethodLabelMap.value.CARD, value: "CARD" },
         ],
       },
     ],
@@ -190,7 +190,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "userId",
-        label: "买家",
+        label: $t("pages.trade.common.buyer"),
         width: 108,
         align: "center",
         slotName: "userId",
@@ -209,7 +209,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: paymentStatusTagTypeMap,
-        labelMap: paymentStatusLabelMap,
+        labelMap: paymentStatusLabelMap.value,
       },
       {
         prop: "paymentMethod",
@@ -218,7 +218,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: paymentMethodTagTypeMap,
-        labelMap: paymentMethodLabelMap,
+        labelMap: paymentMethodLabelMap.value,
       },
       {
         prop: "businessType",
@@ -227,7 +227,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: businessTypeTagTypeMap,
-        labelMap: businessTypeLabelMap,
+        labelMap: businessTypeLabelMap.value,
       },
       {
         prop: "createdAt",

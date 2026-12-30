@@ -63,5 +63,28 @@
   "quota_API_CALL": "API 调用次数",
   "quota_AI_TOKENS": "AI Token 用量",
   "name": "任务名称",
-  "namePlaceholder": "留空则默认使用任务标识"
+  "namePlaceholder": "留空则默认使用任务标识",
+  "formatJson": "格式化 JSON",
+  "preview": "预览",
+  "invalidJson": "当前载荷不是合法的 JSON",
+  "cron": {
+    "weekdays": {
+      "0": "周日",
+      "1": "周一",
+      "2": "周二",
+      "3": "周三",
+      "4": "周四",
+      "5": "周五",
+      "6": "周六",
+      "7": "周日"
+    },
+    "everyMinute": "每分钟",
+    "everyNMinutes": "每 {n} 分钟",
+    "everyHourAtMin": "每小时 {min} 分",
+    "everyNHoursOnHour": "每 {n} 小时整点",
+    "everyNHoursAtMin": "每 {n} 小时第 {min} 分",
+    "dailyAt": "每天 {hour}:{min}",
+    "weeklyAt": "每{weekday} {hour}:{min}",
+    "monthlyAt": "每月 {day} 日 {hour}:{min}"
+  }
 }

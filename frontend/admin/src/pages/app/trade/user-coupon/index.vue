@@ -7,7 +7,7 @@
 
       <template #userId="scope: any">
         <span class="uc-user tabular-nums">
-          {{ scope.row.userId ? `用户 #${scope.row.userId}` : "—" }}
+          {{ scope.row.userId ? $t("pages.trade.common.userWithId", { id: scope.row.userId }) : "—" }}
         </span>
       </template>
 
@@ -18,7 +18,7 @@
           class="uc-link tabular-nums"
           @click="router.push('/trade/marketing/coupon-templates')"
         >
-          <span>模板 #{{ scope.row.couponTemplateId }}</span>
+          <span>{{ $t("pages.trade.common.templateWithId", { id: scope.row.couponTemplateId }) }}</span>
           <Icon icon="lucide:arrow-up-right" width="12" height="12" class="uc-link__icon" />
         </button>
         <span v-else class="uc-muted">—</span>
@@ -49,12 +49,12 @@ const { mutateAsync: deleteUserCoupon } = useDeleteUserCoupon();
 const pageRef = ref();
 const drawerRef = ref();
 
-const userCouponStatusLabelMap: Record<string, string> = {
+const userCouponStatusLabelMap = computed<Record<string, string>>(() => ({
   STATUS_UNSPECIFIED: $t("pages.mall.userCoupon.statusLabel.STATUS_UNSPECIFIED"),
   UNUSED: $t("pages.mall.userCoupon.statusLabel.UNUSED"),
   USED: $t("pages.mall.userCoupon.statusLabel.USED"),
   EXPIRED: $t("pages.mall.userCoupon.statusLabel.EXPIRED"),
-};
+}));
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const userCouponStatusTagTypeMap: Record<
   string,
@@ -74,23 +74,23 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.userCoupon.userId"),
         field: "userId",
-        attrs: { placeholder: "请输入用户 ID", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.userIdPlaceholder"), clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.userCoupon.couponTemplateId"),
         field: "couponTemplateId",
-        attrs: { placeholder: "请输入模板 ID", clearable: true },
+        attrs: { placeholder: $t("pages.trade.userCoupon.templatePlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.userCoupon.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: userCouponStatusLabelMap.UNUSED, value: "UNUSED" },
-          { label: userCouponStatusLabelMap.USED, value: "USED" },
-          { label: userCouponStatusLabelMap.EXPIRED, value: "EXPIRED" },
+          { label: userCouponStatusLabelMap.value.UNUSED, value: "UNUSED" },
+          { label: userCouponStatusLabelMap.value.USED, value: "USED" },
+          { label: userCouponStatusLabelMap.value.EXPIRED, value: "EXPIRED" },
         ],
       },
     ],
@@ -137,7 +137,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "couponTemplateId",
-        label: "关联模板",
+        label: $t("pages.trade.userCoupon.colTemplate"),
         minWidth: 132,
         align: "center",
         slotName: "couponTemplateId",
@@ -149,7 +149,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: userCouponStatusTagTypeMap,
-        labelMap: userCouponStatusLabelMap,
+        labelMap: userCouponStatusLabelMap.value,
       },
       {
         prop: "createdAt",

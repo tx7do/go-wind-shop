@@ -28,6 +28,8 @@
     "addToCart": "加入购物车",
     "buyNow": "立即购买",
     "outOfStock": "已售罄",
+    "inStockCount": "有货 · {count} 件",
+    "temporarilyOutOfStock": "暂时缺货",
     "selectSku": "请选择规格",
     "description": "商品详情",
     "price": "价格",

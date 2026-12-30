@@ -14,7 +14,7 @@
         >
           <div class="flex items-center gap-2">
             <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-              订单概览
+              {{ $t("pages.trade.order.overviewTitle") }}
             </span>
             <span class="font-mono text-xs text-slate-400 tabular-nums">#{{ data?.id ?? "-" }}</span>
           </div>
@@ -30,19 +30,19 @@
 
         <div class="summary-grid mb-3">
           <div class="summary-stat">
-            <span class="summary-stat__label">实付金额</span>
+            <span class="summary-stat__label">{{ $t("pages.trade.order.paidAmount") }}</span>
             <span class="summary-stat__val summary-stat__val--primary tabular-nums">
               {{ formatCurrency(data?.totalAmount, data?.currency) }}
             </span>
           </div>
           <div class="summary-stat">
-            <span class="summary-stat__label">原始金额</span>
+            <span class="summary-stat__label">{{ $t("pages.trade.order.originalAmount") }}</span>
             <span class="summary-stat__val tabular-nums">
               {{ formatCurrency(data?.originalAmount, data?.currency) }}
             </span>
           </div>
           <div class="summary-stat">
-            <span class="summary-stat__label">优惠抵扣</span>
+            <span class="summary-stat__label">{{ $t("pages.trade.order.discountAmount") }}</span>
             <span
               class="summary-stat__val tabular-nums"
               :class="{ 'summary-stat__val--discount': Number(data?.discountAmount ?? 0) > 0 }"
@@ -58,23 +58,23 @@
 
         <div class="meta-grid">
           <div class="meta-item">
-            <span class="meta-item__label">买家</span>
+            <span class="meta-item__label">{{ $t("pages.trade.common.buyer") }}</span>
             <span class="meta-item__val tabular-nums">
-              {{ data?.userId ? `用户 #${data.userId}` : "—" }}
+              {{ data?.userId ? $t("pages.trade.common.userWithId", { id: data.userId }) : "—" }}
             </span>
           </div>
           <div class="meta-item">
-            <span class="meta-item__label">币种</span>
+            <span class="meta-item__label">{{ $t("pages.trade.order.currency") }}</span>
             <span class="meta-item__val">{{ data?.currency || "CNY" }}</span>
           </div>
           <div class="meta-item">
-            <span class="meta-item__label">创建时间</span>
+            <span class="meta-item__label">{{ $t("pages.trade.order.createdAt") }}</span>
             <span class="meta-item__val tabular-nums">
               {{ data?.createdAt ? String(formatDateTime(data.createdAt)).slice(0, 16) : "—" }}
             </span>
           </div>
           <div class="meta-item">
-            <span class="meta-item__label">更新时间</span>
+            <span class="meta-item__label">{{ $t("pages.trade.order.updatedAt") }}</span>
             <span class="meta-item__val tabular-nums">
               {{ data?.updatedAt ? String(formatDateTime(data.updatedAt)).slice(0, 16) : "—" }}
             </span>
@@ -89,20 +89,20 @@
         <div
           class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
         >
-          收货信息
+          {{ $t("pages.trade.order.shippingInfo") }}
         </div>
 
         <div class="meta-grid meta-grid--shipping">
           <div class="meta-item">
-            <span class="meta-item__label">收件人</span>
+            <span class="meta-item__label">{{ $t("pages.trade.order.recipientName") }}</span>
             <span class="meta-item__val">{{ data?.recipientName || "—" }}</span>
           </div>
           <div class="meta-item">
-            <span class="meta-item__label">收件电话</span>
+            <span class="meta-item__label">{{ $t("pages.trade.order.recipientPhone") }}</span>
             <span class="meta-item__val tabular-nums">{{ data?.recipientPhone || "—" }}</span>
           </div>
           <div class="meta-item meta-item--full">
-            <span class="meta-item__label">收货地址</span>
+            <span class="meta-item__label">{{ $t("pages.trade.order.shippingAddress") }}</span>
             <span class="meta-item__val">{{ data?.shippingAddress || "—" }}</span>
           </div>
         </div>
@@ -118,7 +118,7 @@
           <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
             {{ $t("pages.mall.order.orderItemsTitle") }}
           </span>
-          <span class="text-xs text-slate-400 tabular-nums">共 {{ orderItems.length }} 项</span>
+          <span class="text-xs text-slate-400 tabular-nums">{{ $t("pages.trade.order.itemCount", { count: orderItems.length }) }}</span>
         </div>
 
         <vxe-table
@@ -128,7 +128,7 @@
           size="small"
           :row-config="{ isHover: true, keyField: 'id' }"
         >
-          <vxe-column field="id" title="明细ID" width="84" align="center">
+          <vxe-column field="id" :title="$t('pages.trade.order.colItemId')" width="84" align="center">
             <template #default="{ row }">
               <span class="text-xs text-slate-400 tabular-nums">#{{ row.id }}</span>
             </template>
@@ -140,7 +140,7 @@
           </vxe-column>
           <vxe-column
             field="skuSnapshot"
-            title="SKU 快照"
+            :title="$t('pages.trade.order.colSkuSnapshot')"
             min-width="200"
             show-overflow="title"
           >
@@ -148,17 +148,17 @@
               <span class="text-xs">{{ formatSnapshot(row.skuSnapshot) }}</span>
             </template>
           </vxe-column>
-          <vxe-column field="quantity" title="数量" width="68" align="center">
+          <vxe-column field="quantity" :title="$t('pages.trade.order.colQty')" width="68" align="center">
             <template #default="{ row }">
               <span class="tabular-nums">× {{ row.quantity }}</span>
             </template>
           </vxe-column>
-          <vxe-column field="unitPrice" title="单价" width="104" align="right">
+          <vxe-column field="unitPrice" :title="$t('pages.trade.order.colUnitPrice')" width="104" align="right">
             <template #default="{ row }">
               <span class="tabular-nums">{{ formatCurrency(row.unitPrice, data?.currency) }}</span>
             </template>
           </vxe-column>
-          <vxe-column field="subtotal" title="小计" width="104" align="right">
+          <vxe-column field="subtotal" :title="$t('pages.trade.order.colSubtotal')" width="104" align="right">
             <template #default="{ row }">
               <span class="font-semibold tabular-nums">
                 {{ formatCurrency(row.subtotal, data?.currency) }}
@@ -178,7 +178,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { ElButton, ElTag } from "element-plus";
 
 import ProModal from "@/components/Pro/ProModal/index.vue";
@@ -224,14 +224,14 @@ function formatSnapshot(raw: any): string {
   }
 }
 
-const orderStatusLabelMap: Record<string, string> = {
+const orderStatusLabelMap = computed<Record<string, string>>(() => ({
   STATUS_UNSPECIFIED: $t("pages.mall.order.statusLabel.STATUS_UNSPECIFIED"),
   PENDING_PAYMENT: $t("pages.mall.order.statusLabel.PENDING_PAYMENT"),
   PAID: $t("pages.mall.order.statusLabel.PAID"),
   CANCELLED: $t("pages.mall.order.statusLabel.CANCELLED"),
   FULFILLED: $t("pages.mall.order.statusLabel.FULFILLED"),
   CLOSED: $t("pages.mall.order.statusLabel.CLOSED"),
-};
+}));
 
 function statusTagType(status?: string): "success" | "primary" | "warning" | "info" {
   switch (status) {

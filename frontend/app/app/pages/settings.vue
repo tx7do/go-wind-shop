@@ -15,13 +15,14 @@ useHead({ title: t('settings.preference.title') })
 const { themePreferences: themePref, setTheme: setThemeMode } = usePreferences()
 
 // 语言切换：跳转到目标 locale 的对应路径（参考 ControlPanel.vue 实现）
-const languageOptions: { key: 'zh-CN' | 'en-US'; labelKey: string }[] = [
+const languageOptions: { key: 'zh-CN' | 'en-US' | 'ja-JP'; labelKey: string }[] = [
   { key: 'zh-CN', labelKey: 'settings.preference.language_chinese' },
   { key: 'en-US', labelKey: 'settings.preference.language_english' },
+  { key: 'ja-JP', labelKey: 'settings.preference.language_japanese' },
 ]
 
 const handleLocaleChange = (v: string) => {
-  navigateTo(switchLocalePath(v as 'zh-CN' | 'en-US'))
+  navigateTo(switchLocalePath(v as 'zh-CN' | 'en-US' | 'ja-JP'))
 }
 </script>
 

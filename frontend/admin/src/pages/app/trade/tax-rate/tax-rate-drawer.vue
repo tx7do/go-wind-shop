@@ -24,12 +24,12 @@
         <ElFormItem :label="$t('pages.mall.taxRate.region')" prop="region">
           <ElInput
             v-model="formData.region"
-            placeholder="请输入省/市/国家，如 北京、上海、US-CA"
+            :placeholder="$t('pages.trade.taxRate.regionPlaceholder')"
             clearable
           />
         </ElFormItem>
 
-        <ElFormItem label="税率（整数 %）" prop="taxRate">
+        <ElFormItem :label="$t('pages.trade.taxRate.taxRateInt')" prop="taxRate">
           <!-- 后端 taxRate 为 int32（整数百分比），小数会被 protojson 拒绝（400） -->
           <div class="w-full space-y-2">
             <ElInputNumber
@@ -62,7 +62,7 @@
             filterable
             allow-create
             default-first-option
-            placeholder="选择或输入币种代码"
+            :placeholder="$t('pages.trade.common.currencyPlaceholder')"
             style="width: 100%"
           >
             <ElOption
@@ -82,7 +82,7 @@
               :class="{ 'is-active is-success': formData.status === 'ACTIVE' }"
               @click="formData.status = 'ACTIVE'"
             >
-              生效
+              {{ $t("pages.trade.common.active") }}
             </button>
             <button
               type="button"
@@ -90,7 +90,7 @@
               :class="{ 'is-active is-info': formData.status === 'INACTIVE' }"
               @click="formData.status = 'INACTIVE'"
             >
-              停用
+              {{ $t("pages.trade.common.inactive") }}
             </button>
           </div>
         </ElFormItem>

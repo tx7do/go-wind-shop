@@ -7,7 +7,7 @@
     viewBox="0 0 360 360"
     xmlns="http://www.w3.org/2000/svg"
     role="img"
-    aria-label="GoWind 风行"
+    :aria-label="$t('core.login.brandShortTitle')"
   >
     <defs>
       <linearGradient

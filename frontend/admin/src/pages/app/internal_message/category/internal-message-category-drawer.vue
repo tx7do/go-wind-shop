@@ -20,7 +20,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            基础信息
+            {{ $t("pages.internal_message_category.sectionBasic") }}
           </div>
 
           <ElFormItem :label="$t('pages.internal_message_category.name')" prop="name">
@@ -83,7 +83,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            备注说明
+            {{ $t("pages.internal_message_category.sectionRemark") }}
           </div>
 
           <ElFormItem :label="$t('common.table.remark')" prop="remark" class="!mb-0">

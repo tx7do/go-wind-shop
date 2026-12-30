@@ -60,9 +60,9 @@
 
       <template #createdBy="scope: any">
         <span v-if="Number(scope.row.createdBy) > 0" class="sol-user tabular-nums">
-          用户 #{{ scope.row.createdBy }}
+          {{ $t("pages.trade.common.userWithId", { id: scope.row.createdBy }) }}
         </span>
-        <span v-else class="sol-muted">系统</span>
+        <span v-else class="sol-muted">{{ $t("pages.trade.common.system") }}</span>
       </template>
 
       <template #remark="scope: any">
@@ -90,12 +90,12 @@ import { $t } from "@/core/i18n";
 const router = useRouter();
 const pageRef = ref();
 
-const reasonLabelMap: Record<string, string> = {
+const reasonLabelMap = computed<Record<string, string>>(() => ({
   ORDER_DEDUCT: $t("pages.mall.stockOpLog.reasonLabel.ORDER_DEDUCT"),
   CANCEL_RESTORE: $t("pages.mall.stockOpLog.reasonLabel.CANCEL_RESTORE"),
   REFUND_RESTORE: $t("pages.mall.stockOpLog.reasonLabel.REFUND_RESTORE"),
   MANUAL_ADJUST: $t("pages.mall.stockOpLog.reasonLabel.MANUAL_ADJUST"),
-};
+}));
 
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const reasonTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
@@ -114,25 +114,25 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         field: "skuId",
         label: $t("pages.mall.stockOpLog.skuId"),
-        attrs: { placeholder: "请输入 SKU ID", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.skuIdPlaceholder"), clearable: true },
       },
       {
         type: "select",
         field: "reason",
         label: $t("pages.mall.stockOpLog.reason"),
-        attrs: { placeholder: "全部原因", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allReasons"), clearable: true },
         options: [
-          { label: reasonLabelMap.ORDER_DEDUCT, value: "ORDER_DEDUCT" },
-          { label: reasonLabelMap.CANCEL_RESTORE, value: "CANCEL_RESTORE" },
-          { label: reasonLabelMap.REFUND_RESTORE, value: "REFUND_RESTORE" },
-          { label: reasonLabelMap.MANUAL_ADJUST, value: "MANUAL_ADJUST" },
+          { label: reasonLabelMap.value.ORDER_DEDUCT, value: "ORDER_DEDUCT" },
+          { label: reasonLabelMap.value.CANCEL_RESTORE, value: "CANCEL_RESTORE" },
+          { label: reasonLabelMap.value.REFUND_RESTORE, value: "REFUND_RESTORE" },
+          { label: reasonLabelMap.value.MANUAL_ADJUST, value: "MANUAL_ADJUST" },
         ],
       },
       {
         type: "input",
         field: "refId",
         label: $t("pages.mall.stockOpLog.refId"),
-        attrs: { placeholder: "请输入关联单据 ID", clearable: true },
+        attrs: { placeholder: $t("pages.trade.stockOpLog.refIdPlaceholder"), clearable: true },
       },
     ],
   },
@@ -182,7 +182,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "stockBefore",
-        label: "库存变化",
+        label: $t("pages.trade.stockOpLog.colChange"),
         width: 116,
         align: "center",
         slotName: "change",
@@ -194,7 +194,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: reasonTagTypeMap,
-        labelMap: reasonLabelMap,
+        labelMap: reasonLabelMap.value,
       },
       {
         prop: "refId",

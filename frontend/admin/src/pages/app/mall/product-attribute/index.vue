@@ -94,7 +94,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.productAttribute.name"),
         field: "name",
-        attrs: { placeholder: "请输入属性名称", clearable: true },
+        attrs: { placeholder: $t("pages.mall.productAttribute.namePlaceholder"), clearable: true },
       },
     ],
   },
@@ -134,7 +134,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "locales",
-        label: "已配置语言",
+        label: $t("pages.mall.common.configuredLocales"),
         minWidth: 160,
         align: "left",
         slotName: "locales",
@@ -162,7 +162,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         buttons: [
           {
             name: "values",
-            label: "属性值",
+            label: $t("pages.mall.productAttribute.values"),
             icon: "lucide:list",
           },
           { name: "edit", label: $t("common.button.edit"), icon: "lucide:pen-line" },

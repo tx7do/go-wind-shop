@@ -24,13 +24,13 @@
         <ElFormItem :label="$t('pages.mall.shippingRate.region')" prop="region">
           <ElInput
             v-model="formData.region"
-            placeholder="请输入省/市/区域，如 广东、北京"
+            :placeholder="$t('pages.trade.shippingRate.regionPlaceholder')"
             clearable
           />
         </ElFormItem>
 
         <div class="grid grid-cols-2 gap-3">
-          <ElFormItem label="基础运费（元）" prop="baseFee">
+          <ElFormItem :label="$t('pages.trade.shippingRate.baseFeeYuan')" prop="baseFee">
             <ElInputNumber
               v-model="baseFeeYuan"
               :min="0"
@@ -40,7 +40,7 @@
             />
           </ElFormItem>
 
-          <ElFormItem label="按件加收（元/件）" prop="perUnitFee">
+          <ElFormItem :label="$t('pages.trade.shippingRate.perUnitFeeYuan')" prop="perUnitFee">
             <ElInputNumber
               v-model="perUnitFeeYuan"
               :min="0"
@@ -57,7 +57,7 @@
             filterable
             allow-create
             default-first-option
-            placeholder="选择或输入币种代码"
+            :placeholder="$t('pages.trade.common.currencyPlaceholder')"
             style="width: 100%"
           >
             <ElOption
@@ -77,7 +77,7 @@
               :class="{ 'is-active is-success': formData.status === 'ACTIVE' }"
               @click="formData.status = 'ACTIVE'"
             >
-              生效
+              {{ $t("pages.trade.common.active") }}
             </button>
             <button
               type="button"
@@ -85,7 +85,7 @@
               :class="{ 'is-active is-info': formData.status === 'INACTIVE' }"
               @click="formData.status = 'INACTIVE'"
             >
-              停用
+              {{ $t("pages.trade.common.inactive") }}
             </button>
           </div>
         </ElFormItem>

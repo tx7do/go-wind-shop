@@ -1,0 +1,26 @@
+{
+  "moduleName": "メニュー",
+  "sync": "メニュー同期",
+  "syncConfirm": "現在のフロントエンドルートをバックエンドメニューへ差分マージします。パス単位で不足しているメニューを追加し、既存メニューはインプレース更新します（メニューIDおよびロール権限は保持）。バックエンド側にのみ存在するメニューは保持されます。続行しますか？",
+  "name": "名前",
+  "type": "種別",
+  "title": "タイトル",
+  "parentId": "親ID",
+  "order": "並び順",
+  "icon": "アイコン",
+  "path": "パス",
+  "component": "コンポーネント",
+  "authority": "権限識別子",
+  "advancedSettings": "詳細設定",
+  "keepAlive": "ページをキャッシュ",
+  "affixTab": "タブに固定",
+  "hideInMenu": "メニューから非表示",
+  "hideChildrenInMenu": "子メニューを非表示",
+  "hideInBreadcrumb": "パンくずリストから非表示",
+  "hideInTab": "タブから非表示",
+  "createdAt": "作成日時",
+  "button": {
+    "create": "メニューを作成",
+    "update": "メニューを更新"
+  }
+}

@@ -28,7 +28,7 @@
               class="sk-progress__pct"
               :class="{ 'is-soldout': calcPct(scope.row) >= 100 }"
             >
-              {{ calcPct(scope.row) >= 100 ? "已抢光" : `${calcPct(scope.row)}%` }}
+              {{ calcPct(scope.row) >= 100 ? $t("pages.trade.seckill.soldOut") : `${calcPct(scope.row)}%` }}
             </span>
           </div>
           <div class="sk-progress__track">
@@ -42,7 +42,7 @@
       </template>
 
       <template #perUserLimit="scope: any">
-        <span class="sk-limit tabular-nums">限 {{ scope.row.perUserLimit ?? 1 }} 件</span>
+        <span class="sk-limit tabular-nums">{{ $t("pages.trade.seckill.limitPerUser", { count: scope.row.perUserLimit ?? 1 }) }}</span>
       </template>
 
       <template #validity="scope: any">
@@ -77,7 +77,7 @@ const pageRef = ref();
 const drawerRef = ref();
 
 function formatDate(ts?: string): string {
-  if (!ts) return "不限";
+  if (!ts) return $t("pages.trade.common.unlimited");
   return String(ts).replace("T", " ").slice(0, 16);
 }
 
@@ -88,10 +88,10 @@ function calcPct(row: any): number {
   return Math.round((sold / total) * 100);
 }
 
-const seckillStatusLabelMap: Record<string, string> = {
+const seckillStatusLabelMap = computed<Record<string, string>>(() => ({
   ACTIVE: $t("pages.mall.seckill.statusLabel.active"),
   INACTIVE: $t("pages.mall.seckill.statusLabel.inactive"),
-};
+}));
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const seckillStatusTagTypeMap: Record<
   string,
@@ -110,22 +110,22 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.seckill.name"),
         field: "name",
-        attrs: { placeholder: "请输入活动名称", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.activityNamePlaceholder"), clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.seckill.skuId"),
         field: "skuId",
-        attrs: { placeholder: "请输入 SKU ID", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.skuIdPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.seckill.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: seckillStatusLabelMap.ACTIVE, value: "ACTIVE" },
-          { label: seckillStatusLabelMap.INACTIVE, value: "INACTIVE" },
+          { label: seckillStatusLabelMap.value.ACTIVE, value: "ACTIVE" },
+          { label: seckillStatusLabelMap.value.INACTIVE, value: "INACTIVE" },
         ],
       },
     ],
@@ -200,7 +200,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "validity",
-        label: "活动时间",
+        label: $t("pages.trade.seckill.colValidity"),
         minWidth: 250,
         align: "left",
         slotName: "validity",
@@ -212,7 +212,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: seckillStatusTagTypeMap,
-        labelMap: seckillStatusLabelMap,
+        labelMap: seckillStatusLabelMap.value,
       },
       {
         prop: "action",

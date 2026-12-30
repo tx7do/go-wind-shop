@@ -19,6 +19,7 @@ const THEME_NO_FLASH = `(function(){try{var P='gowind-shop';var keys=[P+':prefer
 
 useHead({
   titleTemplate: (title) => title ? `${title} - ${config.public.appTitle}` : config.public.appTitle,
+  link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
   script: [{ innerHTML: THEME_NO_FLASH }],
 })
 </script>

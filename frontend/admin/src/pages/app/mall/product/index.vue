@@ -25,7 +25,7 @@
 
       <template #slug="scope: any">
         <code v-if="hasSlug(scope.row)" class="prod-slug">{{ getTranslationField(scope.row, "slug") }}</code>
-        <span v-else class="prod-muted">未设置</span>
+        <span v-else class="prod-muted">{{ $t("pages.mall.common.unset") }}</span>
       </template>
 
       <template #locales="scope: any">
@@ -130,19 +130,19 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.product.name"),
         field: "name",
-        attrs: { placeholder: "请输入商品名称", clearable: true },
+        attrs: { placeholder: $t("pages.mall.product.namePlaceholder"), clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.product.slug"),
         field: "slug",
-        attrs: { placeholder: "请输入标识，如 p-119", clearable: true },
+        attrs: { placeholder: $t("pages.mall.product.slugSearchPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.product.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.mall.common.allStatus"), clearable: true },
         options: [
           { label: $t("common.status.active"), value: "PRODUCT_STATUS_ACTIVE" },
           { label: $t("common.status.draft"), value: "PRODUCT_STATUS_DRAFT" },
@@ -194,7 +194,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "locales",
-        label: "已配置语言",
+        label: $t("pages.mall.common.configuredLocales"),
         minWidth: 150,
         align: "left",
         slotName: "locales",

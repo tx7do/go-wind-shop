@@ -1,0 +1,44 @@
+{
+  "title": "配送先住所",
+  "subtitle": "配送先住所を管理できます",
+  "empty": "配送先住所がまだ登録されていません。",
+  "add": "住所を追加",
+  "edit": "編集",
+  "delete": "削除",
+  "setDefault": "デフォルトに設定",
+  "defaultBadge": "デフォルト",
+  "form": {
+    "titleAdd": "配送先住所を追加",
+    "titleEdit": "配送先住所を編集",
+    "recipientName": "受取人氏名",
+    "recipientNamePlaceholder": "受取人氏名を入力してください",
+    "recipientPhone": "電話番号",
+    "recipientPhonePlaceholder": "電話番号を入力してください",
+    "region": "都道府県・市区町村",
+    "regionPlaceholder": "都道府県 / 市区町村",
+    "detailAddress": "詳細住所",
+    "detailAddressPlaceholder": "番地、建物名、部屋番号",
+    "postalCode": "郵便番号",
+    "postalCodePlaceholder": "郵便番号（任意）",
+    "tag": "ラベル",
+    "tagPlaceholder": "例：自宅、勤務先、学校（任意）",
+    "isDefault": "デフォルトの住所に設定する",
+    "save": "保存",
+    "cancel": "キャンセル"
+  },
+  "confirm": {
+    "delete": "この配送先住所を削除しますか？"
+  },
+  "result": {
+    "created": "住所を追加しました。",
+    "updated": "住所を更新しました。",
+    "deleted": "住所を削除しました。",
+    "defaultSet": "デフォルトの住所に設定しました。"
+  },
+  "errors": {
+    "invalidForm": "受取人氏名、電話番号、詳細住所を入力してください。",
+    "createFailed": "住所の追加に失敗しました。しばらくしてからもう一度お試しください。",
+    "updateFailed": "住所の更新に失敗しました。しばらくしてからもう一度お試しください。",
+    "deleteFailed": "住所の削除に失敗しました。しばらくしてからもう一度お試しください。"
+  }
+}

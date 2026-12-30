@@ -27,7 +27,7 @@
             :min="1"
             :step="1"
             :precision="0"
-            placeholder="请输入用户 ID"
+            :placeholder="$t('pages.trade.common.userIdPlaceholder')"
             style="width: 100%"
           />
         </ElFormItem>
@@ -38,7 +38,7 @@
             :min="1"
             :step="1"
             :precision="0"
-            placeholder="请输入优惠券模板 ID"
+            :placeholder="$t('pages.trade.userCoupon.templateFullPlaceholder')"
             style="width: 100%"
           />
         </ElFormItem>

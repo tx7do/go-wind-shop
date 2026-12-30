@@ -2,6 +2,7 @@ import { computed } from "vue";
 
 import zhCn from "element-plus/es/locale/lang/zh-cn";
 import en from "element-plus/es/locale/lang/en";
+import ja from "element-plus/es/locale/lang/ja";
 
 import { preferencesManager } from "./preferences";
 import { isDarkTheme } from "./update-css-variables";
@@ -46,6 +47,7 @@ function usePreferences() {
   const elementPlusLocales: Record<string, any> = {
     "zh-cn": zhCn,
     "en-us": en,
+    "ja-jp": ja,
   };
 
   /**

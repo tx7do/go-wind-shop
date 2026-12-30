@@ -11,17 +11,17 @@
         class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-[#243247]"
       >
         <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-          拼团记录
+          {{ $t("pages.trade.groupon.groupsTitle") }}
         </span>
         <span class="text-xs text-slate-400 tabular-nums">
-          共 {{ groups.length }} 个团
+          {{ $t("pages.trade.groupon.groupsCount", { count: groups.length }) }}
         </span>
       </div>
 
       <div v-if="groupsQuery.isPending.value" class="p-8 text-center" v-loading="true" />
       <el-alert
         v-else-if="groupsQuery.isError.value"
-        title="拼团记录加载失败"
+        :title="$t('pages.trade.groupon.groupsLoadError')"
         type="error"
         :closable="false"
         show-icon

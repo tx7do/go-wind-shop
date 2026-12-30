@@ -137,7 +137,7 @@
             <span
               class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400"
             >
-              工商信息
+              {{ $t("pages.org_unit.section.business") }}
             </span>
             <div class="flex items-center gap-2">
               <span class="text-xs text-slate-500 dark:text-slate-400">
@@ -185,7 +185,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            描述与备注
+            {{ $t("pages.org_unit.section.descriptionRemark") }}
           </div>
           <ElFormItem :label="$t('pages.org_unit.description')" prop="description">
             <ElInput
@@ -226,7 +226,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import ProModal from "@/components/Pro/ProModal/index.vue";
 import { useDrawerForm } from "@/components/Pro/composables/useDrawerForm";
 
@@ -287,13 +287,13 @@ const drawer = useDrawerForm({
 });
 
 // 表单验证规则
-const formRules = {
+const formRules = computed(() => ({
   name: [{ required: true, message: $t("common.validation.required"), trigger: "blur" }],
   code: [{ required: true, message: $t("common.validation.required"), trigger: "blur" }],
   type: [{ required: true, message: $t("common.validation.selectRequired"), trigger: "change" }],
   sortOrder: [{ required: true, message: $t("common.validation.required"), trigger: "blur" }],
   status: [{ required: true, message: $t("common.validation.selectRequired"), trigger: "change" }],
-};
+}));
 
 // 包装 open：编辑模式下显式回填表单声明字段（避免 useDrawerForm 默认不回填导致编辑态空白）
 function open(data?: { create?: boolean; row?: any }) {

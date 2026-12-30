@@ -12,6 +12,9 @@
   },
   "viewer": {
     "title": "Content Viewer"
+  },
+  "productPlaceholder": {
+    "ariaLabel": "Product placeholder illustration"
   }
 }
 

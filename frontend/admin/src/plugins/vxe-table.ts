@@ -4,6 +4,7 @@
  */
 
 import VXETable from "vxe-table";
+import { i18n } from "@/core/i18n";
 
 export function configureVxeTable() {
   VXETable.setConfig({
@@ -16,7 +17,9 @@ export function configureVxeTable() {
       showHeaderOverflow: "title",
       autoResize: true,
       border: "outer",
-      emptyText: "暂无数据", // vxe-table 内部使用，不需要 i18n
+      get emptyText() {
+        return i18n.global.t("common.table.noData");
+      },
       rowConfig: {
         isHover: true,
         isCurrent: true,

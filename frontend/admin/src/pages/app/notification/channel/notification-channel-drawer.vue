@@ -426,15 +426,7 @@ function extSchemaOf(type?: string): NotificationChannelSchema | undefined {
   return isExtType(type) ? extSchemas.value.find((s) => s.type === type) : undefined;
 }
 
-const GROUP_LABELS: Record<string, string> = {
-  IM: "IM / 群聊",
-  PUSH: "个人推送",
-  MOBILE: "移动推送",
-  SMS: "短信 / 消息",
-  MAIL: "邮件 API",
-  AUTO: "效率自动化",
-  OPS: "运维告警",
-};
+const EXT_GROUP_KEYS = new Set(["IM", "PUSH", "MOBILE", "SMS", "MAIL", "AUTO", "OPS"]);
 
 /** 分组下拉：按 schema 分组（阿里云/腾讯云短信是老三样，平铺在分组外不在此列）。 */
 const extTypeGroups = computed(() => {
@@ -443,7 +435,10 @@ const extTypeGroups = computed(() => {
     const group = s.group ?? "EXT";
     let node = acc.find((g) => g.group === group);
     if (!node) {
-      node = { group, label: GROUP_LABELS[group] ?? group, options: [] };
+      const label = EXT_GROUP_KEYS.has(group)
+        ? t(`pages.notification_channel.extGroup.${group}`)
+        : group;
+      node = { group, label, options: [] };
       acc.push(node);
     }
     node.options.push({ label: s.label ?? s.type ?? "", value: s.type ?? "" });

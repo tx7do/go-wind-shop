@@ -31,7 +31,7 @@
             @click="activeTab = 'content'"
           >
             <IconifyIcon icon="lucide:file-text" width="14" height="14" />
-            <span>基础与详情</span>
+            <span>{{ $t("pages.mall.product.tabContent") }}</span>
           </button>
           <button
             type="button"
@@ -40,13 +40,13 @@
             @click="handleOpenSalesTab"
           >
             <IconifyIcon icon="lucide:layers" width="14" height="14" />
-            <span>销售与 SKU</span>
+            <span>{{ $t("pages.mall.product.tabSales") }}</span>
           </button>
         </div>
 
         <ElButton @click="handleCancel">{{ $t("common.button.cancel") }}</ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ isCreate ? "创建商品" : "保存商品" }}
+          {{ isCreate ? $t("pages.mall.product.button.create") : $t("pages.mall.product.saveProduct") }}
         </ElButton>
       </div>
     </div>
@@ -63,13 +63,18 @@
             class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 dark:border-[#243247]"
           >
             <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-              多语言基本信息
+              {{ $t("pages.mall.product.basicMultilingual") }}
             </span>
 
             <!-- 可扩展语言选择器：无论 2 种还是 30 种语言始终单行，带完成度徽标与搜索 -->
             <div class="lang-switcher">
               <span class="lang-counter tabular-nums">
-                已填 {{ filledLangCount }}/{{ languageOptions.length }}
+                {{
+                  $t("pages.mall.product.filledCount", {
+                    filled: filledLangCount,
+                    total: languageOptions.length,
+                  })
+                }}
               </span>
               <ElButton
                 size="small"
@@ -77,7 +82,7 @@
                 @click="handleOneClickTranslate"
               >
                 <IconifyIcon icon="lucide:languages" class="mr-1 h-3.5 w-3.5" />
-                一键翻译
+                {{ $t("pages.mall.product.oneClickTranslate") }}
               </ElButton>
               <ElSelect
                 :model-value="editingLocale"
@@ -107,7 +112,7 @@
                       <span>{{ lang.label }}</span>
                     </div>
                     <span class="lang-option__meta">
-                      {{ lang.hasTranslation ? "已填" : lang.code }}
+                      {{ lang.hasTranslation ? $t("pages.mall.product.filledTag") : lang.code }}
                     </span>
                   </div>
                 </ElOption>
@@ -126,7 +131,7 @@
               <ElFormItem :label="$t('pages.mall.product.name')" prop="name" class="sm:col-span-2">
                 <ElInput
                   v-model="formData.name"
-                  placeholder="请输入商品名称"
+                  :placeholder="$t('pages.mall.product.namePlaceholder')"
                   maxlength="200"
                   clearable
                 />
@@ -135,7 +140,7 @@
               <ElFormItem :label="$t('pages.mall.product.slug')" prop="slug">
                 <ElInput
                   v-model="formData.slug"
-                  placeholder="如 p-119"
+                  :placeholder="$t('pages.mall.product.slugPlaceholder')"
                   maxlength="200"
                   clearable
                 />
@@ -147,7 +152,7 @@
                 v-model="formData.shortDescription"
                 type="textarea"
                 :rows="3"
-                placeholder="一句话概括核心卖点（展示在商品卡片与搜索结果中）"
+                :placeholder="$t('pages.mall.product.shortDescPlaceholder')"
                 maxlength="500"
                 show-word-limit
               />
@@ -181,7 +186,7 @@
               v-model="formData.longDescription"
               :editor-type="EditorType.RICH_TEXT"
               height="100%"
-              placeholder="请输入商品详细图文介绍..."
+              :placeholder="$t('pages.mall.product.longDescPlaceholder')"
             />
           </div>
         </section>
@@ -196,7 +201,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            商品主图
+            {{ $t("pages.mall.product.coverImage") }}
           </div>
 
           <div class="cover-preview">
@@ -213,13 +218,19 @@
                 width="28"
                 height="28"
               />
-              <span>{{ imgBroken ? "图片加载失败" : "暂无主图预览" }}</span>
+              <span>
+                {{
+                  imgBroken
+                    ? $t("pages.mall.product.coverLoadFailed")
+                    : $t("pages.mall.product.coverEmpty")
+                }}
+              </span>
             </div>
           </div>
 
           <ElInput
             v-model="formData.imageUrl"
-            placeholder="/demo-images/prod-119.webp 或完整 URL"
+            :placeholder="$t('pages.mall.product.coverUrlPlaceholder')"
             clearable
             class="mt-3"
             @input="imgBroken = false"
@@ -233,7 +244,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            发布设置
+            {{ $t("pages.mall.product.publishSettings") }}
           </div>
 
           <ElForm :model="formData" label-position="top" class="editor-form">
@@ -273,7 +284,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            商品归属
+            {{ $t("pages.mall.product.ownership") }}
           </div>
 
           <ElForm :model="formData" label-position="top" class="editor-form">
@@ -282,7 +293,7 @@
                 v-model="formData.categoryId"
                 :data="categoryTreeOptions"
                 :props="{ label: 'label', children: 'children' }"
-                placeholder="请选择所属类目"
+                :placeholder="$t('pages.mall.product.categoryPlaceholder')"
                 clearable
                 filterable
                 check-strictly
@@ -294,7 +305,7 @@
             <ElFormItem :label="$t('pages.mall.product.brand')">
               <ElSelect
                 v-model="formData.brandId"
-                placeholder="请选择所属品牌"
+                :placeholder="$t('pages.mall.product.brandPlaceholder')"
                 clearable
                 filterable
                 style="width: 100%"
@@ -374,14 +385,14 @@ const categoryTreeOptions = ref<any[]>([]);
 const categoryLabelMap = ref<Map<number, string>>(new Map());
 const brandOptions = ref<{ value: any; label: string }[]>([]);
 
-const statusOptions = [
+const statusOptions = computed(() => [
   { value: "PRODUCT_STATUS_DRAFT", label: $t("common.status.draft"), tone: "warning" },
   { value: "PRODUCT_STATUS_ACTIVE", label: $t("common.status.active"), tone: "success" },
   { value: "PRODUCT_STATUS_INACTIVE", label: $t("common.status.inactive"), tone: "info" },
-];
+]);
 
 function statusLabel(status: string): string {
-  return statusOptions.find((s) => s.value === status)?.label ?? $t("common.text.unknown");
+  return statusOptions.value.find((s) => s.value === status)?.label ?? $t("common.text.unknown");
 }
 
 function statusTagType(status: string): "success" | "warning" | "info" {
@@ -492,10 +503,10 @@ const formData = reactive<{
   translations: [],
 });
 
-const formRules: FormRules = {
-  name: [{ required: true, message: "请输入商品名称", trigger: "blur" }],
+const formRules = computed<FormRules>(() => ({
+  name: [{ required: true, message: $t("pages.mall.product.nameRequired"), trigger: "blur" }],
   status: [{ required: true, message: $t("common.validation.selectRequired"), trigger: "change" }],
-};
+}));
 
 // ── 一键翻译（从已有非空语言翻译到当前语言） ──
 const translateLoading = ref(false);
@@ -512,7 +523,7 @@ async function handleOneClickTranslate() {
         String(t.longDescription || "").trim())
   );
   if (!source) {
-    ElMessage.warning("请先在任意一种语言下填写名称或描述，再一键翻译");
+    ElMessage.warning($t("pages.mall.product.translateNeedSource"));
     return;
   }
 
@@ -534,10 +545,10 @@ async function handleOneClickTranslate() {
     if (shortDescription) formData.shortDescription = shortDescription;
     if (longDescription) formData.longDescription = longDescription;
     syncLocaleIntoTranslations(targetLang);
-    ElMessage.success(`已从 ${srcLang} 翻译到 ${targetLang}`);
+    ElMessage.success($t("pages.mall.product.translateSuccess", { src: srcLang, target: targetLang }));
   } catch (err) {
     console.error("one-click translate failed:", err);
-    ElMessage.error("一键翻译失败，请检查后端翻译服务配置或网络");
+    ElMessage.error($t("pages.mall.product.translateFailed"));
   } finally {
     translateLoading.value = false;
   }
@@ -779,7 +790,7 @@ async function saveProduct(): Promise<boolean> {
 async function handleOpenSalesTab() {
   if (activeTab.value === "sales") return;
   if (isCreate.value) {
-    ElMessage.info("正在创建商品草稿以开启 SKU 配置...");
+    ElMessage.info($t("pages.mall.product.creatingDraftForSku"));
     if (!(await saveProduct())) return;
   }
   activeTab.value = "sales";

@@ -21,11 +21,11 @@
       </template>
 
       <template #groupSize="scope: any">
-        <span class="gp-pill gp-pill--primary tabular-nums">{{ scope.row.groupSize ?? 2 }} 人团</span>
+        <span class="gp-pill gp-pill--primary tabular-nums">{{ $t("pages.trade.groupon.groupSizeUnit", { count: scope.row.groupSize ?? 2 }) }}</span>
       </template>
 
       <template #groupValidHours="scope: any">
-        <span class="gp-pill tabular-nums">{{ scope.row.groupValidHours ?? 24 }} 小时</span>
+        <span class="gp-pill tabular-nums">{{ $t("pages.trade.groupon.hoursUnit", { count: scope.row.groupValidHours ?? 24 }) }}</span>
       </template>
     </ProPage>
 
@@ -53,10 +53,10 @@ const pageRef = ref();
 const drawerRef = ref();
 const groupsDrawerRef = ref();
 
-const grouponStatusLabelMap: Record<string, string> = {
+const grouponStatusLabelMap = computed<Record<string, string>>(() => ({
   ACTIVE: $t("pages.mall.groupon.statusLabel.active"),
   INACTIVE: $t("pages.mall.groupon.statusLabel.inactive"),
-};
+}));
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const grouponStatusTagTypeMap: Record<
   string,
@@ -75,22 +75,22 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.groupon.name"),
         field: "name",
-        attrs: { placeholder: "请输入活动名称", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.activityNamePlaceholder"), clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.groupon.skuId"),
         field: "skuId",
-        attrs: { placeholder: "请输入 SKU ID", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.skuIdPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.groupon.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: grouponStatusLabelMap.ACTIVE, value: "ACTIVE" },
-          { label: grouponStatusLabelMap.INACTIVE, value: "INACTIVE" },
+          { label: grouponStatusLabelMap.value.ACTIVE, value: "ACTIVE" },
+          { label: grouponStatusLabelMap.value.INACTIVE, value: "INACTIVE" },
         ],
       },
     ],
@@ -157,7 +157,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "groupValidHours",
-        label: "成团时限",
+        label: $t("pages.trade.groupon.colValidHours"),
         width: 108,
         align: "center",
         slotName: "groupValidHours",
@@ -169,7 +169,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: grouponStatusTagTypeMap,
-        labelMap: grouponStatusLabelMap,
+        labelMap: grouponStatusLabelMap.value,
       },
       {
         prop: "action",

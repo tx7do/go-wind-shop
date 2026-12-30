@@ -9,6 +9,7 @@ import { EchartsUI, EchartsUIType, useEcharts } from "@/plugins/echarts";
 import { usePreferences } from "@/core/preferences";
 
 import { computed, ref, watch } from "vue";
+import { $t } from "@/core/i18n";
 
 interface MethodSlice {
   name: string;
@@ -54,7 +55,7 @@ const chartOptions = computed<EChartsOption>(() => {
     },
     title: {
       text: String(total),
-      subtext: props.centerLabel || "支付笔数",
+      subtext: props.centerLabel || $t("pages.dashboard.analyticsPage.paymentCountLabel"),
       left: "center",
       top: "33%",
       itemGap: 4,

@@ -16,6 +16,7 @@
   "memSys": "System Memory",
   "gcCycles": "GC Cycles",
   "uptime": "Uptime",
+  "startedAt": "Started At",
   "host": "Host",
   "hostname": "Hostname",
   "os": "OS / Arch",

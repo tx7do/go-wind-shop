@@ -12,5 +12,7 @@
   "languageCode": "语言代码",
   "languageName": "语言名称",
   "dictTypeList": "字典类型列表",
-  "dictEntryList": "字典条目列表"
+  "dictEntryList": "字典条目列表",
+  "filledCount": "已填 {filled}/{total}",
+  "unfilled": "未填写"
 }

@@ -35,11 +35,11 @@
         <template #header>
           <div class="panel-header">
             <div class="card-title-block">
-              <span class="card-title">订单与成交额趋势</span>
-              <span class="card-desc">按日聚合近期订单金额与下单笔数（样本 {{ sampleOrders.length }} 笔）</span>
+              <span class="card-title">{{ $t("pages.dashboard.analyticsPage.chartOrderTrendTitle") }}</span>
+              <span class="card-desc">{{ $t("pages.dashboard.analyticsPage.chartOrderTrendDesc", { count: sampleOrders.length }) }}</span>
             </div>
             <el-button link type="primary" @click="router.push('/trade/finance/finance-overview')">
-              财务总览
+              {{ $t("pages.dashboard.analyticsPage.goFinanceOverview") }}
               <Icon icon="lucide:arrow-right" width="14" height="14" class="ml-1" />
             </el-button>
           </div>
@@ -64,7 +64,7 @@
         <template #header>
           <div class="card-title-block">
             <span class="card-title">{{ $t("pages.dashboard.chartOrderStatusTitle") }}</span>
-            <span class="card-desc">各履约状态订单占比</span>
+            <span class="card-desc">{{ $t("pages.dashboard.analyticsPage.chartOrderStatusDesc") }}</span>
           </div>
         </template>
         <el-skeleton v-if="orderStatusQuery.isLoading.value" :rows="7" animated />
@@ -79,7 +79,7 @@
           {{ $t("pages.dashboard.noData") }}
         </div>
         <div v-else class="chart-box chart-box--donut">
-          <AnalyticsOrderStatusChart :data="orderStatusSlices" center-label="全部订单" />
+          <AnalyticsOrderStatusChart :data="orderStatusSlices" :center-label="$t('pages.dashboard.analyticsPage.allOrders')" />
         </div>
       </el-card>
     </div>
@@ -91,10 +91,10 @@
           <div class="panel-header">
             <div class="card-title-block">
               <span class="card-title">{{ $t("pages.dashboard.chartPaymentMethodTitle") }}</span>
-              <span class="card-desc">各支付渠道交易流水分布</span>
+              <span class="card-desc">{{ $t("pages.dashboard.analyticsPage.chartPaymentMethodDesc") }}</span>
             </div>
             <el-button link type="primary" @click="router.push('/trade/finance/payment-transactions')">
-              支付流水
+              {{ $t("pages.dashboard.analyticsPage.goPaymentTransactions") }}
               <Icon icon="lucide:arrow-right" width="14" height="14" class="ml-1" />
             </el-button>
           </div>
@@ -111,7 +111,7 @@
           {{ $t("pages.dashboard.noData") }}
         </div>
         <div v-else class="chart-box chart-box--channel">
-          <AnalyticsPaymentMethodChart :data="paymentMethodSlices" center-label="支付笔数" />
+          <AnalyticsPaymentMethodChart :data="paymentMethodSlices" :center-label="$t('pages.dashboard.analyticsPage.paymentCountLabel')" />
         </div>
       </el-card>
 
@@ -120,10 +120,10 @@
           <div class="panel-header">
             <div class="card-title-block">
               <span class="card-title">{{ $t("pages.dashboard.chartRefundStatusTitle") }}</span>
-              <span class="card-desc">退款申请当前处理进度</span>
+              <span class="card-desc">{{ $t("pages.dashboard.analyticsPage.chartRefundStatusDesc") }}</span>
             </div>
             <el-button link type="primary" @click="router.push('/trade/fulfillment/refunds')">
-              退款管理
+              {{ $t("pages.dashboard.analyticsPage.goRefunds") }}
               <Icon icon="lucide:arrow-right" width="14" height="14" class="ml-1" />
             </el-button>
           </div>
@@ -140,7 +140,7 @@
           {{ $t("pages.dashboard.noData") }}
         </div>
         <div v-else class="chart-box chart-box--channel">
-          <AnalyticsOrderStatusChart :data="refundStatusSlices" center-label="退款单" />
+          <AnalyticsOrderStatusChart :data="refundStatusSlices" :center-label="$t('pages.dashboard.analyticsPage.refundCountLabel')" />
         </div>
       </el-card>
     </div>
@@ -152,10 +152,10 @@
           <div class="panel-header">
             <div class="card-title-block">
               <span class="card-title">{{ $t("pages.dashboard.recentOrdersTitle") }}</span>
-              <span class="card-desc">最新 10 笔订单明细</span>
+              <span class="card-desc">{{ $t("pages.dashboard.analyticsPage.recentOrdersDesc") }}</span>
             </div>
             <el-button link type="primary" @click="router.push('/trade/fulfillment/orders')">
-              全部订单
+              {{ $t("pages.dashboard.analyticsPage.allOrders") }}
               <Icon icon="lucide:arrow-right" width="14" height="14" class="ml-1" />
             </el-button>
           </div>
@@ -214,10 +214,10 @@
               </span>
             </template>
           </vxe-column>
-          <vxe-column title="操作" width="76" align="center">
+          <vxe-column :title="$t('common.table.operation')" width="76" align="center">
             <template #default>
               <el-button link type="primary" size="small" @click="router.push('/trade/fulfillment/orders')">
-                查看
+                {{ $t("common.button.view") }}
               </el-button>
             </template>
           </vxe-column>
@@ -227,14 +227,14 @@
       <el-card shadow="never" class="panel-card">
         <template #header>
           <div class="card-title-block">
-            <span class="card-title">经营待办快照</span>
-            <span class="card-desc">快速定位待处理订单、退款与目录管理</span>
+            <span class="card-title">{{ $t("pages.dashboard.analyticsPage.todoSnapshotTitle") }}</span>
+            <span class="card-desc">{{ $t("pages.dashboard.analyticsPage.todoSnapshotDesc") }}</span>
           </div>
         </template>
         <div class="todo-list">
           <button
             v-for="item in quickSnapshotItems"
-            :key="item.label"
+            :key="item.key"
             type="button"
             class="todo-item"
             @click="router.push(item.path)"
@@ -300,14 +300,14 @@ function formatCurrency(amount: number | string | null | undefined, currency?: s
   })}`;
 }
 
-const orderStatusLabelMap: Record<string, string> = {
+const orderStatusLabelMap = computed<Record<string, string>>(() => ({
   STATUS_UNSPECIFIED: $t("pages.mall.order.statusLabel.STATUS_UNSPECIFIED"),
   PENDING_PAYMENT: $t("pages.mall.order.statusLabel.PENDING_PAYMENT"),
   PAID: $t("pages.mall.order.statusLabel.PAID"),
   CANCELLED: $t("pages.mall.order.statusLabel.CANCELLED"),
   FULFILLED: $t("pages.mall.order.statusLabel.FULFILLED"),
   CLOSED: $t("pages.mall.order.statusLabel.CLOSED"),
-};
+}));
 
 const orderStatusTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
   PENDING_PAYMENT: "warning",
@@ -318,11 +318,11 @@ const orderStatusTagTypeMap: Record<string, "success" | "primary" | "warning" | 
   STATUS_UNSPECIFIED: "info",
 };
 
-const refundStatusLabelMap: Record<string, string> = {
+const refundStatusLabelMap = computed<Record<string, string>>(() => ({
   PENDING: $t("pages.mall.refund.statusLabel.PENDING"),
   SUCCEEDED: $t("pages.mall.refund.statusLabel.SUCCEEDED"),
   FAILED: $t("pages.mall.refund.statusLabel.FAILED"),
-};
+}));
 
 const refundStatusTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
   PENDING: "warning",
@@ -330,10 +330,10 @@ const refundStatusTagTypeMap: Record<string, "success" | "primary" | "warning" |
   FAILED: "danger",
 };
 
-const paymentMethodLabelMap: Record<string, string> = {
+const paymentMethodLabelMap = computed<Record<string, string>>(() => ({
   ALIPAY: $t("pages.mall.paymentTransaction.methodLabel.ALIPAY"),
   WECHAT: $t("pages.mall.paymentTransaction.methodLabel.WECHAT"),
-};
+}));
 
 const paymentMethodColorMap: Record<string, string> = {
   ALIPAY: "#1677ff",
@@ -436,9 +436,9 @@ const orderTrendData = computed<OrderTrendPoint[]>(() => {
 const orderStatusSlices = computed(() => {
   const raw = orderStatusQuery.data.value ?? [];
   return raw
-    .filter((e: DistributionEntry) => orderStatusLabelMap[e.key] !== undefined && e.count > 0)
+    .filter((e: DistributionEntry) => orderStatusLabelMap.value[e.key] !== undefined && e.count > 0)
     .map((e: DistributionEntry) => ({
-      name: orderStatusLabelMap[e.key] ?? e.key,
+      name: orderStatusLabelMap.value[e.key] ?? e.key,
       value: e.count,
       semantic: orderStatusTagTypeMap[e.key] ?? "info",
     }));
@@ -447,9 +447,9 @@ const orderStatusSlices = computed(() => {
 const refundStatusSlices = computed(() => {
   const raw = refundStatusQuery.data.value ?? [];
   return raw
-    .filter((e: DistributionEntry) => refundStatusLabelMap[e.key] !== undefined && e.count > 0)
+    .filter((e: DistributionEntry) => refundStatusLabelMap.value[e.key] !== undefined && e.count > 0)
     .map((e: DistributionEntry) => ({
-      name: refundStatusLabelMap[e.key] ?? e.key,
+      name: refundStatusLabelMap.value[e.key] ?? e.key,
       value: e.count,
       semantic: refundStatusTagTypeMap[e.key] ?? "info",
     }));
@@ -458,9 +458,9 @@ const refundStatusSlices = computed(() => {
 const paymentMethodSlices = computed(() => {
   const raw = paymentMethodQuery.data.value ?? [];
   return raw
-    .filter((e: DistributionEntry) => paymentMethodLabelMap[e.key] !== undefined && e.count > 0)
+    .filter((e: DistributionEntry) => paymentMethodLabelMap.value[e.key] !== undefined && e.count > 0)
     .map((e: DistributionEntry) => ({
-      name: paymentMethodLabelMap[e.key] ?? e.key,
+      name: paymentMethodLabelMap.value[e.key] ?? e.key,
       value: e.count,
       color: paymentMethodColorMap[e.key] ?? "#3b82f6",
     }));
@@ -481,12 +481,14 @@ const metricCards = computed(() => {
   return [
     {
       key: "gmv",
-      title: "有效成交额 (GMV)",
+      title: $t("pages.dashboard.analyticsPage.kpiGmvTitle"),
       icon: "lucide:badge-japanese-yen",
       tone: "primary",
       value: formatCurrency(gmvFen.value, "CNY"),
-      subLeft: `有效订单 ${validOrders.value.length} 笔`,
-      subRight: `客单价 ${formatCurrency(avgOrderValueFen.value, "CNY")}`,
+      subLeft: $t("pages.dashboard.analyticsPage.kpiGmvSubLeft", { count: validOrders.value.length }),
+      subRight: $t("pages.dashboard.analyticsPage.kpiGmvSubRight", {
+        value: formatCurrency(avgOrderValueFen.value, "CNY"),
+      }),
       badgeTone: "primary",
       isLoading: recentOrdersQuery.isLoading.value,
       error: recentOrdersQuery.error.value,
@@ -497,32 +499,43 @@ const metricCards = computed(() => {
       icon: "lucide:shopping-bag",
       tone: "success",
       value: ordersValue.toLocaleString(),
-      subLeft: `已发货 ${fulfilled} · 待发货 ${toFulfill}`,
-      subRight: pendingPay > 0 ? `待支付 ${pendingPay}` : "无待支付",
+      subLeft: $t("pages.dashboard.analyticsPage.kpiOrdersSubLeft", { fulfilled, toFulfill }),
+      subRight:
+        pendingPay > 0
+          ? $t("pages.dashboard.analyticsPage.kpiOrdersPendingPay", { count: pendingPay })
+          : $t("pages.dashboard.analyticsPage.kpiOrdersNoPendingPay"),
       badgeTone: pendingPay > 0 ? "warning" : "success",
       isLoading: ordersTotalQuery.isLoading.value,
       error: ordersTotalQuery.error.value,
     },
     {
       key: "refunds",
-      title: "退款总额",
+      title: $t("pages.dashboard.analyticsPage.kpiRefundsTitle"),
       icon: "lucide:rotate-ccw",
       tone: "warning",
       value: formatCurrency(succeededRefundFen.value, "CNY"),
-      subLeft: `退款记录共 ${refundsValue} 笔`,
-      subRight: pendingRefunds > 0 ? `待处理 ${pendingRefunds}` : "已全部处理",
+      subLeft: $t("pages.dashboard.analyticsPage.kpiRefundsSubLeft", { count: refundsValue }),
+      subRight:
+        pendingRefunds > 0
+          ? $t("pages.dashboard.analyticsPage.kpiRefundsPending", { count: pendingRefunds })
+          : $t("pages.dashboard.analyticsPage.kpiRefundsAllHandled"),
       badgeTone: pendingRefunds > 0 ? "danger" : "success",
       isLoading: refundsListQuery.isLoading.value || refundsTotalQuery.isLoading.value,
       error: refundsListQuery.error.value || refundsTotalQuery.error.value,
     },
     {
       key: "catalog",
-      title: "在售商品",
+      title: $t("pages.dashboard.analyticsPage.kpiCatalogTitle"),
       icon: "lucide:package",
       tone: "info",
       value: (catalog?.products ?? 0).toLocaleString(),
-      subLeft: `品牌 ${catalog?.brands ?? 0} · 分类 ${catalog?.categories ?? 0}`,
-      subRight: `流水 ${paymentsTotalQuery.data.value ?? 0} 笔`,
+      subLeft: $t("pages.dashboard.analyticsPage.kpiCatalogSubLeft", {
+        brands: catalog?.brands ?? 0,
+        categories: catalog?.categories ?? 0,
+      }),
+      subRight: $t("pages.dashboard.analyticsPage.kpiCatalogSubRight", {
+        count: paymentsTotalQuery.data.value ?? 0,
+      }),
       badgeTone: "info",
       isLoading: catalogTotalsQuery.isLoading.value,
       error: catalogTotalsQuery.error.value,
@@ -532,48 +545,57 @@ const metricCards = computed(() => {
 
 const quickSnapshotItems = computed(() => [
   {
-    label: "待发货订单",
-    desc: "已支付等待安排发货",
+    key: "pending-fulfill",
+    label: $t("pages.dashboard.analyticsPage.todoPendingFulfillLabel"),
+    desc: $t("pages.dashboard.analyticsPage.todoPendingFulfillDesc"),
     value: orderStatusCount("PAID"),
     icon: "lucide:truck",
     tone: "primary",
     path: "/trade/fulfillment/orders",
   },
   {
-    label: "待支付订单",
-    desc: "尚未完成付款的订单",
+    key: "pending-pay",
+    label: $t("pages.dashboard.analyticsPage.todoPendingPayLabel"),
+    desc: $t("pages.dashboard.analyticsPage.todoPendingPayDesc"),
     value: orderStatusCount("PENDING_PAYMENT"),
     icon: "lucide:clock",
     tone: "warning",
     path: "/trade/fulfillment/orders",
   },
   {
-    label: "待处理退款",
-    desc: "需运营审核或打款的退款",
+    key: "pending-refund",
+    label: $t("pages.dashboard.analyticsPage.todoPendingRefundLabel"),
+    desc: $t("pages.dashboard.analyticsPage.todoPendingRefundDesc"),
     value: refundStatusCount("PENDING"),
     icon: "lucide:alert-circle",
     tone: "danger",
     path: "/trade/fulfillment/refunds",
   },
   {
-    label: "已发货订单",
-    desc: "已完成履约的订单",
+    key: "fulfilled",
+    label: $t("pages.dashboard.analyticsPage.todoFulfilledLabel"),
+    desc: $t("pages.dashboard.analyticsPage.todoFulfilledDesc"),
     value: orderStatusCount("FULFILLED"),
     icon: "lucide:check-circle-2",
     tone: "success",
     path: "/trade/fulfillment/shipment",
   },
   {
-    label: "支付流水核对",
-    desc: "查看渠道交易明细与状态",
+    key: "payments",
+    label: $t("pages.dashboard.analyticsPage.todoPaymentsLabel"),
+    desc: $t("pages.dashboard.analyticsPage.todoPaymentsDesc"),
     value: paymentsTotalQuery.data.value ?? 0,
     icon: "lucide:credit-card",
     tone: "info",
     path: "/trade/finance/payment-transactions",
   },
   {
-    label: "商品目录管理",
-    desc: `共 ${catalogTotalsQuery.data.value?.brands ?? 0} 个品牌 / ${catalogTotalsQuery.data.value?.categories ?? 0} 个分类`,
+    key: "catalog",
+    label: $t("pages.dashboard.analyticsPage.todoCatalogLabel"),
+    desc: $t("pages.dashboard.analyticsPage.todoCatalogDesc", {
+      brands: catalogTotalsQuery.data.value?.brands ?? 0,
+      categories: catalogTotalsQuery.data.value?.categories ?? 0,
+    }),
     value: catalogTotalsQuery.data.value?.products ?? 0,
     icon: "lucide:layers",
     tone: "info",

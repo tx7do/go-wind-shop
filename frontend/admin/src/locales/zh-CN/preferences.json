@@ -61,7 +61,8 @@
     },
     "languages": {
       "zhCN": "简体中文",
-      "enUS": "English"
+      "enUS": "English",
+      "jaJP": "日本語"
     },
     "checkUpdatesTitle": "新版本可用",
     "checkUpdatesDescription": "点击刷新以获取最新版本"

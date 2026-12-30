@@ -14,7 +14,7 @@
           class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-[#243247]"
         >
           <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-            评论审核
+            {{ $t("pages.mall.comment.title") }}
           </span>
           <span v-if="currentId" class="text-xs text-slate-400 tabular-nums">#{{ currentId }}</span>
         </div>
@@ -57,14 +57,18 @@
           <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
             {{ $t("pages.mall.comment.replySection") }}
           </span>
-          <span class="text-xs text-slate-400 tabular-nums">{{ replies.length }} 条</span>
+          <span class="text-xs text-slate-400 tabular-nums">
+            {{ $t("pages.mall.comment.replyCount", { count: replies.length }) }}
+          </span>
         </div>
 
         <div v-if="replies.length > 0" class="replies-list">
           <div v-for="r in replies" :key="r.id" class="reply-item">
             <div class="reply-item__meta">
               <span class="tabular-nums">#{{ r.id }}</span>
-              <span class="reply-item__author">{{ r.createdBy ? `用户 #${r.createdBy}` : "—" }}</span>
+              <span class="reply-item__author">
+                {{ r.createdBy ? $t("pages.mall.common.userRef", { id: r.createdBy }) : "—" }}
+              </span>
               <span v-if="r.createdAt" class="reply-item__time tabular-nums">
                 {{ String(r.createdAt).slice(0, 16).replace("T", " ") }}
               </span>
@@ -83,7 +87,7 @@
                   scene="REPLY"
                   :context="formData.content"
                   :default-topic="formData.content"
-                  label="AI 生成回复"
+                  :label="$t('pages.mall.comment.aiReply')"
                   @generate="(txt) => (formData.replyContent = txt)"
                 />
               </div>
@@ -117,7 +121,7 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          保存审核状态
+          {{ $t("pages.mall.comment.saveReviewStatus") }}
         </ElButton>
       </div>
     </template>
@@ -154,12 +158,28 @@ const replyLoading = ref(false);
 const currentId = ref<number>();
 const formRef = ref<FormInstance>();
 
-const statusOptions = [
-  { value: "STATUS_PENDING", label: "待审核", tone: "warning" },
-  { value: "STATUS_APPROVED", label: "已批准", tone: "success" },
-  { value: "STATUS_REJECTED", label: "已拒绝", tone: "danger" },
-  { value: "STATUS_SPAM", label: "垃圾", tone: "info" },
-];
+const statusOptions = computed(() => [
+  {
+    value: "STATUS_PENDING",
+    label: $t("pages.mall.comment.statusLabel.STATUS_PENDING"),
+    tone: "warning",
+  },
+  {
+    value: "STATUS_APPROVED",
+    label: $t("pages.mall.comment.statusLabel.STATUS_APPROVED"),
+    tone: "success",
+  },
+  {
+    value: "STATUS_REJECTED",
+    label: $t("pages.mall.comment.statusLabel.STATUS_REJECTED"),
+    tone: "danger",
+  },
+  {
+    value: "STATUS_SPAM",
+    label: $t("pages.mall.comment.statusLabel.STATUS_SPAM"),
+    tone: "info",
+  },
+]);
 
 const parentContext = reactive<{
   objectId: number | undefined;
@@ -183,11 +203,11 @@ const formData = reactive<{
   replyContent: "",
 });
 
-const formRules: FormRules = {
+const formRules = computed<FormRules>(() => ({
   status: [{ required: true, message: $t("common.validation.required"), trigger: "change" }],
-};
+}));
 
-const title = computed(() => "评论审核");
+const title = computed(() => $t("pages.mall.comment.title"));
 
 function loadReplies(commentId: number) {
   fetchListComments(

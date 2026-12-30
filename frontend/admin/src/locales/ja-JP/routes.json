@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "概要",
+    "analytics": "経営分析",
+    "workspace": "ワークスペース"
+  },
+  "opm": {
+    "moduleName": "組織・人員",
+    "orgUnit": "組織構成",
+    "position": "役職管理",
+    "user": "ユーザー管理",
+    "userDetail": "ユーザー詳細"
+  },
+  "permission": {
+    "moduleName": "権限管理",
+    "code": "権限管理",
+    "role": "ロール管理",
+    "menu": "メニュー管理",
+    "api": "API管理"
+  },
+  "internalMessage": {
+    "moduleName": "システムメッセージ",
+    "internalMessage": "メッセージ管理",
+    "internalMessageCategory": "メッセージカテゴリ"
+  },
+  "log": {
+    "moduleName": "ログ・監査",
+    "loginAuditLog": "ログインログ",
+    "apiAuditLog": "APIログ",
+    "operationAuditLog": "操作ログ",
+    "dataAccessAuditLog": "データアクセスログ",
+    "permissionAuditLog": "権限変更ログ",
+    "policyEvaluationLog": "ポリシー評価ログ",
+    "redisCacheMonitor": "Redisキャッシュ監視"
+  },
+  "ai": {
+    "moduleName": "AI アシスタント",
+    "agents": "エージェント構成",
+    "chat": "AI アシスタント",
+    "providers": "AI プロバイダー",
+    "knowledge": "ナレッジベース",
+    "query": "AI データクエリ",
+    "usage": "使用量統計"
+  },
+  "system": {
+    "moduleName": "システム管理",
+    "dict": "辞書管理",
+    "file": "ファイル管理",
+    "task": "タスク管理",
+    "loginPolicy": "ログインポリシー",
+    "language": "言語管理",
+    "onlineSessions": "オンラインユーザー",
+    "serverMonitor": "サーバー監視",
+    "scripts": "スクリプト管理",
+    "config": "パラメータ管理",
+    "accessKeys": "OpenAPI 認証情報",
+    "monitorAlerts": "監視アラート",
+    "backupArchives": "バックアップ管理"
+  },
+  "notification": {
+    "moduleName": "通知管理",
+    "channels": "通知チャネル",
+    "rules": "通知ルーティングルール",
+    "deliveries": "通知配信履歴",
+    "templates": "通知テンプレート"
+  },
+  "tenant": {
+    "moduleName": "テナント管理",
+    "member": "テナント一覧",
+    "plan": "プラン管理"
+  },
+  "profile": {
+    "settings": "プロフィール設定",
+    "internalMessage": "受信トレイ"
+  },
+  "mall": {
+    "moduleName": "商品管理",
+    "category": "カテゴリ管理",
+    "brand": "ブランド管理",
+    "product": "商品一覧",
+    "productCreate": "商品作成",
+    "productEdit": "商品編集",
+    "productAttribute": "属性管理",
+    "productAttributeValue": "属性値管理",
+    "sku": "SKU 管理",
+    "comment": "レビュー審査"
+  },
+  "trade": {
+    "moduleName": "取引管理",
+    "orderFulfillment": "注文履行",
+    "paymentFinance": "決済・財務",
+    "marketingMember": "マーケティング・会員",
+    "inventoryLogistics": "在庫・物流",
+    "order": "注文管理",
+    "paymentTransaction": "決済履歴",
+    "refund": "返金・アフターサービス",
+    "financeOverview": "財務概要",
+    "shipment": "配送・出荷",
+    "shippingRate": "送料テンプレート",
+    "taxRate": "税率ルール",
+    "couponTemplate": "クーポンテンプレート",
+    "userCoupon": "ユーザークーポン",
+    "invoice": "請求書管理",
+    "lowStock": "在庫不足一覧",
+    "stockAlert": "在庫アラート",
+    "promotion": "プロモーション",
+    "paymentChannel": "決済チャネル",
+    "seckill": "タイムセール",
+    "pointsLedger": "ポイント履歴",
+    "groupon": "グループ購入",
+    "memberTier": "会員ランク",
+    "stockOpLog": "在庫履歴"
+  }
+}

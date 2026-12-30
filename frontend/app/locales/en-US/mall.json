@@ -28,6 +28,8 @@
     "addToCart": "Add to cart",
     "buyNow": "Buy now",
     "outOfStock": "Out of stock",
+    "inStockCount": "In stock · {count}",
+    "temporarilyOutOfStock": "Temporarily out of stock",
     "selectSku": "Please select a specification",
     "description": "Product description",
     "price": "Price",

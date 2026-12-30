@@ -20,7 +20,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            优惠规则
+            {{ $t("pages.trade.couponTemplate.ruleSection") }}
           </div>
 
           <ElFormItem :label="$t('pages.mall.couponTemplate.discountType')" prop="discountType">
@@ -31,7 +31,7 @@
                 :class="{ 'is-active is-primary': formData.discountType === 'FIXED_AMOUNT' }"
                 @click="formData.discountType = 'FIXED_AMOUNT'"
               >
-                固定金额
+                {{ $t("pages.trade.couponTemplate.fixedAmount") }}
               </button>
               <button
                 type="button"
@@ -39,7 +39,7 @@
                 :class="{ 'is-active is-warning': formData.discountType === 'PERCENTAGE' }"
                 @click="formData.discountType = 'PERCENTAGE'"
               >
-                折扣百分比
+                {{ $t("pages.trade.couponTemplate.percentage") }}
               </button>
             </div>
           </ElFormItem>
@@ -47,7 +47,7 @@
           <div class="grid grid-cols-2 gap-3">
             <ElFormItem
               v-if="formData.discountType === 'FIXED_AMOUNT'"
-              label="抵扣面额（元）"
+              :label="$t('pages.trade.couponTemplate.discountValueYuan')"
               prop="discountValue"
             >
               <ElInputNumber
@@ -61,7 +61,7 @@
 
             <ElFormItem
               v-if="formData.discountType === 'PERCENTAGE'"
-              label="抵扣百分比（%）"
+              :label="$t('pages.trade.couponTemplate.discountPercentage')"
               prop="discountPercentage"
             >
               <ElInputNumber
@@ -99,7 +99,7 @@
                 :class="{ 'is-active is-success': formData.status === 'ACTIVE' }"
                 @click="formData.status = 'ACTIVE'"
               >
-                生效
+                {{ $t("pages.trade.common.active") }}
               </button>
               <button
                 type="button"
@@ -107,7 +107,7 @@
                 :class="{ 'is-active is-info': formData.status === 'INACTIVE' }"
                 @click="formData.status = 'INACTIVE'"
               >
-                停用
+                {{ $t("pages.trade.common.inactive") }}
               </button>
             </div>
           </ElFormItem>
@@ -120,7 +120,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            核销限制与有效期
+            {{ $t("pages.trade.couponTemplate.limitSection") }}
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -148,7 +148,7 @@
             </ElFormItem>
           </div>
 
-          <ElFormItem label="有效期限" prop="validRange">
+          <ElFormItem :label="$t('pages.trade.couponTemplate.validity')" prop="validRange">
             <ElDatePicker
               v-model="validRange"
               type="datetimerange"
@@ -156,8 +156,8 @@
               format="YYYY-MM-DD HH:mm"
               value-format="YYYY-MM-DDTHH:mm:ss[Z]"
               :shortcuts="ACTIVITY_DATE_RANGE_SHORTCUTS"
-              start-placeholder="开始时间"
-              end-placeholder="结束时间"
+              :start-placeholder="$t('pages.trade.common.startTime')"
+              :end-placeholder="$t('pages.trade.common.endTime')"
               style="width: 100%"
             />
           </ElFormItem>
@@ -168,7 +168,7 @@
                 {{ $t("pages.mall.couponTemplate.claimable") }}
               </div>
               <div class="mt-0.5 text-xs text-slate-400">
-                开启后允许用户在前台自助领取该优惠券
+                {{ $t("pages.trade.couponTemplate.claimableTip") }}
               </div>
             </div>
             <ElSwitch v-model="formData.claimable" />

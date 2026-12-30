@@ -1,0 +1,19 @@
+{
+  "title": "返金履歴",
+  "subtitle": "返金申請の履歴と処理状況を確認できます",
+  "empty": "返金記録はまだありません。",
+  "table": {
+    "id": "返金番号",
+    "transactionId": "決済番号",
+    "amount": "返金額",
+    "status": "ステータス",
+    "createdAt": "申請日時",
+    "reason": "返金理由"
+  },
+  "status": {
+    "pending": "処理中",
+    "succeeded": "返金完了",
+    "failed": "失敗",
+    "status_unspecified": "不明"
+  }
+}

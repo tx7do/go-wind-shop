@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <title>GoWind</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>GoWind 风行 — 旋涡应用图标 v3</title>
   <defs>
-    <linearGradient id="gwind" x1="6" y1="40" x2="42" y2="8" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1F4F3C"/>
-      <stop offset=".5" stop-color="#245E48"/>
-      <stop offset="1" stop-color="#2C6B52"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E7BFF"/>
+      <stop offset="1" stop-color="#0053BD"/>
     </linearGradient>
   </defs>
-  <path d="M25.6 39.2a4 4 0 1 0 2.4-7.2H4" stroke="url(#gwind)" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M35 16a5 5 0 1 1 4 8H4" stroke="url(#gwind)" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M19.6 8.8a4 4 0 1 1 2.4 7.2H4" stroke="url(#gwind)" stroke-width="4.5" stroke-linecap="round"/>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <g transform="translate(97,97) scale(0.62)" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M241 431 A176 176 0 1 1 408 344" stroke-width="84"/>
+    <path d="M264 199 A58 58 0 1 1 204 282" stroke-width="54"/>
+  </g>
 </svg>

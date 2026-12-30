@@ -35,6 +35,7 @@ const { locale, t } = useI18n();
 const availableLanguages = [
   { code: "zh-CN" as SupportedLanguagesType, name: "简体中文", locale: "zh-CN" },
   { code: "en-US" as SupportedLanguagesType, name: "English", locale: "en-US" },
+  { code: "ja-JP" as SupportedLanguagesType, name: "日本語", locale: "ja-JP" },
 ];
 
 /**

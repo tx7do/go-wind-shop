@@ -16,6 +16,7 @@
   "memSys": "系统内存占用",
   "gcCycles": "GC 次数",
   "uptime": "运行时长",
+  "startedAt": "启动时间",
   "host": "主机信息",
   "hostname": "主机名",
   "os": "操作系统 / 架构",

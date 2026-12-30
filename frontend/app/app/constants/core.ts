@@ -40,7 +40,7 @@ export const DEFAULT_TIME_ZONE = 'Asia/Shanghai'
 /**
  * 支持的语言列表
  */
-export const SUPPORTED_LOCALES = ['zh-CN', 'en-US'] as const
+export const SUPPORTED_LOCALES = ['zh-CN', 'en-US', 'ja-JP'] as const
 
 /**
  * 默认语言

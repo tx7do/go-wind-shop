@@ -84,7 +84,7 @@
         >
           {{ createdSecret }}
         </code>
-        <ElButton size="small" :icon="CopyDocument" @click="copySecret">复制</ElButton>
+        <ElButton size="small" :icon="CopyDocument" @click="copySecret">{{ t("common.button.copy") }}</ElButton>
       </div>
     </div>
     <template #footer>

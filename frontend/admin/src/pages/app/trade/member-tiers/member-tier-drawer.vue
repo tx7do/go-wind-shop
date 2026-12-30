@@ -24,7 +24,7 @@
         <ElFormItem :label="$t('pages.mall.memberTier.name')" prop="name">
           <ElInput
             v-model="formData.name"
-            placeholder="请输入等级名称，如 黄金会员"
+            :placeholder="$t('pages.trade.memberTier.namePlaceholder')"
             clearable
           />
         </ElFormItem>
@@ -53,7 +53,7 @@
           </ElFormItem>
         </div>
 
-        <ElFormItem label="累计消费门槛（元）" prop="minSpendYuan">
+        <ElFormItem :label="$t('pages.trade.memberTier.minSpendYuan')" prop="minSpendYuan">
           <ElInputNumber
             v-model="formData.minSpendYuan"
             :min="0"
@@ -71,7 +71,7 @@
               :class="{ 'is-active is-success': formData.status === 'ACTIVE' }"
               @click="formData.status = 'ACTIVE'"
             >
-              生效
+              {{ $t("pages.trade.common.active") }}
             </button>
             <button
               type="button"
@@ -79,7 +79,7 @@
               :class="{ 'is-active is-info': formData.status === 'INACTIVE' }"
               @click="formData.status = 'INACTIVE'"
             >
-              停用
+              {{ $t("pages.trade.common.inactive") }}
             </button>
           </div>
         </ElFormItem>

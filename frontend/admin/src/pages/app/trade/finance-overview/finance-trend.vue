@@ -7,6 +7,7 @@ import type { EChartsOption } from "echarts";
 
 import { EchartsUI, EchartsUIType, useEcharts } from "@/plugins/echarts";
 import { usePreferences } from "@/core/preferences";
+import { $t } from "@/core/i18n";
 
 import { computed, ref, watch } from "vue";
 
@@ -115,7 +116,7 @@ const chartOptions = computed<EChartsOption>(() => {
     },
     series: [
       {
-        name: "成功交易额",
+        name: $t("pages.trade.financeOverview.seriesSuccessTx"),
         type: "line",
         data: txValues,
         smooth: true,
@@ -138,7 +139,7 @@ const chartOptions = computed<EChartsOption>(() => {
         },
       },
       {
-        name: "退款金额",
+        name: $t("pages.trade.financeOverview.seriesRefund"),
         type: "bar",
         barMaxWidth: 18,
         data: refundValues,

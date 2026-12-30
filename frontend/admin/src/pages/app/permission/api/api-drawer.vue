@@ -23,7 +23,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            接口定义
+            {{ $t("pages.api.sectionDefinition") }}
           </div>
 
           <ElFormItem :label="$t('pages.api.method')" prop="method">
@@ -68,7 +68,7 @@
           <div
             class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
           >
-            所属模块
+            {{ $t("pages.api.sectionModule") }}
           </div>
 
           <ElFormItem :label="$t('pages.api.module')" prop="module">

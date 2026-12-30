@@ -13,7 +13,7 @@ const currentMode = computed(() => themePref.value.mode)
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 
-const changeLocale = (code: 'zh-CN' | 'en-US') => {
+const changeLocale = (code: 'zh-CN' | 'en-US' | 'ja-JP') => {
   navigateTo(switchLocalePath(code))
 }
 const accessStore = useAccessStore()
@@ -201,6 +201,9 @@ const handleClickLogout = async () => {
             </UiDropdownMenuItem>
             <UiDropdownMenuItem @click="changeLocale('en-US')">
               {{ t('navbar.language.en-US') }}
+            </UiDropdownMenuItem>
+            <UiDropdownMenuItem @click="changeLocale('ja-JP')">
+              {{ t('navbar.language.ja-JP') }}
             </UiDropdownMenuItem>
           </UiDropdownMenuContent>
         </UiDropdownMenu>

@@ -1,0 +1,11 @@
+{
+  "title": "配送情報",
+  "subtitle": "注文の配送状況と追跡履歴を確認できます",
+  "carrier": "配送業者",
+  "trackingNumber": "追跡番号",
+  "noTracking": "配送情報はまだありません",
+  "noTrackingDesc": "この注文の配送記録はまだ登録されていません。しばらくしてからご確認ください。",
+  "timeline": {
+    "title": "配送履歴"
+  }
+}

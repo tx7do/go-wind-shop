@@ -1,0 +1,22 @@
+{
+  "empty": "注文履歴はまだありません。",
+  "emptyFiltered": "該当するステータスの注文はありません。",
+  "detail": "詳細",
+  "filter": {
+    "all": "すべて",
+    "pending_payment": "支払い待ち",
+    "paid": "発送待ち",
+    "fulfilled": "受取待ち",
+    "closed": "完了",
+    "cancelled": "キャンセル済み"
+  },
+  "table": {
+    "id": "注文番号",
+    "status": "ステータス",
+    "total": "金額",
+    "createdAt": "注文日時",
+    "action": "操作"
+  },
+  "title": "注文履歴",
+  "subtitle": "すべての注文履歴を確認できます"
+}

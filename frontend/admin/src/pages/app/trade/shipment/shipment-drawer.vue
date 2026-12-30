@@ -24,7 +24,7 @@
         <ElFormItem :label="$t('pages.mall.shipment.create.orderId')" prop="orderId">
           <ElSelect
             v-model="formData.orderId"
-            placeholder="请选择待发货（已支付）订单"
+            :placeholder="$t('pages.trade.shipment.orderPlaceholder')"
             clearable
             filterable
             style="width: 100%"
@@ -41,7 +41,7 @@
         <ElFormItem :label="$t('pages.mall.shipment.create.carrier')" prop="carrier">
           <ElInput
             v-model="formData.carrier"
-            placeholder="请输入或下方快捷选择承运商"
+            :placeholder="$t('pages.trade.shipment.carrierPlaceholder')"
             clearable
           />
           <div class="carrier-chips">
@@ -61,7 +61,7 @@
         <ElFormItem :label="$t('pages.mall.shipment.create.trackingNumber')" prop="trackingNumber">
           <ElInput
             v-model="formData.trackingNumber"
-            placeholder="请输入物流运单号，如 SF2026..."
+            :placeholder="$t('pages.trade.shipment.trackingPlaceholder')"
             clearable
           />
         </ElFormItem>
@@ -74,7 +74,7 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          创建物流单
+          {{ $t("pages.trade.shipment.createButton") }}
         </ElButton>
       </div>
     </template>
@@ -102,7 +102,14 @@ const visible = ref(false);
 const submitLoading = ref(false);
 const formRef = ref<FormInstance>();
 
-const commonCarriers = ["顺丰速运", "京东物流", "圆通速递", "中通快递", "DHL", "FedEx"];
+const commonCarriers = computed(() => [
+  $t("pages.trade.shipment.carriers.sf"),
+  $t("pages.trade.shipment.carriers.jd"),
+  $t("pages.trade.shipment.carriers.yto"),
+  $t("pages.trade.shipment.carriers.zto"),
+  $t("pages.trade.shipment.carriers.dhl"),
+  $t("pages.trade.shipment.carriers.fedex"),
+]);
 
 const formData = reactive<{ orderId: number | undefined; carrier: string; trackingNumber: string }>({
   orderId: undefined,
@@ -110,11 +117,11 @@ const formData = reactive<{ orderId: number | undefined; carrier: string; tracki
   trackingNumber: "",
 });
 
-const formRules: FormRules = {
-  orderId: [{ required: true, message: "请选择关联订单", trigger: "change" }],
-  carrier: [{ required: true, message: "请输入承运商", trigger: "blur" }],
-  trackingNumber: [{ required: true, message: "请输入运单号", trigger: "blur" }],
-};
+const formRules = computed<FormRules>(() => ({
+  orderId: [{ required: true, message: $t("pages.trade.shipment.orderRequired"), trigger: "change" }],
+  carrier: [{ required: true, message: $t("pages.trade.shipment.carrierRequired"), trigger: "blur" }],
+  trackingNumber: [{ required: true, message: $t("pages.trade.shipment.trackingRequired"), trigger: "blur" }],
+}));
 
 const orderOptions = ref<{ value: number; label: string }[]>([]);
 

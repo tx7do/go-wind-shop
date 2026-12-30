@@ -9,7 +9,7 @@
       <div class="finance-topbar__actions">
         <el-button :loading="isRefreshing" @click="handleRefresh">
           <Icon icon="lucide:refresh-cw" width="14" height="14" class="mr-1.5" />
-          刷新
+          {{ $t("common.button.refresh") }}
         </el-button>
         <el-button type="primary" :loading="exporting" @click="handleExportOrders">
           <Icon icon="lucide:download" width="14" height="14" class="mr-1.5" />
@@ -53,13 +53,13 @@
         <template #header>
           <div class="panel-header">
             <div class="card-title-block">
-              <span class="card-title">交易与退款趋势</span>
+              <span class="card-title">{{ $t("pages.trade.financeOverview.trendTitle") }}</span>
               <span class="card-desc">
-                按日聚合成功支付与成功退款金额（样本 {{ txItems.length }} 笔流水 / {{ refundItems.length }} 笔退款）
+                {{ $t("pages.trade.financeOverview.trendDesc", { txCount: txItems.length, refundCount: refundItems.length }) }}
               </span>
             </div>
             <el-button link type="primary" @click="router.push('/trade/finance/payment-transactions')">
-              支付流水
+              {{ $t("pages.trade.financeOverview.paymentTransactions") }}
               <Icon icon="lucide:arrow-right" width="14" height="14" class="ml-1" />
             </el-button>
           </div>
@@ -85,10 +85,10 @@
           <div class="panel-header">
             <div class="card-title-block">
               <span class="card-title">
-                {{ distributionMode === "method" ? "支付方式金额分布" : "支付状态金额分布" }}
+                {{ distributionMode === "method" ? $t("pages.trade.financeOverview.distMethodTitle") : $t("pages.trade.financeOverview.distStatusTitle") }}
               </span>
               <span class="card-desc">
-                {{ distributionMode === "method" ? "成功支付流水按渠道占比" : "支付流水按状态金额占比" }}
+                {{ distributionMode === "method" ? $t("pages.trade.financeOverview.distMethodDesc") : $t("pages.trade.financeOverview.distStatusDesc") }}
               </span>
             </div>
             <div class="mode-switch">
@@ -98,7 +98,7 @@
                 :class="{ 'is-active': distributionMode === 'method' }"
                 @click="distributionMode = 'method'"
               >
-                按方式
+                {{ $t("pages.trade.financeOverview.byMethod") }}
               </button>
               <button
                 type="button"
@@ -106,7 +106,7 @@
                 :class="{ 'is-active': distributionMode === 'status' }"
                 @click="distributionMode = 'status'"
               >
-                按状态
+                {{ $t("pages.trade.financeOverview.byStatus") }}
               </button>
             </div>
           </div>
@@ -125,7 +125,7 @@
         <div v-else class="chart-box">
           <FinanceStatusPieChart
             :data="activeSlices"
-            :center-label="distributionMode === 'method' ? '成功交易总额' : '流水金额合计'"
+            :center-label="distributionMode === 'method' ? $t('pages.trade.financeOverview.centerSuccessTotal') : $t('pages.trade.financeOverview.centerTxTotal')"
             :currency-symbol="currencySymbol"
           />
         </div>
@@ -138,11 +138,11 @@
         <template #header>
           <div class="panel-header">
             <div class="card-title-block">
-              <span class="card-title">近期支付流水</span>
-              <span class="card-desc">最新 8 笔支付交易记录</span>
+              <span class="card-title">{{ $t("pages.trade.financeOverview.recentTxTitle") }}</span>
+              <span class="card-desc">{{ $t("pages.trade.financeOverview.recentTxDesc") }}</span>
             </div>
             <el-button link type="primary" @click="router.push('/trade/finance/payment-transactions')">
-              查看全部
+              {{ $t("pages.trade.financeOverview.viewAll") }}
               <Icon icon="lucide:arrow-right" width="14" height="14" class="ml-1" />
             </el-button>
           </div>
@@ -160,12 +160,12 @@
           :row-config="{ keyField: 'id' }"
           class="finance-vxe-table"
         >
-          <vxe-column field="id" title="流水ID" width="84" align="center">
+          <vxe-column field="id" :title="$t('pages.trade.financeOverview.colTxId')" width="84" align="center">
             <template #default="{ row }">
               <span class="cell-muted tabular-nums">#{{ row.id }}</span>
             </template>
           </vxe-column>
-          <vxe-column field="orderId" title="关联订单" width="102" align="center">
+          <vxe-column field="orderId" :title="$t('pages.trade.financeOverview.colOrder')" width="102" align="center">
             <template #default="{ row }">
               <button
                 v-if="row.orderId"
@@ -179,7 +179,7 @@
               <span v-else class="cell-muted">—</span>
             </template>
           </vxe-column>
-          <vxe-column field="paymentMethod" title="支付方式" width="104" align="center">
+          <vxe-column field="paymentMethod" :title="$t('pages.trade.financeOverview.colMethod')" width="104" align="center">
             <template #default="{ row }">
               <el-tag
                 size="small"
@@ -190,21 +190,21 @@
               </el-tag>
             </template>
           </vxe-column>
-          <vxe-column field="amount" title="金额" min-width="116" align="right">
+          <vxe-column field="amount" :title="$t('pages.trade.financeOverview.colAmount')" min-width="116" align="right">
             <template #default="{ row }">
               <span class="cell-amount tabular-nums">
                 {{ formatCurrency(row.amount, row.currency) }}
               </span>
             </template>
           </vxe-column>
-          <vxe-column field="status" title="状态" width="96" align="center">
+          <vxe-column field="status" :title="$t('pages.trade.financeOverview.colStatus')" width="96" align="center">
             <template #default="{ row }">
               <el-tag size="small" effect="plain" :type="statusTagType(row.status)">
                 {{ statusLabel(row.status) }}
               </el-tag>
             </template>
           </vxe-column>
-          <vxe-column field="createdAt" title="时间" min-width="148">
+          <vxe-column field="createdAt" :title="$t('pages.trade.financeOverview.colTime')" min-width="148">
             <template #default="{ row }">
               <span class="cell-muted tabular-nums">{{ formatTime(row.createdAt) }}</span>
             </template>
@@ -215,8 +215,8 @@
       <el-card shadow="never" class="panel-card">
         <template #header>
           <div class="card-title-block">
-            <span class="card-title">财务快捷入口</span>
-            <span class="card-desc">高频对账、退款与税务配置</span>
+            <span class="card-title">{{ $t("pages.trade.financeOverview.shortcutsTitle") }}</span>
+            <span class="card-desc">{{ $t("pages.trade.financeOverview.shortcutsDesc") }}</span>
           </div>
         </template>
         <div class="shortcut-list">
@@ -418,8 +418,8 @@ const metricCards = computed(() => {
       icon: "lucide:badge-japanese-yen",
       tone: "primary",
       value: formatCurrency(txVolumeFen.value, activeCurrency.value),
-      subLeft: `成功流水 ${succeededTxItems.value.length} 笔`,
-      subRight: `均额 ${formatCurrency(avgTxFen.value, activeCurrency.value)}`,
+      subLeft: $t("pages.trade.financeOverview.metricSuccessTxCount", { count: succeededTxItems.value.length }),
+      subRight: $t("pages.trade.financeOverview.metricAvgAmount", { amount: formatCurrency(avgTxFen.value, activeCurrency.value) }),
       badgeTone: "primary",
       isLoading: txQuery.isLoading.value,
       error: txQuery.error.value,
@@ -430,9 +430,11 @@ const metricCards = computed(() => {
       icon: "lucide:rotate-ccw",
       tone: "warning",
       value: formatCurrency(refundVolumeFen.value, refundDominantCurrency.value || activeCurrency.value),
-      subLeft: `成功退款 ${succeededRefundItems.value.length} 笔`,
+      subLeft: $t("pages.trade.financeOverview.metricSuccessRefundCount", { count: succeededRefundItems.value.length }),
       subRight:
-        refundRatePct.value !== null ? `退款率 ${refundRatePct.value.toFixed(1)}%` : "跨币种",
+        refundRatePct.value !== null
+          ? $t("pages.trade.financeOverview.metricRefundRate", { rate: refundRatePct.value.toFixed(1) })
+          : $t("pages.trade.financeOverview.crossCurrency"),
       badgeTone: refundRatePct.value !== null && refundRatePct.value >= 20 ? "danger" : "warning",
       isLoading: refundQuery.isLoading.value,
       error: refundQuery.error.value,
@@ -446,21 +448,23 @@ const metricCards = computed(() => {
         netRevenueFen.value !== null
           ? formatCurrency(netRevenueFen.value, activeCurrency.value)
           : "N/A",
-      subLeft: "交易总额减退款总额",
+      subLeft: $t("pages.trade.financeOverview.metricNetFormula"),
       subRight:
-        netRetentionPct.value !== null ? `净留存 ${netRetentionPct.value.toFixed(1)}%` : "跨币种",
+        netRetentionPct.value !== null
+          ? $t("pages.trade.financeOverview.metricNetRetention", { rate: netRetentionPct.value.toFixed(1) })
+          : $t("pages.trade.financeOverview.crossCurrency"),
       badgeTone: "success",
       isLoading: txQuery.isLoading.value || refundQuery.isLoading.value,
       error: txQuery.error.value || refundQuery.error.value,
     },
     {
       key: "pendingRefund",
-      title: "待处理退款",
+      title: $t("pages.trade.financeOverview.metricPendingRefundTitle"),
       icon: "lucide:clock",
       tone: pendingCount > 0 ? "danger" : "info",
       value: formatCurrency(pendingRefundFen.value, activeCurrency.value),
-      subLeft: `待审核退款 ${pendingCount} 笔`,
-      subRight: pendingCount > 0 ? "需处理" : "已清零",
+      subLeft: $t("pages.trade.financeOverview.metricPendingRefundCount", { count: pendingCount }),
+      subRight: pendingCount > 0 ? $t("pages.trade.financeOverview.needAction") : $t("pages.trade.financeOverview.cleared"),
       badgeTone: pendingCount > 0 ? "danger" : "success",
       isLoading: refundQuery.isLoading.value,
       error: refundQuery.error.value,
@@ -495,21 +499,21 @@ const combinedTrend = computed<FinanceTrendPoint[]>(() => {
 // ============================================================
 // 支付方式 / 支付状态 标签与分布（单位：元）
 // ============================================================
-const txStatusLabelMap: Record<string, string> = {
+const txStatusLabelMap = computed<Record<string, string>>(() => ({
   STATUS_UNSPECIFIED: $t("pages.mall.paymentTransaction.statusLabel.STATUS_UNSPECIFIED"),
   PENDING: $t("pages.mall.paymentTransaction.statusLabel.PENDING"),
   SUCCEEDED: $t("pages.mall.paymentTransaction.statusLabel.SUCCEEDED"),
   FAILED: $t("pages.mall.paymentTransaction.statusLabel.FAILED"),
   REFUNDED: $t("pages.mall.paymentTransaction.statusLabel.REFUNDED"),
-};
+}));
 
-const txMethodLabelMap: Record<string, string> = {
+const txMethodLabelMap = computed<Record<string, string>>(() => ({
   ALIPAY: $t("pages.mall.paymentTransaction.methodLabel.ALIPAY"),
   WECHAT: $t("pages.mall.paymentTransaction.methodLabel.WECHAT"),
   BALANCE: $t("pages.mall.paymentTransaction.methodLabel.BALANCE"),
   CARD: $t("pages.mall.paymentTransaction.methodLabel.CARD"),
   MOCK: $t("pages.mall.paymentTransaction.methodLabel.MOCK"),
-};
+}));
 
 const METHOD_COLOR_MAP: Record<string, string> = {
   ALIPAY: "#1677ff",
@@ -520,7 +524,7 @@ const METHOD_COLOR_MAP: Record<string, string> = {
 };
 
 function statusLabel(st?: string): string {
-  return (st && txStatusLabelMap[st]) || st || "—";
+  return (st && txStatusLabelMap.value[st]) || st || "—";
 }
 function statusTagType(st?: string): "success" | "warning" | "danger" | "info" {
   if (st === "SUCCEEDED") return "success";
@@ -529,7 +533,7 @@ function statusTagType(st?: string): "success" | "warning" | "danger" | "info" {
   return "info";
 }
 function methodLabel(m?: string): string {
-  return (m && txMethodLabelMap[m]) || m || "—";
+  return (m && txMethodLabelMap.value[m]) || m || "—";
 }
 function methodTagType(m?: string): "primary" | "success" | "warning" | "info" {
   if (m === "ALIPAY") return "primary";
@@ -575,42 +579,42 @@ const recentTxRows = computed(() =>
 
 const shortcuts = computed(() => [
   {
-    title: "退款管理",
-    desc: "审核或拒绝待处理退款申请",
+    title: $t("pages.trade.financeOverview.shortcutRefundTitle"),
+    desc: $t("pages.trade.financeOverview.shortcutRefundDesc"),
     icon: "lucide:rotate-ccw",
     tone: pendingRefundItems.value.length > 0 ? "danger" : "warning",
-    badge: pendingRefundItems.value.length > 0 ? `${pendingRefundItems.value.length} 待办` : "",
+    badge: pendingRefundItems.value.length > 0 ? $t("pages.trade.financeOverview.shortcutRefundBadge", { count: pendingRefundItems.value.length }) : "",
     badgeTone: "danger",
     path: "/trade/fulfillment/refunds",
   },
   {
-    title: "支付流水",
-    desc: "按订单、用户、状态与渠道查账",
+    title: $t("pages.trade.financeOverview.shortcutTxTitle"),
+    desc: $t("pages.trade.financeOverview.shortcutTxDesc"),
     icon: "lucide:receipt-text",
     tone: "primary",
-    badge: txItems.value.length > 0 ? `${txItems.value.length} 笔` : "",
+    badge: txItems.value.length > 0 ? $t("pages.trade.financeOverview.shortcutTxBadge", { count: txItems.value.length }) : "",
     badgeTone: "info",
     path: "/trade/finance/payment-transactions",
   },
   {
-    title: "支付渠道配置",
-    desc: "管理微信、支付宝及沙箱网关凭据",
+    title: $t("pages.trade.financeOverview.shortcutChannelTitle"),
+    desc: $t("pages.trade.financeOverview.shortcutChannelDesc"),
     icon: "lucide:credit-card",
     tone: "success",
     badge: "",
     path: "/trade/finance/payment-channels",
   },
   {
-    title: "发票管理",
-    desc: "查看待开票记录与抬头明细",
+    title: $t("pages.trade.financeOverview.shortcutInvoiceTitle"),
+    desc: $t("pages.trade.financeOverview.shortcutInvoiceDesc"),
     icon: "lucide:file-text",
     tone: "info",
     badge: "",
     path: "/trade/fulfillment/invoices",
   },
   {
-    title: "税率规则",
-    desc: "配置区域与类目计税规则",
+    title: $t("pages.trade.financeOverview.shortcutTaxTitle"),
+    desc: $t("pages.trade.financeOverview.shortcutTaxDesc"),
     icon: "lucide:percent",
     tone: "info",
     badge: "",

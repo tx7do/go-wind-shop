@@ -1,0 +1,231 @@
+{
+  "moduleName": "ユーザー",
+  "profile": {
+    "tab": {
+      "editPassword": "パスワード変更",
+      "basicSettings": "基本設定",
+      "securitySettings": "セキュリティ設定",
+      "accountBind": "アカウント連携",
+      "activeSessions": "アクティブセッション",
+      "notification": "通知設定",
+      "tenantUsage": "プラン使用量"
+    },
+    "field": {
+      "nickname": "ニックネーム",
+      "realname": "氏名",
+      "email": "メールアドレス",
+      "mobile": "携帯電話番号",
+      "telephone": "固定電話",
+      "gender": "性別",
+      "region": "国・地域",
+      "address": "住所",
+      "description": "自己紹介",
+      "locale": "表示言語",
+      "avatar": "アバター"
+    },
+    "info": {
+      "username": "ユーザー名",
+      "roleNames": "ロール",
+      "orgUnitNames": "所属組織",
+      "positionNames": "所属役職",
+      "tenantName": "所属テナント",
+      "lastLoginAt": "最終ログイン日時",
+      "lastLoginIp": "最終ログインIP",
+      "createdAt": "作成日時"
+    },
+    "notice": {
+      "uploadSuccess": "アバターをアップロードしました",
+      "uploadFailed": "アバターのアップロードに失敗しました"
+    },
+    "notification": {
+      "quietTitle": "おやすみモード",
+      "quietDesc": "設定時間帯はサイト内メッセージのリアルタイム通知（デスクトップ通知およびバッジ表示）を行いません。メッセージは受信トレイに届き、いつでも確認できます。",
+      "quietEnable": "おやすみモードを有効にする",
+      "quietTimeRange": "通知停止時間帯（日またぎ可、例：22:00〜08:00）",
+      "startTime": "開始時刻",
+      "endTime": "終了時刻",
+      "quietTimeRequired": "停止時間帯を選択してください",
+      "quietZeroWidth": "開始時刻と終了時刻は同じにできません",
+      "muteTitle": "カテゴリ配信停止",
+      "muteDesc": "配信停止すると、そのカテゴリの全体配信メッセージを受信しなくなります。個別送信メッセージは影響を受けません。",
+      "noCategories": "現在のテナントに選択可能なカテゴリはありません",
+      "save": "設定を保存",
+      "saveSuccess": "通知設定を保存しました",
+      "saveFailed": "通知設定の保存に失敗しました",
+      "transactionalNote": "認証コードなどのトランザクションメールはこの設定の影響を受けず、常に送信されます。",
+      "on": "オン",
+      "off": "オフ",
+      "overnightHint": "日またぎ時間帯に対応（例：22:00 → 08:00）",
+      "clearAll": "クリア"
+    },
+    "section": {
+      "personalInfo": "プロフィール"
+    },
+    "copy": {
+      "clickToCopy": "クリックしてコピー",
+      "failed": "コピーに失敗しました"
+    },
+    "gender": {
+      "male": "男性",
+      "female": "女性",
+      "secret": "非公開"
+    },
+    "password": {
+      "title": "ログインパスワードの変更",
+      "strength": "パスワード強度",
+      "reloginHint": "変更後は再ログインが必要です",
+      "ruleMinLen": "8文字以上",
+      "ruleLetter": "英字を含む",
+      "ruleDigit": "数字を含む",
+      "ruleSpecial": "記号を含む",
+      "strengthWeak": "弱い",
+      "strengthFair": "普通",
+      "strengthStrong": "強い",
+      "strengthVeryStrong": "非常に強い"
+    },
+    "sessions": {
+      "revokeAll": "他のすべてをサインアウト",
+      "revokeAllConfirm": "他の {count} 件のセッションをサインアウトしますか？",
+      "revokeAllSuccess": "他のすべてのセッションをサインアウトしました"
+    }
+  },
+  "detail": {
+    "title": "ユーザー {userId} 詳細",
+    "pageTitle": "ユーザー詳細",
+    "enableAccountConfirm": "このアカウントを有効化しますか？",
+    "enableAccountDesc": "有効化すると、このユーザーは通常どおりログインできるようになります。",
+    "noRemark": "備考なし",
+    "section": {
+      "accountContact": "アカウントと連絡先",
+      "orgPermission": "組織と権限",
+      "loginTime": "ログインと日時",
+      "remark": "備考"
+    },
+    "tab": {
+      "basicInfo": "基本情報",
+      "loginLog": "ログインログ",
+      "apiAuditLog": "API監査ログ",
+      "internalMessage": "内部メッセージ"
+    },
+    "desc": {
+      "username": "ユーザー名",
+      "realname": "氏名",
+      "nickname": "ニックネーム",
+      "gender": "性別",
+      "roleNames": "ロール",
+      "mobile": "携帯電話番号",
+      "email": "メールアドレス",
+      "region": "地域",
+      "address": "住所",
+      "tenantName": "テナント",
+      "orgUnitName": "組織単位",
+      "positionName": "役職",
+      "lastLoginAt": "最終ログイン日時",
+      "lastLoginIp": "最終ログインIP",
+      "createdAt": "作成日時"
+    }
+  },
+  "form": {
+    "username": "ユーザー名",
+    "realname": "氏名",
+    "mobile": "携帯電話番号",
+    "status": "ステータス",
+    "role": "ロール",
+    "position": "役職",
+    "orgUnit": "所属組織",
+    "oldPassword": "現在のパスワード",
+    "newPassword": "新しいパスワード",
+    "confirmPassword": "パスワード確認",
+    "nickname": "ニックネーム",
+    "email": "メールアドレス"
+  },
+  "table": {
+    "username": "ユーザー名",
+    "realname": "氏名",
+    "nickname": "ニックネーム",
+    "email": "メールアドレス",
+    "mobile": "携帯電話番号",
+    "telephone": "電話番号",
+    "password": "パスワード",
+    "gender": "性別",
+    "orgUnitId": "所属組織",
+    "positionId": "役職",
+    "roleId": "ロール",
+    "status": "ステータス",
+    "lastLoginAt": "最終ログイン日時",
+    "region": "地域",
+    "address": "住所",
+    "description": "説明",
+    "avatar": "アバター"
+  },
+  "drawer": {
+    "section": {
+      "account": "アカウント情報",
+      "orgPermission": "所属と権限"
+    }
+  },
+  "button": {
+    "updatePassword": "パスワードを更新",
+    "updateUserInfo": "基本情報を更新",
+    "editPassword": "パスワード変更",
+    "banAccount": "アカウントを無効化",
+    "enableAccount": "アカウントを有効化",
+    "uploadAvatar": "アバターをアップロード",
+    "deleteAvatar": "アバターを削除"
+  },
+  "secureSetting": {
+    "mfaSection": "多要素認証",
+    "accountPassword": "ログインパスワード",
+    "accountPasswordDesc": "定期的なパスワード変更を推奨します。二要素認証と併用してセキュリティを高められます。",
+    "modify": "変更",
+    "mfaDevice": "MFA デバイス（TOTP）",
+    "mfaDeviceDesc": "TOTP 認証アプリが未連携です。連携するとログイン時に毎回認証コードの入力が必要になります。",
+    "mfaBoundDesc": "TOTP 認証アプリが連携済みです。ログイン時に毎回認証コードの入力が必要です。",
+    "mfaStartBind": "認証アプリを連携",
+    "mfaUnbind": "連携解除",
+    "mfaBindTitle": "TOTP 認証アプリの連携",
+    "mfaScanQr": "認証アプリで以下の QR コードをスキャンしてください",
+    "mfaManualEntry": "またはこのキーを手動で入力してください",
+    "mfaEnterCode": "認証アプリに表示された 6 桁の認証コードを入力してください",
+    "mfaCodePlaceholder": "6 桁の認証コード",
+    "mfaConfirmBind": "連携を確定",
+    "mfaBindSuccess": "TOTP の連携が完了しました",
+    "mfaBindFailed": "TOTP の連携に失敗しました",
+    "mfaEnrollStartFailed": "登録の開始に失敗しました",
+    "mfaUnbindSuccess": "TOTP の連携を解除しました",
+    "mfaUnbindFailed": "TOTP の連携解除に失敗しました",
+    "mfaUnbindConfirmTitle": "TOTP の連携を解除しますか？",
+    "mfaUnbindConfirmContent": "解除するとログイン時に認証コードが不要になり、アカウントの安全性が低下します。",
+    "mfaUnbindCodePlaceholder": "現在の認証アプリに表示されている 6 桁のコードを入力してください",
+    "mfaUnbindCodeRequired": "解除前に現在の TOTP 認証コードの確認が必要です"
+  },
+  "accountBind": {
+    "email": "メールアカウント",
+    "phone": "携帯電話番号",
+    "bound": "連携済み：{value}",
+    "unbound": "未連携（基本設定から入力できます）",
+    "statusBound": "連携済み",
+    "statusUnbound": "未連携",
+    "modify": "変更",
+    "bindNow": "今すぐ連携",
+    "rebind": "再連携",
+    "bindEmailTitle": "メールアドレス連携",
+    "newEmail": "新しいメールアドレス",
+    "newEmailPlaceholder": "新しいメールアドレスを入力してください",
+    "vcode": "認証コード",
+    "vcodePlaceholder": "メール認証コードを入力してください",
+    "sendVcode": "認証コードを送信",
+    "codeSent": "送信しました。受信を確認してください",
+    "vcodeSendFailed": "認証コードの送信に失敗しました",
+    "newEmailRequired": "新しいメールアドレスを入力してください",
+    "vcodeRequired": "認証コードを入力してください",
+    "confirmBind": "連携を確定",
+    "bindSuccess": "メールアドレスの連携が完了しました",
+    "bindFailed": "連携に失敗しました"
+  },
+  "resetMfa": "MFA をリセット",
+  "resetMfaConfirmTitle": "このユーザーの MFA をリセットしますか？",
+  "resetMfaConfirmDesc": "TOTP 認証アプリの連携を解除します。次回ログイン時は二要素認証なしでログインし、再連携が必要になります。",
+  "resetMfaSuccess": "MFA をリセットしました",
+  "resetMfaFailed": "MFA のリセットに失敗しました"
+}

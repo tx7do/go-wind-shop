@@ -1,0 +1,43 @@
+{
+  "moduleName": "サイト内メッセージ",
+  "title": "メッセージタイトル",
+  "status": "ステータス",
+  "type": "種別",
+  "categoryId": "カテゴリ",
+  "categoryName": "カテゴリ名",
+  "content": "内容",
+  "senderName": "送信者",
+  "createdAt": "受信日時",
+  "readAt": "既読日時",
+  "recipientUserInbox": "受信トレイ",
+  "button": {
+    "create": "新規メッセージ",
+    "markAsRead": "既読にする",
+    "markAllRead": "すべて既読にする"
+  },
+  "drawer": {
+    "create": "メッセージを作成",
+    "update": "メッセージを更新"
+  },
+  "sendScope": "送信範囲",
+  "sendScopeAll": "全員",
+  "sendScopeUsers": "ユーザー指定",
+  "targetUsers": "受信ユーザー",
+  "requiredTargetUsers": "受信ユーザーを選択してください",
+  "senderSystem": "システム",
+  "publishSettings": "配信設定",
+  "backToList": "一覧に戻る",
+  "saveDraft": "下書き保存",
+  "sendNow": "今すぐ送信",
+  "sendAllWarning": "このメッセージは全ユーザーに送信され、送信後すぐに反映されます。",
+  "unsavedTitle": "未保存の変更があります",
+  "unsavedDesc": "このページを離れると未保存の内容が失われます。移動してもよろしいですか？",
+  "leaveConfirm": "移動する",
+  "sendSummary": "送信概要",
+  "statusDraft": "下書き",
+  "statusPublishNow": "今すぐ公開",
+  "targetScopeLabel": "対象範囲：",
+  "scopeAllVisible": "全員に表示",
+  "draftHint": "下書きとして保存され、ユーザーへの即時通知は行われません。",
+  "publishNowHint": "送信すると選択した範囲にサイト内メッセージが即時配信され、リアルタイム通知が送信されます。"
+}

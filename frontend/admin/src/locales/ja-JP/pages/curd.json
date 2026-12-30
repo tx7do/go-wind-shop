@@ -1,0 +1,87 @@
+{
+  "toolbar": {
+    "filter": "列の絞り込み",
+    "filterAll": "すべて",
+    "filterReset": "デフォルトに戻す",
+    "refresh": "更新",
+    "search": "検索",
+    "batchImport": "一括インポート",
+    "fullscreen": "全画面",
+    "columnSetting": "列設定",
+    "batchExport": "一括エクスポート"
+  },
+  "search": {
+    "expand": "展開",
+    "collapse": "折りたたむ"
+  },
+  "tableSelect": {
+    "placeholder": "選択してください",
+    "clear": "クリア",
+    "selectedCount": "{count}件選択済み",
+    "pleaseSelectData": "データを選択してください"
+  },
+  "export": {
+    "exportAll": "すべてエクスポート",
+    "csv": "CSV（カンマ区切り）",
+    "xlsx": "Excel ブック",
+    "serverXlsx": "サーバー全件（XLSX）",
+    "success": "{count} 行をエクスポートしました",
+    "failed": "エクスポートに失敗しました",
+    "title": "データのエクスポート",
+    "filename": "ファイル名",
+    "filenamePlaceholder": "ファイル名を入力してください",
+    "fileType": "保存形式",
+    "dataScope": "データ選択",
+    "fields": "フィールド選択",
+    "allFields": "すべてのフィールド",
+    "export": "エクスポート",
+    "params": "パラメータ設定",
+    "paramsOptions": {
+      "header": "ヘッダー",
+      "footer": "フッター",
+      "rawData": "元データ",
+      "groupHeader": "グループヘッダー",
+      "mergeCells": "セル結合",
+      "style": "スタイル"
+    },
+    "originOptions": {
+      "current": "現在のデータ（現在のページのデータ）",
+      "selected": "選択データ（現在のページで選択したデータ）"
+    },
+    "fileTypeOptions": {
+      "csv": "CSV（カンマ区切り）(*.csv)",
+      "html": "Web ページ(*.html)",
+      "xml": "XML データ(*.xml)",
+      "txt": "テキストファイル（タブ区切り）(*.txt)"
+    }
+  },
+  "import": {
+    "title": "データのインポート",
+    "file": "ファイル",
+    "dragText": "ここにファイルをドラッグ＆ドロップ、または",
+    "clickText": "クリックしてアップロード",
+    "fileTypeTip": "*.xlsx / *.xls 形式のファイル",
+    "downloadTemplate": "インポートテンプレートをダウンロード"
+  },
+  "message": {
+    "selectDeleteItems": "削除する項目にチェックを入れてください",
+    "confirmDelete": "削除しますか？",
+    "deleteSuccess": "削除しました",
+    "noDeleteAction": "deleteAction が設定されていません",
+    "selectFields": "エクスポートするフィールドを選択してください",
+    "noExportsAction": "exportsAction が設定されていません",
+    "selectFile": "インポートするファイルを選択してください",
+    "noImportTemplate": "importTemplate が設定されていません",
+    "importSuccess": "データをインポートしました",
+    "noImportAction": "importAction が設定されていません",
+    "noImportsAction": "importsAction が設定されていません",
+    "noDataParsed": "データを解析できませんでした",
+    "readFileFailed": "ファイルの読み込みに失敗しました",
+    "importFailed": "インポートに失敗しました",
+    "noModifyAction": "modifyAction が設定されていません",
+    "noExportAction": "exportAction が設定されていません",
+    "operationSuccess": "操作が完了しました",
+    "selectOrigin": "データソースを選択してください",
+    "deletePartialFailed": "一部のレコードの削除に失敗しました。更新してから再度お試しください"
+  }
+}

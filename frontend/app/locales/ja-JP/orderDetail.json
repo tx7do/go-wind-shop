@@ -1,0 +1,47 @@
+{
+  "notFound": "注文が見つかりませんでした。",
+  "noItems": "この注文には商品がありません。",
+  "orderId": "注文番号",
+  "status": "ステータス",
+  "createdAt": "注文日時",
+  "total": "合計金額",
+  "recipientTitle": "お届け先情報",
+  "recipientName": "受取人",
+  "recipientPhone": "電話番号",
+  "shippingAddress": "配送先住所",
+  "skuId": "SKU",
+  "backToList": "注文一覧に戻る",
+  "table": {
+    "item": "商品",
+    "unitPrice": "単価",
+    "quantity": "数量",
+    "subtotal": "小計"
+  },
+  "actions": {
+    "title": "注文操作",
+    "payNow": "今すぐ支払う",
+    "cancel": "注文をキャンセル",
+    "confirmReceipt": "受取確認",
+    "requestRefund": "返金を申請"
+  },
+  "confirm": {
+    "cancel": "この注文をキャンセルしてもよろしいですか？キャンセル後は元に戻せません。",
+    "confirmReceipt": "商品を受け取りましたか？確認すると注文が完了します。",
+    "requestRefund": "この注文の返金を申請してもよろしいですか？",
+    "requestRefundReason": "返金理由を入力してください（任意・ショップ確認用）："
+  },
+  "result": {
+    "cancelled": "注文をキャンセルしました。",
+    "confirmed": "受取を確認しました。",
+    "refundRequested": "返金申請を送信しました。",
+    "paid": "お支払いが完了しました。"
+  },
+  "errors": {
+    "cancelFailed": "注文のキャンセルに失敗しました。しばらくしてからもう一度お試しください。",
+    "confirmFailed": "受取確認に失敗しました。しばらくしてからもう一度お試しください。",
+    "refundFailed": "返金申請に失敗しました。しばらくしてからもう一度お試しください。",
+    "payFailed": "お支払いに失敗しました。しばらくしてからもう一度お試しください。",
+    "noTransaction": "決済記録が見つからないため、返金を申請できません。"
+  },
+  "title": "注文詳細"
+}

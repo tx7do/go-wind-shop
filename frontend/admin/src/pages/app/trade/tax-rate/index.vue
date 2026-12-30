@@ -47,11 +47,11 @@ const pageRef = ref();
 const drawerRef = ref();
 
 // @ts-ignore - intentional incomplete record mirroring existing convention
-const taxRateStatusLabelMap: Record<string, string> = {
+const taxRateStatusLabelMap = computed<Record<string, string>>(() => ({
   STATUS_UNSPECIFIED: $t("pages.mall.taxRate.statusLabel.STATUS_UNSPECIFIED"),
   ACTIVE: $t("pages.mall.taxRate.statusLabel.ACTIVE"),
   INACTIVE: $t("pages.mall.taxRate.statusLabel.INACTIVE"),
-};
+}));
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const taxRateStatusTagTypeMap: Record<
   string,
@@ -70,23 +70,23 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.taxRate.region"),
         field: "region",
-        attrs: { placeholder: "请输入目的区域，如 北京", clearable: true },
+        attrs: { placeholder: $t("pages.trade.taxRate.searchRegionPlaceholder"), clearable: true },
       },
       {
         type: "select",
         label: $t("pages.mall.taxRate.status"),
         field: "status",
-        attrs: { placeholder: "全部状态", clearable: true },
+        attrs: { placeholder: $t("pages.trade.common.allStatus"), clearable: true },
         options: [
-          { label: taxRateStatusLabelMap.ACTIVE, value: "ACTIVE" },
-          { label: taxRateStatusLabelMap.INACTIVE, value: "INACTIVE" },
+          { label: taxRateStatusLabelMap.value.ACTIVE, value: "ACTIVE" },
+          { label: taxRateStatusLabelMap.value.INACTIVE, value: "INACTIVE" },
         ],
       },
       {
         type: "select",
         label: $t("pages.mall.taxRate.currency"),
         field: "currency",
-        attrs: { placeholder: "全部币种", clearable: true, filterable: true },
+        attrs: { placeholder: $t("pages.trade.common.allCurrencies"), clearable: true, filterable: true },
         options: CURRENCY_OPTIONS.map((c) => ({ label: c.label, value: c.value })),
       },
     ],
@@ -134,7 +134,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       },
       {
         prop: "taxRate",
-        label: "税率",
+        label: $t("pages.trade.taxRate.colTaxRate"),
         width: 110,
         align: "right",
         slotName: "taxRate",
@@ -153,7 +153,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         align: "center",
         cellType: "tag",
         tagTypeMap: taxRateStatusTagTypeMap,
-        labelMap: taxRateStatusLabelMap,
+        labelMap: taxRateStatusLabelMap.value,
       },
       {
         prop: "createdAt",

@@ -21,7 +21,7 @@ export default defineNuxtConfig({
             // Nitro 会把跳转目标重新入队，与显式的 '/zh-CN/' 任务并发渲染同一文件，
             // 两个写入方交错曾产出尾缀 '/html>' 的损坏 HTML（页面底部渲染出该文本）。
             // 根路径重定向页由下方 prerender:done 钩子生成，无需预渲染 '/'。
-            routes: ['/zh-CN/', '/en-US/'],
+            routes: ['/zh-CN/', '/en-US/', '/ja-JP/'],
             crawlLinks: true,
         },
         // SSG 构建后自动生成根路径 index.html 重定向页
@@ -42,6 +42,11 @@ export default defineNuxtConfig({
                 ].join('\n'))
             },
         },
+    },
+
+    // 开发期同源代理，避免浏览器直连 10700 触发 CORS 预检失败
+    routeRules: {
+        '/app/v1/**': { proxy: 'http://127.0.0.1:10700/app/v1/**' },
     },
 
     // SPA fallback：未预渲染的路由返回 200 + index.html（由 nginx 配合）
@@ -75,7 +80,8 @@ export default defineNuxtConfig({
         langDir: '../locales',
         locales: [
             {code: 'zh-CN', iso: 'zh-CN', name: '中文', file: 'zh-CN/index.ts'},
-            {code: 'en-US', iso: 'en-US', name: 'English', file: 'en-US/index.ts'}
+            {code: 'en-US', iso: 'en-US', name: 'English', file: 'en-US/index.ts'},
+            {code: 'ja-JP', iso: 'ja-JP', name: '日本語', file: 'ja-JP/index.ts'}
         ],
         defaultLocale: 'zh-CN',
         strategy: 'prefix',

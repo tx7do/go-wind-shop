@@ -1,0 +1,18 @@
+{
+  "title": "請求書一覧",
+  "subtitle": "ご注文の請求書履歴を確認できます",
+  "empty": "請求書履歴はまだありません。",
+  "table": {
+    "id": "請求書ID",
+    "invoiceNumber": "請求書番号",
+    "invoiceType": "種類",
+    "amount": "金額",
+    "createdAt": "発行日時"
+  },
+  "invoiceType": {
+    "vat_general": "通常請求書",
+    "vat_special": "専用請求書",
+    "electronic": "電子請求書",
+    "unspecified": "不明"
+  }
+}

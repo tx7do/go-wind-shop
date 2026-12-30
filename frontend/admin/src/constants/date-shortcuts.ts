@@ -1,7 +1,8 @@
 import dayjs from "dayjs";
+import { i18n } from "@/core/i18n";
 
 export interface DateRangeShortcut {
-  text: string;
+  readonly text: string;
   value: () => [Date, Date];
 }
 
@@ -10,30 +11,42 @@ export interface DateRangeShortcut {
  */
 export const ACTIVITY_DATE_RANGE_SHORTCUTS: DateRangeShortcut[] = [
   {
-    text: "今天",
+    get text() {
+      return i18n.global.t("common.dateRange.today");
+    },
     value: () => [dayjs().startOf("day").toDate(), dayjs().endOf("day").toDate()],
   },
   {
-    text: "明天",
+    get text() {
+      return i18n.global.t("common.dateRange.tomorrow");
+    },
     value: () => [
       dayjs().add(1, "day").startOf("day").toDate(),
       dayjs().add(1, "day").endOf("day").toDate(),
     ],
   },
   {
-    text: "未来 3 天",
+    get text() {
+      return i18n.global.t("common.dateRange.next3Days");
+    },
     value: () => [dayjs().startOf("day").toDate(), dayjs().add(2, "day").endOf("day").toDate()],
   },
   {
-    text: "未来 7 天",
+    get text() {
+      return i18n.global.t("common.dateRange.next7Days");
+    },
     value: () => [dayjs().startOf("day").toDate(), dayjs().add(6, "day").endOf("day").toDate()],
   },
   {
-    text: "未来 30 天",
+    get text() {
+      return i18n.global.t("common.dateRange.next30Days");
+    },
     value: () => [dayjs().startOf("day").toDate(), dayjs().add(29, "day").endOf("day").toDate()],
   },
   {
-    text: "本月",
+    get text() {
+      return i18n.global.t("common.dateRange.thisMonth");
+    },
     value: () => [dayjs().startOf("month").toDate(), dayjs().endOf("month").toDate()],
   },
 ];
@@ -43,33 +56,45 @@ export const ACTIVITY_DATE_RANGE_SHORTCUTS: DateRangeShortcut[] = [
  */
 export const PAST_DATE_RANGE_SHORTCUTS: DateRangeShortcut[] = [
   {
-    text: "今天",
+    get text() {
+      return i18n.global.t("common.dateRange.today");
+    },
     value: () => [dayjs().startOf("day").toDate(), dayjs().endOf("day").toDate()],
   },
   {
-    text: "昨天",
+    get text() {
+      return i18n.global.t("common.dateRange.yesterday");
+    },
     value: () => [
       dayjs().subtract(1, "day").startOf("day").toDate(),
       dayjs().subtract(1, "day").endOf("day").toDate(),
     ],
   },
   {
-    text: "本周",
+    get text() {
+      return i18n.global.t("common.dateRange.thisWeek");
+    },
     value: () => [dayjs().startOf("week").toDate(), dayjs().endOf("week").toDate()],
   },
   {
-    text: "上周",
+    get text() {
+      return i18n.global.t("common.dateRange.lastWeek");
+    },
     value: () => [
       dayjs().subtract(1, "week").startOf("week").toDate(),
       dayjs().subtract(1, "week").endOf("week").toDate(),
     ],
   },
   {
-    text: "本月",
+    get text() {
+      return i18n.global.t("common.dateRange.thisMonth");
+    },
     value: () => [dayjs().startOf("month").toDate(), dayjs().endOf("month").toDate()],
   },
   {
-    text: "上月",
+    get text() {
+      return i18n.global.t("common.dateRange.lastMonth");
+    },
     value: () => [
       dayjs().subtract(1, "month").startOf("month").toDate(),
       dayjs().subtract(1, "month").endOf("month").toDate(),

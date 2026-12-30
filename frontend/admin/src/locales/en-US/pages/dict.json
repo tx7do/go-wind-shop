@@ -12,5 +12,7 @@
   "languageCode": "Language Code",
   "languageName": "Language Name",
   "dictTypeList": "Dictionary Type List",
-  "dictEntryList": "Dictionary Entry List"
+  "dictEntryList": "Dictionary Entry List",
+  "filledCount": "Filled {filled}/{total}",
+  "unfilled": "Not set"
 }

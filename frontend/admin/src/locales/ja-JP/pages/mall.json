@@ -1,0 +1,680 @@
+{
+  "moduleName": "商品管理",
+  "common": {
+    "multilingual": "多言語情報",
+    "configuredLocales": "設定済み言語",
+    "unset": "未設定",
+    "saveChanges": "変更を保存",
+    "sortOrderRequired": "表示順を入力してください",
+    "allStatus": "すべてのステータス",
+    "allProducts": "すべての商品",
+    "productRef": "商品 #{id}",
+    "userRef": "ユーザー #{id}"
+  },
+  "category": {
+    "moduleName": "カテゴリ管理",
+    "name": "カテゴリ名",
+    "slug": "カテゴリスラッグ",
+    "description": "カテゴリ説明",
+    "fullPath": "完全パス",
+    "sortOrder": "表示順",
+    "parent": "親カテゴリ",
+    "createdAt": "作成日時",
+    "imageUrl": "画像URL",
+    "namePlaceholder": "カテゴリ名を入力してください",
+    "parentPlaceholder": "未選択の場合はトップカテゴリ",
+    "sortOrderPlaceholder": "小さい数字ほど先に表示",
+    "imageUrlPlaceholder": "画像URLまたはサイト内パスを入力（例：/demo-images/cat-home.webp）",
+    "level": "カテゴリ階層",
+    "levelAll": "すべての階層",
+    "levelRoot": "トップカテゴリ",
+    "levelChild": "サブカテゴリ",
+    "expandAll": "すべて展開",
+    "collapseAll": "すべて折りたたむ",
+    "subItemsCount": "{count} 件のサブカテゴリ",
+    "addChild": "サブ追加",
+    "button": {
+      "create": "カテゴリを作成",
+      "update": "カテゴリを編集"
+    }
+  },
+  "brand": {
+    "moduleName": "ブランド管理",
+    "name": "ブランド名",
+    "slug": "ブランドスラッグ",
+    "description": "ブランド説明",
+    "logoUrl": "ブランドロゴURL",
+    "sortOrder": "表示順",
+    "createdAt": "作成日時",
+    "namePlaceholder": "ブランド名を入力してください",
+    "slugPlaceholder": "ブランドスラッグを入力（例：windbell）",
+    "logoUrlPlaceholder": "画像URLまたはサイト内パスを入力（例：/demo-images/brand-100.webp）",
+    "button": {
+      "create": "ブランドを作成",
+      "update": "ブランドを編集"
+    }
+  },
+  "product": {
+    "moduleName": "商品管理",
+    "settings": "設定",
+    "name": "商品名",
+    "slug": "商品スラッグ",
+    "shortDescription": "商品概要",
+    "longDescription": "商品詳細",
+    "status": "商品ステータス",
+    "category": "カテゴリ",
+    "brand": "ブランド",
+    "sortOrder": "表示順",
+    "imageUrl": "画像URL",
+    "createdAt": "作成日時",
+    "salesEntry": "販売情報",
+    "button": {
+      "create": "商品を作成",
+      "update": "商品を編集"
+    },
+    "aiGenerate": "AIで説明文を生成",
+    "aiNeedName": "先に商品名（または概要のヒント）を入力してください",
+    "aiGenerateSuccess": "説明文を生成し、フォームに反映しました",
+    "aiGenerateFailed": "AI生成に失敗しました。「AIプロバイダー」で利用可能なモデルが設定されているか確認してください",
+    "aiOverwriteConfirm": "既存の商品概要と詳細を上書きします。続行しますか？",
+    "discardConfirm": "フォームの内容が変更されています。ページを離れると未保存の変更は失われます。離れてもよろしいですか？",
+    "tabContent": "基本情報・詳細",
+    "tabSales": "販売・SKU",
+    "saveProduct": "商品を保存",
+    "basicMultilingual": "多言語基本情報",
+    "filledCount": "入力済 {filled}/{total}",
+    "filledTag": "入力済",
+    "oneClickTranslate": "一括翻訳",
+    "translateNeedSource": "翻訳する前に、いずれかの言語で名前または説明を入力してください",
+    "translateSuccess": "{src} から {target} に翻訳しました",
+    "translateFailed": "一括翻訳に失敗しました。バックエンドの翻訳サービス設定またはネットワークを確認してください",
+    "nameRequired": "商品名を入力してください",
+    "namePlaceholder": "商品名を入力してください",
+    "slugPlaceholder": "例：p-119",
+    "slugSearchPlaceholder": "スラッグを入力（例：p-119）",
+    "shortDescPlaceholder": "主なセールスポイントを簡潔に入力（商品カード・検索結果に表示）",
+    "longDescPlaceholder": "商品の詳細な説明を入力してください...",
+    "coverImage": "メイン画像",
+    "coverLoadFailed": "画像の読み込みに失敗しました",
+    "coverEmpty": "メイン画像なし",
+    "coverUrlPlaceholder": "/demo-images/prod-119.webp または完全なURL",
+    "publishSettings": "公開設定",
+    "ownership": "商品分類",
+    "categoryPlaceholder": "カテゴリを選択してください",
+    "brandPlaceholder": "ブランドを選択してください",
+    "creatingDraftForSku": "SKU設定を有効にするため商品下書きを作成しています...",
+    "wizard": {
+      "basic": "基本情報",
+      "sales": "販売情報",
+      "rich": "詳細コンテンツ",
+      "prev": "前へ",
+      "next": "次へ",
+      "needSaveFirst": "次のステップに進む前に、基本情報を保存してください（「次へ」をクリックすると自動で登録されます）"
+    },
+    "salesInfo": {
+      "specSection": "属性・規格",
+      "skuSection": "SKU明細",
+      "addSpec": "+ 規格を追加",
+      "addValue": "値を追加",
+      "newValuePrompt": "「{0}」の新しい規格値名を入力してください",
+      "specValuePlaceholder": "辞書値から規格値を選択してください",
+      "specEmptyTip": "販売規格が選択されていません。選択しない場合は単一の「デフォルト規格」SKUが生成されます。",
+      "defaultSpec": "デフォルト規格",
+      "specCombo": "規格の組み合わせ",
+      "price": "販売価格（元）",
+      "pricePlaceholder": "未設定",
+      "stock": "在庫",
+      "skuCode": "SKUコード",
+      "skuCodePlaceholder": "自動生成（編集可）",
+      "batchApply": "一括設定",
+      "batchPrice": "一括販売価格",
+      "batchStock": "一括在庫",
+      "applyAll": "すべてに適用",
+      "clear": "価格をクリア",
+      "matrixTip": "規格の組み合わせは選択された規格から自動生成されます。既存SKUの在庫変更は変動数として在庫履歴に記録されます。",
+      "adjustRemark": "商品編集画面での在庫調整",
+      "needProductFirst": "販売情報を編集する前に、「基本情報」で商品を保存してください（「次へ」をクリックすると自動で登録されます）。",
+      "errorRows": "以下のSKU行の保存に失敗しました",
+      "errorDelete": "SKU #{0} の削除に失敗しました"
+    }
+  },
+  "productAttribute": {
+    "moduleName": "属性管理",
+    "name": "属性名",
+    "sortOrder": "表示順",
+    "createdAt": "作成日時",
+    "namePlaceholder": "属性名を入力してください",
+    "values": "属性値",
+    "button": {
+      "create": "属性を作成",
+      "update": "属性を編集"
+    }
+  },
+  "productAttributeValue": {
+    "moduleName": "属性値管理",
+    "displayName": "属性値名",
+    "sortOrder": "表示順",
+    "createdAt": "作成日時",
+    "noAttributeContext": "属性値は特定の属性に紐づきます。先に属性管理から属性を選択してください",
+    "goAttributes": "属性管理へ移動",
+    "button": {
+      "create": "属性値を作成",
+      "update": "属性値を編集"
+    },
+    "currentAttribute": "現在の属性：{name}（この属性に属するすべての属性値を管理）"
+  },
+  "sku": {
+    "moduleName": "SKU管理",
+    "skuCode": "SKUコード",
+    "stockQty": "在庫数",
+    "productId": "対象商品",
+    "createdAt": "作成日時",
+    "skuCodePlaceholder": "SKUコードを入力（例：VISTA-1115）",
+    "outOfStock": "在庫切れ · 0",
+    "lowStockBadge": "残りわずか · {qty}",
+    "button": {
+      "create": "SKUを作成",
+      "update": "SKUを編集"
+    }
+  },
+  "lowStock": {
+    "moduleName": "低在庫管理",
+    "title": "低在庫管理",
+    "threshold": "在庫しきい値",
+    "alert": "低在庫の監視ビューです。在庫数がしきい値を下回っているSKUを表示します。このしきい値は在庫アラートの定期スキャンと一致しています。内容を確認し、補充を行ってください。"
+  },
+  "order": {
+    "moduleName": "注文管理",
+    "title": "注文管理",
+    "detailTitle": "注文詳細",
+    "orderItemsTitle": "注文明細",
+    "id": "注文ID",
+    "userId": "ユーザーID",
+    "totalAmount": "注文金額",
+    "originalAmount": "元の金額",
+    "discountAmount": "割引額",
+    "currency": "通貨",
+    "status": "注文ステータス",
+    "recipientName": "受取人",
+    "recipientPhone": "連絡先電話番号",
+    "shippingAddress": "配送先住所",
+    "createdAt": "作成日時",
+    "updatedAt": "更新日時",
+    "statusTransition": "ステータス操作",
+    "close": "注文をクローズ",
+    "cancel": "注文をキャンセル",
+    "cancelConfirm": "この未払い注文をキャンセルしてもよろしいですか？キャンセルすると引き当てられた在庫が解放されます。",
+    "orderItems": {
+      "id": "明細ID",
+      "skuId": "SKU ID",
+      "quantity": "数量",
+      "unitPrice": "単価",
+      "subtotal": "小計",
+      "skuSnapshot": "SKUスナップショット",
+      "createdAt": "作成日時"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "不明",
+      "PENDING_PAYMENT": "支払い待ち",
+      "PAID": "支払い済み",
+      "CANCELLED": "キャンセル済み",
+      "FULFILLED": "出荷済み",
+      "CLOSED": "クローズ済み"
+    }
+  },
+  "paymentTransaction": {
+    "moduleName": "決済履歴",
+    "title": "決済履歴モニタリング",
+    "id": "取引ID",
+    "orderId": "注文ID",
+    "userId": "ユーザーID",
+    "amount": "金額",
+    "currency": "通貨",
+    "status": "決済ステータス",
+    "paymentMethod": "決済方法",
+    "businessType": "取引種別",
+    "createdAt": "作成日時",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "不明",
+      "PENDING": "処理中",
+      "SUCCEEDED": "成功",
+      "FAILED": "失敗",
+      "REFUNDED": "返金済み"
+    },
+    "methodLabel": {
+      "ALIPAY": "Alipay（支付宝）",
+      "WECHAT": "WeChat Pay（微信支付）",
+      "BALANCE": "残高決済",
+      "CARD": "クレジットカード",
+      "MOCK": "モック決済"
+    },
+    "businessTypeLabel": {
+      "BUSINESS_TYPE_CONSUME": "支払い",
+      "BUSINESS_TYPE_REFUND": "返金",
+      "BUSINESS_TYPE_RECHARGE": "チャージ"
+    }
+  },
+  "refund": {
+    "moduleName": "返金管理",
+    "title": "返金履歴モニタリング",
+    "id": "返金ID",
+    "transactionId": "関連取引ID",
+    "amount": "返金額",
+    "currency": "通貨",
+    "status": "返金ステータス",
+    "businessRefId": "業務参照番号",
+    "createdAt": "作成日時",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "不明",
+      "PENDING": "処理中",
+      "SUCCEEDED": "成功",
+      "FAILED": "失敗"
+    }
+  },
+  "financeOverview": {
+    "title": "財務サマリー",
+    "disclaimer": "注意：現在の決済はモック（常に成功）です。以下の金額は表示用のサンプルであり、実際の精算や消込には使用できません。",
+    "metricCardTransactionVolumeTitle": "取引総額（サンプル）",
+    "metricCardTransactionVolumeDesc": "直近の成功した決済取引金額の合計",
+    "metricCardRefundVolumeTitle": "返金総額（サンプル）",
+    "metricCardRefundVolumeDesc": "直近の成功した返金金額の合計",
+    "metricCardNetRevenueTitle": "純売上（サンプル）",
+    "metricCardNetRevenueDesc": "取引総額から返金総額を差し引いた金額",
+    "chartTrendTitle": "取引額推移",
+    "chartTrendDesc": "日別に集計した成功決済取引金額",
+    "chartTxStatusTitle": "決済ステータス別金額分布",
+    "chartTxStatusDesc": "決済ステータス別に集計した金額の構成比",
+    "exportOrders": "注文明細をエクスポート (XLSX)"
+  },
+  "shipment": {
+    "moduleName": "配送管理",
+    "title": "配送伝票管理",
+    "id": "配送伝票ID",
+    "orderId": "関連注文",
+    "carrier": "配送業者",
+    "trackingNumber": "追跡番号",
+    "status": "配送ステータス",
+    "createdAt": "作成日時",
+    "fulfill": "出荷",
+    "deliver": "配達完了",
+    "create": {
+      "title": "配送伝票を作成",
+      "orderId": "関連注文",
+      "orderIdPlaceholder": "出荷待ちの注文を選択してください",
+      "carrier": "配送業者",
+      "carrierPlaceholder": "配送業者を入力してください",
+      "trackingNumber": "追跡番号",
+      "trackingNumberPlaceholder": "追跡番号を入力してください"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "不明",
+      "PENDING": "出荷待ち",
+      "SHIPPED": "出荷済み",
+      "DELIVERED": "配達完了"
+    },
+    "confirm": {
+      "fulfill": "この配送伝票を出荷済みにしますか？出荷後、関連する注文も出荷済みとしてマークされます。",
+      "deliver": "この配送伝票を配達完了にしますか？完了後、配送プロセスが終了します。"
+    }
+  },
+  "couponTemplate": {
+    "moduleName": "クーポンテンプレート",
+    "title": "クーポンテンプレート管理",
+    "discountType": "割引タイプ",
+    "discountValue": "割引額（分）",
+    "discountPercentage": "割引率",
+    "validFrom": "有効期間（開始）",
+    "validUntil": "有効期間（終了）",
+    "maxRedemptions": "利用上限回数",
+    "maxRedemptionsPerUser": "1人あたり利用上限",
+    "redeemedCount": "利用済み回数",
+    "status": "ステータス",
+    "claimable": "取得可否",
+    "claimableLabel": {
+      "true": "取得可能",
+      "false": "取得不可"
+    },
+    "currency": "通貨",
+    "createdAt": "作成日時",
+    "button": {
+      "create": "クーポンテンプレートを新規作成",
+      "update": "クーポンテンプレートを編集"
+    },
+    "typeLabel": {
+      "DISCOUNT_TYPE_UNSPECIFIED": "不明",
+      "FIXED_AMOUNT": "定額割引",
+      "PERCENTAGE": "定率割引"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "不明",
+      "ACTIVE": "有効",
+      "INACTIVE": "無効"
+    }
+  },
+  "shippingRate": {
+    "moduleName": "送料テンプレート",
+    "title": "送料テンプレート管理",
+    "region": "配送先地域",
+    "baseFee": "基本送料（分）",
+    "perUnitFee": "点数別追加送料（分）",
+    "status": "ステータス",
+    "currency": "通貨",
+    "createdAt": "作成日時",
+    "button": {
+      "create": "送料テンプレートを新規作成",
+      "update": "送料テンプレートを編集"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "不明",
+      "ACTIVE": "有効",
+      "INACTIVE": "無効"
+    }
+  },
+  "stockAlert": {
+    "moduleName": "在庫アラート",
+    "title": "在庫アラート管理",
+    "skuId": "SKU ID",
+    "stockQtyAtTrigger": "検知時在庫数",
+    "threshold": "しきい値",
+    "status": "ステータス",
+    "createdAt": "作成日時",
+    "alert": "ここには在庫アラートの定期ジョブによって記録されたアラートが表示されます。解決済みへの変更のみ可能で、新規作成や削除はできません。",
+    "statusLabel": {
+      "OPEN": "未対応",
+      "RESOLVED": "解決済み"
+    },
+    "button": {
+      "update": "アラートを処理"
+    }
+  },
+  "taxRate": {
+    "moduleName": "税率ルール",
+    "title": "税率ルール管理",
+    "region": "対象地域",
+    "taxRate": "税率（%）",
+    "status": "ステータス",
+    "currency": "通貨",
+    "createdAt": "作成日時",
+    "button": {
+      "create": "税率ルールを新規作成",
+      "update": "税率ルールを編集"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "不明",
+      "ACTIVE": "有効",
+      "INACTIVE": "無効"
+    }
+  },
+  "userCoupon": {
+    "moduleName": "ユーザークーポン",
+    "title": "ユーザークーポン付与管理",
+    "userId": "ユーザーID",
+    "couponTemplateId": "テンプレートID",
+    "status": "ステータス",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "不明",
+      "UNUSED": "未使用",
+      "USED": "利用済み",
+      "EXPIRED": "期限切れ"
+    },
+    "statusTip": "付与時はデフォルトで「未使用」になります。「利用済み／期限切れ」はオフラインでの手動登録用です",
+    "createdAt": "作成日時",
+    "button": {
+      "create": "クーポンを付与"
+    }
+  },
+  "comment": {
+    "moduleName": "コメント",
+    "title": "コメント審査",
+    "objectId": "対象ID",
+    "contentType": "コンテンツ種別",
+    "status": "ステータス",
+    "content": "内容",
+    "createdBy": "投稿者ID",
+    "createdAt": "作成日時",
+    "button": {
+      "update": "コメントを編集"
+    },
+    "replySection": "返信管理",
+    "noReplies": "返信はありません",
+    "replyContent": "返信内容",
+    "replyPlaceholder": "ショップとしてこのコメントに返信します（投稿後、購入者に直接表示されます）",
+    "replyTip": "返信はこのコメントの子コメントとして作成され、ステータスは即座に「承認済み」になります",
+    "replySubmit": "返信を投稿",
+    "replySuccess": "返信を投稿しました",
+    "replyFailed": "返信の投稿に失敗しました",
+    "review": "審査",
+    "saveReviewStatus": "審査ステータスを保存",
+    "replyCount": "{count} 件",
+    "aiReply": "AIで返信を生成",
+    "allTypes": "すべての種別",
+    "relatedProduct": "関連商品",
+    "relatedObject": "関連対象",
+    "author": "投稿者",
+    "typeLabel": {
+      "CONTENT_TYPE_PRODUCT": "商品レビュー",
+      "CONTENT_TYPE_SHOP": "ショップ",
+      "CONTENT_TYPE_POST": "記事"
+    },
+    "statusLabel": {
+      "STATUS_PENDING": "審査待ち",
+      "STATUS_APPROVED": "承認済み",
+      "STATUS_REJECTED": "却下",
+      "STATUS_SPAM": "スパム"
+    }
+  },
+  "invoice": {
+    "moduleName": "請求書",
+    "title": "請求書管理",
+    "orderId": "注文ID",
+    "userId": "ユーザーID",
+    "invoiceNumber": "請求書番号",
+    "invoiceType": "請求書種別",
+    "status": "ステータス",
+    "typeLabel": {
+      "INVOICE_TYPE_UNSPECIFIED": "不明",
+      "VAT_GENERAL": "一般請求書（増値税普通発票）",
+      "VAT_SPECIAL": "専用請求書（増値税専用発票）",
+      "ELECTRONIC": "電子請求書"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "不明",
+      "PENDING": "発行待ち",
+      "ISSUED": "発行済み",
+      "CANCELLED": "無効化済み"
+    },
+    "buyerName": "購入者名称",
+    "buyerTaxId": "購入者税務番号",
+    "buyerAddress": "購入者住所",
+    "buyerPhone": "購入者電話番号",
+    "amount": "請求金額（分）",
+    "currency": "通貨",
+    "createdAt": "作成日時",
+    "button": {
+      "create": "請求書を作成",
+      "update": "請求書を編集"
+    }
+  },
+  "promotion": {
+    "moduleName": "プロモーション管理",
+    "title": "プロモーション管理",
+    "name": "キャンペーン名",
+    "promoType": "プロモーション種別",
+    "promoTypeLabel": {
+      "SPECIAL_PRICE": "商品特別価格",
+      "FULL_REDUCTION": "購入額割引"
+    },
+    "productId": "対象商品",
+    "productIdTip": "商品特別価格の場合のみ商品IDの入力が必要です。入力した商品は期間中、特別価格で販売されます",
+    "storeWide": "全品対象",
+    "specialPrice": "特別価格",
+    "thresholdAmount": "適用下限金額",
+    "reductionAmount": "割引金額",
+    "currency": "通貨",
+    "validity": "有効期間",
+    "validFrom": "開始日時",
+    "validUntil": "終了日時",
+    "priority": "優先度",
+    "priorityTip": "同一商品に複数の特別価格キャンペーンが同時適用される場合、優先度が最も高いものが採用されます",
+    "status": "ステータス",
+    "statusLabel": {
+      "ACTIVE": "有効",
+      "INACTIVE": "無効"
+    },
+    "amountUnitTip": "単位：元（バックエンドでは分単位で保存され、自動換算されます）",
+    "button": {
+      "create": "プロモーションを新規作成",
+      "update": "プロモーションを編集"
+    }
+  },
+  "stockOpLog": {
+    "alert": "在庫操作ログは追記専用（append-only）の監査記録です。注文による引当、キャンセル・返金による戻入、手動調整がすべて記録され、参照のみ可能です。",
+    "skuId": "SKU ID",
+    "productId": "商品ID",
+    "delta": "変動数",
+    "stockBefore": "変動前",
+    "stockAfter": "変動後",
+    "reason": "理由",
+    "reasonLabel": {
+      "ORDER_DEDUCT": "注文引当",
+      "CANCEL_RESTORE": "キャンセル戻入",
+      "REFUND_RESTORE": "返金戻入",
+      "MANUAL_ADJUST": "手動調整"
+    },
+    "refId": "関連伝票",
+    "remark": "備考",
+    "createdBy": "操作者",
+    "createdAt": "操作日時"
+  },
+  "stockAdjust": {
+    "title": "在庫調整",
+    "button": "在庫調整",
+    "skuId": "SKU ID",
+    "currentStock": "現在庫数",
+    "delta": "変動数",
+    "deltaTip": "正数で入庫、負数で出庫します。サーバー側で行ロック検証を行い、在庫不足の場合は拒否されます",
+    "deltaZero": "変動数に 0 は指定できません",
+    "remark": "備考",
+    "preview": "在庫プレビュー",
+    "expectedStock": "調整後在庫",
+    "sectionTitle": "在庫調整",
+    "clear": "クリア",
+    "negativeError": "調整後の在庫がマイナスになるため、出庫数を確認してください",
+    "negativeRuleError": "調整後の在庫は0未満にできません",
+    "remarkPlaceholder": "例：仕入入庫、棚卸調整、返品など...",
+    "confirmInbound": "入庫を確定 (+{delta})",
+    "confirmOutbound": "出庫を確定 ({delta})"
+  },
+  "paymentChannel": {
+    "name": "チャネル名",
+    "channel": "チャネル種別",
+    "channelType": {
+      "mock": "モック決済（デモ用）",
+      "wechatNative": "WeChat Pay Native（QRコード決済）",
+      "alipayPage": "Alipay（PCブラウザ決済）",
+      "wechatH5": "WeChat Pay H5（モバイルブラウザ決済）"
+    },
+    "appId": "アプリID（appid）",
+    "mchId": "加盟店ID（mch_id）",
+    "sandbox": "サンドボックスモード",
+    "sandboxOn": "サンドボックス",
+    "sandboxOff": "本番",
+    "enabled": "有効状態",
+    "enabledOn": "有効",
+    "enabledOff": "無効",
+    "credentials": "ゲートウェイ認証情報",
+    "credentialsConfigured": "設定済み",
+    "credentialsMissing": "未設定",
+    "credentialsKeepPlaceholder": "設定済み（空欄のままにすると変更せず保持、新しい値を入力すると上書きします）",
+    "sectionCredentials": "ゲートウェイ認証情報（事業者の加盟店資格情報）",
+    "mchCertSerialNo": "加盟店証明書シリアル番号",
+    "apiV3Key": "APIv3キー",
+    "privateKeyPem": "加盟店秘密鍵（apiclient_key.pem）",
+    "alipayPrivateKey": "アプリ秘密鍵",
+    "alipayPublicKey": "Alipay公開鍵",
+    "mockNoCredentials": "モックチャネルは認証情報不要です",
+    "mockHint": "モックチャネルでは実際の決済は行われず、開発・デモ用途にのみ使用されます。本番環境では無効にし、実際の決済チャネルを使用してください。",
+    "wechatNoSandbox": "WeChat Pay V3にはサンドボックス環境がありません。本番用の加盟店IDで少額決済にて動作確認してください",
+    "remark": "備考",
+    "button": {
+      "create": "決済チャネルを追加",
+      "update": "決済チャネルを編集"
+    },
+    "updatedAt": "更新日時"
+  },
+  "seckill": {
+    "name": "イベント名",
+    "skuId": "SKU ID",
+    "seckillPrice": "タイムセール価格",
+    "totalStock": "総販売上限数",
+    "soldProgress": "販売済/上限",
+    "perUserLimit": "1人あたり購入上限",
+    "validFrom": "開始日時",
+    "validUntil": "終了日時",
+    "validRange": "開催期間",
+    "status": "ステータス",
+    "statusLabel": {
+      "active": "有効",
+      "inactive": "無効"
+    },
+    "button": {
+      "create": "タイムセールを追加",
+      "update": "タイムセールを編集"
+    }
+  },
+  "points": {
+    "userId": "ユーザーID",
+    "type": "種別",
+    "typeLabel": {
+      "earn": "付与",
+      "deduct": "減算",
+      "redeem": "交換",
+      "adjust": "調整",
+      "checkIn": "チェックイン"
+    },
+    "delta": "変動",
+    "balanceAfter": "変動後残高",
+    "reason": "事由",
+    "refOrderId": "関連注文",
+    "createdAt": "日時"
+  },
+  "groupon": {
+    "name": "イベント名",
+    "skuId": "SKU ID",
+    "groupPrice": "グループ購入価格",
+    "groupSize": "成立人数",
+    "groupValidHours": "成立制限時間（時間）",
+    "status": "ステータス",
+    "statusLabel": {
+      "active": "有効",
+      "inactive": "無効"
+    },
+    "groups": "グループ一覧",
+    "groupsOf": "グループ一覧：{name}",
+    "noGroups": "グループはありません",
+    "leaderOrder": "代表者注文",
+    "paidProgress": "支払済/成立人数",
+    "groupStatus": "グループステータス",
+    "groupStatusLabel": {
+      "opening": "募集中",
+      "success": "成立済み",
+      "failed": "不成立"
+    },
+    "expireAt": "成立期限",
+    "button": {
+      "create": "グループ購入を追加",
+      "update": "グループ購入を編集"
+    }
+  },
+  "memberTier": {
+    "name": "ランク名",
+    "level": "レベル",
+    "minSpend": "累計購入金額条件",
+    "pointsMultiplier": "ポイント倍率",
+    "status": "ステータス",
+    "button": {
+      "create": "ランクを追加",
+      "update": "ランクを編集"
+    }
+  }
+}

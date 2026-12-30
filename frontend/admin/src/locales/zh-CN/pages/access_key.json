@@ -11,6 +11,7 @@
   },
   "expiresAt": "过期时间",
   "expiresAtHint": "留空表示长期有效",
+  "expired": "已过期",
   "lastUsedAt": "最近使用",
   "secretDialogTitle": "请立即保存密钥（Secret）",
   "secretDialogHint": "密钥仅此一次明文展示，服务端只保存 SHA-256 摘要，关闭后无法再查看。",

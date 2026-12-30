@@ -1,0 +1,59 @@
+{
+  "recipientTitle": "配送先情報",
+  "recipientDesc": "商品を確実にお届けするため、正確な配送先情報をご入力ください。",
+  "recipientName": "受取人氏名",
+  "recipientNamePlaceholder": "受取人氏名を入力してください",
+  "recipientPhone": "電話番号",
+  "recipientPhonePlaceholder": "電話番号を入力してください",
+  "shippingAddress": "配送先住所",
+  "shippingAddressPlaceholder": "詳細な配送先住所を入力してください",
+  "summary": "ご注文内容",
+  "placeOrder": "注文を確定する",
+  "orderCreated": "ご注文を受け付けました。",
+  "paymentSuccess": "お支払いが完了しました。",
+  "disclaimer": "注文を確定することで、当ストアの利用規約に同意したものとみなされます。",
+  "errors": {
+    "invalidForm": "配送先情報をすべて入力してください。",
+    "emptyCart": "カートが空のため、注文できません。",
+    "orderFailed": "注文の作成に失敗しました。しばらくしてからもう一度お試しください。",
+    "paymentFailed": "お支払いに失敗しました。しばらくしてからもう一度お試しください。",
+    "noChannel": "お支払い方法を選択してください。"
+  },
+  "steps": {
+    "cart": "カート",
+    "confirm": "注文確認",
+    "pay": "お支払い",
+    "done": "完了"
+  },
+  "useSavedAddress": "登録済みの住所から選択",
+  "noSavedAddress": "登録済みの住所がありません。「マイページ - 配送先住所」から追加できます",
+  "couponLabel": "クーポン",
+  "couponPlaceholder": "クーポンを選択",
+  "couponNone": "クーポンを使用しない",
+  "couponItem": "クーポン {id}",
+  "discount": "クーポン割引",
+  "promotion": "キャンペーン割引",
+  "payChannels": {
+    "label": "お支払い方法",
+    "mock": "テスト決済（デモ）",
+    "wechat": "WeChat Pay",
+    "alipay": "Alipay",
+    "sandboxBadge": "サンドボックス",
+    "empty": "現在利用できるオンライン決済方法がありません。カスタマーサポートまでお問い合わせいただくか、しばらくしてからお試しください。",
+    "wechatH5": "WeChat Pay H5（モバイルブラウザ）"
+  },
+  "payDialog": {
+    "title": "お支払い",
+    "qrHint": "WeChatアプリでQRコードを読み取ってお支払いください",
+    "qrAlt": "WeChat Pay QRコード",
+    "redirectHint": "新しいウィンドウでAlipayの決済画面を開きました。お支払い完了後、このページは自動的に遷移します。",
+    "reopenPayPage": "決済ページをもう一度開く",
+    "mockHint": "現在はテスト用の決済チャネルのため、実際の請求は発生しません。下のボタンを押すとお支払い完了として処理されます。",
+    "mockConfirm": "テスト決済を完了",
+    "polling": "お支払い結果を確認しています…",
+    "payLater": "あとで支払う",
+    "laterHint": "ご注文は保持されています。あとで「注文履歴」からお支払いを続けられます。",
+    "timeout": "お支払い確認がタイムアウトしました。注文は未払い状態で保持されているため、あとでお支払いを続けられます。",
+    "failed": "お支払いが完了しませんでした。もう一度お試しください。"
+  }
+}

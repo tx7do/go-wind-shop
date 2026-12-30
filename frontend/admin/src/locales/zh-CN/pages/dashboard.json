@@ -75,17 +75,35 @@
     "today": "今天是 {date}",
     "quickAccess": {
       "title": "快捷入口",
-      "subtitle": "常用管理页面一键直达"
+      "subtitle": "高频商城运营与系统管理直达入口",
+      "links": {
+        "products": { "label": "商品列表", "desc": "SKU 与上下架管理" },
+        "orders": { "label": "订单管理", "desc": "订单查询与履约发货" },
+        "refunds": { "label": "退款管理", "desc": "售后审核与退款进度" },
+        "financeOverview": { "label": "财务总览", "desc": "交易收支与趋势" },
+        "promotions": { "label": "促销活动", "desc": "满减折扣与营销策略" },
+        "comments": { "label": "评论审核", "desc": "商品评价与内容治理" },
+        "users": { "label": "用户管理", "desc": "成员账号与组织架构" },
+        "analytics": { "label": "分析页", "desc": "经营数据全景看板" }
+      }
+    },
+    "stats": {
+      "pendingFulfill": "待发货订单",
+      "pendingRefund": "待处理退款",
+      "unreadMessages": "未读消息",
+      "activeSessions": "活跃会话"
     },
     "myMessages": {
       "title": "我的站内信",
       "viewAll": "查看全部",
-      "empty": "暂无消息"
+      "empty": "暂无消息",
+      "unreadBadge": "{count} 未读"
     },
     "mySessions": {
       "title": "我的活跃会话",
       "manage": "管理会话",
-      "empty": "暂无活跃会话"
+      "empty": "暂无活跃会话",
+      "localNetwork": "本机 / 内网"
     },
     "myTodos": {
       "title": "我的待办",
@@ -140,5 +158,50 @@
   "topActiveUsers": "高频操作用户",
   "topFailedIps": "异常登录失败 IP",
   "timesUnit": "{count} 次",
-  "failedBadge": "失败 {count}"
+  "failedBadge": "失败 {count}",
+  "analyticsPage": {
+    "chartOrderTrendTitle": "订单与成交额趋势",
+    "chartOrderTrendDesc": "按日聚合近期订单金额与下单笔数（样本 {count} 笔）",
+    "goFinanceOverview": "财务总览",
+    "chartOrderStatusDesc": "各履约状态订单占比",
+    "allOrders": "全部订单",
+    "chartPaymentMethodDesc": "各支付渠道交易流水分布",
+    "goPaymentTransactions": "支付流水",
+    "paymentCountLabel": "支付笔数",
+    "chartRefundStatusDesc": "退款申请当前处理进度",
+    "goRefunds": "退款管理",
+    "refundCountLabel": "退款单",
+    "recentOrdersDesc": "最新 10 笔订单明细",
+    "todoSnapshotTitle": "经营待办快照",
+    "todoSnapshotDesc": "快速定位待处理订单、退款与目录管理",
+    "amountAxisLabel": "金额 (¥)",
+    "ordersCount": "{count} 笔",
+    "seriesOrderAmount": "订单金额",
+    "seriesOrderCount": "订单数",
+    "kpiGmvTitle": "有效成交额 (GMV)",
+    "kpiGmvSubLeft": "有效订单 {count} 笔",
+    "kpiGmvSubRight": "客单价 {value}",
+    "kpiOrdersSubLeft": "已发货 {fulfilled} · 待发货 {toFulfill}",
+    "kpiOrdersPendingPay": "待支付 {count}",
+    "kpiOrdersNoPendingPay": "无待支付",
+    "kpiRefundsTitle": "退款总额",
+    "kpiRefundsSubLeft": "退款记录共 {count} 笔",
+    "kpiRefundsPending": "待处理 {count}",
+    "kpiRefundsAllHandled": "已全部处理",
+    "kpiCatalogTitle": "在售商品",
+    "kpiCatalogSubLeft": "品牌 {brands} · 分类 {categories}",
+    "kpiCatalogSubRight": "流水 {count} 笔",
+    "todoPendingFulfillLabel": "待发货订单",
+    "todoPendingFulfillDesc": "已支付等待安排发货",
+    "todoPendingPayLabel": "待支付订单",
+    "todoPendingPayDesc": "尚未完成付款的订单",
+    "todoPendingRefundLabel": "待处理退款",
+    "todoPendingRefundDesc": "需运营审核或打款的退款",
+    "todoFulfilledLabel": "已发货订单",
+    "todoFulfilledDesc": "已完成履约的订单",
+    "todoPaymentsLabel": "支付流水核对",
+    "todoPaymentsDesc": "查看渠道交易明细与状态",
+    "todoCatalogLabel": "商品目录管理",
+    "todoCatalogDesc": "共 {brands} 个品牌 / {categories} 个分类"
+  }
 }

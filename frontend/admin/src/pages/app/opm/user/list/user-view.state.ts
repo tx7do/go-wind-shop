@@ -46,7 +46,7 @@ export const useUserViewStore = defineStore("user-view", {
         );
         return this.tenantList;
       } catch (error) {
-        console.error("获取租户列表失败:", error);
+        console.error("Failed to fetch tenant list:", error);
         this.resetTenantList();
       } finally {
         this.loading = false;
@@ -73,7 +73,7 @@ export const useUserViewStore = defineStore("user-view", {
           })
         );
       } catch (error) {
-        console.error(`获取租户[${this.currentTenantId}]的组织失败:`, error);
+        console.error(`Failed to fetch org units for tenant [${this.currentTenantId}]:`, error);
         this.resetOrgUnitList();
       } finally {
         this.loading = false;
@@ -107,7 +107,7 @@ export const useUserViewStore = defineStore("user-view", {
         );
       } catch (error) {
         console.error(
-          `获取租户[${this.currentTenantId}]组织[${this.currentOrgUnitId}]的用户失败:`,
+          `Failed to fetch users for tenant [${this.currentTenantId}] org unit [${this.currentOrgUnitId}]:`,
           error
         );
         this.resetUserList();

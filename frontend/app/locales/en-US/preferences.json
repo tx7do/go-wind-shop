@@ -1,7 +1,20 @@
 {
+  "title": "Preferences",
+  "subtitle": "Customize your browsing experience",
+  "themeMode": "Theme Mode",
+  "themeColor": "Theme Color",
+  "language": "Language",
+  "transition": "Page Transition",
+  "transitionPlaceholder": "Select transition effect",
+  "transitions": {
+    "fade": "Fade",
+    "fadeDown": "Fade Down",
+    "fadeSlide": "Slide",
+    "fadeUp": "Fade Up"
+  },
   "theme": {
-    "light": "Light Mode",
-    "dark": "Dark Mode",
+    "light": "Light",
+    "dark": "Dark",
     "auto": "Auto"
   },
   "content": {
