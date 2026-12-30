@@ -1,6 +1,6 @@
-import { defineComponent, h } from "vue";
+import { defineComponent, Fragment, h } from "vue";
 import type { Component, FunctionalComponent } from "vue";
-import { useDateFormat } from "@vueuse/core";
+import { formatDate } from "@/utils/date";
 import {
   ElDropdown,
   ElDropdownItem,
@@ -41,21 +41,15 @@ function getTagType(
   return value ? "success" : "danger";
 }
 
-function getIconBtnVariant(btn: Record<string, any>): string {
-  const type = btn.attrs?.type;
-  if (type === "danger") return "danger";
-  if (type === "success") return "success";
-  if (type === "warning") return "warning";
-  return "primary";
-}
-
 const ImageCell: FunctionalComponent<CellRendererContext> = ({ col, row, field }) => {
   if (!field) return null;
   const val = row[field];
   const style = `width: ${col.imageWidth ?? 40}px; height: ${col.imageHeight ?? 40}px`;
 
   if (Array.isArray(val)) {
-    return h("template", [
+    return h(
+      Fragment,
+      null,
       val.map((item: string, idx: number) =>
         h(ElImage, {
           src: item,
@@ -64,8 +58,8 @@ const ImageCell: FunctionalComponent<CellRendererContext> = ({ col, row, field }
           previewTeleported: true,
           style,
         })
-      ),
-    ]);
+      )
+    );
   }
 
   return h(ElImage, {
@@ -107,7 +101,12 @@ const SwitchCell = defineComponent({
 });
 
 const DateCell: FunctionalComponent<CellRendererContext> = ({ col, row, field }) => {
-  return row[field] ? useDateFormat(row[field], col.dateFormat ?? "YYYY-MM-DD HH:mm:ss").value : "";
+  // 统一走 admin-core 的 formatDate：先按原义解析（尊重 Z/±hh:mm 偏移）再换算
+  // 上海挂钟展示。不能走 useDateFormat/xe-utils——toStringDate 对 ISO-Z 串丢偏移，
+  // 把 UTC 挂钟数字当本地挂钟重排，时间列整体早 8 小时。
+  return row[field]
+    ? formatDate(row[field] as never, col.dateFormat ?? "YYYY-MM-DD HH:mm:ss") || ""
+    : "";
 };
 
 const LinkCell: FunctionalComponent<CellRendererContext> = ({ row, field }) => {
@@ -142,7 +141,9 @@ const ToolCell = defineComponent({
         return !codes || hasAccess(codes);
       });
 
-      // 操作列定式：>3 个操作不堆行内，行内只留前 3 个，「更多」下拉收其余（图标+文本，与行内同款）。
+      // 操作列定式：>3 个操作不堆行内，行内只留前 3 个，「更多」下拉收其余（行内图标+文本；
+      // 触发器只留图标，文案由原生 title 兜底——EP 的 ElTooltip 与 ElDropdown 默认插槽的
+      // ElOnlyChild 单子节点约束嵌套不稳，不冒险）。
       const inline = buttons.slice(0, 3);
       const overflow = buttons.slice(3);
 
@@ -179,10 +180,17 @@ const ToolCell = defineComponent({
             {
               // 触发器独占默认插槽（ElOnlyChild 要求恰好一个子节点），菜单走具名 #dropdown 插槽
               default: () =>
-                h(ElButton, { link: true, type: "primary", size: "small" }, () => [
-                  $t("common.button.more"),
-                  h(SvgIcon, { icon: "lucide:chevron-down", size: 14 }),
-                ]),
+                h(
+                  ElButton,
+                  {
+                    link: true,
+                    type: "primary",
+                    size: "small",
+                    title: $t("common.button.more"),
+                    "aria-label": $t("common.button.more"),
+                  },
+                  () => [h(SvgIcon, { icon: "lucide:chevron-down", size: 14 })]
+                ),
               dropdown: () =>
                 h(ElDropdownMenu, null, () =>
                   overflow.map((btn: any) => {

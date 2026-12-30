@@ -41,6 +41,10 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           target: env.VITE_APP_API_URL || "http://localhost:10600",
           // 后端按 /admin/v1 前缀注册路由（剥前缀会全量 404），前缀原样透传
         },
+        "/demo-images": {
+          changeOrigin: true,
+          target: "http://127.0.0.1:10400",
+        },
       },
     },
     plugins: [

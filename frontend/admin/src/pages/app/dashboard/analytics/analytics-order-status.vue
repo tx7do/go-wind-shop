@@ -18,35 +18,37 @@ interface StatusSlice {
 
 const props = defineProps<{
   data: StatusSlice[];
+  centerLabel?: string;
 }>();
 
 const chartRef = ref<EchartsUIType>();
 const { renderEcharts } = useEcharts(chartRef);
 const { isDark } = usePreferences();
 
-// 主题色——与 Element Plus 语义色解耦的固定调色板，用于饼图分片着色。
-// 注入的 color 来自 props（由父组件按状态语义映射为 success/danger 等）。
-const TEXT_PRIMARY = computed(() => (isDark.value ? "#ffffff" : "#303133"));
-const TEXT_SECONDARY = computed(() => (isDark.value ? "#8c8c8c" : "#909399"));
+const TEXT_PRIMARY = computed(() => (isDark.value ? "#f1f5f9" : "#1f2937"));
+const TEXT_SECONDARY = computed(() => (isDark.value ? "#94a3b8" : "#6b7280"));
 const TOOLTIP_BG = computed(() =>
-  isDark.value ? "rgba(40,40,40,0.96)" : "rgba(255,255,255,0.96)"
+  isDark.value ? "rgba(22,31,48,0.96)" : "rgba(255,255,255,0.96)"
 );
-const TOOLTIP_BORDER = computed(() => (isDark.value ? "#4c4d4f" : "#eee"));
+const TOOLTIP_BORDER = computed(() => (isDark.value ? "#273549" : "#e5eaf2"));
 
-// 将语义标签解析为 Element Plus 当前主题（亮/暗）下的实际颜色值。
-// ECharts 渲染到 canvas，无法解析 CSS var()，故需用 getComputedStyle
-// 取出 var 在当前主题下解析后的字面量 hex。该 computed 依赖 isDark
-// （上方 TEXT_* 已读取），主题切换时整体重算，颜色随之刷新。
+const FALLBACK_COLORS: Record<StatusSlice["semantic"], string> = {
+  primary: "#3b82f6",
+  success: "#22c55e",
+  warning: "#f59e0b",
+  danger: "#f43f5e",
+  info: "#94a3b8",
+};
+
 function semanticToColor(sem: StatusSlice["semantic"]): string {
-  const varName = `--el-color-${sem}`;
   const resolved = getComputedStyle(document.documentElement)
-    .getPropertyValue(varName)
+    .getPropertyValue(`--el-color-${sem}`)
     .trim();
-  // 解析失败时回退到中性灰字面量（canvas 可用），避免回退到黑色。
-  return resolved || "#909399";
+  return resolved || FALLBACK_COLORS[sem] || "#94a3b8";
 }
 
 const chartOptions = computed<EChartsOption>(() => {
+  const total = props.data.reduce((sum, s) => sum + s.value, 0);
   const seriesData = props.data.map((slice) => ({
     name: slice.name,
     value: slice.value,
@@ -58,25 +60,49 @@ const chartOptions = computed<EChartsOption>(() => {
       trigger: "item",
       backgroundColor: TOOLTIP_BG.value,
       borderColor: TOOLTIP_BORDER.value,
+      borderWidth: 1,
       borderRadius: 8,
       padding: [10, 14],
-      textStyle: { color: TEXT_PRIMARY.value, fontSize: 13 },
-      formatter: "{b}<br/>{c} ({d}%)",
+      textStyle: { color: TEXT_PRIMARY.value, fontSize: 12 },
+      formatter: "{b}<br/><strong>{c}</strong> ({d}%)",
+    },
+    title: {
+      text: String(total),
+      subtext: props.centerLabel || "总计",
+      left: "center",
+      top: "29%",
+      itemGap: 4,
+      textStyle: {
+        fontSize: 24,
+        fontWeight: 700,
+        color: TEXT_PRIMARY.value,
+      },
+      subtextStyle: {
+        fontSize: 11,
+        color: TEXT_SECONDARY.value,
+      },
     },
     legend: {
-      type: "scroll",
+      type: "plain",
       bottom: 0,
       left: "center",
       icon: "circle",
       itemWidth: 8,
       itemHeight: 8,
+      itemGap: 10,
       textStyle: { color: TEXT_SECONDARY.value, fontSize: 11 },
+      formatter: (name: string) => {
+        const hit = props.data.find((s) => s.name === name);
+        if (!hit) return name;
+        const pct = total > 0 ? Math.round((hit.value / total) * 100) : 0;
+        return `${name} ${hit.value} (${pct}%)`;
+      },
     },
     series: [
       {
         type: "pie",
-        center: ["50%", "42%"],
-        radius: ["40%", "62%"],
+        center: ["50%", "37%"],
+        radius: ["48%", "69%"],
         avoidLabelOverlap: true,
         padAngle: 2,
         itemStyle: { borderRadius: 4, borderWidth: 0 },

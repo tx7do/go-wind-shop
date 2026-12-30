@@ -1,20 +1,84 @@
 <template>
   <div class="app-container h-full flex flex-1 flex-col">
-    <el-alert
-      :title="$t('pages.mall.stockOpLog.alert')"
-      type="info"
-      :closable="false"
-      show-icon
-      class="mb-4"
-    />
+    <div class="sol-alert">
+      <Icon icon="lucide:info" width="15" height="15" class="sol-alert__icon" />
+      <span>{{ $t("pages.mall.stockOpLog.alert") }}</span>
+    </div>
 
     <ProPage ref="pageRef" :config="pageConfig">
+      <template #id="scope: any">
+        <span class="sol-id tabular-nums">#{{ scope.row.id }}</span>
+      </template>
+
+      <template #skuId="scope: any">
+        <code v-if="scope.row.skuId" class="sol-sku tabular-nums">#{{ scope.row.skuId }}</code>
+        <span v-else class="sol-muted">—</span>
+      </template>
+
+      <template #productId="scope: any">
+        <button
+          v-if="Number(scope.row.productId) > 0"
+          type="button"
+          class="sol-link tabular-nums"
+          @click="router.push(`/mall/products/${scope.row.productId}/edit?step=1`)"
+        >
+          <span>#{{ scope.row.productId }}</span>
+          <Icon icon="lucide:arrow-up-right" width="12" height="12" class="sol-link__icon" />
+        </button>
+        <span v-else class="sol-muted">—</span>
+      </template>
+
+      <template #delta="scope: any">
+        <span
+          class="sol-delta tabular-nums"
+          :class="Number(scope.row.delta ?? 0) >= 0 ? 'is-plus' : 'is-minus'"
+        >
+          {{ Number(scope.row.delta ?? 0) >= 0 ? "+" : "" }}{{ scope.row.delta ?? 0 }}
+        </span>
+      </template>
+
+      <template #change="scope: any">
+        <span class="sol-change tabular-nums">
+          <span class="sol-change__before">{{ scope.row.stockBefore ?? 0 }}</span>
+          <span class="sol-change__arrow">→</span>
+          <span class="sol-change__after">{{ scope.row.stockAfter ?? 0 }}</span>
+        </span>
+      </template>
+
+      <template #refId="scope: any">
+        <button
+          v-if="Number(scope.row.refId) > 0"
+          type="button"
+          class="sol-link tabular-nums"
+          @click="router.push('/trade/fulfillment/orders')"
+        >
+          <span>#{{ scope.row.refId }}</span>
+          <Icon icon="lucide:arrow-up-right" width="12" height="12" class="sol-link__icon" />
+        </button>
+        <span v-else class="sol-muted">—</span>
+      </template>
+
+      <template #createdBy="scope: any">
+        <span v-if="Number(scope.row.createdBy) > 0" class="sol-user tabular-nums">
+          用户 #{{ scope.row.createdBy }}
+        </span>
+        <span v-else class="sol-muted">系统</span>
+      </template>
+
+      <template #remark="scope: any">
+        <span v-if="scope.row.remark && scope.row.remark !== '-'" class="sol-remark">
+          {{ scope.row.remark }}
+        </span>
+        <span v-else class="sol-muted">—</span>
+      </template>
     </ProPage>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref, computed } from "vue";
+import { useRouter } from "vue-router";
+import { Icon } from "@iconify/vue";
 
 import ProPage from "@/components/Pro/ProPage/index.vue";
 import type { ProPageConfig } from "@/components/Pro/ProPage/types";
@@ -23,7 +87,23 @@ import { fetchListStockOpLogs } from "@/api/composables";
 import { PaginationQuery } from "@/core/transport/rest";
 import { $t } from "@/core/i18n";
 
+const router = useRouter();
 const pageRef = ref();
+
+const reasonLabelMap: Record<string, string> = {
+  ORDER_DEDUCT: $t("pages.mall.stockOpLog.reasonLabel.ORDER_DEDUCT"),
+  CANCEL_RESTORE: $t("pages.mall.stockOpLog.reasonLabel.CANCEL_RESTORE"),
+  REFUND_RESTORE: $t("pages.mall.stockOpLog.reasonLabel.REFUND_RESTORE"),
+  MANUAL_ADJUST: $t("pages.mall.stockOpLog.reasonLabel.MANUAL_ADJUST"),
+};
+
+// @ts-ignore - intentional incomplete record mirroring existing convention
+const reasonTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
+  ORDER_DEDUCT: "info",
+  CANCEL_RESTORE: "warning",
+  REFUND_RESTORE: "warning",
+  MANUAL_ADJUST: "primary",
+};
 
 const pageConfig = computed<ProPageConfig>(() => ({
   skeleton: true,
@@ -31,25 +111,28 @@ const pageConfig = computed<ProPageConfig>(() => ({
     grid: true,
     fields: [
       {
+        type: "input",
         field: "skuId",
         label: $t("pages.mall.stockOpLog.skuId"),
-        component: "el-input-number",
-        componentProps: { controls: false, min: 1, style: { width: "100%" } },
+        attrs: { placeholder: "请输入 SKU ID", clearable: true },
       },
       {
+        type: "select",
         field: "reason",
         label: $t("pages.mall.stockOpLog.reason"),
-        component: "el-select",
-        componentProps: {
-          clearable: true,
-          style: { width: "100%" },
-        },
+        attrs: { placeholder: "全部原因", clearable: true },
         options: [
-          { label: $t("pages.mall.stockOpLog.reasonLabel.ORDER_DEDUCT"), value: "ORDER_DEDUCT" },
-          { label: $t("pages.mall.stockOpLog.reasonLabel.CANCEL_RESTORE"), value: "CANCEL_RESTORE" },
-          { label: $t("pages.mall.stockOpLog.reasonLabel.REFUND_RESTORE"), value: "REFUND_RESTORE" },
-          { label: $t("pages.mall.stockOpLog.reasonLabel.MANUAL_ADJUST"), value: "MANUAL_ADJUST" },
+          { label: reasonLabelMap.ORDER_DEDUCT, value: "ORDER_DEDUCT" },
+          { label: reasonLabelMap.CANCEL_RESTORE, value: "CANCEL_RESTORE" },
+          { label: reasonLabelMap.REFUND_RESTORE, value: "REFUND_RESTORE" },
+          { label: reasonLabelMap.MANUAL_ADJUST, value: "MANUAL_ADJUST" },
         ],
+      },
+      {
+        type: "input",
+        field: "refId",
+        label: $t("pages.mall.stockOpLog.refId"),
+        attrs: { placeholder: "请输入关联单据 ID", clearable: true },
       },
     ],
   },
@@ -59,7 +142,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       const { page, pageSize, ...queryParams } = query;
       const result = await fetchListStockOpLogs(
         new PaginationQuery({
-          paging: { page: page || 1, pageSize: pageSize || 10 },
+          paging: { page: page || 1, pageSize: pageSize || 20 },
           formValues: queryParams,
         })
       );
@@ -69,91 +152,77 @@ const pageConfig = computed<ProPageConfig>(() => ({
     defaultToolbar: ["refresh", "exports", "filter"],
     tableAttrs: { border: true, stripe: false },
     columns: [
-      { type: "index", label: $t("common.table.seq"), width: 60 },
       {
         prop: "id",
         label: "ID",
-        minWidth: 80,
-        align: "left",
+        width: 78,
+        align: "center",
+        slotName: "id",
       },
       {
         prop: "skuId",
         label: $t("pages.mall.stockOpLog.skuId"),
-        minWidth: 90,
-        align: "left",
+        width: 100,
+        align: "center",
+        slotName: "skuId",
       },
       {
         prop: "productId",
         label: $t("pages.mall.stockOpLog.productId"),
-        minWidth: 90,
-        align: "left",
+        width: 96,
+        align: "center",
+        slotName: "productId",
       },
       {
         prop: "delta",
         label: $t("pages.mall.stockOpLog.delta"),
-        minWidth: 90,
+        width: 92,
         align: "right",
-        cellType: "tag",
-        tagTypeMap: {} as Record<string, string>,
-        // 正负着色由 formatter 处理（tagTypeMap 仅静态键）
-        formatter: (row: any) => (row.delta > 0 ? `+${row.delta}` : `${row.delta}`),
+        slotName: "delta",
       },
       {
         prop: "stockBefore",
-        label: $t("pages.mall.stockOpLog.stockBefore"),
-        minWidth: 100,
-        align: "right",
-      },
-      {
-        prop: "stockAfter",
-        label: $t("pages.mall.stockOpLog.stockAfter"),
-        minWidth: 100,
-        align: "right",
+        label: "库存变化",
+        width: 116,
+        align: "center",
+        slotName: "change",
       },
       {
         prop: "reason",
         label: $t("pages.mall.stockOpLog.reason"),
-        minWidth: 110,
-        align: "left",
+        width: 108,
+        align: "center",
         cellType: "tag",
-        tagTypeMap: {
-          ORDER_DEDUCT: "info",
-          CANCEL_RESTORE: "warning",
-          REFUND_RESTORE: "warning",
-          MANUAL_ADJUST: "primary",
-        } as Record<string, "success" | "primary" | "warning" | "danger" | "info">,
-        labelMap: {
-          ORDER_DEDUCT: $t("pages.mall.stockOpLog.reasonLabel.ORDER_DEDUCT"),
-          CANCEL_RESTORE: $t("pages.mall.stockOpLog.reasonLabel.CANCEL_RESTORE"),
-          REFUND_RESTORE: $t("pages.mall.stockOpLog.reasonLabel.REFUND_RESTORE"),
-          MANUAL_ADJUST: $t("pages.mall.stockOpLog.reasonLabel.MANUAL_ADJUST"),
-        },
+        tagTypeMap: reasonTagTypeMap,
+        labelMap: reasonLabelMap,
       },
       {
         prop: "refId",
         label: $t("pages.mall.stockOpLog.refId"),
-        minWidth: 90,
-        align: "left",
+        width: 100,
+        align: "center",
+        slotName: "refId",
       },
       {
         prop: "remark",
         label: $t("pages.mall.stockOpLog.remark"),
-        minWidth: 140,
+        minWidth: 160,
         align: "left",
-        showOverflowTooltip: true,
+        slotName: "remark",
       },
       {
         prop: "createdBy",
         label: $t("pages.mall.stockOpLog.createdBy"),
-        minWidth: 90,
-        align: "left",
+        width: 96,
+        align: "center",
+        slotName: "createdBy",
       },
       {
         prop: "createdAt",
         label: $t("pages.mall.stockOpLog.createdAt"),
-        minWidth: 160,
+        minWidth: 152,
         cellType: "date",
-        dateFormat: "YYYY-MM-DD HH:mm:ss",
+        dateFormat: "YYYY-MM-DD HH:mm",
       },
     ],
   },
@@ -166,5 +235,113 @@ const pageConfig = computed<ProPageConfig>(() => ({
   width: 100%;
   min-width: 0;
   flex-shrink: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sol-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #475569;
+  background-color: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+
+  html.dark & {
+    color: #94a3b8;
+    background-color: rgba(148, 163, 184, 0.06);
+    border-color: rgba(148, 163, 184, 0.16);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    color: #60a5fa;
+  }
+}
+
+.sol-id {
+  font-size: 12.5px;
+  color: var(--el-text-color-secondary);
+}
+
+.sol-sku {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--el-text-color-regular);
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.sol-delta {
+  font-size: 13.5px;
+  font-weight: 700;
+
+  &.is-plus {
+    color: #10b981;
+  }
+
+  &.is-minus {
+    color: #f43f5e;
+  }
+}
+
+.sol-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+
+  &__before {
+    color: var(--el-text-color-secondary);
+  }
+
+  &__arrow {
+    color: var(--el-text-color-placeholder);
+  }
+
+  &__after {
+    font-weight: 600;
+    color: var(--el-text-color-primary);
+  }
+}
+
+.sol-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gowind-primary-text);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &__icon {
+    opacity: 0.72;
+  }
+}
+
+.sol-user,
+.sol-remark {
+  font-size: 12.5px;
+  color: var(--el-text-color-regular);
+}
+
+.sol-muted {
+  color: var(--el-text-color-placeholder);
 }
 </style>

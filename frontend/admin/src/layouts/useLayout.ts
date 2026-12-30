@@ -7,7 +7,8 @@ import { computed, watch } from "vue";
 import { useRoute } from "vue-router";
 
 import { useAccessStore } from "@/stores";
-import { preferences, preferencesManager, usePreferences } from "@/core/preferences";
+import { preferences, usePreferences } from "@/core/preferences";
+import { preferencesManager } from "@/core/preferences";
 
 export function useLayout() {
   const route = useRoute();

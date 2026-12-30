@@ -56,7 +56,10 @@
     "nightOpsDetail": "深夜时段的操作偏离常规作息，若非计划内变更/运维窗口，建议与该账号持有人核实。",
     "failedOpsTitle": "操作失败集中：账号 {username} 24h 内失败操作 {count} 次（共 {total} 次）",
     "failedOpsDetail": "连续失败可能意味着权限不足或越权尝试，建议在操作日志中核对失败资源与原因。",
-    "sensitiveOpsTitle": "存在 {count} 条敏感操作（删除/导出/授权变更）"
+    "sensitiveOpsTitle": "存在 {count} 条敏感操作（删除/导出/授权变更）",
+    "subtitle": "近 24 小时审计明细 · 行为模式挖掘",
+    "noAnomaly": "最近 24 小时未检测到异常行为模式。",
+    "generatedAt": "生成于 {time}"
   },
   "workspace": {
     "greeting": {
@@ -83,7 +86,15 @@
       "title": "我的活跃会话",
       "manage": "管理会话",
       "empty": "暂无活跃会话"
-    }
+    },
+    "myTodos": {
+      "title": "我的待办",
+      "viewAll": "前往审批",
+      "empty": "暂无待办审批",
+      "pendingStatus": "待审批",
+      "instancePrefix": "实例"
+    },
+    "goAnalytics": "数据分析"
   },
   "metricCardOrdersTitle": "订单",
   "metricCardOrdersDesc": "订单总数（所有状态）",
@@ -107,5 +118,27 @@
   "recentOrdersDesc": "最近创建的订单（所有状态）。",
   "loadError": "数据加载失败",
   "retry": "重试",
-  "noData": "暂无数据"
+  "noData": "暂无数据",
+  "tenantCount": "租户总数",
+  "enabledTasks": "启用任务",
+  "pageTitle": "数据分析",
+  "pageSubtitle": "平台运行态势、登录安全与操作审计总览",
+  "range7d": "近 7 天",
+  "range14d": "近 14 天",
+  "range30d": "近 30 天",
+  "refresh": "刷新",
+  "updatedAt": "更新于 {time}",
+  "newUsers7d": "近 7 天新增 {count}",
+  "successRate": "成功率 {rate}",
+  "failedCount": "失败 {count}",
+  "tasksEnabled": "定时任务 {enabled} / {total}",
+  "seriesLoginSuccess": "登录成功",
+  "seriesLoginFailed": "登录失败",
+  "seriesOperation": "操作审计",
+  "totalOperations": "总操作",
+  "loginSuccessRate": "成功率",
+  "topActiveUsers": "高频操作用户",
+  "topFailedIps": "异常登录失败 IP",
+  "timesUnit": "{count} 次",
+  "failedBadge": "失败 {count}"
 }

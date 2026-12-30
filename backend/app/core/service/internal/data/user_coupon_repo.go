@@ -1,4 +1,4 @@
-package data
+﻿package data
 
 import (
 	"context"
@@ -190,7 +190,7 @@ func (r *UserCouponRepo) Update(ctx context.Context, req *couponV1.UpdateUserCou
 		}
 	}
 
-	builder := r.entClient.Client().Debug().UserCoupon.Update()
+	builder := r.entClient.Client().UserCoupon.Update()
 
 	err := r.repository.UpdateX(ctx, builder, req.Data, req.GetUpdateMask(),
 		func(dto *couponV1.UserCoupon) {
@@ -217,7 +217,7 @@ func (r *UserCouponRepo) Delete(ctx context.Context, req *couponV1.DeleteUserCou
 		return couponV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().UserCoupon.Delete()
+	builder := r.entClient.Client().UserCoupon.Delete()
 
 	var err error
 	_, err = r.repository.Delete(ctx, builder, func(s *sql.Selector) {

@@ -56,7 +56,10 @@
     "nightOpsDetail": "Late-night activity deviates from normal patterns. If this was not a planned change window, check with the account owner.",
     "failedOpsTitle": "Clustered failures: account {username} had {count} failed operations ({total} total) in 24h",
     "failedOpsDetail": "Repeated failures may indicate missing permissions or probing. Review the failed resources and reasons in the operation log.",
-    "sensitiveOpsTitle": "{count} sensitive operations detected (delete/export/authorization changes)"
+    "sensitiveOpsTitle": "{count} sensitive operations detected (delete/export/authorization changes)",
+    "subtitle": "24h audit trail · behavior pattern mining",
+    "noAnomaly": "No anomalous behavior patterns detected in the last 24 hours.",
+    "generatedAt": "Generated at {time}"
   },
   "workspace": {
     "greeting": {
@@ -83,7 +86,15 @@
       "title": "My Active Sessions",
       "manage": "Manage sessions",
       "empty": "No active sessions"
-    }
+    },
+    "myTodos": {
+      "title": "My Pending Tasks",
+      "viewAll": "Go to Approvals",
+      "empty": "No pending approvals",
+      "pendingStatus": "Pending",
+      "instancePrefix": "Instance"
+    },
+    "goAnalytics": "Analytics"
   },
   "metricCardOrdersTitle": "Orders",
   "metricCardOrdersDesc": "Total order count (all statuses)",
@@ -107,5 +118,27 @@
   "recentOrdersDesc": "Most recently created orders across all statuses.",
   "loadError": "Failed to load data",
   "retry": "Retry",
-  "noData": "No data"
+  "noData": "No data",
+  "tenantCount": "Total Tenants",
+  "enabledTasks": "Enabled Tasks",
+  "pageTitle": "Analytics",
+  "pageSubtitle": "Platform activity, login health, and audit overview",
+  "range7d": "7 Days",
+  "range14d": "14 Days",
+  "range30d": "30 Days",
+  "refresh": "Refresh",
+  "updatedAt": "Updated at {time}",
+  "newUsers7d": "+{count} in 7d",
+  "successRate": "Success {rate}",
+  "failedCount": "{count} failed",
+  "tasksEnabled": "Tasks {enabled} / {total}",
+  "seriesLoginSuccess": "Login Success",
+  "seriesLoginFailed": "Login Failed",
+  "seriesOperation": "Operations",
+  "totalOperations": "Total Ops",
+  "loginSuccessRate": "Success Rate",
+  "topActiveUsers": "Top Active Users",
+  "topFailedIps": "Top Failed Login IPs",
+  "timesUnit": "{count}",
+  "failedBadge": "{count} failed"
 }

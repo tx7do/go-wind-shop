@@ -48,5 +48,10 @@
   "logPurge": "清理90天前",
   "logPurgeConfirmDesc": "将删除 90 天前的全部执行日志，确定继续吗？",
   "logPurgeSuccess": "已清理 {count} 条日志",
-  "viewLogTitle": "查看脚本日志"
+  "viewLogTitle": "查看脚本日志",
+  "hookPoints": "钩子点",
+  "hookPointsTitle": "已注册钩子点",
+  "hookPointsEmpty": "暂无已注册钩子点",
+  "hookPointScriptCount": "{count} 个脚本",
+  "languages": "支持语言"
 }

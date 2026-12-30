@@ -61,5 +61,7 @@
   "quota_USER_LIMIT": "用户数",
   "quota_STORAGE": "存储空间 (MB)",
   "quota_API_CALL": "API 调用次数",
-  "quota_AI_TOKENS": "AI Token 用量"
+  "quota_AI_TOKENS": "AI Token 用量",
+  "name": "任务名称",
+  "namePlaceholder": "留空则默认使用任务标识"
 }

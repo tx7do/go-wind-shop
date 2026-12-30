@@ -8,7 +8,7 @@ const tenant: RouteRecordRaw[] = [
     component: Layout,
     redirect: "/tenant/members",
     meta: {
-      order: 15,
+      order: 12,
       icon: "lucide:building-2",
       title: "routes.tenant.moduleName",
       authority: ["sys:platform_admin"],

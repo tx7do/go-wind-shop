@@ -5,34 +5,53 @@
     :config="{ component: 'drawer', drawer: { size: DRAWER_WIDTH } }"
     :close-guard="guard.allowClose"
   >
-    <ElForm
-      ref="formRef"
-      :model="formData"
-      :rules="formRules"
-      label-width="120px"
-      class="drawer-form"
-    >
-      <!-- 基本信息 -->
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
+    <div class="space-y-4">
+      <!-- 卡片 1：基本信息（对齐 org-drawer.vue 基座规范） -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+        >
+          {{ $t("common.section.basic") }}
+        </div>
 
-      <ElFormItem :label="$t('common.table.sortOrder')" prop="sortOrder">
-        <ElInputNumber
-          v-model="formData.sortOrder"
-          :min="1"
-          :max="9999"
-          controls-position="right"
-          :placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
+        <ElForm
+          ref="formRef"
+          :model="formData"
+          :rules="formRules"
+          label-position="top"
+          class="drawer-form"
+        >
+          <ElFormItem :label="$t('common.table.sortOrder')" prop="sortOrder">
+            <ElInputNumber
+              v-model="formData.sortOrder"
+              :min="1"
+              :max="9999"
+              style="width: 100%"
+            />
+          </ElFormItem>
+        </ElForm>
+      </div>
+
+      <!-- 卡片 2：多语言信息 -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+        >
+          多语言信息
+        </div>
+
+        <TranslationTabs
+          v-if="visible && formData.translations"
+          v-model="formData.translations"
+          :fields="translationFields"
+          title=""
         />
-      </ElFormItem>
-    </ElForm>
-
-    <!-- 多语言翻译 -->
-    <TranslationTabs
-      v-if="visible && formData.translations"
-      v-model="formData.translations"
-      :fields="translationFields"
-    />
+      </div>
+    </div>
 
     <template #footer>
       <div class="drawer-footer">
@@ -40,7 +59,7 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ $t("common.button.confirm") }}
+          {{ isCreate ? "创建属性" : "保存修改" }}
         </ElButton>
       </div>
     </template>
@@ -81,7 +100,9 @@ const formData = reactive<{ sortOrder: number; translations: any[] }>({
   translations: [],
 });
 
-const formRules: FormRules = {};
+const formRules: FormRules = {
+  sortOrder: [{ required: true, message: "请输入排序值", trigger: "change" }],
+};
 
 const translationFields: TranslationFieldConfig[] = [
   { prop: "name", label: $t("pages.mall.productAttribute.name"), type: "input" },
@@ -93,7 +114,6 @@ const title = computed(() =>
     : $t("pages.mall.productAttribute.button.update")
 );
 
-// 关闭守卫：遮罩/ESC/X/取消统一，脏数据先确认（docs/form_drawer_close_guard.md）
 const guard = useDrawerCloseGuard(() => ({ ...formData }));
 
 function open(row?: any) {
@@ -119,7 +139,6 @@ function open(row?: any) {
     resetForm();
   }
 
-  // 填充完成后记录基线快照（回填不算脏；编辑异步回填在 then 里重记）
   guard.syncBaseline();
 }
 
@@ -177,7 +196,16 @@ defineExpose({
 
 <style lang="scss" scoped>
 .drawer-form {
-  padding-right: 10px;
+  :deep(.el-form-item:last-child) {
+    margin-bottom: 0;
+  }
+
+  :deep(.el-form-item__label) {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    padding-bottom: 6px;
+  }
 }
 
 .drawer-footer {

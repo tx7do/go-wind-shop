@@ -1,4 +1,4 @@
-package data
+﻿package data
 
 import (
 	"context"
@@ -113,7 +113,7 @@ func (r *WishlistRepo) Delete(ctx context.Context, req *wishlistV1.DeleteWishlis
 		return wishlistV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().Wishlist.Delete()
+	builder := r.entClient.Client().Wishlist.Delete()
 
 	var err error
 	_, err = r.repository.Delete(ctx, builder, func(s *sql.Selector) {

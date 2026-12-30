@@ -1,11 +1,10 @@
-package service
+﻿package service
 
 import (
 	"context"
 	"go-wind-shop/pkg/logx"
 
 	paginationV1 "github.com/tx7do/go-crud/api/gen/go/pagination/v1"
-	sliceutil "github.com/tx7do/go-utils/sliceutil"
 	"github.com/tx7do/go-utils/trans"
 	"github.com/tx7do/kratos-bootstrap/bootstrap"
 	"google.golang.org/protobuf/types/known/emptypb"
@@ -86,17 +85,23 @@ func (s *FileService) Update(ctx context.Context, req *storageV1.UpdateFileReque
 	req.Data.ContentHash = nil
 	req.Data.TenantId = nil
 	req.Data.UpdatedBy = trans.Ptr(operator.GetUserId())
-	if req.UpdateMask != nil {
-		req.UpdateMask.Paths = sliceutil.FilterBlacklist(req.UpdateMask.Paths, []string{
-			"bucket_name", "bucketName",
-			"file_directory", "fileDirectory",
-			"save_file_name", "saveFileName",
-			"provider",
-			"size",
-			"content_hash", "contentHash",
-			"tenant_id", "tenantId",
-		})
-		req.UpdateMask.Paths = append(req.UpdateMask.Paths, "updated_by")
+		if req.UpdateMask != nil {
+		blocked := map[string]struct{}{
+			"bucket_name": {}, "bucketName": {},
+			"file_directory": {}, "fileDirectory": {},
+			"save_file_name": {}, "saveFileName": {},
+			"provider":     {},
+			"size":         {},
+			"content_hash": {}, "contentHash": {},
+			"tenant_id": {}, "tenantId": {},
+		}
+		filtered := make([]string, 0, len(req.UpdateMask.Paths)+1)
+		for _, p := range req.UpdateMask.Paths {
+			if _, ok := blocked[p]; !ok {
+				filtered = append(filtered, p)
+			}
+		}
+		req.UpdateMask.Paths = append(filtered, "updated_by")
 	}
 
 	return s.fileServiceClient.Update(ctx, req)

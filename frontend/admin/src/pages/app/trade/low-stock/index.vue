@@ -1,34 +1,100 @@
 <template>
   <div class="app-container h-full flex flex-1 flex-col">
-    <!--
-      低库存管理台（只读）。
-      数据来源：SKU List RPC，经 stockQty__lte 阈值过滤（后端生成 stock_qty <= N 谓词）。
-      默认阈值 10，与后端 StockAlertService.StockAlertThreshold 一致——
-      该周期任务扫描同阈值低库存 SKU 并发站内预警，此页是其可视化落点，供运营定位补货。
-    -->
-    <el-alert
-      :title="$t('pages.mall.lowStock.alert')"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="mb-4"
-    />
+    <div class="ls-alert">
+      <Icon icon="lucide:triangle-alert" width="15" height="15" class="ls-alert__icon" />
+      <span>{{ $t("pages.mall.lowStock.alert") }}</span>
+    </div>
 
-    <ProPage ref="pageRef" :config="pageConfig" />
+    <ProPage ref="pageRef" :config="pageConfig" @operate="handleOperate">
+      <template #skuCode="scope: any">
+        <code class="ls-code">{{ scope.row.skuCode || "—" }}</code>
+      </template>
+
+      <template #productId="scope: any">
+        <button
+          v-if="scope.row.productId"
+          type="button"
+          class="ls-product-link"
+          @click="router.push(`/mall/products/${scope.row.productId}/edit?step=1`)"
+        >
+          <span>
+            {{ productNameMap.get(Number(scope.row.productId)) || `商品 #${scope.row.productId}` }}
+          </span>
+          <Icon icon="lucide:arrow-up-right" width="12" height="12" class="ls-product-link__icon" />
+        </button>
+        <span v-else class="ls-muted">—</span>
+      </template>
+
+      <template #stockQty="scope: any">
+        <el-tag
+          size="small"
+          effect="plain"
+          :type="Number(scope.row.stockQty ?? 0) <= 0 ? 'danger' : 'warning'"
+          class="tabular-nums"
+        >
+          {{ Number(scope.row.stockQty ?? 0) <= 0 ? "缺货 · 0" : `偏低 · ${scope.row.stockQty}` }}
+        </el-tag>
+      </template>
+    </ProPage>
+
+    <StockAdjustDrawer ref="stockAdjustRef" @success="handleSuccess" />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, computed } from "vue";
+import { ref, computed, onMounted } from "vue";
+import { useRouter } from "vue-router";
+import { Icon } from "@iconify/vue";
 
 import ProPage from "@/components/Pro/ProPage/index.vue";
 import type { ProPageConfig } from "@/components/Pro/ProPage/types";
+import StockAdjustDrawer from "@/pages/app/mall/sku/stock-adjust-drawer.vue";
 
-import { fetchListSkus } from "@/api/composables";
+import { fetchListSkus, fetchListProducts } from "@/api/composables";
 import { PaginationQuery } from "@/core/transport/rest";
-import { $t } from "@/core/i18n";
+import { $t, useI18n } from "@/core/i18n";
+
+const router = useRouter();
+const { locale } = useI18n();
 
 const pageRef = ref();
+const stockAdjustRef = ref();
+
+const productOptions = ref<{ label: string; value: number }[]>([]);
+const productNameMap = ref<Map<number, string>>(new Map());
+
+function getProductName(prod: any): string {
+  const translations = Array.isArray(prod?.translations) ? prod.translations : [];
+  const matched =
+    translations.find((t: any) => t?.languageCode === locale.value) || translations[0];
+  return matched?.name || `#${prod.id}`;
+}
+
+async function loadProducts() {
+  try {
+    const resp = await fetchListProducts(
+      new PaginationQuery({ paging: { page: 1, pageSize: 500 } })
+    );
+    const items = (resp.items || []) as any[];
+    const map = new Map<number, string>();
+    const opts: { label: string; value: number }[] = [];
+    items.forEach((p) => {
+      const id = Number(p.id);
+      const name = getProductName(p);
+      map.set(id, name);
+      opts.push({ label: `${name} (#${id})`, value: id });
+    });
+    productNameMap.value = map;
+    productOptions.value = opts;
+  } catch {
+    productNameMap.value = new Map();
+    productOptions.value = [];
+  }
+}
+
+onMounted(() => {
+  loadProducts();
+});
 
 const pageConfig = computed<ProPageConfig>(() => ({
   skeleton: true,
@@ -36,13 +102,18 @@ const pageConfig = computed<ProPageConfig>(() => ({
     grid: true,
     fields: [
       {
-        // 阈值过滤：formValues 透传为后端 query JSON，
-        // 经 stockQty__lte → stock_qty LTE 谓词。默认 10 与后端告警阈值对齐。
         type: "input-number",
         label: $t("pages.mall.lowStock.threshold"),
         field: "stockQty__lte",
         initialValue: 10,
-        attrs: { min: 0, controlsPosition: "right" },
+        attrs: { min: 0 },
+      },
+      {
+        type: "select",
+        label: $t("pages.mall.sku.productId"),
+        field: "productId",
+        attrs: { placeholder: "全部商品", clearable: true, filterable: true },
+        options: productOptions.value,
       },
     ],
   },
@@ -50,14 +121,16 @@ const pageConfig = computed<ProPageConfig>(() => ({
   table: {
     listAction: async (query: any) => {
       const { page, pageSize, ...queryParams } = query;
-      // 兜底：ProPage 的 initialValue 只回填表单 UI，不进首次请求——
-      // 缺省时补上默认阈值 10（与后端告警扫描阈值一致），否则首屏会展示全部 SKU
-      if (queryParams.stockQty__lte === undefined || queryParams.stockQty__lte === null || queryParams.stockQty__lte === "") {
+      if (
+        queryParams.stockQty__lte === undefined ||
+        queryParams.stockQty__lte === null ||
+        queryParams.stockQty__lte === ""
+      ) {
         queryParams.stockQty__lte = 10;
       }
       const result = await fetchListSkus(
         new PaginationQuery({
-          paging: { page: page || 1, pageSize: pageSize || 10 },
+          paging: { page: page || 1, pageSize: pageSize || 20 },
           formValues: queryParams,
         })
       );
@@ -67,35 +140,62 @@ const pageConfig = computed<ProPageConfig>(() => ({
     defaultToolbar: ["refresh", "exports", "filter"],
     tableAttrs: { border: true, stripe: false },
     columns: [
-      { type: "index", label: $t("common.table.seq"), width: 60 },
-      {
-        prop: "productId",
-        label: $t("pages.mall.sku.productId"),
-        minWidth: 100,
-      },
       {
         prop: "skuCode",
         label: $t("pages.mall.sku.skuCode"),
         minWidth: 160,
-        fixed: "left",
         align: "left",
+        slotName: "skuCode",
+      },
+      {
+        prop: "productId",
+        label: $t("pages.mall.sku.productId"),
+        minWidth: 200,
+        align: "left",
+        slotName: "productId",
       },
       {
         prop: "stockQty",
         label: $t("pages.mall.sku.stockQty"),
-        minWidth: 100,
-        align: "right",
+        width: 120,
+        align: "center",
+        slotName: "stockQty",
       },
       {
         prop: "createdAt",
         label: $t("pages.mall.sku.createdAt"),
-        minWidth: 160,
+        minWidth: 155,
         cellType: "date",
-        dateFormat: "YYYY-MM-DD HH:mm:ss",
+        dateFormat: "YYYY-MM-DD HH:mm",
+      },
+      {
+        prop: "action",
+        label: $t("common.table.action"),
+        fixed: "right",
+        width: 110,
+        cellType: "tool",
+        buttons: [
+          {
+            name: "restock",
+            label: "补货",
+            icon: "lucide:package-plus",
+            attrs: { type: "primary" },
+          },
+        ],
       },
     ],
   },
 }));
+
+function handleOperate(data: { name: string; row: any }) {
+  if (data.name === "restock") {
+    stockAdjustRef.value?.open(data.row);
+  }
+}
+
+function handleSuccess() {
+  pageRef.value?.refresh();
+}
 </script>
 
 <style lang="scss" scoped>
@@ -104,5 +204,68 @@ const pageConfig = computed<ProPageConfig>(() => ({
   width: 100%;
   min-width: 0;
   flex-shrink: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #b45309;
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+
+  html.dark & {
+    color: #fbbf24;
+    background-color: rgba(245, 158, 11, 0.08);
+    border-color: rgba(245, 158, 11, 0.22);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+}
+
+.ls-code {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--el-text-color-regular);
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.ls-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gowind-primary-text);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &__icon {
+    opacity: 0.7;
+  }
+}
+
+.ls-muted {
+  color: var(--el-text-color-placeholder);
 }
 </style>

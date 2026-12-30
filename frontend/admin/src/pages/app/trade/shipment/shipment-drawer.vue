@@ -5,48 +5,68 @@
     :config="{ component: 'drawer', drawer: { size: DRAWER_WIDTH } }"
     :close-guard="guard.allowClose"
   >
-    <ElForm
-      ref="formRef"
-      :model="formData"
-      :rules="formRules"
-      label-width="120px"
-      class="drawer-form"
+    <div
+      class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
     >
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
+      <div
+        class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+      >
+        {{ $t("common.section.basic") }}
+      </div>
 
-      <ElFormItem :label="$t('pages.mall.shipment.create.orderId')" prop="orderId">
-        <ElSelect
-          v-model="formData.orderId"
-          :placeholder="$t('pages.mall.shipment.create.orderIdPlaceholder')"
-          clearable
-          filterable
-          style="width: 100%"
-        >
-          <ElOption
-            v-for="item in orderOptions"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
+      <ElForm
+        ref="formRef"
+        :model="formData"
+        :rules="formRules"
+        label-position="top"
+        class="drawer-form"
+      >
+        <ElFormItem :label="$t('pages.mall.shipment.create.orderId')" prop="orderId">
+          <ElSelect
+            v-model="formData.orderId"
+            placeholder="请选择待发货（已支付）订单"
+            clearable
+            filterable
+            style="width: 100%"
+          >
+            <ElOption
+              v-for="item in orderOptions"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </ElSelect>
+        </ElFormItem>
+
+        <ElFormItem :label="$t('pages.mall.shipment.create.carrier')" prop="carrier">
+          <ElInput
+            v-model="formData.carrier"
+            placeholder="请输入或下方快捷选择承运商"
+            clearable
           />
-        </ElSelect>
-      </ElFormItem>
+          <div class="carrier-chips">
+            <button
+              v-for="c in commonCarriers"
+              :key="c"
+              type="button"
+              class="carrier-chip"
+              :class="{ 'is-active': formData.carrier === c }"
+              @click="formData.carrier = c"
+            >
+              {{ c }}
+            </button>
+          </div>
+        </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.shipment.create.carrier')" prop="carrier">
-        <ElInput
-          v-model="formData.carrier"
-          :placeholder="$t('pages.mall.shipment.create.carrierPlaceholder')"
-          clearable
-        />
-      </ElFormItem>
-
-      <ElFormItem :label="$t('pages.mall.shipment.create.trackingNumber')" prop="trackingNumber">
-        <ElInput
-          v-model="formData.trackingNumber"
-          :placeholder="$t('pages.mall.shipment.create.trackingNumberPlaceholder')"
-          clearable
-        />
-      </ElFormItem>
-    </ElForm>
+        <ElFormItem :label="$t('pages.mall.shipment.create.trackingNumber')" prop="trackingNumber">
+          <ElInput
+            v-model="formData.trackingNumber"
+            placeholder="请输入物流运单号，如 SF2026..."
+            clearable
+          />
+        </ElFormItem>
+      </ElForm>
+    </div>
 
     <template #footer>
       <div class="drawer-footer">
@@ -54,7 +74,7 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ $t("common.button.confirm") }}
+          创建物流单
         </ElButton>
       </div>
     </template>
@@ -82,25 +102,24 @@ const visible = ref(false);
 const submitLoading = ref(false);
 const formRef = ref<FormInstance>();
 
-const formData = reactive<{ orderId: number | undefined; carrier: string; trackingNumber: string }>(
-  {
-    orderId: undefined,
-    carrier: "",
-    trackingNumber: "",
-  }
-);
+const commonCarriers = ["顺丰速运", "京东物流", "圆通速递", "中通快递", "DHL", "FedEx"];
+
+const formData = reactive<{ orderId: number | undefined; carrier: string; trackingNumber: string }>({
+  orderId: undefined,
+  carrier: "",
+  trackingNumber: "",
+});
 
 const formRules: FormRules = {
-  orderId: [{ required: true, message: $t("common.placeholder.select"), trigger: "change" }],
-  carrier: [{ required: true, message: $t("common.placeholder.input"), trigger: "blur" }],
-  trackingNumber: [{ required: true, message: $t("common.placeholder.input"), trigger: "blur" }],
+  orderId: [{ required: true, message: "请选择关联订单", trigger: "change" }],
+  carrier: [{ required: true, message: "请输入承运商", trigger: "blur" }],
+  trackingNumber: [{ required: true, message: "请输入运单号", trigger: "blur" }],
 };
 
 const orderOptions = ref<{ value: number; label: string }[]>([]);
 
 const title = computed(() => $t("pages.mall.shipment.create.title"));
 
-// 加载待发货（PAID）订单作为可关联选项
 async function loadOptions() {
   try {
     const resp = await fetchListOrders(
@@ -111,22 +130,19 @@ async function loadOptions() {
     );
     orderOptions.value = ((resp.items || []) as any[]).map((o) => ({
       value: o.id,
-      label: `#${o.id}`,
+      label: `#${o.id} · ¥${(Number(o.totalAmount ?? 0) / 100).toFixed(2)}`,
     }));
   } catch {
     orderOptions.value = [];
   }
 }
 
-// 关闭守卫：遮罩/ESC/X/取消统一，脏数据先确认（docs/form_drawer_close_guard.md）
 const guard = useDrawerCloseGuard(() => ({ ...formData }));
 
 function open() {
   visible.value = true;
   resetForm();
   loadOptions();
-
-  // 填充完成后记录基线快照（回填不算脏）
   guard.syncBaseline();
 }
 
@@ -180,7 +196,49 @@ defineExpose({
 
 <style lang="scss" scoped>
 .drawer-form {
-  padding-right: 10px;
+  :deep(.el-form-item:last-child) {
+    margin-bottom: 0;
+  }
+
+  :deep(.el-form-item__label) {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    padding-bottom: 6px;
+  }
+}
+
+.carrier-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.carrier-chip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--el-border-color-lighter);
+  background: transparent;
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  html.dark & {
+    border-color: #243247;
+  }
+
+  &:hover {
+    color: var(--el-text-color-primary);
+    border-color: var(--el-color-primary-light-5);
+  }
+
+  &.is-active {
+    color: var(--gowind-primary-text);
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(59, 130, 246, 0.35);
+  }
 }
 
 .drawer-footer {

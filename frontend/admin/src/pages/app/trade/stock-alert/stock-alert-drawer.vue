@@ -1,49 +1,76 @@
 <template>
   <ProModal
     v-model:visible="visible"
-    :title="title"
+    :title="isResolved ? '预警详情' : $t('pages.mall.stockAlert.button.update')"
     :config="{ component: 'drawer', drawer: { size: DRAWER_WIDTH } }"
-    :close-guard="guard.allowClose"
   >
-    <ElForm
-      ref="formRef"
-      :model="formData"
-      :rules="formRules"
-      label-width="140px"
-      class="drawer-form"
-    >
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
+    <div v-loading="loading" class="space-y-4">
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-[#243247]"
+        >
+          <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            预警快照
+          </span>
+          <el-tag size="small" effect="plain" :type="isResolved ? 'success' : 'warning'">
+            {{ isResolved ? $t("pages.mall.stockAlert.statusLabel.RESOLVED") : $t("pages.mall.stockAlert.statusLabel.OPEN") }}
+          </el-tag>
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.stockAlert.skuId')">
-        <div class="readonly-content">{{ formData.skuId ?? "—" }}</div>
-      </ElFormItem>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="snapshot-cell">
+            <span class="snapshot-cell__label">SKU ID</span>
+            <code class="snapshot-cell__value tabular-nums">#{{ formData.skuId || "—" }}</code>
+          </div>
+          <div class="snapshot-cell">
+            <span class="snapshot-cell__label">触发时库存</span>
+            <span class="snapshot-cell__value is-warning tabular-nums">
+              {{ formData.stockQtyAtTrigger !== "" ? formData.stockQtyAtTrigger : "—" }}
+            </span>
+          </div>
+          <div class="snapshot-cell">
+            <span class="snapshot-cell__label">预警阈值</span>
+            <span class="snapshot-cell__value tabular-nums">
+              ≤ {{ formData.threshold !== "" ? formData.threshold : "—" }}
+            </span>
+          </div>
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.stockAlert.stockQtyAtTrigger')">
-        <div class="readonly-content">{{ formData.stockQtyAtTrigger ?? "—" }}</div>
-      </ElFormItem>
+        <div class="mt-3 flex items-center justify-between border-t border-slate-200 pt-3 text-xs text-slate-500 dark:border-[#243247] dark:text-slate-400">
+          <span>触发时间</span>
+          <span class="tabular-nums">{{ formatTime(formData.createdAt) }}</span>
+        </div>
+      </div>
 
-      <ElFormItem :label="$t('pages.mall.stockAlert.threshold')">
-        <div class="readonly-content">{{ formData.threshold ?? "—" }}</div>
-      </ElFormItem>
-
-      <ElFormItem :label="$t('pages.mall.stockAlert.createdAt')">
-        <div class="readonly-content">{{ formData.createdAt ?? "—" }}</div>
-      </ElFormItem>
-
-      <ElFormItem :label="$t('pages.mall.stockAlert.status')" prop="status">
-        <ElSelect v-model="formData.status" :placeholder="$t('common.placeholder.select')">
-          <ElOption :label="$t('pages.mall.stockAlert.statusLabel.RESOLVED')" value="RESOLVED" />
-        </ElSelect>
-      </ElFormItem>
-    </ElForm>
+      <div
+        v-if="!isResolved"
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-2 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+        >
+          处理说明
+        </div>
+        <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          确认已核查并完成补货后，可点击下方按钮将该条告警标记为「已解决」。告警状态更新后不可回退。
+        </p>
+      </div>
+    </div>
 
     <template #footer>
       <div class="drawer-footer">
-        <ElButton @click="guard.requestClose(handleClose)">
-          {{ $t("common.button.cancel") }}
+        <ElButton @click="handleClose">
+          {{ isResolved ? $t("common.button.close") : $t("common.button.cancel") }}
         </ElButton>
-        <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ $t("common.button.confirm") }}
+        <ElButton
+          v-if="!isResolved"
+          type="primary"
+          :loading="submitLoading"
+          @click="handleResolve"
+        >
+          标记为已解决
         </ElButton>
       </div>
     </template>
@@ -52,13 +79,12 @@
 
 <script lang="ts" setup>
 import { computed, reactive, ref, watch } from "vue";
-import { ElMessage, type FormInstance, type FormRules } from "element-plus";
+import { ElMessage } from "element-plus";
 
 import { useUpdateStockAlert, fetchGetStockAlert } from "@/api/composables";
 import { $t } from "@/core/i18n";
 import { DRAWER_WIDTH } from "@/constants";
 import ProModal from "@/components/Pro/ProModal/index.vue";
-import { useDrawerCloseGuard } from "@/components/Pro/composables/use-drawer-close-guard";
 
 const emit = defineEmits<{
   success: [];
@@ -67,9 +93,9 @@ const emit = defineEmits<{
 const { mutateAsync: updateStockAlert } = useUpdateStockAlert();
 
 const visible = ref(false);
+const loading = ref(false);
 const submitLoading = ref(false);
 const currentId = ref<number>();
-const formRef = ref<FormInstance>();
 
 const formData = reactive<{
   skuId: number | string;
@@ -82,78 +108,70 @@ const formData = reactive<{
   stockQtyAtTrigger: "",
   threshold: "",
   createdAt: "",
-  status: "RESOLVED",
+  status: "OPEN",
 });
 
-const formRules: FormRules = {
-  status: [{ required: true, message: $t("common.validate.required"), trigger: "change" }],
-};
+const isResolved = computed(() => formData.status === "RESOLVED");
 
-const title = computed(() => $t("pages.mall.stockAlert.button.update"));
-
-// 关闭守卫：遮罩/ESC/X/取消统一，脏数据先确认（docs/form_drawer_close_guard.md）
-const guard = useDrawerCloseGuard(() => ({ ...formData }));
+function formatTime(ts?: string): string {
+  if (!ts) return "—";
+  return String(ts).replace("T", " ").slice(0, 16);
+}
 
 function open(row?: any) {
-  if (!row) {
-    return;
-  }
+  if (!row) return;
   visible.value = true;
   currentId.value = row.id;
+  formData.skuId = row.skuId ?? "";
+  formData.stockQtyAtTrigger = row.stockQtyAtTrigger ?? "";
+  formData.threshold = row.threshold ?? "";
+  formData.createdAt = row.createdAt ?? "";
+  formData.status = row.status ?? "OPEN";
+
+  loading.value = true;
   fetchGetStockAlert({ id: row.id })
     .then((resp: any) => {
       formData.skuId = resp.skuId ?? "";
       formData.stockQtyAtTrigger = resp.stockQtyAtTrigger ?? "";
       formData.threshold = resp.threshold ?? "";
       formData.createdAt = resp.createdAt ?? "";
-      formData.status = "RESOLVED";
-      guard.syncBaseline();
+      formData.status = resp.status ?? "OPEN";
     })
     .catch(() => {
       ElMessage.error($t("common.message.error"));
+    })
+    .finally(() => {
+      loading.value = false;
     });
-
-  // 填充完成后记录基线快照（回填不算脏；异步回填在 then 里重记）
-  guard.syncBaseline();
 }
 
 function handleClose() {
   visible.value = false;
-  resetForm();
 }
 
-function resetForm() {
-  formData.skuId = "";
-  formData.stockQtyAtTrigger = "";
-  formData.threshold = "";
-  formData.createdAt = "";
-  formData.status = "RESOLVED";
-  formRef.value?.clearValidate();
-}
-
-async function handleSubmit() {
-  if (!formRef.value) return;
-
+async function handleResolve() {
+  if (!currentId.value) return;
   try {
-    await formRef.value.validate();
     submitLoading.value = true;
-
-    await updateStockAlert({ id: currentId.value!, values: { status: formData.status } });
+    await updateStockAlert({ id: currentId.value, values: { status: "RESOLVED" } });
     ElMessage.success($t("common.notification.updateSuccess"));
-
     emit("success");
     handleClose();
-  } catch (error) {
-    if (error !== false) {
-      ElMessage.error($t("common.notification.updateFailed"));
-    }
+  } catch {
+    ElMessage.error($t("common.notification.updateFailed"));
   } finally {
     submitLoading.value = false;
   }
 }
 
 watch(visible, (val) => {
-  if (!val) resetForm();
+  if (!val) {
+    formData.skuId = "";
+    formData.stockQtyAtTrigger = "";
+    formData.threshold = "";
+    formData.createdAt = "";
+    formData.status = "OPEN";
+  }
 });
 
 defineExpose({
@@ -162,21 +180,33 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
-.drawer-form {
-  padding-right: 10px;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.readonly-content {
-  width: 100%;
-  max-height: 200px;
-  overflow-y: auto;
-  padding: 8px 12px;
-  background: var(--el-fill-color-light);
-  border-radius: 4px;
-  font-size: 13px;
-  color: var(--el-text-color-regular);
-  white-space: pre-wrap;
-  word-break: break-word;
+.snapshot-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--el-border-color-lighter);
+
+  &__label {
+    font-size: 11px;
+    color: var(--el-text-color-secondary);
+  }
+
+  &__value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--el-text-color-primary);
+
+    &.is-warning {
+      color: #f59e0b;
+    }
+  }
 }
 
 .drawer-footer {

@@ -9,7 +9,7 @@ const internal_message: RouteRecordRaw[] = [
     redirect: "/internal-message/messages",
     component: Layout,
     meta: {
-      order: 12,
+      order: 20,
       icon: "lucide:mail",
       title: "routes.internalMessage.moduleName",
       keepAlive: true,

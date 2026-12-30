@@ -1,4 +1,4 @@
-package data
+﻿package data
 
 import (
 	"context"
@@ -151,7 +151,7 @@ func (r *StockAlertRepo) Update(ctx context.Context, req *catalogV1.UpdateStockA
 		return catalogV1.ErrorBadRequest("id is required")
 	}
 
-	builder := r.entClient.Client().Debug().StockAlert.Update()
+	builder := r.entClient.Client().StockAlert.Update()
 
 	err := r.repository.UpdateX(ctx, builder, req.Data, req.GetUpdateMask(),
 		func(dto *catalogV1.StockAlert) {

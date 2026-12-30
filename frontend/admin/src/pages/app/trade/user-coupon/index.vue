@@ -1,6 +1,28 @@
 <template>
   <div class="app-container h-full flex flex-1 flex-col">
     <ProPage ref="pageRef" :config="pageConfig" @add="handleAdd">
+      <template #id="scope: any">
+        <span class="uc-id tabular-nums">#{{ scope.row.id }}</span>
+      </template>
+
+      <template #userId="scope: any">
+        <span class="uc-user tabular-nums">
+          {{ scope.row.userId ? `用户 #${scope.row.userId}` : "—" }}
+        </span>
+      </template>
+
+      <template #couponTemplateId="scope: any">
+        <button
+          v-if="scope.row.couponTemplateId"
+          type="button"
+          class="uc-link tabular-nums"
+          @click="router.push('/trade/marketing/coupon-templates')"
+        >
+          <span>模板 #{{ scope.row.couponTemplateId }}</span>
+          <Icon icon="lucide:arrow-up-right" width="12" height="12" class="uc-link__icon" />
+        </button>
+        <span v-else class="uc-muted">—</span>
+      </template>
     </ProPage>
 
     <UserCouponDrawer ref="drawerRef" @success="handleSuccess" />
@@ -9,21 +31,24 @@
 
 <script lang="ts" setup>
 import { ref, computed } from "vue";
+import { useRouter } from "vue-router";
+import { Icon } from "@iconify/vue";
+import { Plus } from "@element-plus/icons-vue";
 
 import ProPage from "@/components/Pro/ProPage/index.vue";
-import type { ProPageConfig } from "@/components/Pro/ProPage/types";
+import type { ProPageConfig, ToolsButton } from "@/components/Pro/ProPage/types";
 import UserCouponDrawer from "./user-coupon-drawer.vue";
 
 import { fetchListUserCoupons, useDeleteUserCoupon } from "@/api/composables";
 import { PaginationQuery } from "@/core/transport/rest";
 import { $t } from "@/core/i18n";
 
+const router = useRouter();
 const { mutateAsync: deleteUserCoupon } = useDeleteUserCoupon();
 
 const pageRef = ref();
 const drawerRef = ref();
 
-// 券实例状态 → 文案 + 语义色映射（UNUSED=primary 可用、USED=success 已核销、EXPIRED=info 失效）
 const userCouponStatusLabelMap: Record<string, string> = {
   STATUS_UNSPECIFIED: $t("pages.mall.userCoupon.statusLabel.STATUS_UNSPECIFIED"),
   UNUSED: $t("pages.mall.userCoupon.statusLabel.UNUSED"),
@@ -49,7 +74,24 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.userCoupon.userId"),
         field: "userId",
-        attrs: { placeholder: $t("common.placeholder.input"), clearable: true },
+        attrs: { placeholder: "请输入用户 ID", clearable: true },
+      },
+      {
+        type: "input",
+        label: $t("pages.mall.userCoupon.couponTemplateId"),
+        field: "couponTemplateId",
+        attrs: { placeholder: "请输入模板 ID", clearable: true },
+      },
+      {
+        type: "select",
+        label: $t("pages.mall.userCoupon.status"),
+        field: "status",
+        attrs: { placeholder: "全部状态", clearable: true },
+        options: [
+          { label: userCouponStatusLabelMap.UNUSED, value: "UNUSED" },
+          { label: userCouponStatusLabelMap.USED, value: "USED" },
+          { label: userCouponStatusLabelMap.EXPIRED, value: "EXPIRED" },
+        ],
       },
     ],
   },
@@ -59,7 +101,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       const { page, pageSize, ...queryParams } = query;
       const result = await fetchListUserCoupons(
         new PaginationQuery({
-          paging: { page: page || 1, pageSize: pageSize || 10 },
+          paging: { page: page || 1, pageSize: pageSize || 20 },
           formValues: queryParams,
         })
       );
@@ -69,34 +111,42 @@ const pageConfig = computed<ProPageConfig>(() => ({
       await deleteUserCoupon({ id: ids as any });
     },
     toolbar: [],
-    toolbarRight: ["add"],
+    toolbarRight: [
+      {
+        name: "add",
+        label: $t("common.button.add"),
+        attrs: { type: "primary", plain: false, icon: Plus },
+      } as ToolsButton,
+    ],
     defaultToolbar: ["refresh", "exports", "filter"],
     tableAttrs: { border: true, stripe: false },
     columns: [
-      { type: "index", label: $t("common.table.seq"), width: 60 },
       {
         prop: "id",
         label: "ID",
-        minWidth: 80,
-        align: "left",
+        width: 84,
+        align: "center",
+        slotName: "id",
       },
       {
         prop: "userId",
         label: $t("pages.mall.userCoupon.userId"),
-        minWidth: 100,
-        align: "left",
+        minWidth: 120,
+        align: "center",
+        slotName: "userId",
       },
       {
         prop: "couponTemplateId",
-        label: $t("pages.mall.userCoupon.couponTemplateId"),
-        minWidth: 120,
-        align: "left",
+        label: "关联模板",
+        minWidth: 132,
+        align: "center",
+        slotName: "couponTemplateId",
       },
       {
         prop: "status",
         label: $t("pages.mall.userCoupon.status"),
-        minWidth: 100,
-        align: "left",
+        width: 110,
+        align: "center",
         cellType: "tag",
         tagTypeMap: userCouponStatusTagTypeMap,
         labelMap: userCouponStatusLabelMap,
@@ -104,15 +154,15 @@ const pageConfig = computed<ProPageConfig>(() => ({
       {
         prop: "createdAt",
         label: $t("pages.mall.userCoupon.createdAt"),
-        minWidth: 160,
+        minWidth: 155,
         cellType: "date",
-        dateFormat: "YYYY-MM-DD HH:mm:ss",
+        dateFormat: "YYYY-MM-DD HH:mm",
       },
       {
         prop: "action",
         label: $t("common.table.action"),
         fixed: "right",
-        width: 160,
+        width: 110,
         cellType: "tool",
         buttons: [
           {
@@ -142,5 +192,44 @@ function handleSuccess() {
   width: 100%;
   min-width: 0;
   flex-shrink: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.uc-id {
+  font-size: 12.5px;
+  color: var(--el-text-color-secondary);
+}
+
+.uc-user {
+  font-size: 13px;
+  color: var(--el-text-color-regular);
+}
+
+.uc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gowind-primary-text);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &__icon {
+    opacity: 0.72;
+  }
+}
+
+.uc-muted {
+  color: var(--el-text-color-placeholder);
 }
 </style>

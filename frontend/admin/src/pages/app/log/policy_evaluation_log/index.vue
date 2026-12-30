@@ -58,6 +58,7 @@ async function handleServerExport() {
     );
     ElMessage.success($t("pages.policy_evaluation_log.exportServerSuccess"));
   } catch (error: any) {
+    // 原始错误必须留在控制台：用户可见的那句翻译不包含服务端的原因
     console.error("server-side audit export failed", error);
     ElMessage.error(error?.message || $t("pages.policy_evaluation_log.exportServerFailed"));
   } finally {
@@ -82,6 +83,12 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.policy_evaluation_log.requestPath"),
         field: "requestPath",
+        attrs: { placeholder: $t("common.placeholder.input"), clearable: true },
+      },
+      {
+        type: "input",
+        label: $t("pages.policy_evaluation_log.policyId"),
+        field: "policyId",
         attrs: { placeholder: $t("common.placeholder.input"), clearable: true },
       },
       {

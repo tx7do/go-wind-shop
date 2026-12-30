@@ -4,14 +4,32 @@
     <div class="navbar__left">
       <!-- 侧边栏显示/隐藏按钮 -->
       <ElTooltip :content="$t('common.header.sidebar')" placement="bottom">
-              <div v-if="widget.sidebarToggle" class="navbar-action" @click="toggleSidebarVisibility">
+              <div
+        v-if="widget.sidebarToggle"
+        class="navbar-action"
+        role="button"
+        tabindex="0"
+        :aria-label="$t('common.header.sidebar')"
+        @click="toggleSidebarVisibility"
+        @keydown.enter="toggleSidebarVisibility"
+        @keydown.space.prevent="toggleSidebarVisibility"
+      >
         <SvgIcon icon="collapse" :class="{ 'is-active': isSidebarEnabled }" />
       </div>
       </ElTooltip>
 
       <!-- 刷新内容区按钮 -->
       <ElTooltip :content="$t('common.header.refresh')" placement="bottom">
-              <div v-if="widget.refresh" class="navbar-action" @click="handleRefresh">
+              <div
+        v-if="widget.refresh"
+        class="navbar-action"
+        role="button"
+        tabindex="0"
+        :aria-label="$t('common.header.refresh')"
+        @click="handleRefresh"
+        @keydown.enter="handleRefresh"
+        @keydown.space.prevent="handleRefresh"
+      >
         <SvgIcon icon="refresh" :class="{ 'is-spin': contentRefreshing }" />
       </div>
       </ElTooltip>
@@ -32,7 +50,12 @@
               <div
         v-if="preferences.app.enablePreferences"
         class="navbar-action"
+        role="button"
+        tabindex="0"
+        :aria-label="$t('common.header.preferences')"
         @click="handleSettingsClick"
+        @keydown.enter="handleSettingsClick"
+        @keydown.space.prevent="handleSettingsClick"
       >
         <SvgIcon icon="setting" />
       </div>
@@ -75,7 +98,8 @@
 </template>
 
 <script setup lang="ts">
-import { preferences, preferencesManager } from "@/core/preferences";
+import { preferences } from "@/core/preferences";
+import { preferencesManager } from "@/core/preferences";
 import { ElTooltip } from "element-plus";
 import SvgIcon from "@/components/SvgIcon/index.vue";
 
@@ -142,29 +166,31 @@ function handleSettingsClick() {
     align-items: center;
     flex: 1;
     min-width: 0;
+    gap: 4px;
   }
 
   &__right {
     display: flex;
     align-items: center;
     flex-shrink: 0;
+    gap: 4px; // 对齐 react 间距基准：24px 按钮 + 4px 间隔 = pitch 28
   }
 }
 
 // ==================== 通用操作按钮 ====================
+// 尺寸/间距对齐 react 顶栏基准（docs/design-language.md §2.6：32×32 按钮 / 圆角 8px）
 .navbar-action {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
-  height: 32px; // 与面包屑高度匹配
-  padding: 0 8px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
   cursor: pointer;
   border-radius: 8px;
   transition: all 0.2s ease;
   background: transparent;
-  margin-top: 2px; // 微调按钮位置，与面包屑视觉对齐
 
   > * {
     display: flex;
@@ -178,20 +204,19 @@ function handleSettingsClick() {
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 40px;
+    height: 32px;
   }
 
   :deep(.svg-local-icon) {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1;
     color: var(--el-text-color-regular);
     transition: all 0.2s ease;
   }
 
-  // hover 态：柔和背景 + 图标主色高亮 + 轻微放大
+  // hover 态：柔和背景 + 图标主色高亮（react 同款，无缩放跳动）
   &:hover {
     background: rgba(0, 0, 0, 0.04);
-    transform: scale(1.05);
 
     :deep(.svg-local-icon) {
       color: var(--gowind-primary-text);

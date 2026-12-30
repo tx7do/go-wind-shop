@@ -23,7 +23,8 @@
     "detail": "Detail",
     "expand": "Expand",
     "collapse": "Collapse",
-    "more": "More"
+    "more": "More",
+    "copy": "Copy"
   },
   "status": {
     "enabled": "Enabled",
@@ -142,7 +143,8 @@
     "update_status_failed": "Status update failed",
     "confirmTitle": "Confirm",
     "operationSuccess": "Operation successful",
-    "operationFailed": "Operation failed"
+    "operationFailed": "Operation failed",
+    "copy_success": "Copied"
   },
   "title": {
     "confirm": "Confirm",
@@ -334,7 +336,19 @@
       "NOT_EXTENDED": "Not extended",
       "NETWORK_AUTHENTICATION_REQUIRED": "Network authentication required",
       "NETWORK_READ_TIMEOUT_ERROR": "Network read timeout",
-      "NETWORK_CONNECT_TIMEOUT_ERROR": "Network connect timeout"
+      "NETWORK_CONNECT_TIMEOUT_ERROR": "Network connect timeout",
+      "FILE_NOT_FOUND": "File not found",
+      "FILE_TOO_LARGE": "File too large",
+      "UPLOAD_FAILED": "Upload failed",
+      "DOWNLOAD_FAILED": "Download failed",
+      "ACCESS_TOKEN_NOT_FOUND": "Access token not found",
+      "REFRESH_TOKEN_NOT_FOUND": "Refresh token not found",
+      "ROLE_NOT_FOUND": "Role not found",
+      "DEPARTMENT_NOT_FOUND": "Department not found",
+      "ORGANIZATION_NOT_FOUND": "Organization not found",
+      "POSITION_NOT_FOUND": "Position not found",
+      "TENANT_NOT_FOUND": "Tenant not found",
+      "DELETE_FAILED": "Delete failed"
     },
     "status": {
       "400": "Bad request",

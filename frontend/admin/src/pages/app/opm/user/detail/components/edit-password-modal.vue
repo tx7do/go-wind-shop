@@ -2,44 +2,49 @@
   <ElDialog
     v-model="visible"
     :title="$t('pages.user.button.editPassword')"
-    width="500px"
+    width="460px"
+    align-center
     :close-on-click-modal="false"
     :destroy-on-close="true"
-    append-to-body
-    :lock-scroll="false"
     @close="handleClose"
   >
     <ElForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="120px"
-      class="modal-form"
+      label-position="top"
+      class="pt-1"
     >
       <ElFormItem :label="$t('pages.user.form.newPassword')" prop="newPassword">
         <ElInput
           v-model="formData.newPassword"
-          type="password"
+          :type="newPwdVisible ? 'text' : 'password'"
           :placeholder="$t('common.placeholder.input')"
-          show-password
-          strength="strong"
           clearable
-        />
+        >
+          <template #suffix>
+            <!-- 自实现眼睛：EP 2.14 的 show-password 空值不渲染图标，见 PasswordToggle -->
+            <PasswordToggle v-model="newPwdVisible" />
+          </template>
+        </ElInput>
       </ElFormItem>
 
-      <ElFormItem :label="$t('pages.user.form.confirmPassword')" prop="confirmPassword">
+      <ElFormItem :label="$t('pages.user.form.confirmPassword')" prop="confirmPassword" class="!mb-0">
         <ElInput
           v-model="formData.confirmPassword"
-          type="password"
+          :type="confirmPwdVisible ? 'text' : 'password'"
           :placeholder="$t('common.placeholder.input')"
-          show-password
           clearable
-        />
+        >
+          <template #suffix>
+            <PasswordToggle v-model="confirmPwdVisible" />
+          </template>
+        </ElInput>
       </ElFormItem>
     </ElForm>
 
     <template #footer>
-      <div class="dialog-footer">
+      <div class="flex justify-end gap-2">
         <ElButton @click="handleClose">{{ $t("common.button.cancel") }}</ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
           {{ $t("common.button.confirm") }}
@@ -51,7 +56,7 @@
 
 <script lang="ts" setup>
 import { computed, reactive, ref } from "vue";
-import { ElMessage } from "element-plus";
+import { ElButton, ElDialog, ElForm, ElFormItem, ElInput, ElMessage } from "element-plus";
 
 import { useEditUserPassword } from "@/api/composables";
 import { $t } from "@/core/i18n";
@@ -65,13 +70,17 @@ const emit = defineEmits<{
 const visible = ref(false);
 const submitLoading = ref(false);
 const formRef = ref();
-const userId = ref<number>();
+const userId = ref<string>();
 
 // 表单数据
 const formData = reactive({
   newPassword: "",
   confirmPassword: "",
 });
+
+// 各密码字段明文开关（PasswordToggle 眼睛）
+const newPwdVisible = ref(false);
+const confirmPwdVisible = ref(false);
 
 // 表单验证规则
 const formRules = computed(() => ({
@@ -85,15 +94,15 @@ function resetForm() {
     newPassword: "",
     confirmPassword: "",
   });
+  newPwdVisible.value = false;
+  confirmPwdVisible.value = false;
   formRef.value?.clearValidate();
 }
 
 // 打开弹窗
-function open(data: { userId: number }) {
+function open(data: { userId: string }) {
   visible.value = true;
   userId.value = data.userId;
-
-  // 重置表单
   resetForm();
 }
 
@@ -118,13 +127,14 @@ async function handleSubmit() {
 
     submitLoading.value = true;
 
-    await editUserPassword({ userId: String(userId.value!), newPassword: formData.newPassword });
+    await editUserPassword({ userId: userId.value!, newPassword: formData.newPassword });
 
     ElMessage.success($t("common.notification.updateSuccess"));
     handleClose();
     emit("success");
   } catch (error) {
     if (error !== false) {
+      console.error("Failed to update user password:", error);
       ElMessage.error($t("common.notification.updateFailed"));
     }
   } finally {
@@ -132,20 +142,7 @@ async function handleSubmit() {
   }
 }
 
-// 暴露方法
 defineExpose({
   open,
 });
 </script>
-
-<style lang="scss" scoped>
-.modal-form {
-  padding-right: 12px;
-}
-
-.dialog-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-}
-</style>

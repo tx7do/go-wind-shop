@@ -11,8 +11,8 @@ import { PaginationQuery } from "@/core/transport/rest";
 
 interface UserViewState {
   loading: boolean; // 加载状
-  currentTenantId: number | undefined; // 当前选中的租户ID
-  currentOrgUnitId: number | undefined; // 当前选中的组织ID
+  currentTenantId: string | undefined; // 当前选中的租户ID
+  currentOrgUnitId: string | undefined; // 当前选中的组织ID
 
   userList: ListUserResponse; // 用户列表
   tenantList: ListTenantResponse; // 租户列表
@@ -65,7 +65,9 @@ export const useUserViewStore = defineStore("user-view", {
           new PaginationQuery({
             formValues: {
               ...formValues,
-              tenant_id: this.currentTenantId ?? 0,
+              // 未选租户时不过滤（原默认 '0' 会把树查成恒空——组织都挂在真实租户下，
+              // 平台根 tenant_id=0 没有任何组织；后端租户闸门对租户用户兜底）
+              tenant_id: this.currentTenantId || undefined,
               status: "ON",
             },
           })
@@ -95,7 +97,10 @@ export const useUserViewStore = defineStore("user-view", {
             paging: { page: currentPage, pageSize },
             formValues: {
               ...formValues,
-              tenant_id: this.currentTenantId ?? 0,
+              // 与 fetchOrgUnitList 同语义（三端统一「默认全部、选租户过滤」）：
+              // 原默认 '0' 只放行平台租户用户，租户用户在默认视图不可见；
+              // 未选租户时省略过滤，后端租户闸门对租户用户兜底
+              tenant_id: this.currentTenantId || undefined,
               org_unit_id: this.currentOrgUnitId,
             },
           })
@@ -125,21 +130,21 @@ export const useUserViewStore = defineStore("user-view", {
       this.userList = { items: [], total: "0" };
     },
 
-    setCurrentTenantId(tenantId: number | undefined) {
+    setCurrentTenantId(tenantId: string | undefined) {
       this.currentTenantId = tenantId;
       this.currentOrgUnitId = undefined;
     },
 
-    setCurrentOrgUnitId(orgUnitId: number | undefined) {
+    setCurrentOrgUnitId(orgUnitId: string | undefined) {
       this.currentOrgUnitId = orgUnitId;
     },
 
-    getCurrentTenantId(): number {
+    getCurrentTenantId(): string {
       const userStore = useAppUserStore();
       if (userStore.isTenantUser()) {
-        return userStore.tenantId as number;
+        return String(userStore.tenantId ?? "");
       }
-      return this.currentTenantId ?? 0;
+      return this.currentTenantId ?? "";
     },
 
     /**

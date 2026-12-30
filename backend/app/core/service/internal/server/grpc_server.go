@@ -89,6 +89,7 @@ func NewGrpcServer(
 	userCredentialService *service.UserCredentialService,
 
 	taskService *service.TaskService,
+	backupArchiveService *service.BackupArchiveService,
 
 	fileService *service.FileService,
 
@@ -270,6 +271,7 @@ func NewGrpcServer(
 	catalogV1.RegisterMemberTierServiceServer(srv, memberTierService)
 	catalogV1.RegisterPointsLedgerServiceServer(srv, pointsLedgerService)
 	catalogV1.RegisterSeckillActivityServiceServer(srv, seckillActivityService)
+	taskV1.RegisterBackupArchiveServiceServer(srv, backupArchiveService)
 	catalogV1.RegisterGrouponActivityServiceServer(srv, grouponService)
 
 	return srv, nil

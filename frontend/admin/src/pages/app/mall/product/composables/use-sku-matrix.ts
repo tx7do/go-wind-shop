@@ -175,11 +175,11 @@ export function useSkuMatrix() {
         key: combos.length > 0 ? comboKey(combos) : DEFAULT_ROW_KEY,
         skuId: Number(sku.id),
         skuCode: sku.skuCode ?? "",
-        price: price ? Number(price.amount) : null,
+        price: price ? Number(price.amount) / 100 : null,
         stock: Number(sku.stockQty ?? 0),
         savedStock: Number(sku.stockQty ?? 0),
         priceId: price ? Number(price.id) : undefined,
-        savedPrice: price ? Number(price.amount) : null,
+        savedPrice: price ? Number(price.amount) / 100 : null,
         combos,
         combosPersisted: true,
       });
@@ -260,13 +260,18 @@ export function useSkuMatrix() {
             row.savedStock = row.stock;
           }
 
-          // 价格：有价才落；已有价且清空则跳过（不提供删价）
+          // 价格：界面单位「元」，服务端存储单位「分」（CNY），读写两端严格 ×100 / ÷100 换算
           if (row.price !== null && row.price !== undefined && Number.isFinite(row.price)) {
-            const amount = String(row.price);
+            const amountFen = Math.round(row.price * 100);
+            const savedFen =
+              row.savedPrice !== null && row.savedPrice !== undefined
+                ? Math.round(row.savedPrice * 100)
+                : null;
+            const amount = String(amountFen);
             if (row.priceId) {
-              if (amount !== String(row.savedPrice)) {
+              if (amountFen !== savedFen) {
                 await updateSkuPrice({ id: row.priceId, values: { amount } });
-                row.savedPrice = row.price;
+                row.savedPrice = amountFen / 100;
               }
             } else {
               await createSkuPrice({ skuId: row.skuId, currency: "CNY", amount });

@@ -52,7 +52,9 @@
       "save": "保存偏好",
       "saveSuccess": "通知偏好已保存",
       "saveFailed": "保存通知偏好失败",
-      "transactionalNote": "验证码等事务性邮件不受本页配置影响，始终照常发送。"
+      "transactionalNote": "验证码等事务性邮件不受本页配置影响，始终照常发送。",
+      "on": "开",
+      "off": "关"
     }
   },
   "detail": {
@@ -90,7 +92,9 @@
     "orgUnit": "所属组织",
     "oldPassword": "旧密码",
     "newPassword": "新密码",
-    "confirmPassword": "确认密码"
+    "confirmPassword": "确认密码",
+    "nickname": "昵称",
+    "email": "邮箱"
   },
   "table": {
     "username": "用户名",
@@ -140,7 +144,9 @@
     "mfaUnbindSuccess": "TOTP 解绑成功",
     "mfaUnbindFailed": "TOTP 解绑失败",
     "mfaUnbindConfirmTitle": "确定解绑 TOTP？",
-    "mfaUnbindConfirmContent": "解绑后，登录将不再要求验证码，会降低账号安全性。"
+    "mfaUnbindConfirmContent": "解绑后，登录将不再要求验证码，会降低账号安全性。",
+    "mfaUnbindCodePlaceholder": "请输入当前验证器 App 中的 6 位验证码",
+    "mfaUnbindCodeRequired": "解绑前需验证当前 TOTP 验证码"
   },
   "accountBind": {
     "email": "邮箱账号",

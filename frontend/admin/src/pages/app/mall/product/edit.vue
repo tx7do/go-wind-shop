@@ -1,144 +1,300 @@
 <template>
   <div class="app-container product-edit-page">
-    <!-- 顶栏：标题 + 操作 -->
-    <ElCard shadow="never" class="edit-header">
-      <div class="edit-header__inner">
-        <div class="edit-header__title">
-          <ElButton text @click="handleCancel">
-            <IconifyIcon icon="lucide:arrow-left" />
-          </ElButton>
-          <span class="edit-header__text">{{ pageTitle }}</span>
-          <ElTag v-if="!isCreate" size="small" type="info">#{{ currentId }}</ElTag>
-        </div>
-        <div class="edit-header__actions">
-          <ElButton @click="handleCancel">{{ $t("common.button.cancel") }}</ElButton>
-          <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-            {{ $t("common.button.confirm") }}
-          </ElButton>
+    <!-- 顶部粘性操作栏（单一保存入口，消除原顶部/底部双确定按钮） -->
+    <div class="editor-topbar">
+      <div class="editor-topbar__left">
+        <ElButton text class="back-btn" @click="handleCancel">
+          <IconifyIcon icon="lucide:arrow-left" width="18" height="18" />
+        </ElButton>
+        <div class="editor-topbar__title-group">
+          <div class="editor-topbar__title-row">
+            <span class="editor-topbar__title">{{ pageTitle }}</span>
+            <ElTag v-if="!isCreate" size="small" effect="plain" type="info" class="tabular-nums">
+              #{{ currentId }}
+            </ElTag>
+            <ElTag size="small" effect="plain" :type="statusTagType(formData.status)">
+              {{ statusLabel(formData.status) }}
+            </ElTag>
+          </div>
+          <span v-if="!isCreate && formData.name" class="editor-topbar__sub">
+            {{ formData.name }}
+          </span>
         </div>
       </div>
-    </ElCard>
 
-    <!-- 步骤条 -->
-    <ElCard shadow="never" class="edit-steps">
-      <ElSteps :active="currentStep" align-center finish-status="success" process-status="process">
-        <ElStep
-          v-for="s in steps"
-          :key="s.key"
-          :title="$t(s.titleKey)"
-          class="cursor-pointer"
-          @click="handleStepClick(s.index)"
-        />
-      </ElSteps>
-    </ElCard>
+      <div class="editor-topbar__right">
+        <div class="section-switch">
+          <button
+            type="button"
+            class="section-switch__btn"
+            :class="{ 'is-active': activeTab === 'content' }"
+            @click="activeTab = 'content'"
+          >
+            <IconifyIcon icon="lucide:file-text" width="14" height="14" />
+            <span>基础与详情</span>
+          </button>
+          <button
+            type="button"
+            class="section-switch__btn"
+            :class="{ 'is-active': activeTab === 'sales' }"
+            @click="handleOpenSalesTab"
+          >
+            <IconifyIcon icon="lucide:layers" width="14" height="14" />
+            <span>销售与 SKU</span>
+          </button>
+        </div>
 
-    <!-- ── Step 0：基本信息 ──（三步用 v-show 常驻：切步不销毁状态/丢失未保存编辑） -->
-    <ElRow v-show="currentStep === 0" :gutter="16" class="edit-body">
-      <!-- 左侧：主表单（多语言内容，不含详情富文本——它属第三步） -->
-      <ElCol :xl="17" :lg="16" :md="24">
-        <ElCard shadow="never" class="edit-card">
-          <template #header>
-            <div class="flex w-full items-center justify-between">
-              <div class="flex items-center gap-3">
-                <span>{{ $t("common.section.basic") }}</span>
-                <!-- 语言切换器（CMS 范式）：单表单实例，切换即编辑对应语言的翻译；
-                       ✓/✗ 标记该语言是否已有翻译（按 name 是否非空判定） -->
-                <ElSelect
-                  :model-value="editingLocale"
-                  size="small"
-                  style="width: 180px"
-                  @change="handleEditingLocaleChange"
+        <ElButton @click="handleCancel">{{ $t("common.button.cancel") }}</ElButton>
+        <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
+          {{ isCreate ? "创建商品" : "保存商品" }}
+        </ElButton>
+      </div>
+    </div>
+
+    <!-- ── 视图 1：基础信息 + 图文详情（现代双栏布局） ── -->
+    <div v-show="activeTab === 'content'" class="editor-grid">
+      <!-- 左侧主内容区 -->
+      <div class="editor-main">
+        <!-- 卡片 1：多语言基本信息 -->
+        <section
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 dark:border-[#243247]"
+          >
+            <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+              多语言基本信息
+            </span>
+
+            <!-- 可扩展语言选择器：无论 2 种还是 30 种语言始终单行，带完成度徽标与搜索 -->
+            <div class="lang-switcher">
+              <span class="lang-counter tabular-nums">
+                已填 {{ filledLangCount }}/{{ languageOptions.length }}
+              </span>
+              <ElButton
+                size="small"
+                :loading="translateLoading"
+                @click="handleOneClickTranslate"
+              >
+                <IconifyIcon icon="lucide:languages" class="mr-1 h-3.5 w-3.5" />
+                一键翻译
+              </ElButton>
+              <ElSelect
+                :model-value="editingLocale"
+                size="small"
+                filterable
+                style="width: 176px"
+                @change="handleEditingLocaleChange"
+              >
+                <template #prefix>
+                  <span
+                    class="lang-pill__dot"
+                    :class="currentLangFilled ? 'is-filled' : 'is-empty'"
+                  />
+                </template>
+                <ElOption
+                  v-for="lang in languageOptions"
+                  :key="lang.code"
+                  :value="lang.code"
+                  :label="lang.label"
                 >
-                  <ElOption
-                    v-for="lang in languageOptions"
-                    :key="lang.code"
-                    :value="lang.code"
-                    :label="lang.label"
-                  >
-                    <span class="flex items-center justify-between w-full">
-                      <span>{{ lang.label }}</span>
-                      <IconifyIcon
-                        :icon="lang.hasTranslation ? 'lucide:check' : 'lucide:x'"
-                        :class="lang.hasTranslation ? 'text-success' : 'text-warning'"
-                        class="ml-2 h-3.5 w-3.5"
+                  <div class="lang-option">
+                    <div class="lang-option__left">
+                      <span
+                        class="lang-pill__dot"
+                        :class="lang.hasTranslation ? 'is-filled' : 'is-empty'"
                       />
+                      <span>{{ lang.label }}</span>
+                    </div>
+                    <span class="lang-option__meta">
+                      {{ lang.hasTranslation ? "已填" : lang.code }}
                     </span>
-                  </ElOption>
-                </ElSelect>
-              </div>
+                  </div>
+                </ElOption>
+              </ElSelect>
             </div>
-          </template>
-          <ElForm ref="formRef" :model="formData" :rules="formRules" label-width="120px">
-            <ElFormItem :label="$t('pages.mall.product.name')" prop="name">
-              <ElInput
-                v-model="formData.name"
-                :placeholder="$t('common.placeholder.input')"
-                maxlength="200"
-              />
-            </ElFormItem>
+          </div>
 
-            <ElFormItem :label="$t('pages.mall.product.slug')" prop="slug">
-              <ElInput
-                v-model="formData.slug"
-                :placeholder="$t('common.placeholder.input')"
-                maxlength="200"
-              />
-            </ElFormItem>
+          <ElForm
+            ref="formRef"
+            :model="formData"
+            :rules="formRules"
+            label-position="top"
+            class="editor-form"
+          >
+            <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-3">
+              <ElFormItem :label="$t('pages.mall.product.name')" prop="name" class="sm:col-span-2">
+                <ElInput
+                  v-model="formData.name"
+                  placeholder="请输入商品名称"
+                  maxlength="200"
+                  clearable
+                />
+              </ElFormItem>
+
+              <ElFormItem :label="$t('pages.mall.product.slug')" prop="slug">
+                <ElInput
+                  v-model="formData.slug"
+                  placeholder="如 p-119"
+                  maxlength="200"
+                  clearable
+                />
+              </ElFormItem>
+            </div>
 
             <ElFormItem :label="$t('pages.mall.product.shortDescription')" prop="shortDescription">
               <ElInput
                 v-model="formData.shortDescription"
                 type="textarea"
                 :rows="3"
-                :placeholder="$t('common.placeholder.input')"
+                placeholder="一句话概括核心卖点（展示在商品卡片与搜索结果中）"
                 maxlength="500"
                 show-word-limit
               />
             </ElFormItem>
           </ElForm>
-        </ElCard>
-      </ElCol>
+        </section>
 
-      <!-- 右栏：设置面板 -->
-      <ElCol :xl="7" :lg="8" :md="24">
-        <ElCard shadow="never" class="edit-card">
-          <template #header>
-            <span>{{ $t("pages.mall.product.settings") }}</span>
-          </template>
-          <ElForm :model="formData" :rules="formRules" label-width="100px" label-position="top">
-            <ElFormItem :label="$t('pages.mall.product.status')" prop="status">
-              <ElSelect
-                v-model="formData.status"
-                :placeholder="$t('common.placeholder.select')"
-                style="width: 100%"
-              >
-                <ElOption label="Draft" value="PRODUCT_STATUS_DRAFT" />
-                <ElOption :label="$t('common.status.active')" value="PRODUCT_STATUS_ACTIVE" />
-                <ElOption :label="$t('common.status.inactive')" value="PRODUCT_STATUS_INACTIVE" />
-              </ElSelect>
+        <!-- 卡片 2：图文详情（拉满剩余高度，与右栏底部齐平） -->
+        <section
+          class="editor-rich-card flex flex-1 flex-col rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 flex items-center justify-between gap-2 border-b border-slate-200 pb-2.5 dark:border-[#243247]"
+          >
+            <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+              {{ $t("pages.mall.product.longDescription") }}
+            </span>
+            <ElButton
+              size="small"
+              type="primary"
+              plain
+              :loading="aiCopyLoading"
+              @click="handleAiGenerateCopy"
+            >
+              <IconifyIcon icon="lucide:sparkles" class="mr-1 h-3.5 w-3.5" />
+              {{ $t("pages.mall.product.aiGenerate") }}
+            </ElButton>
+          </div>
+          <div class="editor-rich-body">
+            <Editor
+              v-model="formData.longDescription"
+              :editor-type="EditorType.RICH_TEXT"
+              height="100%"
+              placeholder="请输入商品详细图文介绍..."
+            />
+          </div>
+        </section>
+      </div>
+
+      <!-- 右侧粘性设置栏 -->
+      <aside class="editor-side">
+        <!-- 卡片 A：商品主图 -->
+        <section
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            商品主图
+          </div>
+
+          <div class="cover-preview">
+            <img
+              v-if="formData.imageUrl && !imgBroken"
+              :src="formData.imageUrl"
+              alt="product cover"
+              class="cover-preview__img"
+              @error="imgBroken = true"
+            />
+            <div v-else class="cover-preview__empty">
+              <IconifyIcon
+                :icon="imgBroken ? 'lucide:image-off' : 'lucide:image'"
+                width="28"
+                height="28"
+              />
+              <span>{{ imgBroken ? "图片加载失败" : "暂无主图预览" }}</span>
+            </div>
+          </div>
+
+          <ElInput
+            v-model="formData.imageUrl"
+            placeholder="/demo-images/prod-119.webp 或完整 URL"
+            clearable
+            class="mt-3"
+            @input="imgBroken = false"
+          />
+        </section>
+
+        <!-- 卡片 B：发布设置 -->
+        <section
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            发布设置
+          </div>
+
+          <ElForm :model="formData" label-position="top" class="editor-form">
+            <ElFormItem :label="$t('pages.mall.product.status')">
+              <div class="status-segmented">
+                <button
+                  v-for="opt in statusOptions"
+                  :key="opt.value"
+                  type="button"
+                  class="status-segmented__btn"
+                  :class="[
+                    `is-${opt.tone}`,
+                    { 'is-active': formData.status === opt.value },
+                  ]"
+                  @click="formData.status = opt.value"
+                >
+                  {{ opt.label }}
+                </button>
+              </div>
             </ElFormItem>
 
-            <ElFormItem :label="$t('pages.mall.product.category')" prop="categoryId">
-              <ElSelect
+            <ElFormItem :label="$t('common.table.sortOrder')">
+              <ElInputNumber
+                v-model="formData.sortOrder"
+                :min="1"
+                :max="9999"
+                style="width: 100%"
+              />
+            </ElFormItem>
+          </ElForm>
+        </section>
+
+        <!-- 卡片 C：商品归属（修复子类目显示原始 ID 106 的问题） -->
+        <section
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            商品归属
+          </div>
+
+          <ElForm :model="formData" label-position="top" class="editor-form">
+            <ElFormItem :label="$t('pages.mall.product.category')">
+              <ElTreeSelect
                 v-model="formData.categoryId"
-                :placeholder="$t('common.placeholder.select')"
+                :data="categoryTreeOptions"
+                :props="{ label: 'label', children: 'children' }"
+                placeholder="请选择所属类目"
                 clearable
                 filterable
+                check-strictly
+                default-expand-all
                 style="width: 100%"
-              >
-                <ElOption
-                  v-for="item in categoryOptions"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value"
-                />
-              </ElSelect>
+              />
             </ElFormItem>
 
-            <ElFormItem :label="$t('pages.mall.product.brand')" prop="brandId">
+            <ElFormItem :label="$t('pages.mall.product.brand')">
               <ElSelect
                 v-model="formData.brandId"
-                :placeholder="$t('common.placeholder.select')"
+                placeholder="请选择所属品牌"
                 clearable
                 filterable
                 style="width: 100%"
@@ -151,77 +307,19 @@
                 />
               </ElSelect>
             </ElFormItem>
-
-            <ElFormItem :label="$t('common.table.sortOrder')" prop="sortOrder">
-              <ElInputNumber
-                v-model="formData.sortOrder"
-                :min="1"
-                :max="9999"
-                controls-position="right"
-                style="width: 100%"
-              />
-            </ElFormItem>
-
-            <ElFormItem :label="$t('pages.mall.product.imageUrl')" prop="imageUrl">
-              <ElInput
-                v-model="formData.imageUrl"
-                :placeholder="$t('common.placeholder.input')"
-                clearable
-              />
-            </ElFormItem>
           </ElForm>
-        </ElCard>
-      </ElCol>
-    </ElRow>
+        </section>
+      </aside>
+    </div>
 
-    <!-- ── Step 1：销售信息（属性规格 + SKU 明细）── -->
-    <StepSalesInfo
-      v-show="currentStep === 1"
-      ref="salesStepRef"
-      :product-id="currentId"
-      @loaded="handleSalesLoaded"
-    />
-
-    <!-- ── Step 2：图文详情 ── -->
-    <ElCard v-show="currentStep === 2" shadow="never" class="edit-card">
-      <template #header>
-        <div class="flex w-full items-center justify-between">
-          <span>{{ $t("pages.mall.product.longDescription") }}</span>
-          <ElButton
-            size="small"
-            type="primary"
-            plain
-            :loading="aiCopyLoading"
-            @click="handleAiGenerateCopy"
-          >
-            <IconifyIcon icon="lucide:sparkles" class="mr-1 h-4 w-4" />
-            {{ $t("pages.mall.product.aiGenerate") }}
-          </ElButton>
-        </div>
-      </template>
-      <Editor
-        v-model="formData.longDescription"
-        :editor-type="EditorType.RICH_TEXT"
-        :height="420"
-        :placeholder="$t('common.placeholder.input')"
+    <!-- ── 视图 2：销售信息（属性规格 + SKU 矩阵） ── -->
+    <div v-show="activeTab === 'sales'" class="sales-tab-wrap">
+      <StepSalesInfo
+        ref="salesStepRef"
+        :product-id="currentId"
+        @loaded="handleSalesLoaded"
       />
-    </ElCard>
-
-    <!-- 底部导航 -->
-    <ElCard shadow="never" class="edit-footer">
-      <div class="edit-footer__inner">
-        <ElButton :disabled="currentStep === 0" @click="currentStep--">
-          {{ $t("pages.mall.product.wizard.prev") }}
-        </ElButton>
-        <ElButton v-if="currentStep < steps.length - 1" type="primary" plain @click="handleNext">
-          {{ $t("pages.mall.product.wizard.next") }}
-        </ElButton>
-        <span class="edit-footer__spacer" />
-        <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ $t("common.button.confirm") }}
-        </ElButton>
-      </div>
-    </ElCard>
+    </div>
   </div>
 </template>
 
@@ -243,6 +341,7 @@ import { Editor, EditorType } from "@/components/Editor";
 import { $t, useI18n } from "@/core/i18n";
 import { PaginationQuery } from "@/core/transport/rest";
 import { generateAiText } from "@/api/composables/ai-chat";
+import { translateText } from "@/api/composables/translator";
 import { Icon as IconifyIcon } from "@iconify/vue";
 import StepSalesInfo from "./steps/StepSalesInfo.vue";
 
@@ -255,47 +354,67 @@ const { locale } = useI18n();
 const { mutateAsync: createProduct } = useCreateProduct();
 const { mutateAsync: updateProduct } = useUpdateProduct();
 
-// 路由约定：/mall/products/create 新建；/mall/products/:id/edit 编辑。
-// 新建商品在第一步「下一步/保存」时建档，建档后 currentId 就地更新（向导可继续第二、三步）。
 const currentId = ref<number | undefined>(route.params.id ? Number(route.params.id) : undefined);
 const isCreate = computed(() => !currentId.value);
+const imgBroken = ref(false);
 
 const pageTitle = computed(() =>
   isCreate.value ? $t("pages.mall.product.button.create") : $t("pages.mall.product.button.update")
 );
 
-// ── 分步向导：基本信息 → 销售信息 → 图文详情 ──
-const steps = [
-  { key: "basic", titleKey: "pages.mall.product.wizard.basic", index: 0 },
-  { key: "sales", titleKey: "pages.mall.product.wizard.sales", index: 1 },
-  { key: "rich", titleKey: "pages.mall.product.wizard.rich", index: 2 },
-];
+// 支持外部 ?step=1 直接打开「销售与 SKU」视图
 const initialStep = Number(route.query.step);
-const currentStep = ref(
-  Number.isInteger(initialStep) && initialStep >= 0 && initialStep <= 2 ? initialStep : 0
-);
+const activeTab = ref<"content" | "sales">(initialStep === 1 ? "sales" : "content");
 
 const salesStepRef = ref<InstanceType<typeof StepSalesInfo>>();
 const submitLoading = ref(false);
 const formRef = ref<FormInstance>();
 
-const categoryOptions = ref<{ value: any; label: string }[]>([]);
+const categoryTreeOptions = ref<any[]>([]);
+const categoryLabelMap = ref<Map<number, string>>(new Map());
 const brandOptions = ref<{ value: any; label: string }[]>([]);
 
-// ── 语言切换器（CMS 范式）：单一内容表单，editingLocale 决定当前编辑的语言。
-//    切语言 = 暂存旧语言表单值进 translations → 回填新语言翻译。
+const statusOptions = [
+  { value: "PRODUCT_STATUS_DRAFT", label: $t("common.status.draft"), tone: "warning" },
+  { value: "PRODUCT_STATUS_ACTIVE", label: $t("common.status.active"), tone: "success" },
+  { value: "PRODUCT_STATUS_INACTIVE", label: $t("common.status.inactive"), tone: "info" },
+];
+
+function statusLabel(status: string): string {
+  return statusOptions.find((s) => s.value === status)?.label ?? $t("common.text.unknown");
+}
+
+function statusTagType(status: string): "success" | "warning" | "info" {
+  if (status === "PRODUCT_STATUS_ACTIVE") return "success";
+  if (status === "PRODUCT_STATUS_DRAFT") return "warning";
+  return "info";
+}
+
+// ── 多语言切换（当前界面语言置顶） ──
 const editingLocale = ref(locale.value);
 const languages = ref<any[]>([]);
 const languageOptions = computed(() =>
-  languages.value.map((l: any) => ({
-    code: l.languageCode,
-    label: l.nativeName || l.languageName || l.languageCode,
-    hasTranslation:
-      (formData.translations || []).some(
-        (t: any) => t?.languageCode === l.languageCode && !!t?.name
-      ) ||
-      (isCreate.value && l.languageCode === editingLocale.value),
-  }))
+  languages.value
+    .map((l: any) => ({
+      code: l.languageCode,
+      label: l.nativeName || l.languageName || l.languageCode,
+      hasTranslation:
+        (formData.translations || []).some(
+          (t: any) => t?.languageCode === l.languageCode && !!t?.name
+        ) ||
+        (isCreate.value && l.languageCode === editingLocale.value && !!formData.name),
+    }))
+    .sort((a, b) => {
+      if (a.code === locale.value) return -1;
+      if (b.code === locale.value) return 1;
+      if (a.hasTranslation !== b.hasTranslation) return a.hasTranslation ? -1 : 1;
+      return 0;
+    })
+);
+
+const filledLangCount = computed(() => languageOptions.value.filter((l) => l.hasTranslation).length);
+const currentLangFilled = computed(
+  () => languageOptions.value.find((l) => l.code === editingLocale.value)?.hasTranslation ?? false
 );
 
 async function loadLanguages() {
@@ -303,23 +422,23 @@ async function loadLanguages() {
     const resp = await fetchListLanguages(
       new PaginationQuery({ paging: { page: 1, pageSize: 999 } })
     );
-    languages.value = (resp.items || []).filter((l: any) => l.isEnabled === true);
+    languages.value = (resp.items || [])
+      .filter((l: any) => l.isEnabled === true)
+      .sort((a: any, b: any) => {
+        if (a.languageCode === locale.value) return -1;
+        if (b.languageCode === locale.value) return 1;
+        return 0;
+      });
   } catch {
     languages.value = [];
   }
 }
 
-// 切语言：先把旧语言的表单值暂存进 translations，再回填新语言翻译。
-// 注意不能用 v-model：ElSelect 先行更新 editingLocale 会让下方守卫误判"没切换"，
-// 从而跳过暂存/回填（受控写法：:model-value + @change 手动推进）。
 function handleEditingLocaleChange(newLocale: string) {
   if (!newLocale || newLocale === editingLocale.value) return;
-  const known = languages.value.some((l: any) => l.languageCode === newLocale);
-  const target = known ? newLocale : editingLocale.value;
-  if (target === editingLocale.value) return;
   syncLocaleIntoTranslations(editingLocale.value);
-  editingLocale.value = target;
-  loadLocaleIntoForm(target);
+  editingLocale.value = newLocale;
+  loadLocaleIntoForm(newLocale);
 }
 
 function loadLocaleIntoForm(code: string) {
@@ -339,7 +458,6 @@ function syncLocaleIntoTranslations(code: string) {
     !formData.name && !formData.slug && !formData.shortDescription && !formData.longDescription;
   let entry = formData.translations.find((t: any) => t?.languageCode === code);
   if (!entry) {
-    // 该语言完全没填过内容：不产生空翻译条目（避免提交脏数据）
     if (empty) return;
     entry = { languageCode: code };
     formData.translations.push(entry);
@@ -375,11 +493,57 @@ const formData = reactive<{
 });
 
 const formRules: FormRules = {
-  name: [{ required: true, message: $t("common.validation.required"), trigger: "blur" }],
+  name: [{ required: true, message: "请输入商品名称", trigger: "blur" }],
   status: [{ required: true, message: $t("common.validation.selectRequired"), trigger: "change" }],
 };
 
-// ── AI 文案生成：据名称/分类/品牌生成简述与详情，填入表单 ──
+// ── 一键翻译（从已有非空语言翻译到当前语言） ──
+const translateLoading = ref(false);
+
+async function handleOneClickTranslate() {
+  syncLocaleIntoTranslations(editingLocale.value);
+  const targetLang = editingLocale.value;
+  const source = (formData.translations || []).find(
+    (t: any) =>
+      t?.languageCode &&
+      t.languageCode !== targetLang &&
+      (String(t.name || "").trim() ||
+        String(t.shortDescription || "").trim() ||
+        String(t.longDescription || "").trim())
+  );
+  if (!source) {
+    ElMessage.warning("请先在任意一种语言下填写名称或描述，再一键翻译");
+    return;
+  }
+
+  translateLoading.value = true;
+  try {
+    const srcLang = source.languageCode;
+    const [name, shortDescription, longDescription] = await Promise.all([
+      source.name
+        ? translateText({ sourceLanguage: srcLang, targetLanguage: targetLang, content: source.name })
+        : Promise.resolve(""),
+      source.shortDescription
+        ? translateText({ sourceLanguage: srcLang, targetLanguage: targetLang, content: source.shortDescription })
+        : Promise.resolve(""),
+      source.longDescription
+        ? translateText({ sourceLanguage: srcLang, targetLanguage: targetLang, content: source.longDescription })
+        : Promise.resolve(""),
+    ]);
+    if (name) formData.name = name;
+    if (shortDescription) formData.shortDescription = shortDescription;
+    if (longDescription) formData.longDescription = longDescription;
+    syncLocaleIntoTranslations(targetLang);
+    ElMessage.success(`已从 ${srcLang} 翻译到 ${targetLang}`);
+  } catch (err) {
+    console.error("one-click translate failed:", err);
+    ElMessage.error("一键翻译失败，请检查后端翻译服务配置或网络");
+  } finally {
+    translateLoading.value = false;
+  }
+}
+
+// ── AI 文案生成 ──
 const aiCopyLoading = ref(false);
 
 async function handleAiGenerateCopy() {
@@ -399,8 +563,7 @@ async function handleAiGenerateCopy() {
     return;
   }
 
-  const categoryLabel =
-    categoryOptions.value.find((c) => c.value === formData.categoryId)?.label ?? "";
+  const categoryLabel = categoryLabelMap.value.get(Number(formData.categoryId)) ?? "";
   const brandLabel = brandOptions.value.find((b) => b.value === formData.brandId)?.label ?? "";
 
   aiCopyLoading.value = true;
@@ -411,20 +574,10 @@ async function handleAiGenerateCopy() {
         '{"shortDescription": "60字左右的中文卖点简述", "longDescription": "300字左右的中文商品详情，用简单 HTML 段落书写（只允许 <p> 标签分段，如 "<p>第一段</p><p>第二段</p>"，禁止其他标签与属性）}。' +
         "只输出 JSON 本身，不要 Markdown 代码块标记或任何解释。",
       prompt:
-        `商品名称：${name || "（未命名，参考下方提示）"}
-` +
-        (categoryLabel
-          ? `分类：${categoryLabel}
-`
-          : "") +
-        (brandLabel
-          ? `品牌：${brandLabel}
-`
-          : "") +
-        (shortDescription
-          ? `已有简述（可参考扩展）：${shortDescription}
-`
-          : ""),
+        `商品名称：${name || "（未命名，参考下方提示）"}\n` +
+        (categoryLabel ? `分类：${categoryLabel}\n` : "") +
+        (brandLabel ? `品牌：${brandLabel}\n` : "") +
+        (shortDescription ? `已有简述（可参考扩展）：${shortDescription}\n` : ""),
       maxTokens: 1200,
     });
 
@@ -445,11 +598,46 @@ async function handleAiGenerateCopy() {
   }
 }
 
-// 加载类目/品牌下拉选项（label 按 UI 当前语言取翻译，未命中回落 #id）
 function getTranslationField(row: any, field: string): string {
   const translations = Array.isArray(row?.translations) ? row.translations : [];
-  const matched = translations.find((t: any) => t?.languageCode === locale.value);
+  const matched =
+    translations.find((t: any) => t?.languageCode === locale.value) || translations[0];
   return matched?.[field] ?? "";
+}
+
+// 递归构建类目树选项（修复子类目在 ElSelect 中显示原始 ID 106 的问题）
+function buildCategoryTree(items: any[], labelMap: Map<number, string>): any[] {
+  const nested = items.some((it) => Array.isArray(it?.children) && it.children.length > 0);
+  if (nested) {
+    const convert = (list: any[]): any[] =>
+      list.map((c) => {
+        const label = getTranslationField(c, "name") || `#${c.id}`;
+        labelMap.set(Number(c.id), label);
+        return {
+          value: Number(c.id),
+          label,
+          children: Array.isArray(c.children) && c.children.length > 0 ? convert(c.children) : undefined,
+        };
+      });
+    return convert(items);
+  }
+  const nodeMap = new Map<number, any>();
+  const roots: any[] = [];
+  items.forEach((c) => {
+    const label = getTranslationField(c, "name") || `#${c.id}`;
+    labelMap.set(Number(c.id), label);
+    nodeMap.set(Number(c.id), { value: Number(c.id), label, children: [] });
+  });
+  items.forEach((c) => {
+    const node = nodeMap.get(Number(c.id));
+    const pid = c.parentId ? Number(c.parentId) : 0;
+    if (pid && nodeMap.has(pid)) {
+      nodeMap.get(pid).children.push(node);
+    } else if (node) {
+      roots.push(node);
+    }
+  });
+  return roots;
 }
 
 async function loadOptions() {
@@ -458,21 +646,19 @@ async function loadOptions() {
       fetchListCategories(new PaginationQuery({ paging: { page: 1, pageSize: 999 } })),
       fetchListBrands(new PaginationQuery({ paging: { page: 1, pageSize: 999 } })),
     ]);
-    categoryOptions.value = ((catResp.items || []) as any[]).map((c) => ({
-      value: c.id,
-      label: getTranslationField(c, "name") || `#${c.id}`,
-    }));
+    const labelMap = new Map<number, string>();
+    categoryTreeOptions.value = buildCategoryTree((catResp.items || []) as any[], labelMap);
+    categoryLabelMap.value = labelMap;
     brandOptions.value = ((brandResp.items || []) as any[]).map((b) => ({
       value: b.id,
       label: getTranslationField(b, "name") || `#${b.id}`,
     }));
   } catch {
-    categoryOptions.value = [];
+    categoryTreeOptions.value = [];
     brandOptions.value = [];
   }
 }
 
-// 编辑模式：拉取商品详情回填（translations 全量留存，表单按 editingLocale 取值）
 async function loadProduct() {
   if (isCreate.value || !currentId.value) return;
   try {
@@ -480,11 +666,11 @@ async function loadProduct() {
     formData.translations = Array.isArray(resp.translations) ? resp.translations : [];
     loadLocaleIntoForm(editingLocale.value);
     formData.status = resp.status ?? "PRODUCT_STATUS_DRAFT";
-    formData.categoryId = resp.categoryId;
+    formData.categoryId = resp.categoryId !== undefined && resp.categoryId !== null ? Number(resp.categoryId) : undefined;
     formData.brandId = resp.brandId;
     formData.sortOrder = resp.sortOrder ?? 1;
     formData.imageUrl = resp.imageUrl ?? "";
-    // 回填完成：以当前状态为干净基线
+    imgBroken.value = false;
     formBaseline = formSnapshot();
   } catch {
     ElMessage.error($t("common.message.error"));
@@ -492,11 +678,9 @@ async function loadProduct() {
   }
 }
 
-// ── 脏数据守卫：回填完成记基线，离开（取消/路由跳转）前比对确认 ──
-// 基线 = translations 表单字段 + locale 无关设置字段 + 销售信息（规格/SKU/待删）
+// ── 脏数据守卫 ──
 let formBaseline = "";
 
-// 销售信息异步回填完成后再重记基线（否则空的 sales 快照 vs 回填后会误报脏）
 function handleSalesLoaded() {
   formBaseline = formSnapshot();
 }
@@ -528,12 +712,10 @@ async function handleCancel() {
   router.push("/mall/products");
 }
 
-// 路由级守卫：侧边栏/标签页跳转同样拦截（与抽屉四路径守卫同语义）
 onBeforeRouteLeave(async () => {
   return await confirmDiscard();
 });
 
-// ── 新建商品建档：Create 返回 Empty，用「创建前后 id 差集」反查新商品 ID ──
 async function createProductAndGetId(values: Record<string, any>): Promise<number> {
   const beforeQuery = new PaginationQuery({
     paging: { page: 1, pageSize: 50 },
@@ -559,15 +741,12 @@ async function saveProduct(): Promise<boolean> {
   try {
     await formRef.value.validate();
   } catch {
-    currentStep.value = 0; // 校验失败回落第一步
+    activeTab.value = "content";
     return false;
   }
 
   submitLoading.value = true;
   try {
-    // 表单编辑的翻译先落回 translations 对应语言条目，
-    // 只提交 Product 消息认识的字段（protojson 严格模式拒绝未知字段）：
-    // name/slug/描述属于翻译载荷，不在 Product 本体上提交。
     syncLocaleIntoTranslations(editingLocale.value);
     const values: Record<string, any> = { ...formData };
     delete values.name;
@@ -596,35 +775,25 @@ async function saveProduct(): Promise<boolean> {
   }
 }
 
-// 「下一步」：第一步携带建档（新建商品先落库才有 productId 供销售信息使用）
-async function handleNext() {
-  if (currentStep.value === 0 && isCreate.value) {
+// 切到「销售与 SKU」：新建商品先引导自动建档，无需多余向导步骤
+async function handleOpenSalesTab() {
+  if (activeTab.value === "sales") return;
+  if (isCreate.value) {
+    ElMessage.info("正在创建商品草稿以开启 SKU 配置...");
     if (!(await saveProduct())) return;
   }
-  currentStep.value++;
+  activeTab.value = "sales";
 }
 
-// 步骤条点跳：未建档时只允许停留在第一步（销售信息/图文详情需要 productId）
-async function handleStepClick(index: number) {
-  if (index === currentStep.value) return;
-  if (index > 0 && isCreate.value) {
-    ElMessage.warning($t("pages.mall.product.wizard.needSaveFirst"));
-    return;
-  }
-  currentStep.value = index;
-}
-
-// 保存：商品基本信息 → 销售信息（规格/SKU/价格 diff 编排），全成功才跳列表
 async function handleSubmit() {
   if (!(await saveProduct())) return;
-  if (salesStepRef.value) {
+  if (salesStepRef.value && !isCreate.value) {
     const salesOk = await salesStepRef.value.persistAll();
     if (!salesOk) {
-      currentStep.value = 1;
+      activeTab.value = "sales";
       return;
     }
   }
-  // 已落库：以当前状态为新基线，否则跳转路由时脏守卫会把刚保存的内容误判为未保存改动
   formBaseline = formSnapshot();
   ElMessage.success($t("common.notification.updateSuccess"));
   router.push("/mall/products");
@@ -634,7 +803,6 @@ onMounted(() => {
   loadOptions();
   loadLanguages();
   loadProduct();
-  // 新建模式没有异步回填，直接记基线；编辑模式在 loadProduct 回填后重记
   if (isCreate.value) {
     formBaseline = formSnapshot();
   }
@@ -643,61 +811,326 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .product-edit-page {
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-// 基本信息步：左右两栏卡片等高（左栏表单短，拉伸与右栏「设置」卡齐平）
-.edit-body {
-  display: flex;
-  flex-wrap: wrap; // 小屏 md=24 时两栏换行
-  flex: 1;
-
-  :deep(.el-col) {
-    display: flex;
-  }
-
-  .edit-card {
-    flex: 1;
-    width: 100%;
-    margin-bottom: 0;
-  }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.edit-header {
-  .edit-header__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+/* ---------- 顶部粘性操作栏 ---------- */
+.editor-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--el-bg-color-overlay);
+  border: 1px solid var(--el-border-color-lighter);
+  backdrop-filter: blur(8px);
+
+  html.dark & {
+    background: rgba(17, 24, 39, 0.92);
+    border-color: #243247;
   }
 
-  .edit-header__title {
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  &__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__title-row {
     display: flex;
     align-items: center;
     gap: 8px;
-
-    .edit-header__text {
-      font-size: 16px;
-      font-weight: 600;
-    }
   }
 
-  .edit-header__actions {
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--el-text-color-primary);
+  }
+
+  &__sub {
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__right {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
   }
 }
 
-.edit-footer {
-  .edit-footer__inner {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.back-btn {
+  padding: 6px;
+  height: 32px;
+  width: 32px;
+}
+
+/* ---------- 分区视图切换胶囊 ---------- */
+.section-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--el-fill-color-light);
+  border: 1px solid var(--el-border-color-lighter);
+  margin-right: 6px;
+
+  html.dark & {
+    background: rgba(148, 163, 184, 0.06);
+    border-color: #243247;
   }
 
-  .edit-footer__spacer {
-    flex: 1;
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-secondary);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: var(--el-text-color-primary);
+    }
+
+    &.is-active {
+      color: var(--el-color-primary);
+      background: var(--el-bg-color-overlay);
+      border-color: var(--el-color-primary-light-5);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+
+      html.dark & {
+        background: rgba(59, 130, 246, 0.16);
+        border-color: rgba(59, 130, 246, 0.35);
+        color: #60a5fa;
+        box-shadow: none;
+      }
+    }
   }
+}
+
+/* ---------- 现代双栏主体 ---------- */
+.editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(300px, 0.95fr);
+  gap: 16px;
+  align-items: stretch;
+
+  @media (max-width: 1080px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editor-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  height: 100%;
+}
+
+.editor-rich-card {
+  min-height: 460px;
+}
+
+.editor-rich-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 420px;
+
+  > * {
+    flex: 1;
+    min-height: 420px;
+    height: 100% !important;
+  }
+}
+
+.editor-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 76px;
+  min-width: 0;
+}
+
+.editor-form {
+  :deep(.el-form-item:last-child) {
+    margin-bottom: 0;
+  }
+
+  :deep(.el-form-item__label) {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    padding-bottom: 6px;
+  }
+}
+
+/* ---------- 可扩展语言选择器 ---------- */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-counter {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--el-text-color-secondary);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--el-fill-color-light);
+
+  html.dark & {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+
+  &__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__meta {
+    font-size: 11px;
+    color: var(--el-text-color-secondary);
+  }
+}
+
+.lang-pill {
+  &__dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+
+    &.is-filled {
+      background: #10b981;
+    }
+
+    &.is-empty {
+      background: #f43f5e;
+    }
+  }
+}
+
+/* ---------- 商品主图预览 ---------- */
+.cover-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--el-border-color-lighter);
+  background: var(--el-fill-color-light);
+
+  html.dark & {
+    background: var(--dark-bg-drawer-input);
+    border-color: #243247;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--el-text-color-placeholder);
+  }
+}
+
+/* ---------- 状态分段切换 ---------- */
+.status-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--el-fill-color-light);
+  border: 1px solid var(--el-border-color-lighter);
+
+  html.dark & {
+    background: rgba(148, 163, 184, 0.06);
+    border-color: #243247;
+  }
+
+  &__btn {
+    padding: 6px 8px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-secondary);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &.is-active.is-success {
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    &.is-active.is-warning {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.16);
+    }
+
+    &.is-active.is-info {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.18);
+    }
+  }
+}
+
+.sales-tab-wrap {
+  min-width: 0;
 }
 </style>

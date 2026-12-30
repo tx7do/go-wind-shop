@@ -6,42 +6,20 @@ const mall: RouteRecordRaw[] = [
     path: "/mall",
     name: "MallManagement",
     component: Layout,
-    redirect: "/mall/categories",
+    redirect: "/mall/products",
     meta: {
       order: 2,
-      icon: "lucide:shopping-cart",
+      icon: "lucide:shopping-bag",
       title: "routes.mall.moduleName",
       keepAlive: true,
       authority: ["sys:platform_admin"],
     },
     children: [
       {
-        path: "categories",
-        name: "MallCategoryManagement",
-        meta: {
-          order: 1,
-          icon: "lucide:folder-tree",
-          title: "routes.mall.category",
-          authority: ["sys:platform_admin"],
-        },
-        component: () => import("@/pages/app/mall/category/index.vue"),
-      },
-      {
-        path: "brands",
-        name: "MallBrandManagement",
-        meta: {
-          order: 2,
-          icon: "lucide:tag",
-          title: "routes.mall.brand",
-          authority: ["sys:platform_admin"],
-        },
-        component: () => import("@/pages/app/mall/brand/index.vue"),
-      },
-      {
         path: "products",
         name: "MallProductManagement",
         meta: {
-          order: 3,
+          order: 1,
           icon: "lucide:package",
           title: "routes.mall.product",
           authority: ["sys:platform_admin"],
@@ -69,11 +47,44 @@ const mall: RouteRecordRaw[] = [
         component: () => import("@/pages/app/mall/product/edit.vue"),
       },
       {
+        path: "categories",
+        name: "MallCategoryManagement",
+        meta: {
+          order: 2,
+          icon: "lucide:folder-tree",
+          title: "routes.mall.category",
+          authority: ["sys:platform_admin"],
+        },
+        component: () => import("@/pages/app/mall/category/index.vue"),
+      },
+      {
+        path: "brands",
+        name: "MallBrandManagement",
+        meta: {
+          order: 3,
+          icon: "lucide:award",
+          title: "routes.mall.brand",
+          authority: ["sys:platform_admin"],
+        },
+        component: () => import("@/pages/app/mall/brand/index.vue"),
+      },
+      {
+        path: "skus",
+        name: "MallSkuManagement",
+        meta: {
+          order: 4,
+          icon: "lucide:barcode",
+          title: "routes.mall.sku",
+          authority: ["sys:platform_admin"],
+        },
+        component: () => import("@/pages/app/mall/sku/index.vue"),
+      },
+      {
         path: "product-attributes",
         name: "MallProductAttributeManagement",
         meta: {
-          order: 4,
-          icon: "lucide:list",
+          order: 5,
+          icon: "lucide:sliders-horizontal",
           title: "routes.mall.productAttribute",
           authority: ["sys:platform_admin"],
         },
@@ -90,22 +101,11 @@ const mall: RouteRecordRaw[] = [
         component: () => import("@/pages/app/mall/product-attribute-value/index.vue"),
       },
       {
-        path: "skus",
-        name: "MallSkuManagement",
-        meta: {
-          order: 6,
-          icon: "lucide:barcode",
-          title: "routes.mall.sku",
-          authority: ["sys:platform_admin"],
-        },
-        component: () => import("@/pages/app/mall/sku/index.vue"),
-      },
-      {
         path: "comments",
         name: "MallCommentManagement",
         meta: {
-          order: 7,
-          icon: "lucide:message-square",
+          order: 6,
+          icon: "lucide:message-square-text",
           title: "routes.mall.comment",
           authority: ["sys:platform_admin"],
         },

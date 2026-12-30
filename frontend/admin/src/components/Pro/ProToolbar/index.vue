@@ -24,7 +24,8 @@
       </div>
 
       <!-- 右侧工具按钮 -->
-      <div class="toolbar-right flex items-center gap-y-2.5 gap-x-1 md:gap-x-1.5 flex-wrap">
+      <!-- 窄屏（<md）列间距 0.5：保证筛选圆钮不因 1px 差孤行悬在第三行（2026-11-08 实测） -->
+      <div class="toolbar-right flex items-center gap-y-2.5 gap-x-0.5 md:gap-x-1.5 flex-wrap">
         <!-- 工具栏图标按钮区前插槽（导出全部下拉在此落地，位于页面配置按钮左侧，与 react/vben 同位） -->
         <slot name="before-tools" />
 
@@ -282,9 +283,9 @@ defineExpose({
 
     // ======== 统一基础规范 ========
     height: 32px;
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 0 16px;
-    font-size: 15px; // 从 14px 增大到 15px
+    font-size: 14px;
     line-height: normal;
     transition: all 0.2s ease;
     cursor: pointer;

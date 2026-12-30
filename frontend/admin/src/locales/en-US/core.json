@@ -72,9 +72,41 @@
       },
       "captchaCode": {
         "required": "Please enter captcha"
+      },
+      "tenantCode": {
+        "required": "Please enter tenant code"
       }
     },
-    "register": "Register"
+    "register": "Register",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "tenantCodeLabel": "Tenant Code",
+    "tenantCodePlaceholder": "Enter tenant code",
+    "platformLogin": "Platform",
+    "tenantLogin": "Tenant",
+    "contactAdminHint": "Need an account? Contact your system administrator",
+    "brandFeatureTenant": "Multi-Tenant Isolation",
+    "brandFeatureRbac": "Fine-Grained RBAC",
+    "brandFeatureAi": "AI Assistant",
+    "brandFeatureAudit": "Full-Chain Audit",
+    "forgotTitle": "Forgot Password",
+    "forgotDesc": "Enter your bound email or phone and we will send a verification code",
+    "forgotIdentifierLabel": "Email / Phone",
+    "forgotIdentifierPlaceholder": "Enter your bound email or phone",
+    "forgotIdentifierRequired": "Bound email or phone is required",
+    "forgotSendCode": "Send Code",
+    "forgotCodeSent": "Code sent, please check your inbox or SMS",
+    "forgotSendFailed": "Failed to send code",
+    "forgotCodeLabel": "Verification Code",
+    "forgotCodePlaceholder": "Enter the verification code",
+    "forgotCodeRequired": "Verification code is required",
+    "forgotNewPasswordLabel": "New Password",
+    "forgotNewPasswordPlaceholder": "Enter new password",
+    "forgotNewPasswordRequired": "New password is required",
+    "forgotReset": "Reset Password",
+    "forgotResetSuccess": "Password reset, please sign in with the new password",
+    "forgotResetFailed": "Failed to reset password",
+    "forgotBackToLogin": "Back to Login"
   },
   "notice": {
     "title": "Inbox",

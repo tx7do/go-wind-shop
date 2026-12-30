@@ -2,83 +2,129 @@
   <ProModal
     v-model:visible="visible"
     :title="title"
-    :config="{ component: 'drawer', drawer: { size: DRAWER_WIDTH } }"
+    :config="{ component: 'drawer', drawer: { size: '540px' } }"
     :close-guard="guard.allowClose"
   >
     <ElForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="150px"
+      label-position="top"
       class="drawer-form"
     >
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
+      <div class="space-y-4">
+        <!-- 基本信息 -->
+        <div
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            {{ $t("common.section.basic") }}
+          </div>
 
-      <ElFormItem :label="$t('pages.mall.groupon.name')" prop="name">
-        <ElInput v-model="formData.name" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.groupon.name')" prop="name">
+            <ElInput
+              v-model="formData.name"
+              placeholder="请输入拼团活动名称"
+              clearable
+            />
+          </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.groupon.skuId')" prop="skuId">
-        <ElInputNumber
-          v-model="formData.skuId"
-          :min="1"
-          :step="1"
-          :step-strictly="true"
-          :precision="0"
-          controls-position="right"
-          style="width: 100%"
-        />
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.groupon.status')" prop="status" class="!mb-0">
+            <div class="segment-control">
+              <button
+                type="button"
+                class="segment-control__btn"
+                :class="{ 'is-active is-success': formData.status === 'ACTIVE' }"
+                @click="formData.status = 'ACTIVE'"
+              >
+                {{ $t("pages.mall.groupon.statusLabel.active") }}
+              </button>
+              <button
+                type="button"
+                class="segment-control__btn"
+                :class="{ 'is-active is-info': formData.status === 'INACTIVE' }"
+                @click="formData.status = 'INACTIVE'"
+              >
+                {{ $t("pages.mall.groupon.statusLabel.inactive") }}
+              </button>
+            </div>
+          </ElFormItem>
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.groupon.groupPrice')" prop="groupPriceYuan">
-        <ElInputNumber
-          v-model="formData.groupPriceYuan"
-          :min="0.01"
-          :precision="2"
-          controls-position="right"
-          style="width: 100%"
-        />
-      </ElFormItem>
+        <!-- 成团规则与有效期 -->
+        <div
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            成团规则与有效期
+          </div>
 
-      <ElFormItem :label="$t('pages.mall.groupon.groupSize')" prop="groupSize">
-        <ElInputNumber
-          v-model="formData.groupSize"
-          :min="2"
-          :step="1"
-          :step-strictly="true"
-          :precision="0"
-          controls-position="right"
-          style="width: 100%"
-        />
-      </ElFormItem>
+          <div class="grid grid-cols-2 gap-3">
+            <ElFormItem :label="$t('pages.mall.groupon.skuId')" prop="skuId">
+              <ElInputNumber
+                v-model="formData.skuId"
+                :min="1"
+                :step="1"
+                :step-strictly="true"
+                :precision="0"
+                style="width: 100%"
+              />
+            </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.groupon.groupValidHours')" prop="groupValidHours">
-        <ElInputNumber
-          v-model="formData.groupValidHours"
-          :min="1"
-          :step="1"
-          :step-strictly="true"
-          :precision="0"
-          controls-position="right"
-          style="width: 100%"
-        />
-      </ElFormItem>
+            <ElFormItem label="成团价（元）" prop="groupPriceYuan">
+              <ElInputNumber
+                v-model="formData.groupPriceYuan"
+                :min="0.01"
+                :precision="2"
+                :step="1"
+                style="width: 100%"
+              />
+            </ElFormItem>
+          </div>
 
-      <ElFormItem :label="$t('pages.mall.seckill.validRange')" prop="validRange">
-        <ElDatePicker
-          v-model="formData.validRange"
-          type="datetimerange"
-          value-format="YYYY-MM-DDTHH:mm:ss[Z]"
-          style="width: 100%"
-        />
-      </ElFormItem>
+          <div class="grid grid-cols-2 gap-3">
+            <ElFormItem :label="$t('pages.mall.groupon.groupSize')" prop="groupSize">
+              <ElInputNumber
+                v-model="formData.groupSize"
+                :min="2"
+                :step="1"
+                :step-strictly="true"
+                :precision="0"
+                style="width: 100%"
+              />
+            </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.groupon.status')" prop="status">
-        <ElSelect v-model="formData.status">
-          <ElOption :label="$t('pages.mall.groupon.statusLabel.active')" value="ACTIVE" />
-          <ElOption :label="$t('pages.mall.groupon.statusLabel.inactive')" value="INACTIVE" />
-        </ElSelect>
-      </ElFormItem>
+            <ElFormItem label="成团时限（小时）" prop="groupValidHours">
+              <ElInputNumber
+                v-model="formData.groupValidHours"
+                :min="1"
+                :step="1"
+                :step-strictly="true"
+                :precision="0"
+                style="width: 100%"
+              />
+            </ElFormItem>
+          </div>
+
+          <ElFormItem :label="$t('pages.mall.seckill.validRange')" prop="validRange" class="!mb-0">
+            <ElDatePicker
+              v-model="formData.validRange"
+              type="datetimerange"
+              placement="bottom-end"
+              value-format="YYYY-MM-DDTHH:mm:ss[Z]"
+              format="YYYY-MM-DD HH:mm"
+              :shortcuts="ACTIVITY_DATE_RANGE_SHORTCUTS"
+              start-placeholder="开始时间"
+              end-placeholder="结束时间"
+              style="width: 100%"
+            />
+          </ElFormItem>
+        </div>
+      </div>
     </ElForm>
 
     <template #footer>
@@ -100,7 +146,7 @@ import { ElMessage, type FormInstance, type FormRules } from "element-plus";
 
 import { useCreateGrouponActivity, useUpdateGrouponActivity } from "@/api/composables";
 import { $t } from "@/core/i18n";
-import { DRAWER_WIDTH } from "@/constants";
+import { ACTIVITY_DATE_RANGE_SHORTCUTS } from "@/constants";
 import ProModal from "@/components/Pro/ProModal/index.vue";
 import { useDrawerCloseGuard } from "@/components/Pro/composables/use-drawer-close-guard";
 
@@ -161,10 +207,10 @@ function open(row?: any) {
     isCreate.value = false;
     currentId.value = row.id;
     formData.name = row.name ?? "";
-    formData.skuId = row.skuId ?? 1;
-    formData.groupPriceYuan = (row.groupPrice ?? 0) / 100;
-    formData.groupSize = row.groupSize ?? 2;
-    formData.groupValidHours = row.groupValidHours ?? 24;
+    formData.skuId = Number(row.skuId ?? 1);
+    formData.groupPriceYuan = (Number(row.groupPrice ?? 0)) / 100;
+    formData.groupSize = Number(row.groupSize ?? 2);
+    formData.groupValidHours = Number(row.groupValidHours ?? 24);
     formData.validRange =
       row.validFrom && row.validUntil ? [row.validFrom, row.validUntil] : null;
     formData.status = row.status ?? "ACTIVE";
@@ -232,8 +278,50 @@ defineExpose({ open });
 
 <style lang="scss" scoped>
 .drawer-form {
-  padding-right: 10px;
+  padding-right: 4px;
 }
+
+.segment-control {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--el-border-color-lighter);
+
+  &__btn {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--el-text-color-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &.is-active.is-success {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #059669;
+      font-weight: 600;
+
+      html.dark & {
+        color: #34d399;
+      }
+    }
+
+    &.is-active.is-info {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: var(--el-text-color-primary);
+      font-weight: 600;
+    }
+  }
+}
+
 .drawer-footer {
   display: flex;
   justify-content: flex-end;

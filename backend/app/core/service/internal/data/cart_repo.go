@@ -1,4 +1,4 @@
-package data
+﻿package data
 
 import (
 	"context"
@@ -175,7 +175,7 @@ func (r *CartRepo) Update(ctx context.Context, req *cartV1.UpdateCartRequest) er
 		}
 	}
 
-	builder := r.entClient.Client().Debug().Cart.Update()
+	builder := r.entClient.Client().Cart.Update()
 	err := r.repository.UpdateX(ctx, builder, req.Data, req.GetUpdateMask(),
 		func(dto *cartV1.Cart) {
 			builder.
@@ -196,7 +196,7 @@ func (r *CartRepo) Delete(ctx context.Context, req *cartV1.DeleteCartRequest) er
 		return cartV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().Cart.Delete()
+	builder := r.entClient.Client().Cart.Delete()
 
 	var err error
 	_, err = r.repository.Delete(ctx, builder, func(s *sql.Selector) {

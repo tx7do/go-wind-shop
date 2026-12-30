@@ -2,125 +2,177 @@
   <ProModal
     v-model:visible="visible"
     :title="title"
-    :config="{ component: 'drawer', drawer: { size: DRAWER_WIDTH } }"
+    :config="{ component: 'drawer', drawer: { size: '540px' } }"
     :close-guard="guard.allowClose"
   >
     <ElForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="140px"
+      label-position="top"
       class="drawer-form"
     >
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
+      <div class="space-y-4">
+        <!-- 基本信息 -->
+        <div
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            {{ $t("common.section.basic") }}
+          </div>
 
-      <ElFormItem :label="$t('pages.mall.promotion.name')" prop="name">
-        <ElInput v-model="formData.name" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.promotion.name')" prop="name">
+            <ElInput
+              v-model="formData.name"
+              placeholder="请输入活动名称，如 店铺满300减40"
+              clearable
+            />
+          </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.promotion.promoType')" prop="promoType">
-        <ElSelect v-model="formData.promoType" :placeholder="$t('common.placeholder.select')">
-          <ElOption
-            :label="$t('pages.mall.promotion.promoTypeLabel.SPECIAL_PRICE')"
-            value="SPECIAL_PRICE"
-          />
-          <ElOption
-            :label="$t('pages.mall.promotion.promoTypeLabel.FULL_REDUCTION')"
-            value="FULL_REDUCTION"
-          />
-        </ElSelect>
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.promotion.promoType')" prop="promoType">
+            <div class="segment-control">
+              <button
+                type="button"
+                class="segment-control__btn"
+                :class="{ 'is-active is-warning': formData.promoType === 'SPECIAL_PRICE' }"
+                @click="formData.promoType = 'SPECIAL_PRICE'"
+              >
+                {{ $t("pages.mall.promotion.promoTypeLabel.SPECIAL_PRICE") }}
+              </button>
+              <button
+                type="button"
+                class="segment-control__btn"
+                :class="{ 'is-active is-success': formData.promoType === 'FULL_REDUCTION' }"
+                @click="formData.promoType = 'FULL_REDUCTION'"
+              >
+                {{ $t("pages.mall.promotion.promoTypeLabel.FULL_REDUCTION") }}
+              </button>
+            </div>
+          </ElFormItem>
 
-      <ElFormItem
-        v-if="formData.promoType === 'SPECIAL_PRICE'"
-        :label="$t('pages.mall.promotion.productId')"
-        prop="productId"
-      >
-        <ElInputNumber
-          v-model="formData.productId"
-          :min="1"
-          :controls="false"
-          :placeholder="$t('common.placeholder.input')"
-          class="!w-full"
-        />
-        <div class="form-tip">{{ $t("pages.mall.promotion.productIdTip") }}</div>
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.promotion.status')" prop="status" class="!mb-0">
+            <div class="segment-control">
+              <button
+                type="button"
+                class="segment-control__btn"
+                :class="{ 'is-active is-success': formData.status === 'ACTIVE' }"
+                @click="formData.status = 'ACTIVE'"
+              >
+                {{ $t("pages.mall.promotion.statusLabel.ACTIVE") }}
+              </button>
+              <button
+                type="button"
+                class="segment-control__btn"
+                :class="{ 'is-active is-info': formData.status === 'INACTIVE' }"
+                @click="formData.status = 'INACTIVE'"
+              >
+                {{ $t("pages.mall.promotion.statusLabel.INACTIVE") }}
+              </button>
+            </div>
+          </ElFormItem>
+        </div>
 
-      <ElFormItem
-        v-if="formData.promoType === 'SPECIAL_PRICE'"
-        :label="$t('pages.mall.promotion.specialPrice')"
-        prop="specialPrice"
-      >
-        <ElInputNumber
-          v-model="specialPriceYuan"
-          :min="0.01"
-          :precision="2"
-          :step="1"
-          :controls="false"
-          class="!w-full"
-        />
-        <div class="form-tip">{{ $t("pages.mall.promotion.amountUnitTip") }}</div>
-      </ElFormItem>
+        <!-- 优惠规则与有效期 -->
+        <div
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            优惠规则与有效期
+          </div>
 
-      <template v-if="formData.promoType === 'FULL_REDUCTION'">
-        <ElFormItem :label="$t('pages.mall.promotion.thresholdAmount')" prop="thresholdAmount">
-          <ElInputNumber
-            v-model="thresholdYuan"
-            :min="0.01"
-            :precision="2"
-            :step="1"
-            :controls="false"
-            class="!w-full"
-          />
-          <div class="form-tip">{{ $t("pages.mall.promotion.amountUnitTip") }}</div>
-        </ElFormItem>
+          <template v-if="formData.promoType === 'SPECIAL_PRICE'">
+            <ElFormItem :label="$t('pages.mall.promotion.productId')" prop="productId">
+              <ElInputNumber
+                v-model="formData.productId"
+                :min="1"
+                :controls="false"
+                placeholder="请输入商品 ID"
+                class="!w-full"
+              />
+              <div class="form-tip">{{ $t("pages.mall.promotion.productIdTip") }}</div>
+            </ElFormItem>
 
-        <ElFormItem :label="$t('pages.mall.promotion.reductionAmount')" prop="reductionAmount">
-          <ElInputNumber
-            v-model="reductionYuan"
-            :min="0.01"
-            :precision="2"
-            :step="1"
-            :controls="false"
-            class="!w-full"
-          />
-        </ElFormItem>
-      </template>
+            <ElFormItem :label="$t('pages.mall.promotion.specialPrice')" prop="specialPrice">
+              <ElInputNumber
+                v-model="specialPriceYuan"
+                :min="0.01"
+                :precision="2"
+                :step="1"
+                class="!w-full"
+              />
+              <div class="form-tip">{{ $t("pages.mall.promotion.amountUnitTip") }}</div>
+            </ElFormItem>
+          </template>
 
-      <ElFormItem :label="$t('pages.mall.promotion.currency')" prop="currency">
-        <ElSelect v-model="formData.currency" :placeholder="$t('common.placeholder.select')">
-          <ElOption label="CNY" value="CNY" />
-        </ElSelect>
-      </ElFormItem>
+          <div v-if="formData.promoType === 'FULL_REDUCTION'" class="grid grid-cols-2 gap-3">
+            <ElFormItem :label="$t('pages.mall.promotion.thresholdAmount')" prop="thresholdAmount">
+              <ElInputNumber
+                v-model="thresholdYuan"
+                :min="0.01"
+                :precision="2"
+                :step="1"
+                class="!w-full"
+              />
+            </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.promotion.validity')" prop="validRange">
-        <ElDatePicker
-          v-model="validRange"
-          type="datetimerange"
-          value-format="x"
-          :start-placeholder="$t('pages.mall.promotion.validFrom')"
-          :end-placeholder="$t('pages.mall.promotion.validUntil')"
-          class="!w-full"
-        />
-      </ElFormItem>
+            <ElFormItem :label="$t('pages.mall.promotion.reductionAmount')" prop="reductionAmount">
+              <ElInputNumber
+                v-model="reductionYuan"
+                :min="0.01"
+                :precision="2"
+                :step="1"
+                class="!w-full"
+              />
+            </ElFormItem>
+          </div>
 
-      <ElFormItem :label="$t('pages.mall.promotion.priority')" prop="priority">
-        <ElInputNumber
-          v-model="formData.priority"
-          :min="0"
-          :max="9999"
-          :controls="false"
-          class="!w-full"
-        />
-        <div class="form-tip">{{ $t("pages.mall.promotion.priorityTip") }}</div>
-      </ElFormItem>
+          <div class="grid grid-cols-2 gap-3">
+            <ElFormItem :label="$t('pages.mall.promotion.currency')" prop="currency">
+              <ElSelect
+                v-model="formData.currency"
+                filterable
+                :placeholder="$t('common.placeholder.select')"
+                style="width: 100%"
+              >
+                <ElOption
+                  v-for="item in CURRENCY_OPTIONS"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value"
+                />
+              </ElSelect>
+            </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.promotion.status')" prop="status">
-        <ElSelect v-model="formData.status" :placeholder="$t('common.placeholder.select')">
-          <ElOption :label="$t('pages.mall.promotion.statusLabel.ACTIVE')" value="ACTIVE" />
-          <ElOption :label="$t('pages.mall.promotion.statusLabel.INACTIVE')" value="INACTIVE" />
-        </ElSelect>
-      </ElFormItem>
+            <ElFormItem :label="$t('pages.mall.promotion.priority')" prop="priority">
+              <ElInputNumber
+                v-model="formData.priority"
+                :min="0"
+                :max="9999"
+                class="!w-full"
+              />
+            </ElFormItem>
+          </div>
+
+          <ElFormItem :label="$t('pages.mall.promotion.validity')" prop="validRange" class="!mb-0">
+            <ElDatePicker
+              v-model="validRange"
+              type="datetimerange"
+              placement="bottom-end"
+              value-format="x"
+              format="YYYY-MM-DD HH:mm"
+              :shortcuts="ACTIVITY_DATE_RANGE_SHORTCUTS"
+              :start-placeholder="$t('pages.mall.promotion.validFrom')"
+              :end-placeholder="$t('pages.mall.promotion.validUntil')"
+              class="!w-full"
+            />
+            <div class="form-tip">{{ $t("pages.mall.promotion.priorityTip") }}</div>
+          </ElFormItem>
+        </div>
+      </div>
     </ElForm>
 
     <template #footer>
@@ -142,7 +194,7 @@ import { ElMessage, type FormInstance, type FormRules } from "element-plus";
 
 import { useCreatePromotion, useUpdatePromotion, fetchGetPromotion } from "@/api/composables";
 import { $t } from "@/core/i18n";
-import { DRAWER_WIDTH } from "@/constants";
+import { CURRENCY_OPTIONS, ACTIVITY_DATE_RANGE_SHORTCUTS } from "@/constants";
 import ProModal from "@/components/Pro/ProModal/index.vue";
 import { useDrawerCloseGuard } from "@/components/Pro/composables/use-drawer-close-guard";
 
@@ -181,10 +233,8 @@ const formData = reactive<{
   status: "ACTIVE",
 });
 
-// 有效窗口（毫秒时间戳数组），与后端 Timestamp 字段互转
 const validRange = ref<[number, number] | null>(null);
 
-// 金额展示用元、存储用分（后端 amount 单位为最小货币单位）
 const specialPriceYuan = computed({
   get: () => (formData.specialPrice ? formData.specialPrice / 100 : undefined),
   set: (v?: number) => {
@@ -217,8 +267,6 @@ const title = computed(() =>
     : $t("pages.mall.promotion.button.update")
 );
 
-// 关闭守卫：遮罩/ESC/X/取消统一，脏数据先确认（docs/form_drawer_close_guard.md）
-// validRange 在 formData 之外（有效窗口 ref），一并纳入脏判定
 const guard = useDrawerCloseGuard(() => ({ ...formData, validRange: validRange.value }));
 
 function open(row?: any) {
@@ -231,7 +279,7 @@ function open(row?: any) {
       .then((resp: any) => {
         formData.name = resp.name ?? "";
         formData.promoType = resp.promoType ?? "SPECIAL_PRICE";
-        formData.productId = resp.productId || undefined;
+        formData.productId = Number(resp.productId) > 0 ? Number(resp.productId) : undefined;
         formData.specialPrice = Number(resp.specialPrice ?? 0);
         formData.thresholdAmount = Number(resp.thresholdAmount ?? 0);
         formData.reductionAmount = Number(resp.reductionAmount ?? 0);
@@ -254,9 +302,9 @@ function open(row?: any) {
   } else {
     isCreate.value = true;
     currentId.value = undefined;
+    resetForm();
   }
 
-  // 填充完成后记录基线快照（回填不算脏；编辑异步回填在 then 里重记）
   guard.syncBaseline();
 }
 
@@ -300,7 +348,6 @@ async function handleSubmit() {
     if (formData.promoType === "FULL_REDUCTION") {
       values.thresholdAmount = formData.thresholdAmount;
       values.reductionAmount = formData.reductionAmount;
-      // 店铺级活动清空商品绑定
       values.productId = 0;
     }
     if (validRange.value) {
@@ -342,7 +389,7 @@ defineExpose({
 
 <style lang="scss" scoped>
 .drawer-form {
-  padding-right: 10px;
+  padding-right: 4px;
 }
 
 .form-tip {
@@ -351,6 +398,58 @@ defineExpose({
   font-size: 12px;
   line-height: 1.4;
   color: var(--el-text-color-secondary);
+}
+
+.segment-control {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--el-border-color-lighter);
+
+  &__btn {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--el-text-color-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &.is-active.is-success {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #059669;
+      font-weight: 600;
+
+      html.dark & {
+        color: #34d399;
+      }
+    }
+
+    &.is-active.is-warning {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #d97706;
+      font-weight: 600;
+
+      html.dark & {
+        color: #fbbf24;
+      }
+    }
+
+    &.is-active.is-info {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: var(--el-text-color-primary);
+      font-weight: 600;
+    }
+  }
 }
 
 .drawer-footer {

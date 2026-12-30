@@ -9,120 +9,165 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="160px"
+      label-position="top"
       class="drawer-form"
     >
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
-
-      <ElAlert
-        v-if="isCreate && formData.channel === 'PAYMENT_CHANNEL_MOCK'"
-        type="info"
-        :title="$t('pages.mall.paymentChannel.mockHint')"
-        show-icon
-        :closable="false"
-        class="mb-4"
-      />
-
-      <ElFormItem :label="$t('pages.mall.paymentChannel.name')" prop="name">
-        <ElInput v-model="formData.name" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
-
-      <ElFormItem :label="$t('pages.mall.paymentChannel.channel')" prop="channel">
-        <ElSelect
-          v-model="formData.channel"
-          :disabled="!isCreate"
-          :placeholder="$t('common.placeholder.select')"
+      <div class="space-y-4">
+        <!-- 基本信息 -->
+        <div
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
         >
-          <ElOption
-            v-for="opt in CHANNEL_OPTIONS"
-            :key="opt.value"
-            :label="$t(`pages.mall.paymentChannel.channelType.${opt.labelKey}`)"
-            :value="opt.value"
-          />
-        </ElSelect>
-      </ElFormItem>
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            {{ $t("common.section.basic") }}
+          </div>
 
-      <ElFormItem
-        v-if="formData.channel !== 'PAYMENT_CHANNEL_MOCK'"
-        :label="$t('pages.mall.paymentChannel.appId')"
-        prop="appId"
-      >
-        <ElInput v-model="formData.appId" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+          <div
+            v-if="isCreate && formData.channel === 'PAYMENT_CHANNEL_MOCK'"
+            class="mock-hint"
+          >
+            <Icon icon="lucide:info" width="15" height="15" class="mock-hint__icon" />
+            <span>{{ $t("pages.mall.paymentChannel.mockHint") }}</span>
+          </div>
 
-      <ElFormItem
-        v-if="formData.channel === 'PAYMENT_CHANNEL_WECHAT_NATIVE' || formData.channel === 'PAYMENT_CHANNEL_WECHAT_H5'"
-        :label="$t('pages.mall.paymentChannel.mchId')"
-        prop="mchId"
-      >
-        <ElInput v-model="formData.mchId" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.paymentChannel.name')" prop="name">
+            <ElInput v-model="formData.name" :placeholder="$t('common.placeholder.input')" clearable />
+          </ElFormItem>
 
-      <ElDivider content-position="left">{{ $t("pages.mall.paymentChannel.sectionCredentials") }}</ElDivider>
+          <ElFormItem
+            :label="$t('pages.mall.paymentChannel.channel')"
+            prop="channel"
+            :class="{ '!mb-0': formData.channel === 'PAYMENT_CHANNEL_MOCK' }"
+          >
+            <ElSelect
+              v-model="formData.channel"
+              :disabled="!isCreate"
+              :placeholder="$t('common.placeholder.select')"
+              style="width: 100%"
+            >
+              <ElOption
+                v-for="opt in CHANNEL_OPTIONS"
+                :key="opt.value"
+                :label="$t(`pages.mall.paymentChannel.channelType.${opt.labelKey}`)"
+                :value="opt.value"
+              />
+            </ElSelect>
+          </ElFormItem>
 
-      <template v-if="formData.channel === 'PAYMENT_CHANNEL_WECHAT_NATIVE' || formData.channel === 'PAYMENT_CHANNEL_WECHAT_H5'">
-        <ElFormItem :label="$t('pages.mall.paymentChannel.mchCertSerialNo')" prop="mchCertSerialNo">
-          <ElInput v-model="credentials.mchCertSerialNo" :placeholder="$t('common.placeholder.input')" />
-        </ElFormItem>
-        <ElFormItem :label="$t('pages.mall.paymentChannel.apiV3Key')" prop="apiV3Key">
-          <ElInput
-            v-model="credentials.apiV3Key"
-            type="password"
-            show-password
-            :placeholder="credentialsPlaceholder"
-          />
-        </ElFormItem>
-        <ElFormItem :label="$t('pages.mall.paymentChannel.privateKeyPem')" prop="privateKeyPem">
-          <ElInput
-            v-model="credentials.privateKeyPem"
-            type="textarea"
-            :rows="5"
-            :placeholder="credentialsPlaceholder"
-          />
-        </ElFormItem>
-      </template>
+          <ElFormItem
+            v-if="formData.channel !== 'PAYMENT_CHANNEL_MOCK'"
+            :label="$t('pages.mall.paymentChannel.appId')"
+            prop="appId"
+            :class="{ '!mb-0': formData.channel === 'PAYMENT_CHANNEL_ALIPAY_PAGE' }"
+          >
+            <ElInput v-model="formData.appId" :placeholder="$t('common.placeholder.input')" clearable />
+          </ElFormItem>
 
-      <template v-else-if="formData.channel === 'PAYMENT_CHANNEL_ALIPAY_PAGE'">
-        <ElFormItem :label="$t('pages.mall.paymentChannel.alipayPrivateKey')" prop="privateKey">
-          <ElInput
-            v-model="credentials.privateKey"
-            type="textarea"
-            :rows="5"
-            :placeholder="credentialsPlaceholder"
-          />
-        </ElFormItem>
-        <ElFormItem :label="$t('pages.mall.paymentChannel.alipayPublicKey')" prop="alipayPublicKey">
-          <ElInput
-            v-model="credentials.alipayPublicKey"
-            type="textarea"
-            :rows="3"
-            :placeholder="credentialsPlaceholder"
-          />
-        </ElFormItem>
-      </template>
+          <ElFormItem
+            v-if="formData.channel === 'PAYMENT_CHANNEL_WECHAT_NATIVE' || formData.channel === 'PAYMENT_CHANNEL_WECHAT_H5'"
+            :label="$t('pages.mall.paymentChannel.mchId')"
+            prop="mchId"
+            class="!mb-0"
+          >
+            <ElInput v-model="formData.mchId" :placeholder="$t('common.placeholder.input')" clearable />
+          </ElFormItem>
+        </div>
 
-      <template v-else>
-        <ElFormItem :label="$t('pages.mall.paymentChannel.credentials')">
-          <span class="text-xs text-gray-400">{{ $t("pages.mall.paymentChannel.mockNoCredentials") }}</span>
-        </ElFormItem>
-      </template>
+        <!-- 网关凭据 -->
+        <div
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            {{ $t("pages.mall.paymentChannel.sectionCredentials") }}
+          </div>
 
-      <ElDivider content-position="left">{{ $t("common.section.status") }}</ElDivider>
+          <template v-if="formData.channel === 'PAYMENT_CHANNEL_WECHAT_NATIVE' || formData.channel === 'PAYMENT_CHANNEL_WECHAT_H5'">
+            <ElFormItem :label="$t('pages.mall.paymentChannel.mchCertSerialNo')" prop="mchCertSerialNo">
+              <ElInput v-model="credentials.mchCertSerialNo" :placeholder="$t('common.placeholder.input')" />
+            </ElFormItem>
+            <ElFormItem :label="$t('pages.mall.paymentChannel.apiV3Key')" prop="apiV3Key">
+              <ElInput
+                v-model="credentials.apiV3Key"
+                type="password"
+                show-password
+                :placeholder="credentialsPlaceholder"
+              />
+            </ElFormItem>
+            <ElFormItem :label="$t('pages.mall.paymentChannel.privateKeyPem')" prop="privateKeyPem" class="!mb-0">
+              <ElInput
+                v-model="credentials.privateKeyPem"
+                type="textarea"
+                :rows="5"
+                :placeholder="credentialsPlaceholder"
+              />
+            </ElFormItem>
+          </template>
 
-      <ElFormItem :label="$t('pages.mall.paymentChannel.sandbox')" prop="sandbox">
-        <ElSwitch v-model="formData.sandbox" :disabled="formData.channel.startsWith('PAYMENT_CHANNEL_WECHAT')" />
-        <span v-if="formData.channel === 'PAYMENT_CHANNEL_WECHAT_NATIVE'" class="ml-2 text-xs text-gray-400">
-          {{ $t("pages.mall.paymentChannel.wechatNoSandbox") }}
-        </span>
-      </ElFormItem>
+          <template v-else-if="formData.channel === 'PAYMENT_CHANNEL_ALIPAY_PAGE'">
+            <ElFormItem :label="$t('pages.mall.paymentChannel.alipayPrivateKey')" prop="privateKey">
+              <ElInput
+                v-model="credentials.privateKey"
+                type="textarea"
+                :rows="5"
+                :placeholder="credentialsPlaceholder"
+              />
+            </ElFormItem>
+            <ElFormItem :label="$t('pages.mall.paymentChannel.alipayPublicKey')" prop="alipayPublicKey" class="!mb-0">
+              <ElInput
+                v-model="credentials.alipayPublicKey"
+                type="textarea"
+                :rows="3"
+                :placeholder="credentialsPlaceholder"
+              />
+            </ElFormItem>
+          </template>
 
-      <ElFormItem :label="$t('pages.mall.paymentChannel.enabled')" prop="enabled">
-        <ElSwitch v-model="formData.enabled" />
-      </ElFormItem>
+          <div v-else class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <Icon icon="lucide:shield-check" width="15" height="15" class="opacity-70" />
+            <span>{{ $t("pages.mall.paymentChannel.mockNoCredentials") }}</span>
+          </div>
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.paymentChannel.remark')" prop="remark">
-        <ElInput v-model="formData.remark" type="textarea" :rows="2" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+        <!-- 状态与备注 -->
+        <div
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            {{ $t("common.section.status") }}
+          </div>
+
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <div>
+              <div class="text-sm font-medium text-slate-700 dark:text-slate-200">
+                {{ $t("pages.mall.paymentChannel.sandbox") }}
+              </div>
+              <div
+                v-if="formData.channel === 'PAYMENT_CHANNEL_WECHAT_NATIVE'"
+                class="mt-0.5 text-xs text-slate-400"
+              >
+                {{ $t("pages.mall.paymentChannel.wechatNoSandbox") }}
+              </div>
+            </div>
+            <ElSwitch v-model="formData.sandbox" :disabled="formData.channel.startsWith('PAYMENT_CHANNEL_WECHAT')" />
+          </div>
+
+          <div class="mb-4 flex items-center justify-between gap-4 border-t border-slate-200 pt-3 dark:border-[#243247]">
+            <div class="text-sm font-medium text-slate-700 dark:text-slate-200">
+              {{ $t("pages.mall.paymentChannel.enabled") }}
+            </div>
+            <ElSwitch v-model="formData.enabled" />
+          </div>
+
+          <ElFormItem :label="$t('pages.mall.paymentChannel.remark')" prop="remark" class="!mb-0">
+            <ElInput v-model="formData.remark" type="textarea" :rows="2" :placeholder="$t('common.placeholder.input')" />
+          </ElFormItem>
+        </div>
+      </div>
     </ElForm>
 
     <template #footer>
@@ -141,6 +186,7 @@
 <script lang="ts" setup>
 import { computed, reactive, ref, watch } from "vue";
 import { ElMessage, type FormInstance, type FormRules } from "element-plus";
+import { Icon } from "@iconify/vue";
 
 import {
   useCreatePaymentChannelConfig,
@@ -377,7 +423,33 @@ defineExpose({
 
 <style lang="scss" scoped>
 .drawer-form {
-  padding-right: 10px;
+  padding-right: 4px;
+}
+
+.mock-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #475569;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+
+  html.dark & {
+    color: #94a3b8;
+    background: rgba(148, 163, 184, 0.08);
+    border-color: rgba(148, 163, 184, 0.18);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #60a5fa;
+  }
 }
 
 .drawer-footer {

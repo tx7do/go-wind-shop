@@ -150,6 +150,24 @@
       "LOW": "Low Risk",
       "MEDIUM": "Medium Risk",
       "HIGH": "High Risk"
+    },
+    "riskFactor": {
+      "FAILED_LOGIN": "Failed Login",
+      "UNKNOWN_USER": "Unknown User",
+      "ANONYMOUS_LOGIN": "Anonymous Login",
+      "UNKNOWN_DEVICE": "Unknown Device",
+      "MFA_FAILED": "MFA Failed",
+      "MFA_UNVERIFIED": "MFA Unverified",
+      "IP_MISSING": "Missing IP",
+      "INTERNAL_IP": "Internal IP",
+      "EXTERNAL_IP": "External IP",
+      "PASSWORD_FAILURE": "Password Failure",
+      "MFA_FAILURE_REASON": "MFA Failure Reason",
+      "NO_SESSION": "No Session",
+      "NO_REQUEST_ID": "Missing Request ID",
+      "HIGH_RISK_SCORE": "High Risk Score",
+      "MEDIUM_RISK_SCORE": "Medium Risk Score",
+      "LOW_RISK_SCORE": "Low Risk Score"
     }
   },
   "operationAuditLog": {
@@ -214,14 +232,22 @@
       "CONTACT_BIND_CODE": "Contact binding code",
       "CHANNEL_TEST_EMAIL": "Channel test email",
       "INTERNAL_MESSAGE": "In-app message",
-      "EVENT_TYPE_UNSPECIFIED": "Unspecified"
+      "EVENT_TYPE_UNSPECIFIED": "Unspecified",
+      "PHONE_BIND_CODE": "Phone binding code",
+      "CHANNEL_TEST_SMS": "SMS Channel Test",
+      "CHANNEL_TEST_EXT": "EXT Channel Test",
+      "MONITOR_ALERT": "Monitor Alert",
+      "PLAN_EXPIRING": "Plan Expiring",
+      "QUOTA_EXCEEDED": "Quota Exceeded",
+      "APPROVAL_FINISHED": "Approval Finished"
     },
     "channel": {
       "EMAIL": "Email",
       "SMS": "SMS",
       "WEBHOOK": "Webhook",
       "INTERNAL": "In-app",
-      "CHANNEL_UNSPECIFIED": "Unspecified"
+      "CHANNEL_UNSPECIFIED": "Unspecified",
+      "EXT": "Extended"
     },
     "status": {
       "SENDING": "Sending",
@@ -236,13 +262,21 @@
       "PASSWORD_RESET_CODE": "Password reset code",
       "CONTACT_BIND_CODE": "Contact binding code",
       "CHANNEL_TEST_EMAIL": "Channel test email",
-      "INTERNAL_MESSAGE": "In-app message"
+      "INTERNAL_MESSAGE": "In-app message",
+      "PHONE_BIND_CODE": "Phone binding code",
+      "CHANNEL_TEST_SMS": "SMS Channel Test",
+      "CHANNEL_TEST_EXT": "EXT Channel Test",
+      "MONITOR_ALERT": "Monitor Alert",
+      "PLAN_EXPIRING": "Plan Expiring",
+      "QUOTA_EXCEEDED": "Quota Exceeded",
+      "APPROVAL_FINISHED": "Approval Finished"
     },
     "channel": {
       "EMAIL": "Email",
       "SMS": "SMS",
       "WEBHOOK": "Webhook",
-      "INTERNAL": "In-app"
+      "INTERNAL": "In-app",
+      "EXT": "Extended"
     }
   },
   "user": {
@@ -291,7 +325,8 @@
       "API_CALL": "API Call Count",
       "STORAGE": "Storage Capacity",
       "USER_LIMIT": "User Limit",
-      "PLAN_QUOTA_TYPE_UNSPECIFIED": "Unspecified"
+      "PLAN_QUOTA_TYPE_UNSPECIFIED": "Unspecified",
+      "AI_TOKENS": "AI Tokens"
     }
   },
   "module": {
@@ -304,7 +339,10 @@
     "LOG": "Audit Log",
     "INTERNAL_MESSAGE": "Internal Message",
     "FILE": "File Management",
-    "TASK": "Task Scheduler"
+    "TASK": "Task Scheduler",
+    "WORKFLOW": "Workflow",
+    "AI": "AI Assistant",
+    "PRINT": "Print"
   },
   "role": {
     "dataScope": {
@@ -323,6 +361,19 @@
       "RESIGNED": "Resigned",
       "TERMINATED": "Terminated",
       "EXPIRED": "Expired"
+    }
+  },
+  "notificationSubscription": {
+    "eventType": {
+      "MONITOR_ALERT": "Monitor Alert",
+      "INTERNAL_MESSAGE": "In-app Broadcast",
+      "PLAN_EXPIRING": "Plan Expiry Reminder",
+      "QUOTA_EXCEEDED": "Quota Watermark Alert"
+    },
+    "channel": {
+      "INTERNAL": "In-app",
+      "EMAIL": "Email",
+      "WEBHOOK": "Webhook"
     }
   }
 }

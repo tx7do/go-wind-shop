@@ -10,72 +10,119 @@ import { usePreferences } from "@/core/preferences";
 
 import { computed, ref, watch } from "vue";
 
-interface TrendPoint {
+export interface FinanceTrendPoint {
   date: string;
-  value: number;
+  txAmount: number;
+  refundAmount: number;
 }
 
 const props = defineProps<{
-  data: TrendPoint[];
+  data: FinanceTrendPoint[];
+  currencySymbol?: string;
 }>();
 
 const chartRef = ref<EchartsUIType>();
 const { renderEcharts } = useEcharts(chartRef);
 const { isDark } = usePreferences();
 
-// 主题色——坐标轴/文本/网格线随亮暗主题切换。ECharts 渲染到 canvas，
-// 无法解析 CSS var()，故用字面量 hex 表达。颜色取自 Element Plus 边框色
-// 的语义等价（非直接读取 var，因 canvas 上下文不参与 CSS 解析）。
-const TEXT_PRIMARY = computed(() => (isDark.value ? "#ffffff" : "#303133"));
-const TEXT_SECONDARY = computed(() => (isDark.value ? "#8c8c8c" : "#909399"));
+const symbol = computed(() => props.currencySymbol || "¥");
+const TEXT_PRIMARY = computed(() => (isDark.value ? "#f1f5f9" : "#1f2937"));
+const TEXT_SECONDARY = computed(() => (isDark.value ? "#94a3b8" : "#6b7280"));
 const TOOLTIP_BG = computed(() =>
-  isDark.value ? "rgba(40,40,40,0.96)" : "rgba(255,255,255,0.96)"
+  isDark.value ? "rgba(22,31,48,0.96)" : "rgba(255,255,255,0.96)"
 );
-const TOOLTIP_BORDER = computed(() => (isDark.value ? "#4c4d4f" : "#eee"));
-const AXIS_LINE = computed(() => (isDark.value ? "#4c4d4f" : "#dcdfe6"));
+const TOOLTIP_BORDER = computed(() => (isDark.value ? "#273549" : "#e5eaf2"));
+const AXIS_LINE = computed(() => (isDark.value ? "#334155" : "#dcdfe6"));
 const SPLIT_LINE = computed(() =>
-  isDark.value ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"
+  isDark.value ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)"
 );
-// 趋势线统一中性蓝，避免对“金额趋势”做强语义着色。
-const LINE_COLOR = "#4080ff";
+
+const TX_COLOR = "#3b82f6";
+const REFUND_COLOR = "#f59e0b";
+
+function formatMoney(val: number): string {
+  return `${symbol.value}${Number(val ?? 0).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
 
 const chartOptions = computed<EChartsOption>(() => {
-  const dates = props.data.map((p) => p.date);
-  const values = props.data.map((p) => p.value);
+  const dates = props.data.map((p) => p.date.slice(5)); // MM-DD
+  const txValues = props.data.map((p) => Number(p.txAmount.toFixed(2)));
+  const refundValues = props.data.map((p) => Number(p.refundAmount.toFixed(2)));
 
   return {
     tooltip: {
       trigger: "axis",
+      axisPointer: {
+        type: "shadow",
+        shadowStyle: {
+          color: isDark.value ? "rgba(148,163,184,0.08)" : "rgba(15,23,42,0.04)",
+        },
+      },
       backgroundColor: TOOLTIP_BG.value,
       borderColor: TOOLTIP_BORDER.value,
+      borderWidth: 1,
       borderRadius: 8,
       padding: [10, 14],
-      textStyle: { color: TEXT_PRIMARY.value, fontSize: 13 },
+      textStyle: { color: TEXT_PRIMARY.value, fontSize: 12 },
+      formatter: (params: any) => {
+        const list = Array.isArray(params) ? params : [params];
+        const idx = list[0]?.dataIndex ?? 0;
+        const fullDate = props.data[idx]?.date ?? list[0]?.axisValue ?? "";
+        const rows = list
+          .map(
+            (item: any) =>
+              `<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:4px;">` +
+              `<span style="display:inline-flex;align-items:center;gap:6px;">` +
+              `<span style="width:8px;height:8px;border-radius:50%;background:${item.color};display:inline-block;"></span>` +
+              `${item.seriesName}</span>` +
+              `<strong style="font-variant-numeric:tabular-nums;">${formatMoney(Number(item.value ?? 0))}</strong>` +
+              `</div>`
+          )
+          .join("");
+        return `<div style="font-weight:600;margin-bottom:4px;">${fullDate}</div>${rows}`;
+      },
     },
-    grid: { left: 40, right: 20, top: 20, bottom: 30, containLabel: true },
+    legend: {
+      top: 0,
+      right: 8,
+      icon: "roundRect",
+      itemWidth: 10,
+      itemHeight: 10,
+      itemGap: 16,
+      textStyle: { color: TEXT_SECONDARY.value, fontSize: 12 },
+    },
+    grid: { left: 12, right: 16, top: 36, bottom: 12, outerBoundsMode: "same", outerBoundsContain: "axisLabel" },
     xAxis: {
       type: "category",
       data: dates,
-      boundaryGap: false,
       axisLine: { lineStyle: { color: AXIS_LINE.value } },
       axisLabel: { color: TEXT_SECONDARY.value, fontSize: 11 },
-      axisTick: { lineStyle: { color: AXIS_LINE.value } },
+      axisTick: { show: false },
     },
     yAxis: {
       type: "value",
-      axisLine: { lineStyle: { color: AXIS_LINE.value } },
-      axisLabel: { color: TEXT_SECONDARY.value, fontSize: 11 },
-      splitLine: { lineStyle: { color: SPLIT_LINE.value } },
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: {
+        color: TEXT_SECONDARY.value,
+        fontSize: 11,
+        formatter: (val: number) => `${symbol.value}${val.toLocaleString()}`,
+      },
+      splitLine: { lineStyle: { color: SPLIT_LINE.value, type: "dashed" } },
     },
     series: [
       {
+        name: "成功交易额",
         type: "line",
-        data: values,
+        data: txValues,
         smooth: true,
         symbol: "circle",
         symbolSize: 6,
-        lineStyle: { color: LINE_COLOR, width: 2 },
-        itemStyle: { color: LINE_COLOR },
+        lineStyle: { color: TX_COLOR, width: 2.5 },
+        itemStyle: { color: TX_COLOR },
         areaStyle: {
           color: {
             type: "linear",
@@ -84,10 +131,20 @@ const chartOptions = computed<EChartsOption>(() => {
             x2: 0,
             y2: 1,
             colorStops: [
-              { offset: 0, color: "rgba(64,128,255,0.25)" },
-              { offset: 1, color: "rgba(64,128,255,0.02)" },
+              { offset: 0, color: "rgba(59,130,246,0.22)" },
+              { offset: 1, color: "rgba(59,130,246,0.01)" },
             ],
           },
+        },
+      },
+      {
+        name: "退款金额",
+        type: "bar",
+        barMaxWidth: 18,
+        data: refundValues,
+        itemStyle: {
+          color: REFUND_COLOR,
+          borderRadius: [4, 4, 0, 0],
         },
       },
     ],

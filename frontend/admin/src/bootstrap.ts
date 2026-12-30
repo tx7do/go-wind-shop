@@ -66,6 +66,56 @@ async function bootstrap(namespace: string) {
   // 配置 pinia-store
   await initStores(app, { namespace });
 
+const DETAIL_SUPPRESSED_REASONS = new Set([
+  "INVALID_PASSWORD",
+  "USER_NOT_FOUND",
+  "INVALID_TENANT",
+  "USER_FREEZE",
+  "CAPTCHA_INVALID",
+  "CAPTCHA_REQUIRED",
+  "INVALID_GRANT_TYPE",
+  "UNAUTHORIZED",
+  "INVALID_TOKEN",
+  "TOKEN_EXPIRED",
+  "TOKEN_NOT_EXIST",
+  "INCORRECT_ACCESS_TOKEN",
+  "INCORRECT_REFRESH_TOKEN",
+  "ACCESS_TOKEN_NOT_FOUND",
+  "REFRESH_TOKEN_NOT_FOUND",
+]);
+
+function extractResponseData(error: unknown): { code?: unknown; reason?: string; message?: string } | undefined {
+  if (error && typeof error === "object") {
+    if (
+      "response" in error &&
+      error.response &&
+      typeof error.response === "object" &&
+      "data" in error.response
+    ) {
+      return error.response.data as { code?: unknown; reason?: string; message?: string };
+    }
+    if ("reason" in error || "code" in error || "message" in error) {
+      return error as { code?: unknown; reason?: string; message?: string };
+    }
+  }
+  return undefined;
+}
+
+function withBusinessErrorDetail(
+  getErrorMsg: (error: unknown) => string,
+): (error: unknown) => string {
+  return (error: unknown): string => {
+    const base = getErrorMsg(error);
+    const resData = extractResponseData(error);
+    if (!resData) return base;
+    const status = Number(resData.code) || 0;
+    const detail = (resData.message ?? "").trim();
+    if (status < 400 || status >= 500 || !detail) return base;
+    if (resData.reason && DETAIL_SUPPRESSED_REASONS.has(resData.reason)) return base;
+    return detail === base ? base : `${base}: ${detail}`;
+  };
+}
+
   // 注入 RequestClient 回调（业务层 → 基础设施层）
   // 必须在 initStores 之后，因为 getToken 依赖 accessStore
   const accessStore = useAccessStore();
@@ -75,7 +125,7 @@ async function bootstrap(namespace: string) {
     refreshToken,
     onReAuthenticate: logoutToLoginPage,
     onError: (msg) => console.error("[RequestClient]", msg),
-    getErrorMsg: createI18nGetErrorMsg(),
+    getErrorMsg: withBusinessErrorDetail(createI18nGetErrorMsg()),
   });
 
   // 配置路由及路由守卫

@@ -1,4 +1,4 @@
-package data
+﻿package data
 
 import (
 	"context"
@@ -209,7 +209,7 @@ func (r *OrderRepo) Update(ctx context.Context, req *orderV1.UpdateOrderRequest)
 		}
 	}
 
-	builder := r.entClient.Client().Debug().Order.Update()
+	builder := r.entClient.Client().Order.Update()
 
 	// 状态前置条件：expected_status 非空时，把条件注入 SQL selector，
 	// 仅当订单当前 status ∈ expected_status 时 UPDATE 才命中（affected_rows=0 表示状态已被并发推进）。
@@ -266,7 +266,7 @@ func (r *OrderRepo) Delete(ctx context.Context, req *orderV1.DeleteOrderRequest)
 		return orderV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().Order.Delete()
+	builder := r.entClient.Client().Order.Delete()
 
 	var err error
 	_, err = r.repository.Delete(ctx, builder, func(s *sql.Selector) {

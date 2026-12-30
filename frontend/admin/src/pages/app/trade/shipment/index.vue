@@ -5,7 +5,39 @@
       :config="pageConfig"
       @add="handleAdd"
       @operate="handleOperate"
-    ></ProPage>
+    >
+      <template #id="scope: any">
+        <span class="ship-id tabular-nums">#{{ scope.row.id }}</span>
+      </template>
+
+      <template #orderId="scope: any">
+        <button
+          v-if="scope.row.orderId"
+          type="button"
+          class="ship-order-link tabular-nums"
+          @click="router.push('/trade/fulfillment/orders')"
+        >
+          <span>#{{ scope.row.orderId }}</span>
+          <Icon icon="lucide:arrow-up-right" width="12" height="12" class="ship-order-link__icon" />
+        </button>
+        <span v-else class="ship-muted">-</span>
+      </template>
+
+      <template #trackingNumber="scope: any">
+        <div v-if="scope.row.trackingNumber" class="ship-tracking">
+          <code class="ship-tracking__code">{{ scope.row.trackingNumber }}</code>
+          <button
+            type="button"
+            class="ship-tracking__copy"
+            title="复制运单号"
+            @click="copyTracking(scope.row.trackingNumber)"
+          >
+            <Icon icon="lucide:copy" width="12" height="12" />
+          </button>
+        </div>
+        <span v-else class="ship-muted">-</span>
+      </template>
+    </ProPage>
 
     <!-- 创建物流单抽屉 -->
     <ShipmentDrawer ref="drawerRef" @success="handleRefresh" />
@@ -14,10 +46,13 @@
 
 <script lang="ts" setup>
 import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
+import { Icon } from "@iconify/vue";
+import { Plus } from "@element-plus/icons-vue";
 import { ElMessage, ElMessageBox } from "element-plus";
 
 import ProPage from "@/components/Pro/ProPage/index.vue";
-import type { ProPageConfig } from "@/components/Pro/ProPage/types";
+import type { ProPageConfig, ToolsButton } from "@/components/Pro/ProPage/types";
 import ShipmentDrawer from "./shipment-drawer.vue";
 
 import { fetchListShipments, useUpdateShipment } from "@/api/composables";
@@ -25,11 +60,11 @@ import { PaginationQuery } from "@/core/transport/rest";
 import { $t } from "@/core/i18n";
 
 const { mutateAsync: updateShipment } = useUpdateShipment();
+const router = useRouter();
 
 const pageRef = ref();
 const drawerRef = ref();
 
-// 物流单状态 -> Tag 颜色映射
 const shipmentStatusTagTypeMap: Record<
   string,
   "success" | "primary" | "warning" | "danger" | "info"
@@ -40,13 +75,21 @@ const shipmentStatusTagTypeMap: Record<
   STATUS_UNSPECIFIED: "info",
 };
 
-// 物流单状态 -> 显示文案映射
 const shipmentStatusLabelMap: Record<string, string> = {
   STATUS_UNSPECIFIED: $t("pages.mall.shipment.statusLabel.STATUS_UNSPECIFIED"),
   PENDING: $t("pages.mall.shipment.statusLabel.PENDING"),
   SHIPPED: $t("pages.mall.shipment.statusLabel.SHIPPED"),
   DELIVERED: $t("pages.mall.shipment.statusLabel.DELIVERED"),
 };
+
+async function copyTracking(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    ElMessage.success("已复制运单号");
+  } catch {
+    ElMessage.warning("复制失败，请手动复制");
+  }
+}
 
 const pageConfig = computed<ProPageConfig>(() => ({
   skeleton: true,
@@ -57,13 +100,24 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.shipment.orderId"),
         field: "orderId",
-        attrs: { placeholder: $t("common.placeholder.input"), clearable: true },
+        attrs: { placeholder: "请输入订单ID，如 110", clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.shipment.carrier"),
         field: "carrier",
-        attrs: { placeholder: $t("common.placeholder.input"), clearable: true },
+        attrs: { placeholder: "请输入承运商，如 顺丰速运", clearable: true },
+      },
+      {
+        type: "select",
+        label: $t("pages.mall.shipment.status"),
+        field: "status",
+        attrs: { placeholder: "全部状态", clearable: true },
+        options: [
+          { label: shipmentStatusLabelMap.PENDING, value: "PENDING" },
+          { label: shipmentStatusLabelMap.SHIPPED, value: "SHIPPED" },
+          { label: shipmentStatusLabelMap.DELIVERED, value: "DELIVERED" },
+        ],
       },
     ],
   },
@@ -73,42 +127,53 @@ const pageConfig = computed<ProPageConfig>(() => ({
       const { page, pageSize, ...queryParams } = query;
       const result = await fetchListShipments(
         new PaginationQuery({
-          paging: { page: page || 1, pageSize: pageSize || 10 },
+          paging: { page: page || 1, pageSize: pageSize || 20 },
           formValues: queryParams,
         })
       );
       return { items: result.items || [], total: result.total || 0 };
     },
     toolbar: [],
-    toolbarRight: ["add"],
+    toolbarRight: [
+      {
+        name: "add",
+        label: $t("common.button.add"),
+        attrs: { type: "primary", plain: false, icon: Plus },
+      } as ToolsButton,
+    ],
     defaultToolbar: ["refresh", "exports", "filter"],
     tableAttrs: { border: true, stripe: false },
     columns: [
-      { type: "index", label: $t("common.table.seq"), width: 60 },
       {
         prop: "id",
         label: $t("pages.mall.shipment.id"),
-        minWidth: 80,
+        width: 96,
+        align: "center",
+        slotName: "id",
       },
       {
         prop: "orderId",
         label: $t("pages.mall.shipment.orderId"),
-        minWidth: 100,
+        width: 110,
+        align: "center",
+        slotName: "orderId",
       },
       {
         prop: "carrier",
         label: $t("pages.mall.shipment.carrier"),
-        minWidth: 100,
+        minWidth: 130,
       },
       {
         prop: "trackingNumber",
         label: $t("pages.mall.shipment.trackingNumber"),
-        minWidth: 140,
+        minWidth: 200,
+        slotName: "trackingNumber",
       },
       {
         prop: "status",
         label: $t("pages.mall.shipment.status"),
-        minWidth: 100,
+        width: 108,
+        align: "center",
         cellType: "tag",
         tagTypeMap: shipmentStatusTagTypeMap,
         labelMap: shipmentStatusLabelMap,
@@ -116,15 +181,15 @@ const pageConfig = computed<ProPageConfig>(() => ({
       {
         prop: "createdAt",
         label: $t("pages.mall.shipment.createdAt"),
-        minWidth: 160,
+        minWidth: 155,
         cellType: "date",
-        dateFormat: "YYYY-MM-DD HH:mm:ss",
+        dateFormat: "YYYY-MM-DD HH:mm",
       },
       {
         prop: "action",
         label: $t("common.table.action"),
         fixed: "right",
-        width: 180,
+        width: 140,
         cellType: "tool",
         buttons: [
           {
@@ -150,7 +215,6 @@ const pageConfig = computed<ProPageConfig>(() => ({
 async function handleOperate(data: { name: string; row: any }) {
   const { name, row } = data;
 
-  // 状态机前置条件：发货 PENDING→SHIPPED，签收 SHIPPED→DELIVERED
   const transitionMap: Record<
     string,
     { target: "SHIPPED" | "DELIVERED"; expected: ("PENDING" | "SHIPPED")[]; confirmKey: string }
@@ -179,8 +243,6 @@ async function handleOperate(data: { name: string; row: any }) {
     ElMessage.success($t("common.notification.updateSuccess"));
     pageRef.value?.refresh();
   } catch {
-    // 状态机前置条件失败（expected_status 不匹配）后端返回 Conflict，
-    // 通常意味着该物流单状态已被其他操作改变，提示刷新。
     ElMessage.error($t("common.notification.updateFailed"));
   }
 }
@@ -200,5 +262,76 @@ function handleRefresh() {
   width: 100%;
   min-width: 0;
   flex-shrink: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ship-id {
+  font-size: 12.5px;
+  color: var(--el-text-color-secondary);
+}
+
+.ship-order-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gowind-primary-text);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &__icon {
+    opacity: 0.7;
+  }
+}
+
+.ship-tracking {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &__code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--el-text-color-primary);
+    background: var(--el-fill-color-light);
+
+    html.dark & {
+      background: rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  &__copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--el-text-color-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: var(--gowind-primary-text);
+      background: rgba(59, 130, 246, 0.1);
+    }
+  }
+}
+
+.ship-muted {
+  color: var(--el-text-color-placeholder);
 }
 </style>

@@ -61,5 +61,7 @@
   "quota_USER_LIMIT": "Users",
   "quota_STORAGE": "Storage (MB)",
   "quota_API_CALL": "API calls",
-  "quota_AI_TOKENS": "AI tokens"
+  "quota_AI_TOKENS": "AI tokens",
+  "name": "Task Name",
+  "namePlaceholder": "Defaults to task key if empty"
 }

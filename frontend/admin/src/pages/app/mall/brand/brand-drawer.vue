@@ -5,42 +5,82 @@
     :config="{ component: 'drawer', drawer: { size: DRAWER_WIDTH } }"
     :close-guard="guard.allowClose"
   >
-    <ElForm
-      ref="formRef"
-      :model="formData"
-      :rules="formRules"
-      label-width="120px"
-      class="drawer-form"
-    >
-      <!-- 基本信息 -->
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
+    <div class="space-y-4">
+      <!-- 卡片 1：基本信息（对齐 org-drawer.vue 基座规范） -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+        >
+          {{ $t("common.section.basic") }}
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.brand.logoUrl')" prop="logoUrl">
-        <ElInput
-          v-model="formData.logoUrl"
-          :placeholder="$t('common.placeholder.input')"
-          clearable
+        <ElForm
+          ref="formRef"
+          :model="formData"
+          :rules="formRules"
+          label-position="top"
+          class="drawer-form"
+        >
+          <ElFormItem :label="$t('pages.mall.brand.logoUrl')" prop="logoUrl">
+            <div class="flex w-full items-center gap-3">
+              <div
+                class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100 dark:border-[#243247] dark:bg-[#161f30]"
+              >
+                <img
+                  v-if="formData.logoUrl && !imgBroken"
+                  :src="formData.logoUrl"
+                  alt="logo"
+                  class="h-full w-full object-cover"
+                  @error="imgBroken = true"
+                />
+                <Icon
+                  v-else
+                  :icon="imgBroken ? 'lucide:image-off' : 'lucide:image'"
+                  width="18"
+                  height="18"
+                  class="text-slate-400"
+                />
+              </div>
+              <ElInput
+                v-model="formData.logoUrl"
+                placeholder="输入图片 URL 或站内路径，如 /demo-images/brand-100.webp"
+                clearable
+                @input="imgBroken = false"
+              />
+            </div>
+          </ElFormItem>
+
+          <ElFormItem :label="$t('common.table.sortOrder')" prop="sortOrder">
+            <ElInputNumber
+              v-model="formData.sortOrder"
+              :min="1"
+              :max="9999"
+              style="width: 100%"
+            />
+          </ElFormItem>
+        </ElForm>
+      </div>
+
+      <!-- 卡片 2：多语言信息 -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+        >
+          多语言信息
+        </div>
+
+        <TranslationTabs
+          v-if="visible && formData.translations"
+          v-model="formData.translations"
+          :fields="translationFields"
+          title=""
         />
-      </ElFormItem>
-
-      <ElFormItem :label="$t('common.table.sortOrder')" prop="sortOrder">
-        <ElInputNumber
-          v-model="formData.sortOrder"
-          :min="1"
-          :max="9999"
-          controls-position="right"
-          :placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
-        />
-      </ElFormItem>
-    </ElForm>
-
-    <!-- 多语言翻译 -->
-    <TranslationTabs
-      v-if="visible && formData.translations"
-      v-model="formData.translations"
-      :fields="translationFields"
-    />
+      </div>
+    </div>
 
     <template #footer>
       <div class="drawer-footer">
@@ -48,7 +88,7 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ $t("common.button.confirm") }}
+          {{ isCreate ? "创建品牌" : "保存修改" }}
         </ElButton>
       </div>
     </template>
@@ -57,6 +97,7 @@
 
 <script lang="ts" setup>
 import { computed, reactive, ref, watch } from "vue";
+import { Icon } from "@iconify/vue";
 import { ElMessage, type FormInstance, type FormRules } from "element-plus";
 
 import { useCreateBrand, useUpdateBrand, fetchGetBrand } from "@/api/composables";
@@ -79,6 +120,7 @@ const submitLoading = ref(false);
 const isCreate = ref(true);
 const currentId = ref<number>();
 const formRef = ref<FormInstance>();
+const imgBroken = ref(false);
 
 const formData = reactive<{ logoUrl: string; sortOrder: number; translations: any[] }>({
   logoUrl: "",
@@ -86,7 +128,9 @@ const formData = reactive<{ logoUrl: string; sortOrder: number; translations: an
   translations: [],
 });
 
-const formRules: FormRules = {};
+const formRules: FormRules = {
+  sortOrder: [{ required: true, message: "请输入排序值", trigger: "change" }],
+};
 
 const translationFields: TranslationFieldConfig[] = [
   { prop: "name", label: $t("pages.mall.brand.name"), type: "input" },
@@ -98,11 +142,11 @@ const title = computed(() =>
   isCreate.value ? $t("pages.mall.brand.button.create") : $t("pages.mall.brand.button.update")
 );
 
-// 关闭守卫：遮罩/ESC/X/取消统一，脏数据先确认（docs/form_drawer_close_guard.md）
 const guard = useDrawerCloseGuard(() => ({ ...formData }));
 
 function open(row?: any) {
   visible.value = true;
+  imgBroken.value = false;
 
   if (row) {
     isCreate.value = false;
@@ -124,7 +168,6 @@ function open(row?: any) {
     resetForm();
   }
 
-  // 填充完成后记录基线快照（回填不算脏；编辑异步回填在 then 里重记）
   guard.syncBaseline();
 }
 
@@ -137,6 +180,7 @@ function resetForm() {
   formData.logoUrl = "";
   formData.sortOrder = 1;
   formData.translations = [];
+  imgBroken.value = false;
   formRef.value?.clearValidate();
 }
 
@@ -183,7 +227,16 @@ defineExpose({
 
 <style lang="scss" scoped>
 .drawer-form {
-  padding-right: 10px;
+  :deep(.el-form-item:last-child) {
+    margin-bottom: 0;
+  }
+
+  :deep(.el-form-item__label) {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    padding-bottom: 6px;
+  }
 }
 
 .drawer-footer {

@@ -11,6 +11,25 @@ import { fetchAllDictEntries } from "@/composables/use-dict-cache";
 import { attemptSilentRefresh } from "@/composables/use-token-refresh";
 
 /**
+ * 归一化并校验登录后回跳地址：拒绝指向登录页自身（含带 query 的 /login?redirect=...）
+ * 以及非站内相对路径（防开放重定向与套娃 redirect）。
+ */
+function sanitizeRedirectTarget(raw: unknown, fallback: string): string {
+  if (typeof raw !== "string" || !raw.trim()) return fallback;
+  let decoded = raw.trim();
+  try {
+    decoded = decodeURIComponent(decoded);
+  } catch {
+    return fallback;
+  }
+  if (!decoded.startsWith("/") || decoded.startsWith("//")) return fallback;
+  if (decoded === LOGIN_PATH || decoded.startsWith(`${LOGIN_PATH}?`) || decoded.startsWith(`${LOGIN_PATH}/`)) {
+    return fallback;
+  }
+  return decoded;
+}
+
+/**
  * 权限访问守卫配置
  * @param router
  */
@@ -35,8 +54,9 @@ function setupAccessGuard(router: Router) {
     if (coreRouteNames.includes(to.name as string)) {
       // 已经有效登录且访问登录页面，重定向到首页（token 过期则放行到登录页）
       if (to.path === LOGIN_PATH && accessStore.accessToken && !tokenExpired) {
-        return decodeURIComponent(
-          (to.query?.redirect as string) || userStore.userInfo?.homePath || DEFAULT_HOME_PATH
+        return sanitizeRedirectTarget(
+          to.query?.redirect,
+          userStore.userInfo?.homePath || DEFAULT_HOME_PATH
         );
       }
       return true;
@@ -57,12 +77,14 @@ function setupAccessGuard(router: Router) {
       // AT 缺失/过期但 RT 仍在有效期：先静默续期再放行（AT 1.5h、RT 12h，
       // 短时离开回来刷新页面不该被踢登录）。续期失败才落登录页。
       if (!(await attemptSilentRefresh())) {
-        // 没有访问权限，跳转登录页面，携带当前跳转的页面，登录后重新跳转该页面
+        // 没有访问权限，跳转登录页面，携带当前跳转的页面（排除首页与登录页自身，防套娃）
+        const safeRedirect =
+          to.path === LOGIN_PATH || to.fullPath === DEFAULT_HOME_PATH || to.fullPath === "/"
+            ? undefined
+            : encodeURIComponent(to.fullPath);
         return {
           path: LOGIN_PATH,
-          // 如不需要，直接删除 query
-          query:
-            to.fullPath === DEFAULT_HOME_PATH ? {} : { redirect: encodeURIComponent(to.fullPath) },
+          query: safeRedirect ? { redirect: safeRedirect } : {},
           replace: true,
         };
       }

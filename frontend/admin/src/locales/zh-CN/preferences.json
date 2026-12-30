@@ -7,7 +7,9 @@
     "copySettings": "复制设置",
     "reset": "重置",
     "copySuccess": "偏好设置已复制到剪贴板",
-    "copyFailed": "复制失败"
+    "copyFailed": "复制失败",
+    "copyPreferencesSuccess": "复制成功，偏好增量已写入剪贴板",
+    "copyPreferencesFailed": "复制失败，剪贴板不可用"
   },
   "appearance": {
     "theme": "主题",
@@ -60,7 +62,9 @@
     "languages": {
       "zhCN": "简体中文",
       "enUS": "English"
-    }
+    },
+    "checkUpdatesTitle": "新版本可用",
+    "checkUpdatesDescription": "点击刷新以获取最新版本"
   },
   "layout": {
     "mode": "布局",

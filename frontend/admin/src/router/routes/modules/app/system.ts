@@ -8,7 +8,7 @@ const system: RouteRecordRaw[] = [
     component: Layout,
     redirect: "/system/dict",
     meta: {
-      order: 2005,
+      order: 31,
       icon: "lucide:settings",
       title: "routes.system.moduleName",
       keepAlive: true,
@@ -146,6 +146,18 @@ const system: RouteRecordRaw[] = [
           authority: ["sys:platform_admin"],
         },
         component: () => import("@/pages/app/system/access_key/index.vue"),
+      },
+
+      {
+        path: "backup-archives",
+        name: "BackupArchiveManagement",
+        meta: {
+          order: 12,
+          icon: "lucide:archive",
+          title: "routes.system.backupArchives",
+          authority: ["sys:platform_admin"],
+        },
+        component: () => import("@/pages/app/system/backup_archive/index.vue"),
       },
     ],
   },

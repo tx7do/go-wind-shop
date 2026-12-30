@@ -72,6 +72,7 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 	permissionServiceClient := data.NewPermissionServiceClient(ctx, discovery)
 	permissionGroupServiceClient := data.NewPermissionGroupServiceClient(ctx, discovery)
 	taskServiceClient := data.NewTaskServiceClient(ctx, discovery)
+	backupArchiveServiceClient := data.NewBackupArchiveServiceClient(ctx, discovery)
 	loginPolicyServiceClient := data.NewLoginPolicyServiceClient(ctx, discovery)
 	languageServiceClient := data.NewLanguageServiceClient(ctx, discovery)
 	categoryServiceClient := data.NewCategoryServiceClient(ctx, discovery)
@@ -199,6 +200,9 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 
 	// 审计日志服务端导出（XLSX，手动注册路由）
 	auditExportService := service.NewAuditExportService(ctx, loginAuditLogServiceClient, apiAuditLogServiceClient, operationAuditLogServiceClient, dataAccessAuditLogServiceClient, permissionAuditLogServiceClient, policyEvaluationLogServiceClient, aiUsageLogServiceClient, orderServiceClient, accessTokenChecker)
+	backupArchiveService := service.NewBackupArchiveService(ctx, backupArchiveServiceClient, accessTokenChecker)
+	translator := data.NewTranslator(ctx)
+	translatorService := service.NewTranslatorService(ctx, translator)
 	dictTypeService := service.NewDictTypeService(ctx, dictTypeServiceClient)
 	dictEntryService := service.NewDictEntryService(ctx, dictEntryServiceClient)
 	configService := service.NewConfigService(ctx, configServiceClient)
@@ -295,6 +299,8 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		notificationTemplateService,
 		notificationPreferenceService,
 		auditExportService,
+		backupArchiveService,
+		translatorService,
 		dictTypeService,
 		dictEntryService,
 		configService,

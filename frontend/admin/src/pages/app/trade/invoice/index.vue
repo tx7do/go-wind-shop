@@ -1,6 +1,50 @@
 <template>
   <div class="app-container h-full flex flex-1 flex-col">
     <ProPage ref="pageRef" :config="pageConfig" @add="handleAdd" @edit="handleEdit">
+      <template #id="scope: any">
+        <span class="inv-id tabular-nums">#{{ scope.row.id }}</span>
+      </template>
+
+      <template #orderId="scope: any">
+        <button
+          v-if="scope.row.orderId"
+          type="button"
+          class="inv-link tabular-nums"
+          @click="router.push('/trade/fulfillment/orders')"
+        >
+          <span>#{{ scope.row.orderId }}</span>
+          <Icon icon="lucide:arrow-up-right" width="12" height="12" class="inv-link__icon" />
+        </button>
+        <span v-else class="inv-muted">-</span>
+      </template>
+
+      <template #invoiceNumber="scope: any">
+        <div v-if="scope.row.invoiceNumber" class="inv-num">
+          <code class="inv-num__code">{{ scope.row.invoiceNumber }}</code>
+          <button
+            type="button"
+            class="inv-num__copy"
+            title="复制发票号"
+            @click="copyText(scope.row.invoiceNumber)"
+          >
+            <Icon icon="lucide:copy" width="12" height="12" />
+          </button>
+        </div>
+        <span v-else class="inv-muted">—</span>
+      </template>
+
+      <template #invoiceType="scope: any">
+        <span v-if="hasInvoiceType(scope.row.invoiceType)" class="inv-type">
+          {{ invoiceTypeLabelMap[scope.row.invoiceType] ?? scope.row.invoiceType }}
+        </span>
+        <span v-else class="inv-muted">—</span>
+      </template>
+
+      <template #amount="scope: any">
+        <span class="inv-amount tabular-nums">
+          {{ formatCurrency(scope.row.amount, scope.row.currency) }}
+        </span>
+      </template>
     </ProPage>
 
     <InvoiceDrawer ref="drawerRef" @success="handleSuccess" />
@@ -9,9 +53,13 @@
 
 <script lang="ts" setup>
 import { ref, computed } from "vue";
+import { useRouter } from "vue-router";
+import { Icon } from "@iconify/vue";
+import { Plus } from "@element-plus/icons-vue";
+import { ElMessage } from "element-plus";
 
 import ProPage from "@/components/Pro/ProPage/index.vue";
-import type { ProPageConfig } from "@/components/Pro/ProPage/types";
+import type { ProPageConfig, ToolsButton } from "@/components/Pro/ProPage/types";
 import InvoiceDrawer from "./invoice-drawer.vue";
 
 import { fetchListInvoices, useDeleteInvoice } from "@/api/composables";
@@ -19,37 +67,91 @@ import { PaginationQuery } from "@/core/transport/rest";
 import { $t } from "@/core/i18n";
 
 const { mutateAsync: deleteInvoice } = useDeleteInvoice();
+const router = useRouter();
 
 const pageRef = ref();
 const drawerRef = ref();
 
-// 发票类型/状态 → 文案 + 语义色映射（语义配色对齐 trade/order 页：
-// PENDING=warning 进行中、ISSUED/CANCELLED 按 完成态=success / 废弃态=info）
+function formatCurrency(amount: any, currency?: string): string {
+  if (amount === null || amount === undefined || amount === "") return "—";
+  const num = Number(amount);
+  if (!Number.isFinite(num)) return String(amount);
+  const symbol = currency === "USD" ? "$" : currency === "EUR" ? "€" : "¥";
+  return `${symbol}${(num / 100).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+function hasInvoiceType(t?: string): boolean {
+  return !!t && t !== "INVOICE_TYPE_UNSPECIFIED" && t !== "—";
+}
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    ElMessage.success("已复制发票号");
+  } catch {
+    ElMessage.warning("复制失败，请手动复制");
+  }
+}
+
 const invoiceTypeLabelMap: Record<string, string> = {
   INVOICE_TYPE_UNSPECIFIED: $t("pages.mall.invoice.typeLabel.INVOICE_TYPE_UNSPECIFIED"),
   VAT_GENERAL: $t("pages.mall.invoice.typeLabel.VAT_GENERAL"),
   VAT_SPECIAL: $t("pages.mall.invoice.typeLabel.VAT_SPECIAL"),
   ELECTRONIC: $t("pages.mall.invoice.typeLabel.ELECTRONIC"),
 };
+
 const invoiceStatusLabelMap: Record<string, string> = {
   STATUS_UNSPECIFIED: $t("pages.mall.invoice.statusLabel.STATUS_UNSPECIFIED"),
   PENDING: $t("pages.mall.invoice.statusLabel.PENDING"),
   ISSUED: $t("pages.mall.invoice.statusLabel.ISSUED"),
   CANCELLED: $t("pages.mall.invoice.statusLabel.CANCELLED"),
 };
+
 // @ts-ignore - intentional incomplete record mirroring existing convention
-const invoiceStatusTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> =
-  {
-    PENDING: "warning",
-    ISSUED: "success",
-    CANCELLED: "info",
-  };
+const invoiceStatusTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
+  PENDING: "warning",
+  ISSUED: "success",
+  CANCELLED: "info",
+};
 
 const pageConfig = computed<ProPageConfig>(() => ({
   skeleton: true,
   search: {
     grid: true,
-    fields: [],
+    fields: [
+      {
+        type: "input",
+        label: $t("pages.mall.invoice.invoiceNumber"),
+        field: "invoiceNumber",
+        attrs: { placeholder: "如 INV-2026-10005", clearable: true },
+      },
+      {
+        type: "input",
+        label: $t("pages.mall.invoice.orderId"),
+        field: "orderId",
+        attrs: { placeholder: "请输入订单ID，如 104", clearable: true },
+      },
+      {
+        type: "input",
+        label: $t("pages.mall.invoice.buyerName"),
+        field: "buyerName",
+        attrs: { placeholder: "请输入购方名称", clearable: true },
+      },
+      {
+        type: "select",
+        label: $t("pages.mall.invoice.status"),
+        field: "status",
+        attrs: { placeholder: "全部状态", clearable: true },
+        options: [
+          { label: invoiceStatusLabelMap.PENDING, value: "PENDING" },
+          { label: invoiceStatusLabelMap.ISSUED, value: "ISSUED" },
+          { label: invoiceStatusLabelMap.CANCELLED, value: "CANCELLED" },
+        ],
+      },
+    ],
   },
 
   table: {
@@ -57,7 +159,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       const { page, pageSize, ...queryParams } = query;
       const result = await fetchListInvoices(
         new PaginationQuery({
-          paging: { page: page || 1, pageSize: pageSize || 10 },
+          paging: { page: page || 1, pageSize: pageSize || 20 },
           formValues: queryParams,
         })
       );
@@ -67,47 +169,49 @@ const pageConfig = computed<ProPageConfig>(() => ({
       await deleteInvoice({ id: ids as any });
     },
     toolbar: [],
-    toolbarRight: ["add"],
+    toolbarRight: [
+      {
+        name: "add",
+        label: $t("common.button.add"),
+        attrs: { type: "primary", plain: false, icon: Plus },
+      } as ToolsButton,
+    ],
     defaultToolbar: ["refresh", "exports", "filter"],
     tableAttrs: { border: true, stripe: false },
     columns: [
-      { type: "index", label: $t("common.table.seq"), width: 60 },
       {
         prop: "id",
         label: "ID",
-        minWidth: 80,
-        align: "left",
+        width: 80,
+        align: "center",
+        slotName: "id",
       },
       {
         prop: "orderId",
         label: $t("pages.mall.invoice.orderId"),
-        minWidth: 100,
-        align: "left",
-      },
-      {
-        prop: "userId",
-        label: $t("pages.mall.invoice.userId"),
-        minWidth: 100,
-        align: "left",
+        width: 96,
+        align: "center",
+        slotName: "orderId",
       },
       {
         prop: "invoiceNumber",
         label: $t("pages.mall.invoice.invoiceNumber"),
-        minWidth: 140,
+        minWidth: 185,
         align: "left",
+        slotName: "invoiceNumber",
       },
       {
         prop: "invoiceType",
         label: $t("pages.mall.invoice.invoiceType"),
-        minWidth: 140,
-        align: "left",
-        formatter: (row: any) => invoiceTypeLabelMap[row.invoiceType] ?? row.invoiceType ?? "—",
+        minWidth: 120,
+        align: "center",
+        slotName: "invoiceType",
       },
       {
         prop: "status",
         label: $t("pages.mall.invoice.status"),
-        minWidth: 100,
-        align: "left",
+        width: 96,
+        align: "center",
         cellType: "tag",
         tagTypeMap: invoiceStatusTagTypeMap,
         labelMap: invoiceStatusLabelMap,
@@ -115,33 +219,28 @@ const pageConfig = computed<ProPageConfig>(() => ({
       {
         prop: "buyerName",
         label: $t("pages.mall.invoice.buyerName"),
-        minWidth: 140,
+        minWidth: 130,
         align: "left",
       },
       {
         prop: "amount",
-        label: $t("pages.mall.invoice.amount"),
-        minWidth: 120,
-        align: "left",
-      },
-      {
-        prop: "currency",
-        label: $t("pages.mall.invoice.currency"),
-        minWidth: 100,
-        align: "left",
+        label: "开票金额",
+        minWidth: 125,
+        align: "right",
+        slotName: "amount",
       },
       {
         prop: "createdAt",
         label: $t("pages.mall.invoice.createdAt"),
-        minWidth: 160,
+        minWidth: 155,
         cellType: "date",
-        dateFormat: "YYYY-MM-DD HH:mm:ss",
+        dateFormat: "YYYY-MM-DD HH:mm",
       },
       {
         prop: "action",
         label: $t("common.table.action"),
         fixed: "right",
-        width: 160,
+        width: 170,
         cellType: "tool",
         buttons: [
           { name: "edit", label: $t("common.button.edit"), icon: "lucide:pen-line" },
@@ -176,5 +275,87 @@ function handleSuccess() {
   width: 100%;
   min-width: 0;
   flex-shrink: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-id {
+  font-size: 12.5px;
+  color: var(--el-text-color-secondary);
+}
+
+.inv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gowind-primary-text);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &__icon {
+    opacity: 0.7;
+  }
+}
+
+.inv-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &__code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--el-text-color-primary);
+    background: var(--el-fill-color-light);
+
+    html.dark & {
+      background: rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  &__copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--el-text-color-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: var(--gowind-primary-text);
+      background: rgba(59, 130, 246, 0.1);
+    }
+  }
+}
+
+.inv-type {
+  font-size: 12.5px;
+  color: var(--el-text-color-regular);
+}
+
+.inv-amount {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+}
+
+.inv-muted {
+  color: var(--el-text-color-placeholder);
 }
 </style>

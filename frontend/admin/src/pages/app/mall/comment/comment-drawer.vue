@@ -5,70 +5,111 @@
     :config="{ component: 'drawer', drawer: { size: DRAWER_WIDTH } }"
     :close-guard="guard.allowClose"
   >
-    <ElForm
-      ref="formRef"
-      :model="formData"
-      :rules="formRules"
-      label-width="140px"
-      class="drawer-form"
-    >
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
-
-      <ElFormItem :label="$t('pages.mall.comment.content')">
-        <div class="readonly-content">{{ formData.content || "—" }}</div>
-      </ElFormItem>
-
-      <ElFormItem :label="$t('pages.mall.comment.status')" prop="status">
-        <ElSelect v-model="formData.status" :placeholder="$t('common.placeholder.select')">
-          <ElOption label="待审核" value="STATUS_PENDING" />
-          <ElOption label="已批准" value="STATUS_APPROVED" />
-          <ElOption label="已拒绝" value="STATUS_REJECTED" />
-          <ElOption label="垃圾" value="STATUS_SPAM" />
-        </ElSelect>
-      </ElFormItem>
-
-      <ElDivider content-position="left">{{ $t("pages.mall.comment.replySection") }}</ElDivider>
-
-      <!-- 已有回复（商家/其他买家的树形子评论） -->
-      <div v-if="replies.length > 0" class="replies-list">
-        <div v-for="r in replies" :key="r.id" class="reply-item">
-          <div class="reply-item__meta">
-            <span>#{{ r.id }}</span>
-            <span class="reply-item__author">{{ r.createdBy ? `用户 ${r.createdBy}` : "—" }}</span>
-            <span v-if="r.createdAt" class="reply-item__time">
-              {{ String(r.createdAt).slice(0, 16).replace("T", " ") }}
-            </span>
-          </div>
-          <div class="reply-item__content">{{ r.content }}</div>
-        </div>
-      </div>
-      <div v-else class="replies-empty">{{ $t("pages.mall.comment.noReplies") }}</div>
-
-      <!-- 商家回复表单 -->
-      <ElFormItem :label="$t('pages.mall.comment.replyContent')" prop="replyContent">
-        <ElInput
-          v-model="formData.replyContent"
-          type="textarea"
-          :rows="3"
-          :maxlength="500"
-          show-word-limit
-          :placeholder="$t('pages.mall.comment.replyPlaceholder')"
-        />
-        <div class="form-tip">{{ $t("pages.mall.comment.replyTip") }}</div>
-      </ElFormItem>
-
-      <ElFormItem>
-        <ElButton
-          type="primary"
-          plain
-          :loading="replyLoading"
-          :disabled="!formData.replyContent.trim()"
-          @click="handleReply"
+    <div class="space-y-4">
+      <!-- 卡片 1：评论内容与审核 -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-[#243247]"
         >
-          {{ $t("pages.mall.comment.replySubmit") }}
-        </ElButton>
-      </ElFormItem>
-    </ElForm>
+          <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            评论审核
+          </span>
+          <span v-if="currentId" class="text-xs text-slate-400 tabular-nums">#{{ currentId }}</span>
+        </div>
+
+        <ElForm
+          ref="formRef"
+          :model="formData"
+          :rules="formRules"
+          label-position="top"
+          class="drawer-form"
+        >
+          <ElFormItem :label="$t('pages.mall.comment.content')">
+            <div class="readonly-content">{{ formData.content || "—" }}</div>
+          </ElFormItem>
+
+          <ElFormItem :label="$t('pages.mall.comment.status')" prop="status">
+            <div class="status-segmented">
+              <button
+                v-for="opt in statusOptions"
+                :key="opt.value"
+                type="button"
+                class="status-segmented__btn"
+                :class="[`is-${opt.tone}`, { 'is-active': formData.status === opt.value }]"
+                @click="formData.status = opt.value"
+              >
+                {{ opt.label }}
+              </button>
+            </div>
+          </ElFormItem>
+        </ElForm>
+      </div>
+
+      <!-- 卡片 2：已有回复与商家回复 -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-[#243247]"
+        >
+          <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            {{ $t("pages.mall.comment.replySection") }}
+          </span>
+          <span class="text-xs text-slate-400 tabular-nums">{{ replies.length }} 条</span>
+        </div>
+
+        <div v-if="replies.length > 0" class="replies-list">
+          <div v-for="r in replies" :key="r.id" class="reply-item">
+            <div class="reply-item__meta">
+              <span class="tabular-nums">#{{ r.id }}</span>
+              <span class="reply-item__author">{{ r.createdBy ? `用户 #${r.createdBy}` : "—" }}</span>
+              <span v-if="r.createdAt" class="reply-item__time tabular-nums">
+                {{ String(r.createdAt).slice(0, 16).replace("T", " ") }}
+              </span>
+            </div>
+            <div class="reply-item__content">{{ r.content }}</div>
+          </div>
+        </div>
+        <div v-else class="replies-empty">{{ $t("pages.mall.comment.noReplies") }}</div>
+
+        <ElForm :model="formData" label-position="top" class="drawer-form">
+          <ElFormItem prop="replyContent">
+            <template #label>
+              <div class="flex w-full items-center justify-between">
+                <span>{{ $t("pages.mall.comment.replyContent") }}</span>
+                <AiGenerateButton
+                  scene="REPLY"
+                  :context="formData.content"
+                  :default-topic="formData.content"
+                  label="AI 生成回复"
+                  @generate="(txt) => (formData.replyContent = txt)"
+                />
+              </div>
+            </template>
+            <ElInput
+              v-model="formData.replyContent"
+              type="textarea"
+              :rows="3"
+              :maxlength="500"
+              show-word-limit
+              :placeholder="$t('pages.mall.comment.replyPlaceholder')"
+            />
+            <div class="form-tip">{{ $t("pages.mall.comment.replyTip") }}</div>
+          </ElFormItem>
+
+          <ElButton
+            type="primary"
+            :loading="replyLoading"
+            :disabled="!formData.replyContent.trim()"
+            @click="handleReply"
+          >
+            {{ $t("pages.mall.comment.replySubmit") }}
+          </ElButton>
+        </ElForm>
+      </div>
+    </div>
 
     <template #footer>
       <div class="drawer-footer">
@@ -76,7 +117,7 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ $t("common.button.confirm") }}
+          保存审核状态
         </ElButton>
       </div>
     </template>
@@ -86,6 +127,7 @@
 <script lang="ts" setup>
 import { computed, reactive, ref, watch } from "vue";
 import { ElMessage, type FormInstance, type FormRules } from "element-plus";
+import AiGenerateButton from "@/components/AiGenerateButton/index.vue";
 
 import {
   useUpdateComment,
@@ -112,7 +154,13 @@ const replyLoading = ref(false);
 const currentId = ref<number>();
 const formRef = ref<FormInstance>();
 
-// 回复需要落库的父评论上下文
+const statusOptions = [
+  { value: "STATUS_PENDING", label: "待审核", tone: "warning" },
+  { value: "STATUS_APPROVED", label: "已批准", tone: "success" },
+  { value: "STATUS_REJECTED", label: "已拒绝", tone: "danger" },
+  { value: "STATUS_SPAM", label: "垃圾", tone: "info" },
+];
+
 const parentContext = reactive<{
   objectId: number | undefined;
   contentType: string;
@@ -139,7 +187,7 @@ const formRules: FormRules = {
   status: [{ required: true, message: $t("common.validation.required"), trigger: "change" }],
 };
 
-const title = computed(() => $t("pages.mall.comment.button.update"));
+const title = computed(() => "评论审核");
 
 function loadReplies(commentId: number) {
   fetchListComments(
@@ -161,8 +209,6 @@ function loadReplies(commentId: number) {
     });
 }
 
-// 关闭守卫：遮罩/ESC/X/取消统一，脏数据先确认（docs/form_drawer_close_guard.md）
-// replyContent 一并在 getModel 内——回复框打了字未发送，关闭时也要确认
 const guard = useDrawerCloseGuard(() => ({ ...formData }));
 
 function open(row?: any) {
@@ -188,7 +234,6 @@ function open(row?: any) {
     resetForm();
   }
 
-  // 填充完成后记录基线快照（回填不算脏；编辑异步回填在 then 里重记）
   guard.syncBaseline();
 }
 
@@ -206,7 +251,6 @@ function resetForm() {
   formRef.value?.clearValidate();
 }
 
-// 商家回复：以管理员身份创建子评论（parentId 指向当前评论），直接置 APPROVED 上墙
 async function handleReply() {
   const content = formData.replyContent.trim();
   if (!content || !currentId.value) return;
@@ -262,51 +306,124 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 .drawer-form {
-  padding-right: 10px;
+  :deep(.el-form-item__label) {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    padding-bottom: 6px;
+  }
 }
 
 .readonly-content {
   width: 100%;
   max-height: 200px;
   overflow-y: auto;
-  padding: 8px 12px;
-  background: var(--el-fill-color-light);
-  border-radius: 4px;
-  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 0 6px 6px 0;
+  font-size: 13.5px;
+  line-height: 1.65;
   color: var(--el-text-color-regular);
+  background: var(--el-fill-color-lighter);
+  border: none;
+  border-left: 3px solid var(--el-border-color-darker);
   white-space: pre-wrap;
   word-break: break-word;
+
+  html.dark & {
+    background: rgba(148, 163, 184, 0.05);
+    border-left-color: #3b82f6;
+    color: #cbd5e1;
+  }
+}
+
+.status-segmented {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--el-fill-color-light);
+  border: 1px solid var(--el-border-color-lighter);
+
+  html.dark & {
+    background: rgba(148, 163, 184, 0.06);
+    border-color: #243247;
+  }
+
+  &__btn {
+    padding: 6px 8px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-secondary);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &.is-active.is-warning {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.16);
+    }
+
+    &.is-active.is-success {
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    &.is-active.is-danger {
+      color: #fb7185;
+      background: rgba(244, 63, 94, 0.16);
+    }
+
+    &.is-active.is-info {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.18);
+    }
+  }
 }
 
 .replies-list {
   width: 100%;
   max-height: 220px;
   overflow-y: auto;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   border: 1px solid var(--el-border-color-lighter);
   border-radius: 6px;
-  padding: 4px 0;
+
+  html.dark & {
+    border-color: #243247;
+  }
 }
 
 .reply-item {
-  padding: 8px 12px;
+  padding: 10px 12px;
 
   & + & {
     border-top: 1px solid var(--el-border-color-extra-light);
+
+    html.dark & {
+      border-top-color: #243247;
+    }
   }
 
   &__meta {
     display: flex;
     gap: 8px;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--el-text-color-secondary);
   }
 
   &__content {
     margin-top: 4px;
     font-size: 13px;
-    color: var(--el-text-color-regular);
+    line-height: 1.5;
+    color: var(--el-text-color-primary);
     white-space: pre-wrap;
     word-break: break-word;
   }
@@ -314,13 +431,17 @@ defineExpose({
 
 .replies-empty {
   width: 100%;
-  margin-bottom: 16px;
-  padding: 12px;
+  margin-bottom: 14px;
+  padding: 14px;
   text-align: center;
   font-size: 12px;
   color: var(--el-text-color-secondary);
   background: var(--el-fill-color-lighter);
   border-radius: 6px;
+
+  html.dark & {
+    background: var(--dark-bg-drawer-input);
+  }
 }
 
 .form-tip {

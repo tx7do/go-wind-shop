@@ -1,4 +1,4 @@
-package data
+﻿package data
 
 import (
 	"context"
@@ -177,7 +177,7 @@ func (r *SkuRepo) Update(ctx context.Context, req *catalogV1.UpdateSkuRequest) e
 		}
 	}
 
-	builder := r.entClient.Client().Debug().Sku.Update()
+	builder := r.entClient.Client().Sku.Update()
 	err := r.repository.UpdateX(ctx, builder, req.Data, req.GetUpdateMask(),
 		func(dto *catalogV1.Sku) {
 			builder.
@@ -200,7 +200,7 @@ func (r *SkuRepo) Delete(ctx context.Context, req *catalogV1.DeleteSkuRequest) e
 		return catalogV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().Sku.Delete()
+	builder := r.entClient.Client().Sku.Delete()
 
 	var err error
 	_, err = r.repository.Delete(ctx, builder, func(s *sql.Selector) {

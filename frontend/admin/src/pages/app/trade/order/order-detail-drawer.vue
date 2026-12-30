@@ -2,103 +2,173 @@
   <ProModal
     v-model:visible="visible"
     :title="title"
-    :config="{ component: 'drawer', drawer: { size: '860px', closeOnClickModal: false } }"
+    :config="{ component: 'drawer', drawer: { size: '760px' } }"
   >
-    <div class="detail-drawer">
-      <!-- 订单基本信息 -->
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
-      <ElDescriptions :column="2" border>
-        <ElDescriptionsItem :label="$t('pages.mall.order.id')">
-          {{ data?.id ?? "-" }}
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.userId')">
-          {{ data?.userId ?? "-" }}
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.totalAmount')">
-          {{ fenToYuan(data?.totalAmount) }}
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.originalAmount')">
-          {{ fenToYuan(data?.originalAmount) }}
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.discountAmount')">
-          {{ fenToYuan(data?.discountAmount) }}
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.currency')">
-          {{ data?.currency || "-" }}
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.status')">
-          <ElTag v-if="data?.status" size="small" effect="dark" round>
+    <div class="space-y-4">
+      <!-- 卡片 1：订单概览与金额汇总 -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-[#243247]"
+        >
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+              订单概览
+            </span>
+            <span class="font-mono text-xs text-slate-400 tabular-nums">#{{ data?.id ?? "-" }}</span>
+          </div>
+          <ElTag
+            v-if="data?.status"
+            size="small"
+            effect="plain"
+            :type="statusTagType(data.status)"
+          >
             {{ orderStatusLabelMap[data.status] ?? data.status }}
           </ElTag>
-          <span v-else>-</span>
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.createdAt')">
-          {{ formatDateTime(data?.createdAt ?? "") }}
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.updatedAt')">
-          {{ formatDateTime(data?.updatedAt ?? "") }}
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.recipientName')">
-          {{ data?.recipientName || "-" }}
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.recipientPhone')">
-          {{ data?.recipientPhone || "-" }}
-        </ElDescriptionsItem>
-        <ElDescriptionsItem :label="$t('pages.mall.order.shippingAddress')" :span="2">
-          {{ data?.shippingAddress || "-" }}
-        </ElDescriptionsItem>
-      </ElDescriptions>
+        </div>
 
-      <!-- 订单项明细 -->
-      <ElDivider content-position="left">{{ $t("pages.mall.order.orderItemsTitle") }}</ElDivider>
-      <ElTable :data="orderItems" border stripe size="small">
-        <ElTableColumn type="index" :label="$t('common.table.seq')" width="60" align="center" />
-        <ElTableColumn prop="id" :label="$t('pages.mall.order.orderItems.id')" min-width="80" />
-        <ElTableColumn
-          prop="skuId"
-          :label="$t('pages.mall.order.orderItems.skuId')"
-          min-width="80"
-        />
-        <ElTableColumn
-          prop="quantity"
-          :label="$t('pages.mall.order.orderItems.quantity')"
-          min-width="80"
-          align="right"
-        />
-        <ElTableColumn
-          prop="unitPrice"
-          :label="$t('pages.mall.order.orderItems.unitPrice')"
-          min-width="100"
-          align="right"
+        <div class="summary-grid mb-3">
+          <div class="summary-stat">
+            <span class="summary-stat__label">实付金额</span>
+            <span class="summary-stat__val summary-stat__val--primary tabular-nums">
+              {{ formatCurrency(data?.totalAmount, data?.currency) }}
+            </span>
+          </div>
+          <div class="summary-stat">
+            <span class="summary-stat__label">原始金额</span>
+            <span class="summary-stat__val tabular-nums">
+              {{ formatCurrency(data?.originalAmount, data?.currency) }}
+            </span>
+          </div>
+          <div class="summary-stat">
+            <span class="summary-stat__label">优惠抵扣</span>
+            <span
+              class="summary-stat__val tabular-nums"
+              :class="{ 'summary-stat__val--discount': Number(data?.discountAmount ?? 0) > 0 }"
+            >
+              {{
+                Number(data?.discountAmount ?? 0) > 0
+                  ? `-${formatCurrency(data?.discountAmount, data?.currency)}`
+                  : "—"
+              }}
+            </span>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-item__label">买家</span>
+            <span class="meta-item__val tabular-nums">
+              {{ data?.userId ? `用户 #${data.userId}` : "—" }}
+            </span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-item__label">币种</span>
+            <span class="meta-item__val">{{ data?.currency || "CNY" }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-item__label">创建时间</span>
+            <span class="meta-item__val tabular-nums">
+              {{ data?.createdAt ? String(formatDateTime(data.createdAt)).slice(0, 16) : "—" }}
+            </span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-item__label">更新时间</span>
+            <span class="meta-item__val tabular-nums">
+              {{ data?.updatedAt ? String(formatDateTime(data.updatedAt)).slice(0, 16) : "—" }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卡片 2：收货信息 -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
         >
-          <template #default="scope">{{ fenToYuan(scope.row.unitPrice) }}</template>
-        </ElTableColumn>
-        <ElTableColumn
-          prop="subtotal"
-          :label="$t('pages.mall.order.orderItems.subtotal')"
-          min-width="100"
-          align="right"
+          收货信息
+        </div>
+
+        <div class="meta-grid meta-grid--shipping">
+          <div class="meta-item">
+            <span class="meta-item__label">收件人</span>
+            <span class="meta-item__val">{{ data?.recipientName || "—" }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-item__label">收件电话</span>
+            <span class="meta-item__val tabular-nums">{{ data?.recipientPhone || "—" }}</span>
+          </div>
+          <div class="meta-item meta-item--full">
+            <span class="meta-item__label">收货地址</span>
+            <span class="meta-item__val">{{ data?.shippingAddress || "—" }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卡片 3：订单项明细（vxe-table，无横向滚动条） -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-[#243247]"
         >
-          <template #default="scope">{{ fenToYuan(scope.row.subtotal) }}</template>
-        </ElTableColumn>
-        <ElTableColumn
-          prop="skuSnapshot"
-          :label="$t('pages.mall.order.orderItems.skuSnapshot')"
-          min-width="160"
+          <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            {{ $t("pages.mall.order.orderItemsTitle") }}
+          </span>
+          <span class="text-xs text-slate-400 tabular-nums">共 {{ orderItems.length }} 项</span>
+        </div>
+
+        <vxe-table
+          :data="orderItems"
+          border
+          stripe
+          size="small"
+          :row-config="{ isHover: true, keyField: 'id' }"
         >
-          <template #default="scope">{{ formatSnapshot(scope.row.skuSnapshot) }}</template>
-        </ElTableColumn>
-        <ElTableColumn
-          prop="createdAt"
-          :label="$t('pages.mall.order.orderItems.createdAt')"
-          min-width="160"
-        >
-          <template #default="scope">
-            {{ formatDateTime(scope.row.createdAt ?? "") }}
-          </template>
-        </ElTableColumn>
-      </ElTable>
+          <vxe-column field="id" title="明细ID" width="84" align="center">
+            <template #default="{ row }">
+              <span class="text-xs text-slate-400 tabular-nums">#{{ row.id }}</span>
+            </template>
+          </vxe-column>
+          <vxe-column field="skuId" title="SKU ID" width="88" align="center">
+            <template #default="{ row }">
+              <code class="sku-chip tabular-nums">{{ row.skuId }}</code>
+            </template>
+          </vxe-column>
+          <vxe-column
+            field="skuSnapshot"
+            title="SKU 快照"
+            min-width="200"
+            show-overflow="title"
+          >
+            <template #default="{ row }">
+              <span class="text-xs">{{ formatSnapshot(row.skuSnapshot) }}</span>
+            </template>
+          </vxe-column>
+          <vxe-column field="quantity" title="数量" width="68" align="center">
+            <template #default="{ row }">
+              <span class="tabular-nums">× {{ row.quantity }}</span>
+            </template>
+          </vxe-column>
+          <vxe-column field="unitPrice" title="单价" width="104" align="right">
+            <template #default="{ row }">
+              <span class="tabular-nums">{{ formatCurrency(row.unitPrice, data?.currency) }}</span>
+            </template>
+          </vxe-column>
+          <vxe-column field="subtotal" title="小计" width="104" align="right">
+            <template #default="{ row }">
+              <span class="font-semibold tabular-nums">
+                {{ formatCurrency(row.subtotal, data?.currency) }}
+              </span>
+            </template>
+          </vxe-column>
+        </vxe-table>
+      </div>
     </div>
+
     <template #footer>
       <div class="drawer-footer">
         <ElButton @click="close">{{ $t("common.button.close") }}</ElButton>
@@ -109,44 +179,43 @@
 
 <script lang="ts" setup>
 import { ref } from "vue";
-import {
-  ElButton,
-  ElDivider,
-  ElDescriptions,
-  ElDescriptionsItem,
-  ElTag,
-  ElTable,
-  ElTableColumn,
-} from "element-plus";
+import { ElButton, ElTag } from "element-plus";
 
 import ProModal from "@/components/Pro/ProModal/index.vue";
 import { formatDateTime } from "@/utils";
 import { $t } from "@/core/i18n";
 import { fetchGetOrder, fetchListOrderItems } from "@/api/composables";
 import { PaginationQuery } from "@/core/transport/rest";
-import type {
-  orderservicev1_Order,
-  orderservicev1_Order_Status,
-} from "@/api/generated/admin/service/v1";
+import type { orderservicev1_Order } from "@/api/generated/admin/service/v1";
 
 const visible = ref(false);
 const title = ref("");
 const data = ref<orderservicev1_Order>();
 const orderItems = ref<any[]>([]);
 
-// 金额字段以分存储，展示统一转元
-function fenToYuan(v: any): string {
-  return v === null || v === undefined || v === "" ? "-" : (Number(v) / 100).toFixed(2);
+function formatCurrency(v: any, currency?: string): string {
+  if (v === null || v === undefined || v === "") return "—";
+  const num = Number(v);
+  if (!Number.isFinite(num)) return String(v);
+  const symbol = currency === "USD" ? "$" : currency === "EUR" ? "€" : "¥";
+  return `${symbol}${(num / 100).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 }
 
-// SKU 快照为 JSON 字符串，格式化为可读的 k: v 串；解析失败按原文展示
 function formatSnapshot(raw: any): string {
-  if (raw === null || raw === undefined || raw === "") return "-";
+  if (raw === null || raw === undefined || raw === "") return "—";
   try {
     const obj = typeof raw === "string" ? JSON.parse(raw) : raw;
     if (obj && typeof obj === "object") {
       return Object.entries(obj)
-        .map(([k, v]) => `${k}: ${v}`)
+        .map(([k, v]) => {
+          if ((k === "unit_price" || k === "unitPrice" || k === "subtotal") && Number.isFinite(Number(v))) {
+            return `${k}: ¥${(Number(v) / 100).toFixed(2)}`;
+          }
+          return `${k}: ${v}`;
+        })
         .join("；");
     }
     return String(raw);
@@ -155,7 +224,6 @@ function formatSnapshot(raw: any): string {
   }
 }
 
-// 订单状态 -> 显示文案映射
 const orderStatusLabelMap: Record<string, string> = {
   STATUS_UNSPECIFIED: $t("pages.mall.order.statusLabel.STATUS_UNSPECIFIED"),
   PENDING_PAYMENT: $t("pages.mall.order.statusLabel.PENDING_PAYMENT"),
@@ -164,6 +232,19 @@ const orderStatusLabelMap: Record<string, string> = {
   FULFILLED: $t("pages.mall.order.statusLabel.FULFILLED"),
   CLOSED: $t("pages.mall.order.statusLabel.CLOSED"),
 };
+
+function statusTagType(status?: string): "success" | "primary" | "warning" | "info" {
+  switch (status) {
+    case "FULFILLED":
+      return "success";
+    case "PAID":
+      return "primary";
+    case "PENDING_PAYMENT":
+      return "warning";
+    default:
+      return "info";
+  }
+}
 
 async function open(id: number | string) {
   title.value = $t("pages.mall.order.detailTitle");
@@ -188,12 +269,97 @@ function close() {
   orderItems.value = [];
 }
 
-defineExpose({ open, close });
+defineExpose({
+  open,
+});
 </script>
 
 <style lang="scss" scoped>
-.detail-drawer {
-  padding-right: 10px;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.summary-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--el-fill-color-blank);
+  border: 1px solid var(--el-border-color-lighter);
+
+  html.dark & {
+    background: var(--dark-bg-drawer-input);
+    border-color: #243247;
+  }
+
+  &__label {
+    font-size: 11.5px;
+    color: var(--el-text-color-secondary);
+  }
+
+  &__val {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--el-text-color-primary);
+
+    &--primary {
+      color: var(--gowind-primary-text);
+    }
+
+    &--discount {
+      color: #4ade80;
+    }
+  }
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+
+  &--shipping {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &--full {
+    grid-column: 1 / -1;
+  }
+
+  &__label {
+    font-size: 11.5px;
+    color: var(--el-text-color-secondary);
+  }
+
+  &__val {
+    font-size: 13px;
+    color: var(--el-text-color-primary);
+  }
+}
+
+.sku-chip {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--el-text-color-regular);
+  background: var(--el-fill-color-light);
+
+  html.dark & {
+    background: var(--dark-bg-drawer-input);
+  }
 }
 
 .drawer-footer {

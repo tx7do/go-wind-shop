@@ -216,12 +216,14 @@ export async function logoutToLoginPage(redirect: boolean = true): Promise<void>
   globalSSEClient.close();
 
   // 记录回跳地址：必须在跳转前读取，跳转后 currentRoute 即变为登录页
-  const fromFullPath = router.currentRoute.value.fullPath;
-  if (fromFullPath === LOGIN_PATH) return;
+  // 注意：用 path 判定而非 fullPath 全等，避免 /login?redirect=... 被重复套娃编码
+  const currentRoute = router.currentRoute.value;
+  const fromFullPath = currentRoute.fullPath;
+  if (currentRoute.path === LOGIN_PATH || fromFullPath.startsWith(`${LOGIN_PATH}?`)) return;
 
   await router.replace({
     path: LOGIN_PATH,
-    query: redirect
+    query: redirect && fromFullPath && fromFullPath !== "/"
       ? {
           redirect: encodeURIComponent(fromFullPath),
         }

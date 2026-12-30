@@ -5,77 +5,118 @@
     :loading="pageLoading"
     :config="{
       component: 'drawer',
-      drawer: { size: DRAWER_WIDTH },
+      drawer: { size: '740px' },
     }"
-  
-    :close-guard="guard.allowClose">
+    :close-guard="guard.allowClose"
+  >
     <ElForm
       ref="formRef"
-      v-loading="pageLoading"
       :model="formData"
       :rules="formRules"
-      label-width="120px"
+      label-position="top"
       class="drawer-form"
     >
-      <!-- 基本信息 -->
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
+      <!-- 基础信息卡片：2 列紧凑网格 -->
+      <div
+        class="mb-4 rounded-md border border-slate-200 bg-slate-50/50 px-4 pt-4 pb-1 dark:border-[#263349] dark:bg-[#161f30]/50"
+      >
+        <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+          <ElFormItem :label="$t('pages.role.name')" prop="name">
+            <ElInput v-model="formData.name" :placeholder="$t('common.placeholder.input')" clearable />
+          </ElFormItem>
 
-      <ElFormItem :label="$t('pages.role.name')" prop="name">
-        <ElInput v-model="formData.name" :placeholder="$t('common.placeholder.input')" clearable />
-      </ElFormItem>
+          <ElFormItem v-if="isPlatformAdmin" :label="$t('pages.role.code')" prop="code">
+            <ElInput v-model="formData.code" :placeholder="$t('common.placeholder.input')" clearable />
+          </ElFormItem>
 
-      <ElFormItem :label="$t('pages.role.code')" prop="code">
-        <ElInput v-model="formData.code" :placeholder="$t('common.placeholder.input')" clearable />
-      </ElFormItem>
+          <ElFormItem :label="$t('common.table.sortOrder')" prop="sortOrder">
+            <ElInputNumber
+              v-model="formData.sortOrder"
+              :min="1"
+              :placeholder="$t('common.placeholder.input')"
+              style="width: 100%"
+            />
+          </ElFormItem>
 
-      <ElFormItem :label="$t('common.table.sortOrder')" prop="sortOrder">
-        <ElInputNumber
-          v-model="formData.sortOrder"
-          :min="1"
-          :placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
-        />
-      </ElFormItem>
+          <ElFormItem :label="$t('common.table.status')" prop="status">
+            <ElRadioGroup v-model="formData.status">
+              <ElRadioButton v-for="item in statusList" :key="item.value" :value="item.value">
+                {{ item.label }}
+              </ElRadioButton>
+            </ElRadioGroup>
+          </ElFormItem>
 
-      <ElFormItem :label="$t('common.table.status')" prop="status">
-        <ElRadioGroup v-model="formData.status">
-          <ElRadioButton v-for="item in statusList" :key="item.value" :value="item.value">
-            {{ item.label }}
-          </ElRadioButton>
-        </ElRadioGroup>
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.role.dataScope')" prop="dataScope">
+            <ElSelect
+              v-model="formData.dataScope"
+              :placeholder="$t('common.placeholder.select')"
+              style="width: 100%"
+            >
+              <ElOption
+                v-for="item in roleDataScopeList"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value"
+              />
+            </ElSelect>
+          </ElFormItem>
 
-      <ElFormItem :label="$t('pages.role.dataScope')" prop="dataScope">
-        <ElSelect v-model="formData.dataScope" :placeholder="$t('common.placeholder.select')" style="width: 100%">
-          <ElOption
-            v-for="item in roleDataScopeList"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
+          <ElFormItem :label="$t('pages.role.homePath')" prop="homePath">
+            <ElInput
+              v-model="formData.homePath"
+              :placeholder="$t('pages.role.homePathPlaceholder')"
+              clearable
+            />
+          </ElFormItem>
+
+          <ElFormItem :label="$t('pages.role.parentId')" prop="parentId">
+            <ElTreeSelect
+              v-model="formData.parentId"
+              :data="roleTreeOptions"
+              :placeholder="$t('pages.role.parentIdPlaceholder')"
+              node-key="value"
+              :props="{ label: 'label', children: 'children' }"
+              filterable
+              clearable
+              check-strictly
+              default-expand-all
+              style="width: 100%"
+              @change="(v: any) => handleParentChange(v || '')"
+            />
+          </ElFormItem>
+        </div>
+
+        <ElFormItem prop="description">
+          <template #label>
+            <span class="inline-flex items-center gap-2">
+              {{ $t("common.table.description") }}
+              <AiGenerateButton
+                scene="DESCRIPTION"
+                @generate="(content: string) => (formData.description = content)"
+              />
+            </span>
+          </template>
+          <ElInput
+            v-model="formData.description"
+            type="textarea"
+            :rows="2"
+            :placeholder="$t('common.placeholder.input')"
           />
-        </ElSelect>
-      </ElFormItem>
-
-      <!-- 权限继承：父角色（可选）。子角色的可选权限与保存校验均受父角色约束 -->
-      <ElFormItem :label="$t('pages.role.parentId')" prop="parentId">
-        <ElTreeSelect
-          v-model="formData.parentId"
-          :data="roleTreeOptions"
-          :placeholder="$t('pages.role.parentIdPlaceholder')"
-          node-key="value"
-          :props="{ label: 'label', children: 'children' }"
-          filterable
-          clearable
-          check-strictly
-          default-expand-all
-          style="width: 100%"
-          @change="(v: any) => handleParentChange(typeof v === 'number' ? v : 0)"
-        />
-      </ElFormItem>
+        </ElFormItem>
+      </div>
 
       <!-- SELECTED_UNITS 档位的自定义授权单元集 -->
-      <ElFormItem v-if="formData.dataScope === 'SELECTED_UNITS'" :label="$t('pages.role.orgUnits')">
-        <template v-if="orgUnitTreeData.length > 0">
+      <div
+        v-if="formData.dataScope === 'SELECTED_UNITS'"
+        class="mb-4 rounded-md border border-slate-200 bg-slate-50/50 p-4 dark:border-[#263349] dark:bg-[#161f30]/50"
+      >
+        <div class="mb-2 text-sm font-medium text-slate-800 dark:text-slate-100">
+          {{ $t("pages.role.orgUnits") }}
+        </div>
+        <div
+          v-if="orgUnitTreeData.length > 0"
+          class="rounded-md border border-slate-200 bg-white p-2 dark:border-[#263349] dark:bg-[#111827]"
+        >
           <ElTree
             ref="unitTreeRef"
             :data="orgUnitTreeData"
@@ -83,68 +124,165 @@
             show-checkbox
             default-expand-all
             :props="{ label: 'name', children: 'children' }"
-            style="max-height: 400px; overflow-y: auto"
+            style="max-height: 240px; overflow-y: auto"
           />
-        </template>
+        </div>
         <div v-else class="org-unit-empty">{{ $t("pages.role.noOrgUnitData") }}</div>
-      </ElFormItem>
-
-      <ElFormItem prop="description">
-        <template #label>
-          <span class="inline-flex items-center">
-            {{ $t("common.table.description") }}
-            <AiGenerateButton
-              scene="DESCRIPTION"
-              @generate="(content: string) => (formData.description = content)"
-            />
-          </span>
-        </template>
-        <ElInput
-          v-model="formData.description"
-          type="textarea"
-          :rows="3"
-          :placeholder="$t('common.placeholder.input')"
-        />
-      </ElFormItem>
-
-      <!-- 权限配置 -->
-      <ElDivider content-position="left">{{ $t("pages.role.permissions") }}</ElDivider>
-
-      <div v-if="permCapIds != null" class="perm-cap-hint">
-        {{ $t("pages.role.permCapHint") }}
       </div>
 
-      <ElFormItem prop="permissions">
-        <ElTree
-          ref="permissionTreeRef"
-          :data="permissionTreeData"
-          node-key="key"
-          show-checkbox
-          default-expand-all
-          :props="{ label: 'title', children: 'children' }"
-          :filter-node-method="filterPermissionNode"
-          style="max-height: 400px; overflow-y: auto"
-        >
-          <template #default="{ node, data }">
-            <span class="custom-tree-node">
-              <span>{{ node.label }}</span>
-              <span v-if="data.key" class="tree-node__key text-xs ml-2">{{ data.key }}</span>
+      <!-- 权限配置 / 字段权限：Tabs 切换 -->
+      <ElTabs v-model="activeTab" class="role-tabs">
+        <ElTabPane name="permissions">
+          <template #label>
+            <span class="inline-flex items-center gap-1.5">
+              <span>{{ $t("pages.role.permissions") }}</span>
+              <span
+                class="rounded-full bg-slate-200/80 px-1.5 text-[11px] leading-4 text-slate-600 dark:bg-slate-700/70 dark:text-slate-300"
+              >
+                {{ permSelectedCount }}/{{ permLeafKeys.length }}
+              </span>
             </span>
           </template>
-        </ElTree>
-      </ElFormItem>
 
-      <!-- 字段权限：勾选 = 对该角色用户隐藏（黑名单语义，User 资源试点） -->
-      <ElFormItem :label="$t('pages.role.fieldPerm.title')">
-        <div class="field-perm-box">
-          <div class="field-perm-hint">{{ $t("pages.role.fieldPerm.hint") }}</div>
-          <ElCheckboxGroup v-model="userHiddenFields">
-            <ElCheckbox v-for="item in fieldPermOptions" :key="item.value" :value="item.value">
-              {{ item.label }}
-            </ElCheckbox>
-          </ElCheckboxGroup>
-        </div>
-      </ElFormItem>
+          <div v-if="permCapIds != null" class="perm-cap-hint">
+            {{ $t("pages.role.permCapHint") }}
+          </div>
+
+          <div
+            class="overflow-hidden rounded-md border border-slate-200 bg-white dark:border-[#263349] dark:bg-[#111827]"
+          >
+            <!-- 统一面板工具条 -->
+            <div
+              class="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50/80 px-3 py-2 dark:border-[#263349] dark:bg-[#161f30]"
+            >
+              <ElInput
+                v-model="permSearch"
+                size="small"
+                clearable
+                :prefix-icon="Search"
+                placeholder="搜索权限分组或名称..."
+                class="min-w-[180px] flex-1"
+              />
+              <ElButton
+                size="small"
+                :type="permOnlySelected ? 'primary' : 'default'"
+                :plain="permOnlySelected"
+                @click="togglePermOnlySelected"
+              >
+                只看已选 ({{ permSelectedCount }})
+              </ElButton>
+              <div
+                class="flex items-center gap-0.5 border-l border-slate-200 pl-2 dark:border-[#263349]"
+              >
+                <ElTooltip content="展开全部" placement="top">
+                  <ElButton text size="small" @click="permExpandAll">
+                    <ElIcon :size="14"><Expand /></ElIcon>
+                  </ElButton>
+                </ElTooltip>
+                <ElTooltip content="折叠全部" placement="top">
+                  <ElButton text size="small" @click="permCollapseAll">
+                    <ElIcon :size="14"><Fold /></ElIcon>
+                  </ElButton>
+                </ElTooltip>
+                <ElTooltip content="全选" placement="top">
+                  <ElButton text size="small" @click="permSelectAll">
+                    <ElIcon :size="14"><Check /></ElIcon>
+                  </ElButton>
+                </ElTooltip>
+                <ElTooltip content="清空" placement="top">
+                  <ElButton text size="small" @click="permUnselectAll">
+                    <ElIcon :size="14"><CircleClose /></ElIcon>
+                  </ElButton>
+                </ElTooltip>
+              </div>
+            </div>
+
+            <div class="tree-scroll-body">
+              <ElTree
+                ref="permissionTreeRef"
+                :data="permissionTreeData"
+                node-key="key"
+                show-checkbox
+                default-expand-all
+                :props="{ label: 'title', children: 'children' }"
+                :filter-node-method="filterPermissionNode"
+                @check="syncPermCounts"
+              >
+                <template #default="{ node, data }">
+                  <span class="custom-tree-node">
+                    <span :class="data.children?.length ? 'font-medium' : ''">
+                      {{ node.label }}
+                    </span>
+                    <span
+                      v-if="data.children?.length"
+                      class="ml-2 rounded-full px-1.5 text-[11px] leading-4"
+                      :class="
+                        getGroupCheckedCount(data) > 0
+                          ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
+                          : 'bg-slate-200/70 text-slate-500 dark:bg-slate-700/60 dark:text-slate-400'
+                      "
+                    >
+                      {{
+                        getGroupCheckedCount(data) > 0
+                          ? `${getGroupCheckedCount(data)}/${collectLeafKeys(data.children).length}`
+                          : collectLeafKeys(data.children).length
+                      }}
+                    </span>
+                  </span>
+                </template>
+              </ElTree>
+            </div>
+          </div>
+        </ElTabPane>
+
+        <ElTabPane name="fields">
+          <template #label>
+            <span class="inline-flex items-center gap-1.5">
+              <span>{{ $t("pages.role.fieldPerm.title") }}</span>
+              <span
+                class="rounded-full bg-slate-200/80 px-1.5 text-[11px] leading-4 text-slate-600 dark:bg-slate-700/70 dark:text-slate-300"
+              >
+                {{ userHiddenFields.length }}
+              </span>
+            </span>
+          </template>
+
+          <div
+            class="rounded-md border border-slate-200 bg-slate-50/50 p-4 dark:border-[#263349] dark:bg-[#161f30]/50"
+          >
+            <p class="mb-3 text-xs leading-5 text-slate-500 dark:text-slate-400">
+              {{ $t("pages.role.fieldPerm.hint") }}
+            </p>
+            <div class="mb-2 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">User</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">
+                {{ userHiddenFields.length }}/{{ fieldPermOptions.length }}
+              </span>
+            </div>
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+              <label
+                v-for="item in fieldPermOptions"
+                :key="item.value"
+                class="flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2.5 transition-colors select-none"
+                :class="
+                  userHiddenFields.includes(item.value)
+                    ? 'border-blue-500/60 bg-blue-50/80 dark:border-blue-500/60 dark:bg-blue-500/15'
+                    : 'border-slate-200 bg-white hover:border-slate-300 dark:border-[#2a3950] dark:bg-[#1a2436] dark:hover:border-[#3b4f6e]'
+                "
+              >
+                <ElCheckbox
+                  :model-value="userHiddenFields.includes(item.value)"
+                  class="!mr-0 !h-auto"
+                  @update:model-value="(val: any) => toggleHiddenField(item.value, Boolean(val))"
+                />
+                <span class="text-[13px] leading-none text-slate-700 dark:text-slate-200">
+                  {{ item.label }}
+                </span>
+              </label>
+            </div>
+          </div>
+        </ElTabPane>
+      </ElTabs>
     </ElForm>
 
     <template #footer>
@@ -159,8 +297,9 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, reactive, ref, nextTick } from "vue";
-import { ElMessage, ElMessageBox } from "element-plus";
+import { computed, reactive, ref, nextTick, watch } from "vue";
+import { ElIcon, ElMessage, ElMessageBox } from "element-plus";
+import { Check, CircleClose, Expand, Fold, Search } from "@element-plus/icons-vue";
 import type { TreeInstance } from "element-plus";
 
 import ProModal from "@/components/Pro/ProModal/index.vue";
@@ -181,11 +320,19 @@ import {
 } from "@/api/composables";
 import { PaginationQuery } from "@/core/transport/rest";
 import { $t } from "@/core/i18n";
+import { useAppUserStore } from "@/stores";
 import { DRAWER_WIDTH } from "@/constants";
 
 const emit = defineEmits<{
   success: [];
 }>();
+
+// 角色值（code）只有平台管理员需要理解与维护（承载保留身份语义）；
+// 其余用户的角色码由系统自动生成，抽屉不再展示与编辑（issue #14）。
+const userStore = useAppUserStore();
+const isPlatformAdmin = computed(() =>
+  (userStore.userInfo?.roles ?? []).includes("platform:admin"),
+);
 
 const { mutateAsync: createRole } = useCreateRole();
 const { mutateAsync: updateRole } = useUpdateRole();
@@ -194,12 +341,87 @@ const visible = ref(false);
 const submitLoading = ref(false);
 const pageLoading = ref(false);
 const isCreate = ref(true);
-const currentId = ref<number>();
+const currentId = ref<string>();
 // 编辑模式的行数据快照（提交时的越权收敛确认需要比对此处保存的存量权限）
 const editRow = ref<any>(undefined);
 const formRef = ref();
 const permissionTreeRef = ref<TreeInstance>();
 const unitTreeRef = ref<TreeInstance>();
+const activeTab = ref<"permissions" | "fields">("permissions");
+const permSearch = ref("");
+const permOnlySelected = ref(false);
+const permCheckedSet = ref<Set<string>>(new Set());
+
+function collectLeafKeys(nodes: any[]): string[] {
+  const keys: string[] = [];
+  const walk = (list: any[]) => {
+    for (const n of list || []) {
+      if (n.children?.length) {
+        walk(n.children);
+      } else if (n.key != null && isPermissionKey(n.key)) {
+        keys.push(String(n.key));
+      }
+    }
+  };
+  walk(nodes);
+  return keys;
+}
+
+const permLeafKeys = computed(() => collectLeafKeys(permissionTreeData.value));
+const permSelectedCount = computed(
+  () => permLeafKeys.value.filter((k) => permCheckedSet.value.has(k)).length
+);
+
+function getGroupCheckedCount(node: any): number {
+  return collectLeafKeys(node?.children || []).filter((k) => permCheckedSet.value.has(k)).length;
+}
+
+function syncPermCounts() {
+  const keys = (permissionTreeRef.value?.getCheckedKeys(false) || [])
+    .filter((k: any) => isPermissionKey(k))
+    .map(String);
+  permCheckedSet.value = new Set(keys);
+}
+
+function setAllExpanded(expanded: boolean) {
+  const nodesMap = (permissionTreeRef.value as any)?.store?.nodesMap;
+  if (!nodesMap) return;
+  Object.values(nodesMap).forEach((node: any) => {
+    node.expanded = expanded;
+  });
+}
+
+function permExpandAll() {
+  setAllExpanded(true);
+}
+function permCollapseAll() {
+  setAllExpanded(false);
+}
+function permSelectAll() {
+  permissionTreeRef.value?.setCheckedKeys(permLeafKeys.value);
+  syncPermCounts();
+}
+function permUnselectAll() {
+  permissionTreeRef.value?.setCheckedKeys([]);
+  syncPermCounts();
+}
+function togglePermOnlySelected() {
+  permOnlySelected.value = !permOnlySelected.value;
+  permissionTreeRef.value?.filter(permSearch.value);
+}
+function toggleHiddenField(field: string, checked: boolean) {
+  const next = new Set(userHiddenFields.value);
+  if (checked) {
+    next.add(field);
+  } else {
+    next.delete(field);
+  }
+  userHiddenFields.value = Array.from(next);
+}
+
+watch(permSearch, (val) => {
+  permissionTreeRef.value?.filter(val);
+});
 
 // 表单数据
 const formData = reactive({
@@ -208,10 +430,11 @@ const formData = reactive({
   sortOrder: 1,
   status: "ON",
   dataScope: "ALL",
+  homePath: "",
   description: "",
-  // 父角色ID，0=根角色。清空选择时 @change 归一为 0，保证显式 0 进 updateMask
-  parentId: 0,
-  permissions: [] as number[],
+  // 父角色ID，''=根角色。清空选择时 @change 归一为 ''，提交时显式 "0" 进 updateMask
+  parentId: "",
+  permissions: [] as string[],
 });
 
 // ========== 权限继承（父子角色） ==========
@@ -220,22 +443,26 @@ const formData = reactive({
 const roleTreeOptions = ref<any[]>([]);
 
 // 父角色权限上限集（null=无父角色，不收窄）
-const permCapIds = ref<number[] | null>(null);
+const permCapIds = ref<string[] | null>(null);
 
 // 权限树全量数据源，父角色切换时按 cap 过滤重建
 const permissionTreeSource = ref<{ groups: any[]; permissions: any[] } | null>(null);
 
+/** 权限树勾选键 → 权限 ID：叶子键是权限 ID（字符串），分组键带 "group-" 前缀须排除 */
+const isPermissionKey = (key: unknown): key is string =>
+  typeof key === "string" && !key.startsWith("group-");
+
 /** 收集自身及全部后代角色 ID（按 parentId 嵌套） */
-function collectSelfAndDescendantIds(items: any[], selfId?: number): number[] {
+function collectSelfAndDescendantIds(items: any[], selfId?: string): string[] {
   if (!selfId) return [];
-  const byParent = new Map<number, number[]>();
+  const byParent = new Map<string, string[]>();
   for (const it of items || []) {
-    const pid = Number(it.parentId || 0);
+    const pid = it.parentId || "0";
     if (!byParent.has(pid)) byParent.set(pid, []);
-    byParent.get(pid)!.push(Number(it.id));
+    byParent.get(pid)!.push(it.id);
   }
-  const result = new Set<number>([Number(selfId)]);
-  const stack = [Number(selfId)];
+  const result = new Set<string>([selfId]);
+  const stack = [selfId];
   while (stack.length > 0) {
     const cur = stack.pop()!;
     for (const child of byParent.get(cur) || []) {
@@ -249,22 +476,22 @@ function collectSelfAndDescendantIds(items: any[], selfId?: number): number[] {
 }
 
 /** 角色列表按 parentId 嵌套为 TreeSelect 数据（森林，缺父孤行落为根），排除 excludeIds */
-function buildRoleTreeOptions(items: any[], excludeIds: number[]): any[] {
-  const excluded = new Set(excludeIds.map(Number));
-  const nodes = new Map<number, any>();
+function buildRoleTreeOptions(items: any[], excludeIds: string[]): any[] {
+  const excluded = new Set(excludeIds);
+  const nodes = new Map<string, any>();
   for (const it of items || []) {
-    const id = Number(it.id);
+    const id = it.id;
     if (excluded.has(id)) continue;
     nodes.set(id, {
       value: id,
-      label: it.name || it.code || String(id),
-      pid: Number(it.parentId || 0),
+      label: it.name || it.code || id,
+      pid: it.parentId || "0",
       children: [] as any[],
     });
   }
   const roots: any[] = [];
   for (const node of nodes.values()) {
-    const parent = node.pid > 0 ? nodes.get(node.pid) : undefined;
+    const parent = node.pid !== "0" ? nodes.get(node.pid) : undefined;
     if (parent) {
       parent.children.push(node);
     } else {
@@ -292,31 +519,29 @@ function buildRoleTreeOptions(items: any[], excludeIds: number[]): any[] {
 function filterPermissionSourceByCap(
   groups: any[],
   permissions: any[],
-  capIds: number[] | null | undefined,
+  capIds: string[] | null | undefined,
 ): { groups: any[]; permissions: any[] } {
   if (!capIds || capIds.length === 0) return { groups, permissions };
-  const cap = new Set(capIds.map(Number));
-  const kept = (permissions || []).filter((p) => cap.has(Number(p.id)));
+  const cap = new Set(capIds);
+  const kept = (permissions || []).filter((p) => cap.has(p.id));
   const filterGroups = (list: any[]): any[] =>
     (list || [])
       .map((g) => ({ ...g, children: filterGroups(g.children || []) }))
       .filter(
-        (g) => g.children.length > 0 || kept.some((p) => String(p.groupId) === String(g.id)),
+        (g) => g.children.length > 0 || kept.some((p) => p.groupId === g.id),
       );
   return { groups: filterGroups(groups), permissions: kept };
 }
 
 /** 按父角色上限集重建权限树；返回本次生效的 cap（拉取失败按全量展示，后端保存兜底） */
-async function rebuildPermissionTree(parentId: number | null): Promise<number[] | null> {
+async function rebuildPermissionTree(parentId: string | null): Promise<string[] | null> {
   const src = permissionTreeSource.value;
   if (!src) return null;
-  let cap: number[] | null = null;
+  let cap: string[] | null = null;
   if (parentId) {
     try {
-      const parent = await fetchGetRole({ id: String(parentId) });
-      cap = ((parent as any)?.permissions ?? [])
-        .map((v: any) => Number(v))
-        .filter((v: any) => Number.isFinite(v));
+      const parent = await fetchGetRole({ id: parentId });
+      cap = ((parent as any)?.permissions ?? []) as string[];
     } catch (error) {
       console.error("Failed to load parent role permission cap:", error);
     }
@@ -326,7 +551,7 @@ async function rebuildPermissionTree(parentId: number | null): Promise<number[] 
   permissionTreeData.value =
     filtered.groups.length === 0 && filtered.permissions.length > 0
       ? filtered.permissions.map((p) => ({
-          key: Number(p.id),
+          key: p.id,
           title: p.name || p.code || String(p.id),
         }))
       : buildPermissionTree(filtered.groups, filtered.permissions);
@@ -334,12 +559,12 @@ async function rebuildPermissionTree(parentId: number | null): Promise<number[] 
 }
 
 /** 切换父角色：重建权限树并把已勾权限收敛到新 cap 内 */
-async function handleParentChange(pid: number) {
+async function handleParentChange(pid: string) {
   formData.parentId = pid;
   const cap = await rebuildPermissionTree(pid || null);
   if (pid && cap && permissionTreeRef.value) {
     const keys = (permissionTreeRef.value.getCheckedKeys(false) || []).filter(
-      (k: any) => typeof k === "number" && cap!.includes(Number(k))
+      (k: any) => isPermissionKey(k) && cap!.includes(k)
     );
     permissionTreeRef.value.setCheckedKeys(keys);
   }
@@ -393,7 +618,8 @@ const formRules = {
     { required: true, message: $t("common.validation.required"), trigger: "blur" },
     {
       validator: (_rule: any, value: string, callback: (err?: Error) => void) => {
-        if (value && isReservedRoleCode(value)) {
+        // 已占用保留码的行编辑时原样回传自己的码，只有改成别的保留码才拦
+        if (value && isReservedRoleCode(value) && value !== editRow.value?.code) {
           callback(new Error($t("pages.role.reservedCode")));
           return;
         }
@@ -437,8 +663,10 @@ async function loadPermissionTree() {
 
 // 过滤权限节点
 function filterPermissionNode(value: string, data: any) {
-  if (!value) return true;
-  return data.title?.toLowerCase().includes(value.toLowerCase());
+  const q = (value || "").trim().toLowerCase();
+  const matchKeyword = !q || String(data.title || "").toLowerCase().includes(q);
+  const matchSelected = !permOnlySelected.value || permCheckedSet.value.has(String(data.key));
+  return matchKeyword && matchSelected;
 }
 
 // 加载组织单元树（SELECTED_UNITS 档位的自定义授权集配置用）
@@ -476,7 +704,8 @@ async function open(data?: { create: boolean; row?: any }) {
     await Promise.all([loadPermissionTree(), loadOrgUnitTree(), loadRoleTreeOptions()]);
 
     // 编辑模式的初始父角色（回填值），据此收窄权限树
-    const initialParentId = !isCreate.value ? Number(data?.row?.parentId || 0) : 0;
+    const initialParentId =
+      !isCreate.value && data?.row?.parentId && data.row.parentId !== "0" ? data.row.parentId : "";
     await rebuildPermissionTree(initialParentId || null);
 
     // 如果是编辑模式，填充数据
@@ -489,19 +718,21 @@ async function open(data?: { create: boolean; row?: any }) {
       formData.sortOrder = data.row.sortOrder ?? 1;
       formData.status = data.row.status ?? "ON";
       formData.dataScope = data.row.dataScope ?? "ALL";
+      formData.homePath = data.row.homePath ?? "";
       formData.description = data.row.description ?? "";
-      formData.parentId = Number(data.row.parentId || 0);
+      formData.parentId = data.row.parentId && data.row.parentId !== "0" ? data.row.parentId : "";
 
       // 设置树的选中状态：超出父角色上限（树上不可见）的存量勾选先收敛，
       // 提交时由 outOfCap 确认流程向操作者说明（编辑时校验语义）。
       await nextTick();
       const storedPerms = Array.isArray(data.row.permissions)
-        ? data.row.permissions.filter((v: any) => typeof v === "number")
+        ? data.row.permissions.filter((v: any) => typeof v === "string")
         : [];
       const effPerms = permCapIds.value
-        ? storedPerms.filter((id: number) => permCapIds.value!.includes(Number(id)))
+        ? storedPerms.filter((id: string) => permCapIds.value!.includes(id))
         : storedPerms;
       permissionTreeRef.value?.setCheckedKeys(effPerms);
+      syncPermCounts();
       if (formData.dataScope === "SELECTED_UNITS" && Array.isArray(data.row.orgUnits)) {
         unitTreeRef.value?.setCheckedKeys(data.row.orgUnits);
       }
@@ -541,13 +772,19 @@ function resetForm() {
   formData.sortOrder = 1;
   formData.status = "ON";
   formData.dataScope = "ALL";
+  formData.homePath = "";
   formData.description = "";
-  formData.parentId = 0;
+  formData.parentId = "";
   formData.permissions = [];
 
   formRef.value?.clearValidate();
   permissionTreeRef.value?.setCheckedKeys([]);
   unitTreeRef.value?.setCheckedKeys([]);
+  activeTab.value = "permissions";
+  permSearch.value = "";
+  permOnlySelected.value = false;
+  permCheckedSet.value = new Set();
+  permissionTreeRef.value?.filter("");
   orgUnitTreeData.value = [];
   userHiddenFields.value = [];
   permCapIds.value = null;
@@ -562,11 +799,11 @@ async function handleSubmit() {
   // 保存收敛确认：编辑模式下超出父角色上限（树上不可见）的存量勾选会被剥离，
   // 先向操作者确认（编辑时校验语义的前端引导；后端亦有子集校验兜底）。
   if (!isCreate.value && permCapIds.value) {
-    const storedPerms: number[] = Array.isArray(editRow.value?.permissions)
-      ? editRow.value.permissions.filter((v: any) => typeof v === "number")
+    const storedPerms: string[] = Array.isArray(editRow.value?.permissions)
+      ? editRow.value.permissions.filter((v: any) => typeof v === "string")
       : [];
     const outOfCap = storedPerms.filter(
-      (id) => !permCapIds.value!.includes(Number(id))
+      (id) => !permCapIds.value!.includes(id)
     );
     if (outOfCap.length > 0) {
       try {
@@ -589,30 +826,44 @@ async function handleSubmit() {
     await formRef.value.validate();
     submitLoading.value = true;
 
-    // 获取选中的权限ID（只保留数字类型的叶子节点）
+    // 获取选中的权限ID（只保留叶子节点：分组键带 "group-" 前缀，权限键是字符串 ID）
     const checkedKeys = permissionTreeRef.value?.getCheckedKeys(false) || [];
-    const permissions = checkedKeys.filter((key: any) => typeof key === "number");
+    const permissions = checkedKeys.filter((key: any) => isPermissionKey(key));
 
     const values: Record<string, any> = {
       ...formData,
       permissions,
-      // 父角色始终随表单提交：0=根角色（清空父角色须显式 0 进 updateMask，
+      // 父角色始终随表单提交："0"=根角色（清空父角色须显式 "0" 进 updateMask，
       // 否则后端三态语义会把它当"未声明"静默跳过）。
-      parentId: formData.parentId || 0,
+      parentId: formData.parentId || "0",
+      // 非平台管理员的角色码由系统生成（创建时）；编辑态剔除——后端
+      // "载荷缺 = 不动"，存量码保持原值（issue #14）。
+      code: isPlatformAdmin.value
+        ? formData.code
+        : isCreate.value
+          ? `r-${Date.now().toString(36)}`
+          : undefined,
     };
 
     // 仅 SELECTED_UNITS 档提交授权单元集（含清空场景）；
     // 其余档位不携带该字段，后端维持既有集不替换。
     if (formData.dataScope === "SELECTED_UNITS") {
       const unitCheckedKeys = unitTreeRef.value?.getCheckedKeys(false) || [];
-      values.orgUnits = unitCheckedKeys.filter((key: any) => typeof key === "number");
+      values.orgUnits = unitCheckedKeys;
     }
 
-    // 字段权限始终随表单提交（含清空场景）：抽屉所见即保存后的最终态。
+    // 字段权限随表单提交：保留当前表单未编辑的其他资源条目（如 Role），
+    // 避免在 vue-element 编辑保存时静默清空 React/Vben 配置好的 Role 字段权限。
+    const otherFieldPermissions = Array.isArray(editRow.value?.fieldPermissions)
+      ? editRow.value.fieldPermissions.filter((e: any) => e?.resource && e.resource !== "User")
+      : [];
     values.fieldPermissions =
       userHiddenFields.value.length > 0
-        ? [{ resource: "User", hiddenFields: [...userHiddenFields.value] }]
-        : [];
+        ? [
+            { resource: "User", hiddenFields: [...userHiddenFields.value] },
+            ...otherFieldPermissions,
+          ]
+        : otherFieldPermissions;
 
     if (isCreate.value) {
       await createRole(values);
@@ -646,7 +897,18 @@ defineExpose({
 
 <style lang="scss" scoped>
 .drawer-form {
-  padding-right: 10px;
+  padding-right: 4px;
+}
+
+.tree-scroll-body {
+  padding: 8px;
+  max-height: calc(100vh - 440px);
+  min-height: 260px;
+  overflow: auto;
+}
+
+:deep(.role-tabs .el-tabs__header) {
+  margin-bottom: 12px;
 }
 
 .drawer-footer {

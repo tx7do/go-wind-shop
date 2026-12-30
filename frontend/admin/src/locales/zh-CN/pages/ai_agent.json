@@ -27,7 +27,10 @@
     "empty": "该应用还没有运行记录",
     "tokens": "tokens: {total}",
     "output": "产出",
-    "trace": "执行轨迹"
+    "trace": "执行轨迹",
+    "inputTitle": "输入参数",
+    "resultTitle": "运行结果",
+    "inputPlaceholder": "请输入{label}"
   },
   "canvas": {
     "title": "画布编辑器",
@@ -43,12 +46,17 @@
       "knowledge": "知识检索",
       "llm": "LLM",
       "condition": "条件分支",
-      "end": "结束"
+      "end": "结束",
+      "http": "HTTP 请求",
+      "script": "脚本",
+      "parallel": "并行分支",
+      "subflow": "子图"
     },
     "error": {
       "endNoOut": "结束节点不能有出边",
       "conditionTwoOut": "条件节点最多两条出边（true/false 各一）",
-      "singleOut": "该节点已有一条出边（只有条件分支允许多出边）"
+      "singleOut": "该节点已有一条出边（只有条件分支允许多出边）",
+      "duplicateTarget": "并行分支的同一目标只能连一条边"
     },
     "knowledgeBase": "知识库",
     "requiredKnowledgeBase": "请选择知识库",
@@ -71,6 +79,41 @@
     "varLabel": "显示名",
     "addVar": "添加输入变量",
     "remove": "删除",
-    "configAutoSaved": "配置修改即时写入画布，点「保存画布」才落库"
+    "configAutoSaved": "配置修改即时写入画布，点「保存画布」才落库",
+    "defaultQuestionLabel": "提问",
+    "httpUrl": "请求 URL",
+    "requiredHttpUrl": "请填写请求 URL",
+    "httpMethod": "方法",
+    "httpHeaders": "请求头",
+    "httpAddHeader": "加请求头",
+    "httpBody": "请求体",
+    "httpTimeout": "超时（秒，1-60）",
+    "httpSsrHint": "仅允许 http/https 出站；私网/回环/云元数据地址会被服务端拒绝",
+    "scriptLanguage": "脚本语言",
+    "scriptSource": "脚本源码",
+    "scriptHint": "必须定义 execute()；上下文经 __get_ctx() 取（各节点 id 为命名的表），产出用 __set_ctx(k, v) 写回本节点命名空间（{'{{'}节点id.字段{'}'} 可引用）",
+    "scriptSandboxHint": "脚本在服务端沙箱内执行（超时 5 秒、受限模块）；源码不是模板，{'{{'}...{'}'} 按脚本语法原样执行",
+    "subflowApp": "目标应用",
+    "subflowAppPlaceholder": "选择要嵌入执行的 Agent 应用",
+    "subflowVarName": "子图入参",
+    "subflowAddMapping": "添加输入映射",
+    "subflowDepthHint": "子图以独立运行执行（深度上限 3 层防递归）；引用停用/跨租户应用会被服务端拒绝"
+  },
+  "openRevisions": "版本历史",
+  "shortEdit": "编辑",
+  "sectionBasic": "基础信息",
+  "sectionStatus": "状态",
+  "revisions": {
+    "title": "版本历史",
+    "empty": "还没有版本快照（保存画布且图有改动时自动留底）",
+    "sourceSave": "保存留底",
+    "sourceRestore": "恢复留底",
+    "restore": "恢复",
+    "restoreConfirm": "把该快照的图写回应用？当前图会先自动留底，可再恢复",
+    "restored": "已恢复",
+    "restoreFailed": "恢复失败",
+    "viewGraph": "查看图",
+    "collapse": "收起",
+    "total": "共 {total} 个快照"
   }
 }

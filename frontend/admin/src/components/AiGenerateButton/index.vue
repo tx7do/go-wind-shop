@@ -42,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { ElButton, ElInput, ElPopover, ElMessage } from "element-plus";
 import { Icon } from "@iconify/vue";
@@ -52,10 +52,22 @@ import { generateAiContent } from "@/api/composables/ai-content";
 defineOptions({ name: "AiGenerateButton" });
 
 const props = defineProps<{
-  /** 场景：DESCRIPTION / ANNOUNCEMENT / REPLY / GENERAL */
-  scene: "DESCRIPTION" | "ANNOUNCEMENT" | "REPLY" | "GENERAL";
+  /** 场景 */
+  scene:
+    | "DESCRIPTION"
+    | "ANNOUNCEMENT"
+    | "REPLY"
+    | "GENERAL"
+    | "POST_TITLE"
+    | "POST_SUMMARY"
+    | "POST_BODY"
+    | "SOCIAL_POST";
   /** 补充上下文（可选） */
   context?: string;
+  /** 目标输出语言（默认跟随当前 UI 语言） */
+  lang?: string;
+  /** 默认填入的主题词（可选） */
+  defaultTopic?: string;
   /** 按钮文字，默认"AI 生成" */
   label?: string;
   /** 是否禁用 */
@@ -72,6 +84,12 @@ const topic = ref("");
 const visible = ref(false);
 const loading = ref(false);
 
+watch(visible, (open) => {
+  if (open && !topic.value && props.defaultTopic) {
+    topic.value = props.defaultTopic.slice(0, 120);
+  }
+});
+
 async function handleGenerate() {
   const trimmed = topic.value.trim();
   if (!trimmed || loading.value) return;
@@ -81,7 +99,7 @@ async function handleGenerate() {
       scene: props.scene,
       topic: trimmed,
       context: props.context,
-      lang: locale.value,
+      lang: props.lang || locale.value,
     });
     emit("generate", resp.content ?? "");
     visible.value = false;

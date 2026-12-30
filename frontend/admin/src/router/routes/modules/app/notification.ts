@@ -13,7 +13,7 @@ const notification: RouteRecordRaw[] = [
     redirect: "/notification/channels",
     component: Layout,
     meta: {
-      order: 2006,
+      order: 21,
       icon: "lucide:bell-ring",
       title: "routes.notification.moduleName",
       keepAlive: true,
@@ -25,7 +25,7 @@ const notification: RouteRecordRaw[] = [
         name: "NotificationChannelManagement",
         meta: {
           order: 1,
-          icon: "lucide:mail",
+          icon: "lucide:radio",
           title: "routes.notification.channels",
           authority: ["sys:platform_admin"],
         },

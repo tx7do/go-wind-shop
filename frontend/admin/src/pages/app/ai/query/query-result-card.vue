@@ -11,17 +11,24 @@
     </div>
 
     <EchartsUI v-if="chartable && viewMode === 'chart'" ref="chartRef" height="280px" width="100%" />
-    <ElTable v-if="!chartable || viewMode === 'table'" :data="tableRows" size="small" border>
-      <ElTableColumn
+    <vxe-table
+      v-if="!chartable || viewMode === 'table'"
+      :data="tableRows"
+      size="small"
+      border
+      :row-config="{ isHover: true }"
+      :column-config="{ resizable: true }"
+    >
+      <vxe-column
         v-for="(col, ci) in columns"
         :key="col"
-        :label="col"
-        :prop="String(ci)"
-        show-overflow-tooltip
+        :title="col"
+        :field="String(ci)"
+        show-overflow
       >
         <template #default="{ row }">{{ row.cells[ci] }}</template>
-      </ElTableColumn>
-    </ElTable>
+      </vxe-column>
+    </vxe-table>
   </div>
 </template>
 
@@ -30,8 +37,6 @@ import { computed, ref, watch } from "vue";
 import {
   ElRadioButton,
   ElRadioGroup,
-  ElTable,
-  ElTableColumn,
 } from "element-plus";
 import { EchartsUI, type EchartsUIType, useEcharts } from "@/plugins/echarts";
 import { useI18n } from "@/core/i18n";

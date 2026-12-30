@@ -1,4 +1,4 @@
-package data
+﻿package data
 
 import (
 	"context"
@@ -203,7 +203,7 @@ func (r *UserRoleRepo) ListRoleIDs(ctx context.Context, userID int64, excludeExp
 		return []int64{}, nil
 	}
 
-	q := r.entClient.Client().Debug().UserRole.Query().
+	q := r.entClient.Client().UserRole.Query().
 		Where(
 			userrole.UserIDEQ(userID),
 		)

@@ -9,40 +9,70 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="140px"
+      label-position="top"
       class="drawer-form"
     >
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+        >
+          {{ $t("common.section.basic") }}
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.userCoupon.userId')" prop="userId">
-        <ElInputNumber
-          v-model="formData.userId"
-          :min="1"
-          controls-position="right"
-          :placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
-        />
-      </ElFormItem>
+        <ElFormItem :label="$t('pages.mall.userCoupon.userId')" prop="userId">
+          <ElInputNumber
+            v-model="formData.userId"
+            :min="1"
+            :step="1"
+            :precision="0"
+            placeholder="请输入用户 ID"
+            style="width: 100%"
+          />
+        </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.userCoupon.couponTemplateId')" prop="couponTemplateId">
-        <ElInputNumber
-          v-model="formData.couponTemplateId"
-          :min="1"
-          controls-position="right"
-          :placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
-        />
-      </ElFormItem>
+        <ElFormItem :label="$t('pages.mall.userCoupon.couponTemplateId')" prop="couponTemplateId">
+          <ElInputNumber
+            v-model="formData.couponTemplateId"
+            :min="1"
+            :step="1"
+            :precision="0"
+            placeholder="请输入优惠券模板 ID"
+            style="width: 100%"
+          />
+        </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.userCoupon.status')" prop="status">
-        <ElSelect v-model="formData.status" :placeholder="$t('common.placeholder.select')">
-          <ElOption :label="$t('pages.mall.userCoupon.statusLabel.UNUSED')" value="UNUSED" />
-          <ElOption :label="$t('pages.mall.userCoupon.statusLabel.USED')" value="USED" />
-          <ElOption :label="$t('pages.mall.userCoupon.statusLabel.EXPIRED')" value="EXPIRED" />
-        </ElSelect>
-        <!-- 发券默认"未使用"；选"已核销/已过期"用于线下补录场景 -->
-        <div class="form-tip">{{ $t("pages.mall.userCoupon.statusTip") }}</div>
-      </ElFormItem>
+        <ElFormItem :label="$t('pages.mall.userCoupon.status')" prop="status" class="!mb-0">
+          <div class="segment-control">
+            <button
+              type="button"
+              class="segment-control__btn"
+              :class="{ 'is-active is-primary': formData.status === 'UNUSED' }"
+              @click="formData.status = 'UNUSED'"
+            >
+              {{ $t("pages.mall.userCoupon.statusLabel.UNUSED") }}
+            </button>
+            <button
+              type="button"
+              class="segment-control__btn"
+              :class="{ 'is-active is-success': formData.status === 'USED' }"
+              @click="formData.status = 'USED'"
+            >
+              {{ $t("pages.mall.userCoupon.statusLabel.USED") }}
+            </button>
+            <button
+              type="button"
+              class="segment-control__btn"
+              :class="{ 'is-active is-info': formData.status === 'EXPIRED' }"
+              @click="formData.status = 'EXPIRED'"
+            >
+              {{ $t("pages.mall.userCoupon.statusLabel.EXPIRED") }}
+            </button>
+          </div>
+          <div class="form-tip">{{ $t("pages.mall.userCoupon.statusTip") }}</div>
+        </ElFormItem>
+      </div>
     </ElForm>
 
     <template #footer>
@@ -78,27 +108,28 @@ const visible = ref(false);
 const submitLoading = ref(false);
 const formRef = ref<FormInstance>();
 
-const formData = reactive<{ userId: number; couponTemplateId: number; status: string }>({
-  userId: 0,
-  couponTemplateId: 0,
+const formData = reactive<{
+  userId: number | undefined;
+  couponTemplateId: number | undefined;
+  status: string;
+}>({
+  userId: undefined,
+  couponTemplateId: undefined,
   status: "UNUSED",
 });
 
 const formRules: FormRules = {
-  userId: [{ required: true, message: $t("common.validate.required"), trigger: "blur" }],
-  couponTemplateId: [{ required: true, message: $t("common.validate.required"), trigger: "blur" }],
+  userId: [{ required: true, message: $t("common.validate.required"), trigger: "change" }],
+  couponTemplateId: [{ required: true, message: $t("common.validate.required"), trigger: "change" }],
 };
 
 const title = computed(() => $t("pages.mall.userCoupon.button.create"));
 
-// 关闭守卫：遮罩/ESC/X/取消统一，脏数据先确认（docs/form_drawer_close_guard.md）
 const guard = useDrawerCloseGuard(() => ({ ...formData }));
 
 function open() {
   visible.value = true;
   resetForm();
-
-  // 填充完成后记录基线快照（回填不算脏）
   guard.syncBaseline();
 }
 
@@ -108,8 +139,8 @@ function handleClose() {
 }
 
 function resetForm() {
-  formData.userId = 0;
-  formData.couponTemplateId = 0;
+  formData.userId = undefined;
+  formData.couponTemplateId = undefined;
   formData.status = "UNUSED";
   formRef.value?.clearValidate();
 }
@@ -146,14 +177,66 @@ defineExpose({
 
 <style lang="scss" scoped>
 .drawer-form {
-  padding-right: 10px;
+  padding-right: 4px;
 }
 
 .form-tip {
-  margin-top: 4px;
+  margin-top: 8px;
   font-size: 12px;
   line-height: 1.5;
   color: var(--el-text-color-secondary);
+}
+
+.segment-control {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--el-border-color-lighter);
+
+  &__btn {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 6px;
+    padding: 7px 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &.is-active.is-primary {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #3b82f6;
+      font-weight: 600;
+
+      html.dark & {
+        color: #60a5fa;
+      }
+    }
+
+    &.is-active.is-success {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #059669;
+      font-weight: 600;
+
+      html.dark & {
+        color: #34d399;
+      }
+    }
+
+    &.is-active.is-info {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: var(--el-text-color-primary);
+      font-weight: 600;
+    }
+  }
 }
 
 .drawer-footer {

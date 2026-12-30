@@ -53,11 +53,12 @@ async function handleServerExport() {
   exporting.value = true;
   try {
     await exportAuditLogsServer(
-      "permission",
+      'permission',
       new PaginationQuery({ formValues: latestFormValuesRef.value }),
     );
     ElMessage.success($t("pages.permission_audit_log.exportServerSuccess"));
   } catch (error: any) {
+    // 原始错误必须留在控制台：用户可见的那句翻译不包含服务端的原因
     console.error("server-side audit export failed", error);
     ElMessage.error(error?.message || $t("pages.permission_audit_log.exportServerFailed"));
   } finally {

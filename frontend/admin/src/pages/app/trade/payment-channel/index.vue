@@ -1,6 +1,48 @@
 <template>
   <div class="app-container h-full flex flex-1 flex-col">
     <ProPage ref="pageRef" :config="pageConfig" @add="handleAdd" @edit="handleEdit">
+      <template #id="scope: any">
+        <span class="pc-id tabular-nums">#{{ scope.row.id }}</span>
+      </template>
+
+      <template #name="scope: any">
+        <span class="pc-name">{{ scope.row.name || "-" }}</span>
+      </template>
+
+      <template #channel="scope: any">
+        <span class="pc-channel">
+          <Icon :icon="channelIcon(scope.row.channel)" width="14" height="14" :class="`pc-channel__icon--${channelTone(scope.row.channel)}`" />
+          <span>{{ channelLabel(scope.row.channel) }}</span>
+        </span>
+      </template>
+
+      <template #appId="scope: any">
+        <code v-if="scope.row.appId" class="pc-appid">{{ scope.row.appId }}</code>
+        <span v-else class="pc-muted">—</span>
+      </template>
+
+      <template #credentialsConfigured="scope: any">
+        <el-tag
+          v-if="scope.row.channel === 'PAYMENT_CHANNEL_MOCK'"
+          size="small"
+          effect="plain"
+          type="info"
+        >
+          无需凭据
+        </el-tag>
+        <el-tag
+          v-else
+          size="small"
+          effect="plain"
+          :type="scope.row.credentialsConfigured ? 'success' : 'danger'"
+        >
+          {{
+            scope.row.credentialsConfigured
+              ? $t("pages.mall.paymentChannel.credentialsConfigured")
+              : $t("pages.mall.paymentChannel.credentialsMissing")
+          }}
+        </el-tag>
+      </template>
     </ProPage>
 
     <PaymentChannelDrawer ref="drawerRef" @success="handleSuccess" />
@@ -9,9 +51,11 @@
 
 <script lang="ts" setup>
 import { ref, computed } from "vue";
+import { Icon } from "@iconify/vue";
+import { Plus } from "@element-plus/icons-vue";
 
 import ProPage from "@/components/Pro/ProPage/index.vue";
-import type { ProPageConfig } from "@/components/Pro/ProPage/types";
+import type { ProPageConfig, ToolsButton } from "@/components/Pro/ProPage/types";
 import PaymentChannelDrawer from "./payment-channel-drawer.vue";
 
 import { fetchListPaymentChannelConfigs, useDeletePaymentChannelConfig } from "@/api/composables";
@@ -30,8 +74,22 @@ const CHANNEL_LABEL_KEY: Record<string, string> = {
   PAYMENT_CHANNEL_ALIPAY_PAGE: "alipayPage",
 };
 
-// bool 列 → tag 文案 + 语义色映射（labelMap 走字符串键）
-// 启用=success/停用=info；沙箱=warning（提醒非生产）/生产=primary；凭据缺失=danger 提示风险
+function channelLabel(ch?: string): string {
+  return $t(`pages.mall.paymentChannel.channelType.${CHANNEL_LABEL_KEY[ch ?? ""] ?? "mock"}`);
+}
+
+function channelIcon(ch?: string): string {
+  if (ch?.includes("WECHAT")) return "lucide:message-circle";
+  if (ch?.includes("ALIPAY")) return "lucide:wallet";
+  return "lucide:flask-conical";
+}
+
+function channelTone(ch?: string): string {
+  if (ch?.includes("WECHAT")) return "green";
+  if (ch?.includes("ALIPAY")) return "blue";
+  return "amber";
+}
+
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const enabledTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
   true: "success",
@@ -50,24 +108,51 @@ const sandboxLabelMap: Record<string, string> = {
   true: $t("pages.mall.paymentChannel.sandboxOn"),
   false: $t("pages.mall.paymentChannel.sandboxOff"),
 };
-// @ts-ignore - intentional incomplete record mirroring existing convention
-const credentialsTagTypeMap: Record<
-  string,
-  "success" | "primary" | "warning" | "danger" | "info"
-> = {
-  true: "success",
-  false: "danger",
-};
-const credentialsLabelMap: Record<string, string> = {
-  true: $t("pages.mall.paymentChannel.credentialsConfigured"),
-  false: $t("pages.mall.paymentChannel.credentialsMissing"),
-};
 
 const pageConfig = computed<ProPageConfig>(() => ({
   skeleton: true,
   search: {
     grid: true,
-    fields: [],
+    fields: [
+      {
+        type: "input",
+        label: $t("pages.mall.paymentChannel.name"),
+        field: "name",
+        attrs: { placeholder: "请输入渠道名称", clearable: true },
+      },
+      {
+        type: "select",
+        label: $t("pages.mall.paymentChannel.channel"),
+        field: "channel",
+        attrs: { placeholder: "全部渠道", clearable: true },
+        options: [
+          { label: channelLabel("PAYMENT_CHANNEL_MOCK"), value: "PAYMENT_CHANNEL_MOCK" },
+          { label: channelLabel("PAYMENT_CHANNEL_WECHAT_NATIVE"), value: "PAYMENT_CHANNEL_WECHAT_NATIVE" },
+          { label: channelLabel("PAYMENT_CHANNEL_WECHAT_H5"), value: "PAYMENT_CHANNEL_WECHAT_H5" },
+          { label: channelLabel("PAYMENT_CHANNEL_ALIPAY_PAGE"), value: "PAYMENT_CHANNEL_ALIPAY_PAGE" },
+        ],
+      },
+      {
+        type: "select",
+        label: $t("pages.mall.paymentChannel.enabled"),
+        field: "enabled",
+        attrs: { placeholder: "全部状态", clearable: true },
+        options: [
+          { label: enabledLabelMap.true, value: true },
+          { label: enabledLabelMap.false, value: false },
+        ],
+      },
+      {
+        type: "select",
+        label: $t("pages.mall.paymentChannel.sandbox"),
+        field: "sandbox",
+        attrs: { placeholder: "全部模式", clearable: true },
+        options: [
+          { label: sandboxLabelMap.true, value: true },
+          { label: sandboxLabelMap.false, value: false },
+        ],
+      },
+    ],
   },
 
   table: {
@@ -75,7 +160,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       const { page, pageSize, ...queryParams } = query;
       const result = await fetchListPaymentChannelConfigs(
         new PaginationQuery({
-          paging: { page: page || 1, pageSize: pageSize || 10 },
+          paging: { page: page || 1, pageSize: pageSize || 20 },
           formValues: queryParams,
         })
       );
@@ -85,44 +170,49 @@ const pageConfig = computed<ProPageConfig>(() => ({
       await deleteChannel({ id: ids as any });
     },
     toolbar: [],
-    toolbarRight: ["add"],
+    toolbarRight: [
+      {
+        name: "add",
+        label: $t("common.button.add"),
+        attrs: { type: "primary", plain: false, icon: Plus },
+      } as ToolsButton,
+    ],
     defaultToolbar: ["refresh", "filter"],
     tableAttrs: { border: true, stripe: false },
     columns: [
-      { type: "index", label: $t("common.table.seq"), width: 60 },
       {
         prop: "id",
         label: "ID",
-        minWidth: 70,
-        align: "left",
+        width: 80,
+        align: "center",
+        slotName: "id",
       },
       {
         prop: "name",
         label: $t("pages.mall.paymentChannel.name"),
-        minWidth: 140,
+        minWidth: 160,
         align: "left",
+        slotName: "name",
       },
       {
         prop: "channel",
         label: $t("pages.mall.paymentChannel.channel"),
-        minWidth: 150,
+        minWidth: 160,
         align: "left",
-        formatter: (row: any) =>
-          $t(
-            `pages.mall.paymentChannel.channelType.${CHANNEL_LABEL_KEY[row.channel] ?? "mock"}`
-          ),
+        slotName: "channel",
       },
       {
         prop: "appId",
         label: $t("pages.mall.paymentChannel.appId"),
-        minWidth: 150,
+        minWidth: 160,
         align: "left",
+        slotName: "appId",
       },
       {
         prop: "sandbox",
         label: $t("pages.mall.paymentChannel.sandbox"),
-        minWidth: 90,
-        align: "left",
+        width: 96,
+        align: "center",
         cellType: "tag",
         tagTypeMap: sandboxTagTypeMap,
         labelMap: sandboxLabelMap,
@@ -130,8 +220,8 @@ const pageConfig = computed<ProPageConfig>(() => ({
       {
         prop: "enabled",
         label: $t("pages.mall.paymentChannel.enabled"),
-        minWidth: 90,
-        align: "left",
+        width: 96,
+        align: "center",
         cellType: "tag",
         tagTypeMap: enabledTagTypeMap,
         labelMap: enabledLabelMap,
@@ -139,24 +229,22 @@ const pageConfig = computed<ProPageConfig>(() => ({
       {
         prop: "credentialsConfigured",
         label: $t("pages.mall.paymentChannel.credentials"),
-        minWidth: 110,
-        align: "left",
-        cellType: "tag",
-        tagTypeMap: credentialsTagTypeMap,
-        labelMap: credentialsLabelMap,
+        width: 112,
+        align: "center",
+        slotName: "credentialsConfigured",
       },
       {
         prop: "updatedAt",
         label: $t("pages.mall.paymentChannel.updatedAt"),
-        minWidth: 160,
+        minWidth: 155,
         cellType: "date",
-        dateFormat: "YYYY-MM-DD HH:mm:ss",
+        dateFormat: "YYYY-MM-DD HH:mm",
       },
       {
         prop: "action",
         label: $t("common.table.action"),
         fixed: "right",
-        width: 160,
+        width: 170,
         cellType: "tool",
         buttons: [
           { name: "edit", label: $t("common.button.edit"), icon: "lucide:pen-line" },
@@ -191,5 +279,46 @@ function handleSuccess() {
   width: 100%;
   min-width: 0;
   flex-shrink: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-id {
+  font-size: 12.5px;
+  color: var(--el-text-color-secondary);
+}
+
+.pc-name {
+  font-weight: 500;
+  color: var(--el-text-color-primary);
+}
+
+.pc-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &__icon--green { color: #10b981; }
+  &__icon--blue { color: #3b82f6; }
+  &__icon--amber { color: #f59e0b; }
+}
+
+.pc-appid {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--el-text-color-regular);
+  background: var(--el-fill-color-light);
+
+  html.dark & {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.pc-muted {
+  color: var(--el-text-color-placeholder);
 }
 </style>

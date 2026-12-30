@@ -1,36 +1,36 @@
 <template>
-  <div class="translation-tabs">
+  <div class="translation-tabs" :class="{ 'translation-tabs--bare': title === '' }">
     <ElDivider v-if="title !== ''" content-position="left">
       {{ title || $t("common.section.translations") }}
     </ElDivider>
-    <ElTabs v-model="activeName" type="border-card">
+    <ElTabs v-model="activeName" class="translation-tabs__tabs">
       <ElTabPane
         v-for="(lang, index) in languages"
         :key="lang.languageCode"
         :label="lang.nativeName || lang.languageName || lang.languageCode"
         :name="String(index)"
       >
-        <ElForm label-width="120px" class="translation-form">
+        <ElForm label-position="top" class="translation-form">
           <ElFormItem v-for="field in fields" :key="field.prop" :label="field.label">
             <ElInput
               v-if="field.type === 'input'"
               v-model="getOrCreateEntry(lang.languageCode!)![field.prop]"
-              :placeholder="$t('common.placeholder.input')"
+              :placeholder="`请输入${field.label}`"
               clearable
             />
             <ElInput
               v-else-if="field.type === 'textarea'"
               v-model="getOrCreateEntry(lang.languageCode!)![field.prop]"
               type="textarea"
-              :rows="4"
-              :placeholder="$t('common.placeholder.input')"
+              :rows="3"
+              :placeholder="`请输入${field.label}`"
             />
             <Editor
               v-else-if="field.type === 'richtext'"
               v-model="getOrCreateEntry(lang.languageCode!)![field.prop]"
               :editor-type="EditorType.RICH_TEXT"
               :height="field.editorHeight ?? 240"
-              :placeholder="$t('common.placeholder.input')"
+              :placeholder="`请输入${field.label}`"
             />
             <ElInputNumber
               v-else-if="field.type === 'input-number'"
@@ -74,12 +74,16 @@ async function loadLanguages() {
     const resp = await fetchListLanguages(
       new PaginationQuery({ paging: { page: 1, pageSize: 999 } })
     );
-    languages.value = (resp.items || []).filter((l) => l.isEnabled === true);
+    languages.value = (resp.items || [])
+      .filter((l) => l.isEnabled === true)
+      .sort((a, b) => {
+        const current = unref(i18n.global.locale);
+        if (a.languageCode === current) return -1;
+        if (b.languageCode === current) return 1;
+        return 0;
+      });
     if (languages.value.length > 0) {
-      // 默认落在当前界面语言（如 zh-CN）对应的页签；找不到再回落到第一个
-      const current = unref(i18n.global.locale);
-      const idx = languages.value.findIndex((l) => l.languageCode === current);
-      activeName.value = String(idx >= 0 ? idx : 0);
+      activeName.value = "0";
     }
   } catch (e) {
     languages.value = [];
@@ -126,9 +130,54 @@ watchEffect(() => {
 <style lang="scss" scoped>
 .translation-tabs {
   margin-top: 12px;
+
+  &--bare {
+    margin-top: 0;
+  }
+
+  :deep(.el-tabs__header) {
+    margin-bottom: 14px;
+  }
+
+  :deep(.el-tabs__nav-wrap::after) {
+    height: 1px;
+    background-color: var(--el-border-color-lighter);
+  }
+
+  html.dark & :deep(.el-tabs__nav-wrap::after) {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  :deep(.el-tabs__item) {
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 0 10px;
+    height: 34px;
+    line-height: 34px;
+  }
+
+  :deep(.el-tabs__nav-prev),
+  :deep(.el-tabs__nav-next) {
+    line-height: 34px;
+  }
 }
 
 .translation-form {
-  padding: 0 8px;
+  padding: 0;
+
+  :deep(.el-form-item) {
+    margin-bottom: 14px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  :deep(.el-form-item__label) {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    padding-bottom: 6px;
+  }
 }
 </style>

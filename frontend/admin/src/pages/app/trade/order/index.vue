@@ -1,6 +1,44 @@
 <template>
   <div class="app-container h-full flex flex-1 flex-col">
-    <ProPage ref="pageRef" :config="pageConfig" @operate="handleOperate"></ProPage>
+    <ProPage ref="pageRef" :config="pageConfig" @operate="handleOperate">
+      <template #id="scope: any">
+        <button
+          type="button"
+          class="order-id-link tabular-nums"
+          @click="drawerRef?.open(scope.row.id)"
+        >
+          #{{ scope.row.id }}
+        </button>
+      </template>
+
+      <template #userId="scope: any">
+        <span class="order-user tabular-nums">
+          {{ scope.row.userId ? `用户 #${scope.row.userId}` : "-" }}
+        </span>
+      </template>
+
+      <template #totalAmount="scope: any">
+        <span class="order-amount order-amount--primary tabular-nums">
+          {{ formatCurrency(scope.row.totalAmount, scope.row.currency) }}
+        </span>
+      </template>
+
+      <template #originalAmount="scope: any">
+        <span class="order-amount order-amount--muted tabular-nums">
+          {{ formatCurrency(scope.row.originalAmount, scope.row.currency) }}
+        </span>
+      </template>
+
+      <template #discountAmount="scope: any">
+        <span
+          v-if="Number(scope.row.discountAmount ?? 0) > 0"
+          class="order-amount order-amount--discount tabular-nums"
+        >
+          -{{ formatCurrency(scope.row.discountAmount, scope.row.currency) }}
+        </span>
+        <span v-else class="order-muted">—</span>
+      </template>
+    </ProPage>
 
     <!-- 订单详情抽屉（只读） -->
     <OrderDetailDrawer ref="drawerRef" @close="handleRefresh" />
@@ -24,21 +62,26 @@ const { mutateAsync: updateOrder } = useUpdateOrder();
 const pageRef = ref();
 const drawerRef = ref();
 
-// 金额字段以分存储，展示统一转元（与促销/导出口径一致）
-const fenToYuan = (v: any) => (v === null || v === undefined || v === "" ? "-" : (Number(v) / 100).toFixed(2));
+function formatCurrency(amount: any, currency?: string): string {
+  if (amount === null || amount === undefined || amount === "") return "-";
+  const num = Number(amount);
+  if (!Number.isFinite(num)) return String(amount);
+  const symbol = currency === "USD" ? "$" : currency === "EUR" ? "€" : "¥";
+  return `${symbol}${(num / 100).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
 
-// 订单状态 -> Tag 颜色映射
-const orderStatusTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> =
-  {
-    PENDING_PAYMENT: "warning",
-    PAID: "primary",
-    CANCELLED: "info",
-    FULFILLED: "success",
-    CLOSED: "info",
-    STATUS_UNSPECIFIED: "info",
-  };
+const orderStatusTagTypeMap: Record<string, "success" | "primary" | "warning" | "danger" | "info"> = {
+  PENDING_PAYMENT: "warning",
+  PAID: "primary",
+  CANCELLED: "info",
+  FULFILLED: "success",
+  CLOSED: "info",
+  STATUS_UNSPECIFIED: "info",
+};
 
-// 订单状态 -> 显示文案映射
 const orderStatusLabelMap: Record<string, string> = {
   STATUS_UNSPECIFIED: $t("pages.mall.order.statusLabel.STATUS_UNSPECIFIED"),
   PENDING_PAYMENT: $t("pages.mall.order.statusLabel.PENDING_PAYMENT"),
@@ -55,9 +98,28 @@ const pageConfig = computed<ProPageConfig>(() => ({
     fields: [
       {
         type: "input",
+        label: $t("pages.mall.order.id"),
+        field: "id",
+        attrs: { placeholder: "请输入订单ID，如 111", clearable: true },
+      },
+      {
+        type: "input",
         label: $t("pages.mall.order.userId"),
         field: "userId",
-        attrs: { placeholder: $t("common.placeholder.input"), clearable: true },
+        attrs: { placeholder: "请输入用户ID，如 1", clearable: true },
+      },
+      {
+        type: "select",
+        label: $t("pages.mall.order.status"),
+        field: "status",
+        attrs: { placeholder: "全部状态", clearable: true },
+        options: [
+          { label: orderStatusLabelMap.PENDING_PAYMENT, value: "PENDING_PAYMENT" },
+          { label: orderStatusLabelMap.PAID, value: "PAID" },
+          { label: orderStatusLabelMap.FULFILLED, value: "FULFILLED" },
+          { label: orderStatusLabelMap.CANCELLED, value: "CANCELLED" },
+          { label: orderStatusLabelMap.CLOSED, value: "CLOSED" },
+        ],
       },
     ],
   },
@@ -67,7 +129,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       const { page, pageSize, ...queryParams } = query;
       const result = await fetchListOrders(
         new PaginationQuery({
-          paging: { page: page || 1, pageSize: pageSize || 10 },
+          paging: { page: page || 1, pageSize: pageSize || 20 },
           formValues: queryParams,
         })
       );
@@ -78,47 +140,47 @@ const pageConfig = computed<ProPageConfig>(() => ({
     defaultToolbar: ["refresh", "exports", "filter"],
     tableAttrs: { border: true, stripe: false },
     columns: [
-      { type: "index", label: $t("common.table.seq"), width: 60 },
       {
         prop: "id",
         label: $t("pages.mall.order.id"),
-        minWidth: 80,
+        width: 100,
+        fixed: "left",
+        align: "left",
+        slotName: "id",
       },
       {
         prop: "userId",
-        label: $t("pages.mall.order.userId"),
-        minWidth: 100,
+        label: "买家",
+        width: 110,
+        align: "center",
+        slotName: "userId",
       },
       {
         prop: "totalAmount",
         label: $t("pages.mall.order.totalAmount"),
-        minWidth: 100,
+        minWidth: 130,
         align: "right",
-        formatter: (row: any) => fenToYuan(row.totalAmount),
+        slotName: "totalAmount",
       },
       {
         prop: "originalAmount",
         label: $t("pages.mall.order.originalAmount"),
-        minWidth: 100,
+        minWidth: 120,
         align: "right",
-        formatter: (row: any) => fenToYuan(row.originalAmount),
+        slotName: "originalAmount",
       },
       {
         prop: "discountAmount",
         label: $t("pages.mall.order.discountAmount"),
-        minWidth: 100,
+        minWidth: 110,
         align: "right",
-        formatter: (row: any) => fenToYuan(row.discountAmount),
-      },
-      {
-        prop: "currency",
-        label: $t("pages.mall.order.currency"),
-        minWidth: 80,
+        slotName: "discountAmount",
       },
       {
         prop: "status",
         label: $t("pages.mall.order.status"),
-        minWidth: 100,
+        width: 110,
+        align: "center",
         cellType: "tag",
         tagTypeMap: orderStatusTagTypeMap,
         labelMap: orderStatusLabelMap,
@@ -126,15 +188,15 @@ const pageConfig = computed<ProPageConfig>(() => ({
       {
         prop: "createdAt",
         label: $t("pages.mall.order.createdAt"),
-        minWidth: 160,
+        minWidth: 155,
         cellType: "date",
-        dateFormat: "YYYY-MM-DD HH:mm:ss",
+        dateFormat: "YYYY-MM-DD HH:mm",
       },
       {
         prop: "action",
         label: $t("common.table.action"),
         fixed: "right",
-        width: 220,
+        width: 190,
         cellType: "tool",
         buttons: [
           { name: "detail", label: $t("common.button.detail"), icon: "lucide:eye" },
@@ -189,8 +251,6 @@ async function handleOperate(data: { name: string; row: any }) {
   }
 
   if (name === "cancel") {
-    // 取消未支付订单：core 将 PENDING_PAYMENT → CANCELLED 的通用更新统一委托
-    // 超时取消事务，库存释放/孤儿支付清理/优惠券返还同事务完成，管理端无需关心。
     try {
       await ElMessageBox.confirm($t("pages.mall.order.cancelConfirm"), $t("common.notification.confirmTitle"), {
         type: "warning",
@@ -224,5 +284,50 @@ function handleRefresh() {
   width: 100%;
   min-width: 0;
   flex-shrink: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.order-id-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gowind-primary-text);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.order-user {
+  font-size: 12.5px;
+  color: var(--el-text-color-regular);
+}
+
+.order-amount {
+  font-size: 13px;
+
+  &--primary {
+    font-weight: 600;
+    color: var(--el-text-color-primary);
+  }
+
+  &--muted {
+    color: var(--el-text-color-secondary);
+  }
+
+  &--discount {
+    font-weight: 500;
+    color: #4ade80;
+  }
+}
+
+.order-muted {
+  color: var(--el-text-color-placeholder);
 }
 </style>

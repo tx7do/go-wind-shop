@@ -4,9 +4,19 @@ import { apiClient } from "@/api/client";
 // AI 内容生成（表单助手）与语义搜索
 // ==============================
 
-/** AI 按场景生成文本（DESCRIPTION / ANNOUNCEMENT / REPLY / GENERAL） */
+/** AI 按场景生成文本 */
+export type AiContentScene =
+  | "DESCRIPTION"
+  | "ANNOUNCEMENT"
+  | "REPLY"
+  | "GENERAL"
+  | "POST_TITLE"
+  | "POST_SUMMARY"
+  | "POST_BODY"
+  | "SOCIAL_POST";
+
 export async function generateAiContent(req: {
-  scene: "DESCRIPTION" | "ANNOUNCEMENT" | "REPLY" | "GENERAL";
+  scene: AiContentScene;
   topic: string;
   context?: string;
   lang?: string;

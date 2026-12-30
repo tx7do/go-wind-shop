@@ -13,7 +13,7 @@ const ai: RouteRecordRaw[] = [
     redirect: "/ai/chat",
     component: Layout,
     meta: {
-      order: 2007,
+      order: 40,
       icon: "lucide:sparkles",
       title: "routes.ai.moduleName",
       keepAlive: true,

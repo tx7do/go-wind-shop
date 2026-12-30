@@ -1,4 +1,4 @@
-package data
+﻿package data
 
 import (
 	"context"
@@ -208,7 +208,7 @@ func (r *PaymentTransactionRepo) Update(ctx context.Context, req *paymentV1.Upda
 		}
 	}
 
-	builder := r.entClient.Client().Debug().PaymentTransaction.Update()
+	builder := r.entClient.Client().PaymentTransaction.Update()
 	err := r.repository.UpdateX(ctx, builder, req.Data, req.GetUpdateMask(),
 		func(dto *paymentV1.PaymentTransaction) {
 			builder.
@@ -238,7 +238,7 @@ func (r *PaymentTransactionRepo) Delete(ctx context.Context, req *paymentV1.Dele
 		return paymentV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().PaymentTransaction.Delete()
+	builder := r.entClient.Client().PaymentTransaction.Delete()
 
 	var err error
 	_, err = r.repository.Delete(ctx, builder, func(s *sql.Selector) {

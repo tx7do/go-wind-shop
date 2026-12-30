@@ -1,6 +1,6 @@
-<template>
+﻿<template>
   <div class="login-layout">
-    <!-- 顶部工具栏（对齐基座 vue-element/react：仅右上角主题/语言，不放品牌信息） -->
+    <!-- 顶部工具栏（对齐 react：仅右上角主题/语言，不放品牌信息） -->
     <div class="login-header">
       <div class="header-right">
         <ThemeSwitch class="header-icon" />
@@ -12,13 +12,107 @@
     <div class="login-content">
       <!-- 左侧品牌展示 -->
       <div class="login-brand">
-        <div class="brand-content">
-          <div class="brand-illustration">
-            <MallIcon class="slogan-icon" />
+        <div class="brand-grid" />
+        <div class="brand-orb brand-orb--primary" />
+        <div class="brand-orb brand-orb--accent" />
+
+        <div class="brand-shell">
+          <!-- 顶部品牌标识条 -->
+          <div class="brand-topbar">
+            <div class="brand-logo-mark">
+              <MallIcon class="brand-logo-svg" />
+            </div>
+            <span class="brand-logo-name">GoWind Shop</span>
+            <span class="brand-env-badge">Enterprise Commerce</span>
           </div>
-          <div class="brand-info">
-            <h2 class="brand-title">{{ t("core.login.brandTitle") }}</h2>
-            <p class="brand-desc">{{ t("core.login.brandDesc") }}</p>
+
+          <!-- 中部主视觉与核心能力矩阵 -->
+          <div class="brand-main">
+            <div class="brand-eyebrow">
+              <span class="brand-eyebrow__dot" />
+              <span>{{ t("core.login.brandWordmark", "CROSS-BORDER COMMERCE PLATFORM") }}</span>
+            </div>
+
+            <div class="brand-hero-row">
+              <div class="brand-hero-text">
+                <h1 class="brand-title">
+                  {{ t("core.login.brandTitle") }}
+                </h1>
+                <p class="brand-desc">
+                  {{ t("core.login.brandDesc") }}
+                </p>
+              </div>
+              <div class="brand-hero-visual">
+                <div class="visual-halo" />
+                <MallIcon class="slogan-icon" />
+              </div>
+            </div>
+
+            <!-- 2×2 商城核心能力卡片 -->
+            <div class="brand-cards">
+              <div class="brand-cap-card">
+                <div class="brand-cap-card__icon brand-cap-card__icon--blue">
+                  <Icon icon="lucide:package" width="18" height="18" />
+                </div>
+                <div class="brand-cap-card__body">
+                  <div class="brand-cap-card__title">多规格商品与库存</div>
+                  <div class="brand-cap-card__desc">SKU 矩阵、多语言目录与实时库存预警</div>
+                </div>
+              </div>
+
+              <div class="brand-cap-card">
+                <div class="brand-cap-card__icon brand-cap-card__icon--emerald">
+                  <Icon icon="lucide:credit-card" width="18" height="18" />
+                </div>
+                <div class="brand-cap-card__body">
+                  <div class="brand-cap-card__title">多币种交易履约</div>
+                  <div class="brand-cap-card__desc">订单、支付、退款与跨境物流闭环</div>
+                </div>
+              </div>
+
+              <div class="brand-cap-card">
+                <div class="brand-cap-card__icon brand-cap-card__icon--amber">
+                  <Icon icon="lucide:sparkles" width="18" height="18" />
+                </div>
+                <div class="brand-cap-card__body">
+                  <div class="brand-cap-card__title">智能营销与会员</div>
+                  <div class="brand-cap-card__desc">促销、秒杀、拼团、优惠券与积分体系</div>
+                </div>
+              </div>
+
+              <div class="brand-cap-card">
+                <div class="brand-cap-card__icon brand-cap-card__icon--violet">
+                  <Icon icon="lucide:shield-check" width="18" height="18" />
+                </div>
+                <div class="brand-cap-card__body">
+                  <div class="brand-cap-card__title">企业级权限与审计</div>
+                  <div class="brand-cap-card__desc">多租户隔离、细粒度 RBAC 与全链路追踪</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 底部能力标签栏 -->
+            <div class="brand-stats">
+              <div class="brand-stat">
+                <span class="brand-stat__value">多语言</span>
+                <span class="brand-stat__label">原生国际化管理</span>
+              </div>
+              <div class="brand-stat__divider" />
+              <div class="brand-stat">
+                <span class="brand-stat__value">多币种</span>
+                <span class="brand-stat__label">CNY · USD · EUR</span>
+              </div>
+              <div class="brand-stat__divider" />
+              <div class="brand-stat">
+                <span class="brand-stat__value">AI 赋能</span>
+                <span class="brand-stat__label">智能问数与导购</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 桌面端版权信息 -->
+          <div class="brand-copyright">
+            <el-text size="small">{{ t("core.login.copyright") }}</el-text>
           </div>
         </div>
       </div>
@@ -26,40 +120,50 @@
       <!-- 右侧登录表单 -->
       <div class="login-form-wrapper">
         <div class="login-form-container">
-          <div class="form-header">
-            <template v-if="tenantBranding">
-              <img
-                v-if="tenantBranding.logoUrl"
-                :src="tenantBranding.logoUrl"
-                :alt="tenantBranding.name"
-                class="tenant-logo"
-              />
-              <h2 class="form-title">{{ tenantBranding.name }}</h2>
-              <p class="form-subtitle">{{ t("core.login.welcomeTitle") }}</p>
-            </template>
-            <template v-else>
-              <h2 class="form-title">
-                {{ t("core.login.welcomeTitle") }}
-                <span class="wave">👋</span>
-              </h2>
-              <p class="form-subtitle">{{ t("core.login.welcomeSubtitle") }}</p>
-            </template>
+          <!-- 窄屏品牌头（桌面端左侧品牌区可见时隐藏） -->
+          <div class="mobile-brand-header">
+            <span class="mobile-brand-wordmark">GOWIND</span>
+            <span class="mobile-brand-title">{{ t("core.login.brandTitle") }}</span>
           </div>
 
-          <!-- 登录表单卡片（对齐基座：实底表面色 + 24px 大圆角 + 主色柔影） -->
+          <!-- 登录表单卡片（对齐 react：标题收进 24px 卡片内部） -->
           <div class="form-card">
+            <!-- MFA/找回密码模式的标题/说明由各自面板自带，不再叠欢迎语 -->
+            <div v-if="mode === 'login'" class="form-header">
+              <template v-if="tenantBranding">
+                <img
+                  v-if="tenantBranding.logoUrl"
+                  :src="tenantBranding.logoUrl"
+                  :alt="tenantBranding.name"
+                  class="tenant-logo"
+                />
+                <h2 class="form-title">{{ tenantBranding.name }}</h2>
+                <p class="form-subtitle">{{ t("core.login.welcomeTitle") }}</p>
+              </template>
+              <template v-else>
+                <h2 class="form-title">
+                  {{ t("core.login.welcomeTitle") }}
+                </h2>
+                <p class="form-subtitle">{{ t("core.login.welcomeSubtitle") }}</p>
+              </template>
+            </div>
+
             <transition name="fade-slide" mode="out-in">
               <component
-                :is="formComponents[component]"
+                :is="formComponents[mode]"
                 class="auth-panel__form"
                 @tenant-branding="tenantBranding = $event"
               />
             </transition>
           </div>
+
+          <div v-if="mode === 'login'" class="form-admin-hint">
+            {{ t("core.login.contactAdminHint") }}
+          </div>
         </div>
 
-        <!-- 版权信息 - 放在右侧面板最底部 -->
-        <div class="form-copyright">
+        <!-- 窄屏（品牌区隐藏时）保留版权信息 -->
+        <div class="form-copyright form-copyright-mobile">
           <el-text size="small">{{ t("core.login.copyright") }}</el-text>
         </div>
       </div>
@@ -68,21 +172,24 @@
 </template>
 
 <script setup lang="ts">
+import { Icon } from "@iconify/vue";
 import ThemeSwitch from "@/components/ThemeSwitch/index.vue";
 import MallIcon from "./icons/mall.vue";
 
 const { t } = useI18n();
 
-type LayoutMap = "login";
+// mode：login = 账密登录；mfa = 二次验证（/auth/mfa-challenge 复用本壳，卡片内换面板）；
+// forgot = 找回密码（/auth/forgot-password 复用本壳，对齐 react 基准）
+const props = defineProps<{ mode?: "login" | "mfa" }>();
+const mode = computed(() => props.mode ?? "login");
 
-const component = ref<LayoutMap>("login");
-
-// 租户白标两态表头（对齐基座）：由 Login 子组件在租户编号失焦时上报；
-// 子组件暂未实现上报时恒为 null，走默认「欢迎回来」分支。
+// 租户白标：由 Login 子组件在租户编号失焦时经 provide/inject 上报。
+// 更简单的做法：白标状态放这里，经 props 传给子组件由其触发回调。
 const tenantBranding = ref<{ found: boolean; name: string; logoUrl: string } | null>(null);
 
 const formComponents = {
   login: defineAsyncComponent(() => import("./components/Login.vue")),
+  mfa: defineAsyncComponent(() => import("./components/MfaChallenge.vue")),
 };
 </script>
 
@@ -95,7 +202,7 @@ const formComponents = {
   background-color: #0b0f19;
 
   html:not(.dark) & {
-    background-color: #f5f7ff;
+    background-color: #f7f9fc;
   }
 }
 
@@ -117,6 +224,12 @@ const formComponents = {
     gap: 12px;
 
     .header-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
       cursor: pointer;
       transition: opacity 0.3s ease;
 
@@ -138,122 +251,404 @@ const formComponents = {
 .login-brand {
   flex: 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
-  background: radial-gradient(ellipse at center, #111827 0%, #0b0f19 70%);
+  flex-direction: column;
+  padding: 40px 56px;
+  background:
+    radial-gradient(ellipse 80% 65% at 20% 25%, rgba(37, 99, 235, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 85% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 60%),
+    linear-gradient(160deg, #0c1425 0%, #090f1d 60%, #080d18 100%);
   position: relative;
   overflow: hidden;
 
   html:not(.dark) & {
-    background: radial-gradient(ellipse at center, #e8f0ff 0%, #f5f7ff 70%);
+    background:
+      radial-gradient(ellipse 80% 65% at 15% 20%, rgba(59, 130, 246, 0.14) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 50% at 85% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 60%),
+      linear-gradient(145deg, #f0f6ff 0%, #eaf2fd 52%, #e6f0fc 100%);
   }
 
-  &::before {
-    content: "";
+  .brand-grid {
     position: absolute;
-    top: 30%;
-    left: 20%;
-    width: 250px;
-    height: 250px;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--el-color-primary) 8%, transparent) 0%,
-      transparent 70%
-    );
-    border-radius: 50%;
-    filter: blur(60px);
+    inset: 0;
+    pointer-events: none;
+    background-size: 28px 28px;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse 85% 80% at 45% 48%, #000 18%, transparent 88%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 80% at 45% 48%, #000 18%, transparent 88%);
+
+    html:not(.dark) & {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+    }
   }
 
-  &::after {
-    content: "";
+  .brand-orb {
     position: absolute;
-    bottom: 25%;
-    right: 15%;
-    width: 180px;
-    height: 180px;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--el-color-primary) 6%, transparent) 0%,
-      transparent 70%
-    );
-    border-radius: 50%;
-    filter: blur(50px);
+    border-radius: 999px;
+    filter: blur(80px);
+    pointer-events: none;
+
+    &--primary {
+      width: 340px;
+      height: 340px;
+      top: -60px;
+      left: -40px;
+      background: rgba(59, 130, 246, 0.18);
+
+      html:not(.dark) & {
+        background: rgba(59, 130, 246, 0.14);
+      }
+    }
+
+    &--accent {
+      width: 280px;
+      height: 280px;
+      bottom: -40px;
+      right: 40px;
+      background: rgba(16, 185, 129, 0.12);
+
+      html:not(.dark) & {
+        background: rgba(16, 185, 129, 0.1);
+      }
+    }
   }
 
-  .brand-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  .brand-shell {
     position: relative;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 680px;
+    height: 100%;
+    margin: 0 auto;
   }
 
-  .brand-illustration {
-    margin-bottom: 36px;
+  .brand-topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+
+    html:not(.dark) & {
+      background: #ffffff;
+      border-color: rgba(59, 130, 246, 0.2);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .brand-logo-svg {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  .brand-logo-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--el-text-color-primary);
+  }
+
+  .brand-env-badge {
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.24);
+
+    html:not(.dark) & {
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.08);
+      border-color: rgba(37, 99, 235, 0.18);
+    }
+  }
+
+  .brand-main {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: auto 0;
+    padding: 24px 0;
+  }
+
+  .brand-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+
+    html:not(.dark) & {
+      color: #1d4ed8;
+      background: rgba(255, 255, 255, 0.8);
+      border-color: rgba(37, 99, 235, 0.16);
+    }
+
+    &__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+  }
+
+  .brand-hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .brand-hero-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .brand-title {
+    margin: 0 0 12px 0;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+
+    html:not(.dark) & {
+      color: #0f172a;
+    }
+  }
+
+  .brand-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+    max-width: 440px;
+
+    html:not(.dark) & {
+      color: #475569;
+    }
+  }
+
+  .brand-hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 176px;
+    height: 176px;
+
+    .visual-halo {
+      position: absolute;
+      inset: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.26) 0%, transparent 70%);
+      filter: blur(10px);
+    }
 
     .slogan-icon {
-      width: 360px;
-      height: 360px;
-      filter: drop-shadow(0 8px 32px color-mix(in srgb, var(--el-color-primary) 30%, transparent));
+      position: relative;
+      z-index: 1;
+      width: 164px;
+      height: 164px;
+      filter: drop-shadow(0 12px 28px rgba(15, 23, 42, 0.35));
+    }
+  }
 
-      /* 外层不做整体浮动：上下跳动与 SVG 内部 24s~70s 慢速旋转体系不搭；
-         生命感由 SVG 内环流旋转/风痕漂移/星光闪烁承担。 */
+  .brand-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .brand-cap-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.56);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      border-color: rgba(96, 165, 250, 0.38);
+      background: rgba(15, 23, 42, 0.72);
+      transform: translateY(-1px);
+    }
+
+    html:not(.dark) & {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+
+      &:hover {
+        background: #ffffff;
+        border-color: rgba(59, 130, 246, 0.3);
+      }
+    }
+
+    &__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+
+      &--blue {
+        color: #60a5fa;
+        background: rgba(59, 130, 246, 0.14);
+      }
+
+      &--emerald {
+        color: #34d399;
+        background: rgba(16, 185, 129, 0.14);
+      }
+
+      &--amber {
+        color: #fbbf24;
+        background: rgba(245, 158, 11, 0.14);
+      }
+
+      &--violet {
+        color: #a78bfa;
+        background: rgba(139, 92, 246, 0.14);
+      }
+    }
+
+    &__body {
+      min-width: 0;
+    }
+
+    &__title {
+      margin-bottom: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f1f5f9;
 
       html:not(.dark) & {
-        filter: drop-shadow(
-          0 8px 32px color-mix(in srgb, var(--el-color-primary) 20%, transparent)
-        );
+        color: #0f172a;
+      }
+    }
+
+    &__desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #94a3b8;
+
+      html:not(.dark) & {
+        color: #64748b;
       }
     }
   }
 
-  .brand-info {
-    .brand-title {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--el-text-color-primary);
-      margin: 0 0 14px 0;
-    }
+  .brand-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
 
-    // 两态都写死过灰阶（暗 #9ca3af / 浅 #6b7280），浅色那支实测 4.22 < 4.5。
-    // 暗色回到次要档（#8B949E，实测 5.90）；浅色这块面板的底是
-    // radial #E8F0FF→#F5F7FF，比次要档 #676E7C 的四处浅底都亮，
-    // 实测只有 4.48——所以浅色取常规档 #606266（实测 5.34），不动面板色相。
-    .brand-desc {
+    html:not(.dark) & {
+      border-top-color: rgba(15, 23, 42, 0.08);
+    }
+  }
+
+  .brand-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    &__value {
       font-size: 15px;
-      line-height: 1.6;
-      color: var(--el-text-color-secondary);
-      margin: 0;
+      font-weight: 700;
+      color: #f8fafc;
 
       html:not(.dark) & {
-        color: var(--el-text-color-regular);
+        color: #0f172a;
       }
+    }
+
+    &__label {
+      font-size: 12px;
+      color: #94a3b8;
+
+      html:not(.dark) & {
+        color: #64748b;
+      }
+    }
+
+    &__divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(148, 163, 184, 0.16);
+
+      html:not(.dark) & {
+        background: rgba(15, 23, 42, 0.1);
+      }
+    }
+  }
+
+  .brand-copyright {
+    text-align: left;
+
+    :deep(.el-text) {
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    html:not(.dark) & :deep(.el-text) {
+      color: #64748b;
     }
   }
 }
 
-// 右侧登录表单（对齐基座：面板占 48% 宽、表单内容居中，避免大屏下贴右缘）
+// 右侧登录表单（对齐 react UserLayout / design-language.md §4：56:44 布局，右半区取画布色托起 24px 表单卡片）
 .login-form-wrapper {
-  width: 48%;
-  min-width: 500px;
+  width: 44%;
+  min-width: 480px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 64px 56px;
-  background-color: #111827;
+  padding: 56px 48px;
+  background-color: #0b0f19;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
   position: relative;
 
   html:not(.dark) & {
-    background-color: #ffffff;
+    background-color: #f7f9fc;
+    border-left: 1px solid #e5eaf2;
   }
 
   .login-form-container {
     width: 100%;
-    max-width: 420px;
+    max-width: 440px;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -263,78 +658,54 @@ const formComponents = {
       margin-bottom: 24px;
 
       .tenant-logo {
-        max-height: 48px;
+        max-height: 40px;
         max-width: 200px;
         object-fit: contain;
         margin-bottom: 12px;
       }
 
       .form-title {
-        font-size: 22px;
-        font-weight: 600;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
         color: var(--el-text-color-primary);
-        margin: 0 0 8px 0;
-
-        .wave {
-          display: inline-block;
-          animation: wave 2.5s infinite;
-          transform-origin: 70% 70%;
-        }
+        margin: 0 0 6px 0;
       }
 
-      // 次要档统一吃 token：原两态写死 #6b7a8d / #6b7280，暗色实测 4.05 < 4.5
       .form-subtitle {
-        font-size: 13px;
+        font-size: 14px;
+        line-height: 1.5;
         color: var(--el-text-color-secondary);
         margin: 0;
       }
     }
 
-    // 登录表单卡片（对齐基座：实底表面色 + 24px 大圆角 + 主色柔影）
+    // 登录表单卡片（对齐 react / design-language.md §4：实底表面色 + 24px 大圆角 + 克制阴影）
     .form-card {
-      padding: 32px;
+      padding: 36px;
       border-radius: 24px;
       background-color: #111827;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 12px 40px -8px color-mix(in srgb, var(--el-color-primary) 18%, transparent);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 
       html:not(.dark) & {
         background-color: #ffffff;
-        border-color: rgba(0, 0, 0, 0.08);
+        border-color: #e5eaf2;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
       }
+    }
+
+    .form-admin-hint {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--el-text-color-secondary);
     }
   }
 }
 
-@keyframes wave {
-  0% {
-    transform: rotate(0deg);
-  }
-  10% {
-    transform: rotate(14deg);
-  }
-  20% {
-    transform: rotate(-8deg);
-  }
-  30% {
-    transform: rotate(14deg);
-  }
-  40% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-  60% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
-}
-
-// 响应式
-@media (max-width: 768px) {
+// 响应式（对齐 react <1024px 断点）
+@media (max-width: 1023px) {
   .login-content {
     flex-direction: column;
   }
@@ -345,43 +716,58 @@ const formComponents = {
 
   .login-form-wrapper {
     width: 100%;
-    min-width: auto;
-    padding: 40px 20px;
+    min-width: 0;
+    padding: 32px 20px 56px;
+
+    .form-card {
+      padding: 28px 24px;
+    }
+
+    .form-copyright-mobile {
+      display: block;
+    }
   }
 }
 
 // 覆盖表单样式
 .auth-panel__form {
   :deep(.el-form-item) {
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
 
-  // 暗色模式下的表单样式（对齐设计语言：输入框与表面同层 + 白 α 边框）
+  :deep(.el-form-item__label) {
+    height: auto !important;
+    line-height: 1.4 !important;
+    padding: 0 0 6px !important;
+    font-size: 13px;
+    font-weight: 500;
+    color: #dce3ed;
+
+    html:not(.dark) & {
+      color: var(--el-text-color-regular);
+    }
+  }
+
+  // 暗色：底/边/hover/focus/错误态统一走全站输入凹槽规范（styles/_dark-mode.scss 末尾，
+  // design-language.md §2.3），这里只定登录页尺寸。不要再写 border——EP 的边是 inset
+  // box-shadow，再加一圈实 border 会叠成双线、发灰。
   :deep(.el-input__wrapper) {
-    background-color: #111827 !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    box-shadow: none !important;
-    transition: all 0.2s ease;
-
-    &:hover {
-      border-color: rgba(255, 255, 255, 0.2) !important;
-    }
-
-    &.is-focus {
-      border-color: var(--el-color-primary) !important;
-      box-shadow:
-        0 0 0 1px var(--el-color-primary) inset,
-        0 0 12px color-mix(in srgb, var(--el-color-primary) 15%, transparent) !important;
-    }
+    border-radius: 8px;
+    min-height: 44px;
 
     .el-input__inner {
       color: var(--el-text-color-primary) !important;
       font-weight: 400;
 
       &::placeholder {
-        color: var(--el-text-color-placeholder) !important;
+        color: var(--el-text-color-secondary) !important;
       }
     }
+  }
+
+  :deep(input::placeholder),
+  :deep(textarea::placeholder) {
+    color: var(--el-text-color-secondary) !important;
   }
 
   // 输入框前缀图标颜色
@@ -398,12 +784,14 @@ const formComponents = {
     }
   }
 
-  :deep(.el-checkbox__label) {
+  :deep(.el-checkbox__label),
+  :deep(.el-checkbox.is-checked .el-checkbox__label) {
     color: var(--el-text-color-primary) !important;
     font-weight: 400;
   }
 
   :deep(.el-checkbox__inner) {
+    border-radius: 4px !important;
     border-color: rgba(255, 255, 255, 0.25) !important;
     background-color: #111827 !important;
   }
@@ -414,15 +802,14 @@ const formComponents = {
   }
 
   :deep(.el-link) {
-    color: var(--el-color-primary-light-3) !important;
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--el-color-primary) 30%, transparent);
-    text-underline-offset: 2px;
+    color: var(--gowind-primary-text) !important;
+    font-weight: 400;
+    font-size: 13px;
+    text-decoration: none;
 
     &:hover {
-      color: var(--el-color-primary-light-5) !important;
-      text-decoration-color: var(--el-color-primary-light-5);
+      opacity: 0.8;
+      text-decoration: none;
     }
   }
 }
@@ -432,7 +819,7 @@ html:not(.dark) {
   .auth-panel__form {
     :deep(.el-input__wrapper) {
       background-color: #ffffff !important;
-      border: 1px solid #c0c4cc !important;
+      border: 1px solid var(--el-border-color) !important;
       box-shadow: none !important;
 
       &:hover {
@@ -445,7 +832,7 @@ html:not(.dark) {
       }
 
       .el-input__inner {
-        color: #1a1d28 !important;
+        color: var(--el-text-color-primary) !important;
 
         &::placeholder {
           color: var(--el-text-color-placeholder) !important;
@@ -453,26 +840,33 @@ html:not(.dark) {
       }
     }
 
+    :deep(input::placeholder),
+    :deep(textarea::placeholder) {
+      color: var(--el-text-color-placeholder) !important;
+    }
+
     // 输入框前缀图标颜色
     :deep(.el-input__prefix) {
       .el-icon {
-        color: #c0c4cc !important;
+        color: var(--el-text-color-secondary) !important;
       }
     }
 
     // 输入框后缀图标颜色
     :deep(.el-input__suffix) {
       .el-icon {
-        color: #c0c4cc !important;
+        color: var(--el-text-color-secondary) !important;
       }
     }
 
-    :deep(.el-checkbox__label) {
+    :deep(.el-checkbox__label),
+    :deep(.el-checkbox.is-checked .el-checkbox__label) {
       color: var(--el-text-color-regular) !important;
     }
 
     :deep(.el-checkbox__inner) {
-      border-color: #c0c4cc !important;
+      border-radius: 4px !important;
+      border-color: var(--el-border-color) !important;
       background-color: #ffffff !important;
     }
 
@@ -482,7 +876,7 @@ html:not(.dark) {
   }
 }
 
-// 版权信息 - 固定在右侧面板底部
+// 版权信息 - 窄屏时显示在底部
 .form-copyright {
   position: absolute;
   bottom: 20px;
@@ -490,10 +884,50 @@ html:not(.dark) {
   right: 0;
   text-align: center;
 
-  // 版权属次要文字：原写 #5a6a80 / #9ca3af 两态对比度都不达标，统一吃 token
   :deep(.el-text) {
     color: var(--el-text-color-secondary);
     font-weight: 300;
+  }
+}
+
+.form-copyright-mobile {
+  display: none;
+}
+
+.mobile-brand-header {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 20px;
+  text-align: center;
+
+  .mobile-brand-wordmark {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    padding-left: 0.32em;
+    color: var(--gowind-primary-text);
+  }
+
+  .mobile-brand-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--el-text-color-primary);
+  }
+}
+
+@media (max-width: 1024px) {
+  .mobile-brand-header {
+    display: flex;
+  }
+
+  .login-header {
+    padding: 14px 18px;
+  }
+
+  .login-form-wrapper {
+    padding-top: 64px !important;
   }
 }
 </style>

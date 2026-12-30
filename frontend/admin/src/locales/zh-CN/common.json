@@ -23,7 +23,8 @@
     "detail": "详情",
     "expand": "展开",
     "collapse": "收起",
-    "more": "更多"
+    "more": "更多",
+    "copy": "复制"
   },
   "status": {
     "enabled": "启用",
@@ -142,7 +143,8 @@
     "update_status_failed": "状态更新失败",
     "confirmTitle": "确认操作",
     "operationSuccess": "操作成功",
-    "operationFailed": "操作失败"
+    "operationFailed": "操作失败",
+    "copy_success": "已复制"
   },
   "title": {
     "confirm": "确认",
@@ -334,7 +336,19 @@
       "NOT_EXTENDED": "未扩展",
       "NETWORK_AUTHENTICATION_REQUIRED": "需要网络认证",
       "NETWORK_READ_TIMEOUT_ERROR": "网络读取超时",
-      "NETWORK_CONNECT_TIMEOUT_ERROR": "网络连接超时"
+      "NETWORK_CONNECT_TIMEOUT_ERROR": "网络连接超时",
+      "FILE_NOT_FOUND": "文件不存在",
+      "FILE_TOO_LARGE": "文件过大",
+      "UPLOAD_FAILED": "上传失败",
+      "DOWNLOAD_FAILED": "下载失败",
+      "ACCESS_TOKEN_NOT_FOUND": "访问令牌不存在",
+      "REFRESH_TOKEN_NOT_FOUND": "刷新令牌不存在",
+      "ROLE_NOT_FOUND": "角色不存在",
+      "DEPARTMENT_NOT_FOUND": "部门不存在",
+      "ORGANIZATION_NOT_FOUND": "组织不存在",
+      "POSITION_NOT_FOUND": "职位不存在",
+      "TENANT_NOT_FOUND": "租户不存在",
+      "DELETE_FAILED": "删除失败"
     },
     "status": {
       "400": "请求错误",

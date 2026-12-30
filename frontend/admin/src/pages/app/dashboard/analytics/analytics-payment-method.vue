@@ -18,26 +18,27 @@ interface MethodSlice {
 
 const props = defineProps<{
   data: MethodSlice[];
+  centerLabel?: string;
 }>();
 
 const chartRef = ref<EchartsUIType>();
 const { renderEcharts } = useEcharts(chartRef);
 const { isDark } = usePreferences();
 
-// 饼图分片统一使用一个中性蓝，避免对“支付方式”做强语义着色。
-const SLICE_COLOR = "#4080ff";
-const TEXT_PRIMARY = computed(() => (isDark.value ? "#ffffff" : "#303133"));
-const TEXT_SECONDARY = computed(() => (isDark.value ? "#8c8c8c" : "#909399"));
+const SLICE_PALETTE = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ef4444", "#06b6d4"];
+const TEXT_PRIMARY = computed(() => (isDark.value ? "#f1f5f9" : "#1f2937"));
+const TEXT_SECONDARY = computed(() => (isDark.value ? "#94a3b8" : "#6b7280"));
 const TOOLTIP_BG = computed(() =>
-  isDark.value ? "rgba(40,40,40,0.96)" : "rgba(255,255,255,0.96)"
+  isDark.value ? "rgba(22,31,48,0.96)" : "rgba(255,255,255,0.96)"
 );
-const TOOLTIP_BORDER = computed(() => (isDark.value ? "#4c4d4f" : "#eee"));
+const TOOLTIP_BORDER = computed(() => (isDark.value ? "#273549" : "#e5eaf2"));
 
 const chartOptions = computed<EChartsOption>(() => {
-  const seriesData = props.data.map((slice) => ({
+  const total = props.data.reduce((sum, s) => sum + s.value, 0);
+  const seriesData = props.data.map((slice, index) => ({
     name: slice.name,
     value: slice.value,
-    itemStyle: { color: SLICE_COLOR },
+    itemStyle: { color: slice.color || SLICE_PALETTE[index % SLICE_PALETTE.length] },
   }));
 
   return {
@@ -45,10 +46,27 @@ const chartOptions = computed<EChartsOption>(() => {
       trigger: "item",
       backgroundColor: TOOLTIP_BG.value,
       borderColor: TOOLTIP_BORDER.value,
+      borderWidth: 1,
       borderRadius: 8,
       padding: [10, 14],
-      textStyle: { color: TEXT_PRIMARY.value, fontSize: 13 },
-      formatter: "{b}<br/>{c} ({d}%)",
+      textStyle: { color: TEXT_PRIMARY.value, fontSize: 12 },
+      formatter: "{b}<br/><strong>{c}</strong> ({d}%)",
+    },
+    title: {
+      text: String(total),
+      subtext: props.centerLabel || "支付笔数",
+      left: "center",
+      top: "33%",
+      itemGap: 4,
+      textStyle: {
+        fontSize: 24,
+        fontWeight: 700,
+        color: TEXT_PRIMARY.value,
+      },
+      subtextStyle: {
+        fontSize: 11,
+        color: TEXT_SECONDARY.value,
+      },
     },
     legend: {
       type: "scroll",
@@ -57,13 +75,20 @@ const chartOptions = computed<EChartsOption>(() => {
       icon: "circle",
       itemWidth: 8,
       itemHeight: 8,
+      itemGap: 14,
       textStyle: { color: TEXT_SECONDARY.value, fontSize: 11 },
+      formatter: (name: string) => {
+        const hit = props.data.find((s) => s.name === name);
+        if (!hit) return name;
+        const pct = total > 0 ? Math.round((hit.value / total) * 100) : 0;
+        return `${name} ${hit.value} (${pct}%)`;
+      },
     },
     series: [
       {
         type: "pie",
-        center: ["50%", "42%"],
-        radius: ["40%", "62%"],
+        center: ["50%", "40%"],
+        radius: ["50%", "72%"],
         avoidLabelOverlap: true,
         padAngle: 2,
         itemStyle: { borderRadius: 4, borderWidth: 0 },

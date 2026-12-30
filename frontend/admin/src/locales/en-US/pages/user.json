@@ -52,7 +52,9 @@
       "save": "Save Preferences",
       "saveSuccess": "Notification preferences saved",
       "saveFailed": "Failed to save notification preferences",
-      "transactionalNote": "Transactional emails such as verification codes are not affected by this page and are always sent."
+      "transactionalNote": "Transactional emails such as verification codes are not affected by this page and are always sent.",
+      "on": "On",
+      "off": "Off"
     }
   },
   "detail": {
@@ -90,7 +92,9 @@
     "orgUnit": "Organization",
     "oldPassword": "Current Password",
     "newPassword": "New Password",
-    "confirmPassword": "Confirm Password"
+    "confirmPassword": "Confirm Password",
+    "nickname": "Nickname",
+    "email": "Email"
   },
   "table": {
     "username": "Username",
@@ -140,7 +144,9 @@
     "mfaUnbindSuccess": "TOTP unbound successfully",
     "mfaUnbindFailed": "Failed to unbind TOTP",
     "mfaUnbindConfirmTitle": "Unbind TOTP?",
-    "mfaUnbindConfirmContent": "After unbinding, login will no longer require a verification code. This reduces account security."
+    "mfaUnbindConfirmContent": "After unbinding, login will no longer require a verification code. This reduces account security.",
+    "mfaUnbindCodePlaceholder": "Enter the 6-digit code from your authenticator app",
+    "mfaUnbindCodeRequired": "Current TOTP code is required to unbind"
   },
   "accountBind": {
     "email": "Email Account",

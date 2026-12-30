@@ -1,4 +1,4 @@
-package data
+﻿package data
 
 import (
 	"context"
@@ -193,7 +193,7 @@ func (r *OrderItemRepo) Update(ctx context.Context, req *orderV1.UpdateOrderItem
 		}
 	}
 
-	builder := r.entClient.Client().Debug().OrderItem.Update()
+	builder := r.entClient.Client().OrderItem.Update()
 	err := r.repository.UpdateX(ctx, builder, req.Data, req.GetUpdateMask(),
 		func(dto *orderV1.OrderItem) {
 			builder.
@@ -219,7 +219,7 @@ func (r *OrderItemRepo) Delete(ctx context.Context, req *orderV1.DeleteOrderItem
 		return orderV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().OrderItem.Delete()
+	builder := r.entClient.Client().OrderItem.Delete()
 
 	var err error
 	_, err = r.repository.Delete(ctx, builder, func(s *sql.Selector) {

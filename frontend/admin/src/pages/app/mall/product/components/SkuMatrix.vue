@@ -28,14 +28,25 @@
       </ElButton>
     </div>
 
-    <ElTable :data="rows" border size="default" class="sku-matrix__table">
-      <ElTableColumn :label="$t('pages.mall.product.salesInfo.specCombo')" min-width="200">
+    <vxe-table
+      :data="rows"
+      border
+      size="small"
+      :row-config="{ isHover: true, keyField: 'key' }"
+      :column-config="{ resizable: true }"
+      class="sku-matrix__table"
+    >
+      <vxe-column :title="$t('pages.mall.product.salesInfo.specCombo')" min-width="220" align="left">
         <template #default="{ row }">
           <span class="sku-matrix__combo">{{ rowLabel(row) }}</span>
         </template>
-      </ElTableColumn>
+      </vxe-column>
 
-      <ElTableColumn :label="$t('pages.mall.product.salesInfo.price')" width="160">
+      <vxe-column
+        :title="$t('pages.mall.product.salesInfo.price')"
+        width="160"
+        align="center"
+      >
         <template #default="{ row }">
           <ElInputNumber
             v-model="row.price"
@@ -43,18 +54,27 @@
             :precision="2"
             :controls="false"
             :placeholder="$t('pages.mall.product.salesInfo.pricePlaceholder')"
-            class="w-full"
+            class="sku-matrix__num-input"
           />
         </template>
-      </ElTableColumn>
+      </vxe-column>
 
-      <ElTableColumn :label="$t('pages.mall.product.salesInfo.stock')" width="140">
+      <vxe-column
+        :title="$t('pages.mall.product.salesInfo.stock')"
+        width="130"
+        align="center"
+      >
         <template #default="{ row }">
-          <ElInputNumber v-model="row.stock" :min="0" :controls="false" class="w-full" />
+          <ElInputNumber
+            v-model="row.stock"
+            :min="0"
+            :controls="false"
+            class="sku-matrix__num-input"
+          />
         </template>
-      </ElTableColumn>
+      </vxe-column>
 
-      <ElTableColumn :label="$t('pages.mall.product.salesInfo.skuCode')" min-width="180">
+      <vxe-column :title="$t('pages.mall.product.salesInfo.skuCode')" min-width="180" align="left">
         <template #default="{ row }">
           <!-- 已落库行编码只读（编码是反查身份键，改了会与库表脱钩） -->
           <ElInput
@@ -64,16 +84,16 @@
           />
           <span v-else class="sku-matrix__code">{{ row.skuCode }}</span>
         </template>
-      </ElTableColumn>
+      </vxe-column>
 
-      <ElTableColumn :label="$t('common.table.action')" width="80" fixed="right">
+      <vxe-column :title="$t('common.table.action')" width="84" fixed="right" align="center">
         <template #default="{ row }">
           <ElButton text type="danger" size="small" @click="emit('remove', row)">
             {{ $t("common.button.delete") }}
           </ElButton>
         </template>
-      </ElTableColumn>
-    </ElTable>
+      </vxe-column>
+    </vxe-table>
 
     <div class="sku-matrix__tip">
       {{ $t("pages.mall.product.salesInfo.matrixTip") }}
@@ -83,14 +103,14 @@
 
 <script lang="ts" setup>
 import { ref } from "vue";
-import { ElInput, ElInputNumber, ElTable, ElTableColumn } from "element-plus";
+import { ElButton, ElInput, ElInputNumber } from "element-plus";
 
 import { $t } from "@/core/i18n";
 import type { SkuRow, SpecRow, SpecValueRef } from "../composables/use-sku-matrix";
 
 /**
- * SKU 明细表：行 = 规格组合笛卡尔积（由 use-sku-matrix 维护），列内联编辑。
- * 价格写 SkuPrice(CNY)；已有行库存保存时走 AdjustStock(delta)（use-sku-matrix 编排）。
+ * SKU 明细表（vxe-table）：行 = 规格组合笛卡尔积（由 use-sku-matrix 维护），列内联编辑。
+ * 价格写 SkuPrice(CNY，分/元换算在 use-sku-matrix 内处理)；已有行库存保存时走 AdjustStock(delta)。
  */
 defineOptions({ name: "MallProductSkuMatrix" });
 
@@ -144,6 +164,7 @@ function clearAllPrices() {
   &__toolbar {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
 
     &-label {
@@ -156,12 +177,26 @@ function clearAllPrices() {
     width: 140px;
   }
 
+  &__num-input {
+    width: 100%;
+
+    :deep(.el-input__wrapper) {
+      padding: 0 10px !important;
+    }
+
+    :deep(.el-input__inner) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding: 0 !important;
+    }
+  }
+
   &__combo {
     font-size: 13px;
   }
 
   &__code {
-    font-family: var(--el-font-family-mono, monospace);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
     color: var(--el-text-color-regular);
   }

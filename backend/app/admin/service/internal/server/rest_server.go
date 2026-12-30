@@ -155,6 +155,8 @@ func NewRestServer(
 	notificationTemplateService *service.NotificationTemplateService,
 	notificationPreferenceService *service.NotificationPreferenceService,
 	auditExportService *service.AuditExportService,
+	backupArchiveService *service.BackupArchiveService,
+	translatorService *service.TranslatorService,
 	dictTypeService *service.DictTypeService,
 	dictEntryService *service.DictEntryService,
 	configService *service.ConfigService,
@@ -285,6 +287,11 @@ func NewRestServer(
 	srv.Route("/").GET("admin/v1/orders:export", func(ctx http.Context) error {
 		return auditExportService.ServeOrdersExport(ctx.Response(), ctx.Request())
 	})
+	srv.Route("/").GET("admin/v1/backup-archives:download", func(ctx http.Context) error {
+		return backupArchiveService.ServeDownload(ctx.Response(), ctx.Request())
+	})
+	adminV1.RegisterBackupArchiveServiceHTTPServer(srv, backupArchiveService)
+	adminV1.RegisterTranslatorServiceHTTPServer(srv, translatorService)
 	adminV1.RegisterDictTypeServiceHTTPServer(srv, dictTypeService)
 	adminV1.RegisterDictEntryServiceHTTPServer(srv, dictEntryService)
 	adminV1.RegisterConfigServiceHTTPServer(srv, configService)

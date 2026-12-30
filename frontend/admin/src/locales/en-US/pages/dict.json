@@ -10,5 +10,7 @@
   "numericValue": "Numeric Value",
   "i18nConfig": "I18n Configuration",
   "languageCode": "Language Code",
-  "languageName": "Language Name"
+  "languageName": "Language Name",
+  "dictTypeList": "Dictionary Type List",
+  "dictEntryList": "Dictionary Entry List"
 }

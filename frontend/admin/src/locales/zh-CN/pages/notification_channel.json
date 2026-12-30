@@ -85,5 +85,25 @@
     "secretKeepHint": "留空表示不修改已存值",
     "optionDefault": "默认",
     "placeholder": "请输入"
+  },
+  "testSendTitleExt": "发送测试消息（{name}）",
+  "testRecipientExt": "测试接收目标",
+  "requiredRecipientExt": "请输入{label}",
+  "webhookMovedHint": "Webhook 参数（地址/密钥/签名风格/载荷模板）已移至「通知路由规则」页——请到规则页为具体事件配置",
+  "configSummary": "配置摘要",
+  "credential": "凭证",
+  "sectionBasic": "基础信息",
+  "sectionConfig": "连接与凭证配置",
+  "sectionStatus": "状态与备注",
+  "shortEdit": "编辑",
+  "extGroup": {
+    "IM": "IM / 群聊",
+    "PUSH": "个人推送",
+    "MOBILE": "移动推送",
+    "SMS": "短信 / 消息",
+    "MAIL": "邮件 API",
+    "AUTO": "效率自动化",
+    "OPS": "运维告警",
+    "EXT": "其他扩展渠道"
   }
 }

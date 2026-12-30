@@ -27,7 +27,10 @@
     "empty": "No runs for this app yet",
     "tokens": "tokens: {total}",
     "output": "Output",
-    "trace": "Trace"
+    "trace": "Trace",
+    "inputTitle": "Inputs",
+    "resultTitle": "Result",
+    "inputPlaceholder": "Enter {label}"
   },
   "canvas": {
     "title": "Canvas Editor",
@@ -43,12 +46,17 @@
       "knowledge": "Knowledge",
       "llm": "LLM",
       "condition": "Condition",
-      "end": "End"
+      "end": "End",
+      "http": "HTTP Request",
+      "script": "Script",
+      "parallel": "Parallel",
+      "subflow": "Subflow"
     },
     "error": {
       "endNoOut": "End nodes cannot have outgoing edges",
       "conditionTwoOut": "Condition nodes may have at most two outgoing edges (one true, one false)",
-      "singleOut": "This node already has an outgoing edge (only condition nodes branch)"
+      "singleOut": "This node already has an outgoing edge (only condition nodes branch)",
+      "duplicateTarget": "Each parallel branch can connect to a target only once"
     },
     "knowledgeBase": "Knowledge Base",
     "requiredKnowledgeBase": "Select a knowledge base",
@@ -71,6 +79,41 @@
     "varLabel": "Display Label",
     "addVar": "Add Input Variable",
     "remove": "Remove",
-    "configAutoSaved": "Edits write into the canvas immediately; click \"Save Canvas\" to persist"
+    "configAutoSaved": "Edits write into the canvas immediately; click \"Save Canvas\" to persist",
+    "defaultQuestionLabel": "Question",
+    "httpUrl": "Request URL",
+    "requiredHttpUrl": "URL is required",
+    "httpMethod": "Method",
+    "httpHeaders": "Headers",
+    "httpAddHeader": "Add header",
+    "httpBody": "Request body",
+    "httpTimeout": "Timeout (s, 1-60)",
+    "httpSsrHint": "Only http/https outbound; private/loopback/metadata addresses are rejected server-side",
+    "scriptLanguage": "Language",
+    "scriptSource": "Script Source",
+    "scriptHint": "Define execute(); read the context via __get_ctx() (tables keyed by node id) and write outputs via __set_ctx(k, v) (refer as {'{{'}nodeId.field{'}'})",
+    "scriptSandboxHint": "Runs in a server-side sandbox (5s timeout, restricted modules); source is NOT a template — {'{{'}...{'}'} executes as script syntax",
+    "subflowApp": "Target App",
+    "subflowAppPlaceholder": "Choose the Agent app to embed",
+    "subflowVarName": "Sub input",
+    "subflowAddMapping": "Add input mapping",
+    "subflowDepthHint": "Subflows execute as standalone runs (max depth 3, recursion rejected); disabled or cross-tenant targets are rejected server-side"
+  },
+  "openRevisions": "Revisions",
+  "shortEdit": "Edit",
+  "sectionBasic": "Basic Info",
+  "sectionStatus": "Status",
+  "revisions": {
+    "title": "Revision History",
+    "empty": "No snapshots yet (saved automatically when the graph changes)",
+    "sourceSave": "Saved",
+    "sourceRestore": "Pre-restore",
+    "restore": "Restore",
+    "restoreConfirm": "Write this snapshot's graph back? The current graph is snapshotted first and remains restorable",
+    "restored": "Restored",
+    "restoreFailed": "Restore failed",
+    "viewGraph": "View graph",
+    "collapse": "Collapse",
+    "total": "{total} snapshots"
   }
 }

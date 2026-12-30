@@ -1,11 +1,42 @@
 <template>
   <div class="app-container h-full flex flex-1 flex-col">
-    <ProPage ref="pageRef" :config="pageConfig"></ProPage>
+    <ProPage ref="pageRef" :config="pageConfig">
+      <template #id="scope: any">
+        <span class="pt-id tabular-nums">#{{ scope.row.id }}</span>
+      </template>
+
+      <template #orderId="scope: any">
+        <button
+          v-if="scope.row.orderId"
+          type="button"
+          class="pt-link tabular-nums"
+          @click="router.push('/trade/fulfillment/orders')"
+        >
+          <span>#{{ scope.row.orderId }}</span>
+          <Icon icon="lucide:arrow-up-right" width="12" height="12" class="pt-link__icon" />
+        </button>
+        <span v-else class="pt-muted">—</span>
+      </template>
+
+      <template #userId="scope: any">
+        <span class="pt-user tabular-nums">
+          {{ scope.row.userId ? `用户 #${scope.row.userId}` : "—" }}
+        </span>
+      </template>
+
+      <template #amount="scope: any">
+        <span class="pt-amount tabular-nums">
+          {{ formatCurrency(scope.row.amount, scope.row.currency) }}
+        </span>
+      </template>
+    </ProPage>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
+import { Icon } from "@iconify/vue";
 
 import ProPage from "@/components/Pro/ProPage/index.vue";
 import type { ProPageConfig } from "@/components/Pro/ProPage/types";
@@ -14,9 +45,20 @@ import { fetchListPaymentTransactions } from "@/api/composables";
 import { PaginationQuery } from "@/core/transport/rest";
 import { $t } from "@/core/i18n";
 
+const router = useRouter();
 const pageRef = ref();
 
-// 支付流水状态 -> Tag 颜色映射
+function formatCurrency(amount: any, currency?: string): string {
+  if (amount === null || amount === undefined || amount === "") return "—";
+  const num = Number(amount);
+  if (!Number.isFinite(num)) return String(amount);
+  const symbol = currency === "USD" ? "$" : currency === "EUR" ? "€" : "¥";
+  return `${symbol}${(num / 100).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
 const paymentStatusTagTypeMap: Record<
   string,
   "success" | "primary" | "warning" | "danger" | "info"
@@ -28,7 +70,6 @@ const paymentStatusTagTypeMap: Record<
   STATUS_UNSPECIFIED: "info",
 };
 
-// 支付流水状态 -> 显示文案映射
 const paymentStatusLabelMap: Record<string, string> = {
   SUCCEEDED: $t("pages.mall.paymentTransaction.statusLabel.SUCCEEDED"),
   PENDING: $t("pages.mall.paymentTransaction.statusLabel.PENDING"),
@@ -37,7 +78,6 @@ const paymentStatusLabelMap: Record<string, string> = {
   STATUS_UNSPECIFIED: $t("pages.mall.paymentTransaction.statusLabel.STATUS_UNSPECIFIED"),
 };
 
-// 支付方式/业务类型 -> 显示文案映射（裸枚举直接展示无翻译）
 const paymentMethodLabelMap: Record<string, string> = {
   ALIPAY: $t("pages.mall.paymentTransaction.methodLabel.ALIPAY"),
   WECHAT: $t("pages.mall.paymentTransaction.methodLabel.WECHAT"),
@@ -63,6 +103,7 @@ const paymentMethodTagTypeMap: Record<
   CARD: "info",
   MOCK: "info",
 };
+
 // @ts-ignore - intentional incomplete record mirroring existing convention
 const businessTypeTagTypeMap: Record<
   string,
@@ -82,13 +123,37 @@ const pageConfig = computed<ProPageConfig>(() => ({
         type: "input",
         label: $t("pages.mall.paymentTransaction.orderId"),
         field: "orderId",
-        attrs: { placeholder: $t("common.placeholder.input"), clearable: true },
+        attrs: { placeholder: "请输入订单ID，如 110", clearable: true },
       },
       {
         type: "input",
         label: $t("pages.mall.paymentTransaction.userId"),
         field: "userId",
-        attrs: { placeholder: $t("common.placeholder.input"), clearable: true },
+        attrs: { placeholder: "请输入用户ID，如 1", clearable: true },
+      },
+      {
+        type: "select",
+        label: $t("pages.mall.paymentTransaction.status"),
+        field: "status",
+        attrs: { placeholder: "全部状态", clearable: true },
+        options: [
+          { label: paymentStatusLabelMap.SUCCEEDED, value: "SUCCEEDED" },
+          { label: paymentStatusLabelMap.PENDING, value: "PENDING" },
+          { label: paymentStatusLabelMap.FAILED, value: "FAILED" },
+          { label: paymentStatusLabelMap.REFUNDED, value: "REFUNDED" },
+        ],
+      },
+      {
+        type: "select",
+        label: $t("pages.mall.paymentTransaction.paymentMethod"),
+        field: "paymentMethod",
+        attrs: { placeholder: "全部方式", clearable: true },
+        options: [
+          { label: paymentMethodLabelMap.ALIPAY, value: "ALIPAY" },
+          { label: paymentMethodLabelMap.WECHAT, value: "WECHAT" },
+          { label: paymentMethodLabelMap.BALANCE, value: "BALANCE" },
+          { label: paymentMethodLabelMap.CARD, value: "CARD" },
+        ],
       },
     ],
   },
@@ -98,7 +163,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       const { page, pageSize, ...queryParams } = query;
       const result = await fetchListPaymentTransactions(
         new PaginationQuery({
-          paging: { page: page || 1, pageSize: pageSize || 10 },
+          paging: { page: page || 1, pageSize: pageSize || 20 },
           formValues: queryParams,
         })
       );
@@ -109,41 +174,39 @@ const pageConfig = computed<ProPageConfig>(() => ({
     defaultToolbar: ["refresh", "exports", "filter"],
     tableAttrs: { border: true, stripe: false },
     columns: [
-      { type: "index", label: $t("common.table.seq"), width: 60 },
       {
         prop: "id",
         label: $t("pages.mall.paymentTransaction.id"),
-        minWidth: 80,
+        width: 96,
+        align: "center",
+        slotName: "id",
       },
       {
         prop: "orderId",
         label: $t("pages.mall.paymentTransaction.orderId"),
-        minWidth: 100,
+        width: 108,
+        align: "center",
+        slotName: "orderId",
       },
       {
         prop: "userId",
-        label: $t("pages.mall.paymentTransaction.userId"),
-        minWidth: 100,
+        label: "买家",
+        width: 108,
+        align: "center",
+        slotName: "userId",
       },
       {
         prop: "amount",
         label: $t("pages.mall.paymentTransaction.amount"),
-        minWidth: 100,
+        minWidth: 130,
         align: "right",
-        formatter: (row: any) =>
-          row.amount === null || row.amount === undefined || row.amount === ""
-            ? "-"
-            : (Number(row.amount) / 100).toFixed(2),
-      },
-      {
-        prop: "currency",
-        label: $t("pages.mall.paymentTransaction.currency"),
-        minWidth: 80,
+        slotName: "amount",
       },
       {
         prop: "status",
         label: $t("pages.mall.paymentTransaction.status"),
-        minWidth: 100,
+        width: 104,
+        align: "center",
         cellType: "tag",
         tagTypeMap: paymentStatusTagTypeMap,
         labelMap: paymentStatusLabelMap,
@@ -151,7 +214,8 @@ const pageConfig = computed<ProPageConfig>(() => ({
       {
         prop: "paymentMethod",
         label: $t("pages.mall.paymentTransaction.paymentMethod"),
-        minWidth: 120,
+        width: 112,
+        align: "center",
         cellType: "tag",
         tagTypeMap: paymentMethodTagTypeMap,
         labelMap: paymentMethodLabelMap,
@@ -159,7 +223,8 @@ const pageConfig = computed<ProPageConfig>(() => ({
       {
         prop: "businessType",
         label: $t("pages.mall.paymentTransaction.businessType"),
-        minWidth: 120,
+        width: 108,
+        align: "center",
         cellType: "tag",
         tagTypeMap: businessTypeTagTypeMap,
         labelMap: businessTypeLabelMap,
@@ -167,9 +232,9 @@ const pageConfig = computed<ProPageConfig>(() => ({
       {
         prop: "createdAt",
         label: $t("pages.mall.paymentTransaction.createdAt"),
-        minWidth: 160,
+        minWidth: 155,
         cellType: "date",
-        dateFormat: "YYYY-MM-DD HH:mm:ss",
+        dateFormat: "YYYY-MM-DD HH:mm",
       },
     ],
   },
@@ -182,5 +247,50 @@ const pageConfig = computed<ProPageConfig>(() => ({
   width: 100%;
   min-width: 0;
   flex-shrink: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-id {
+  font-size: 12.5px;
+  color: var(--el-text-color-secondary);
+}
+
+.pt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gowind-primary-text);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &__icon {
+    opacity: 0.7;
+  }
+}
+
+.pt-user {
+  font-size: 12.5px;
+  color: var(--el-text-color-regular);
+}
+
+.pt-amount {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+}
+
+.pt-muted {
+  color: var(--el-text-color-placeholder);
 }
 </style>

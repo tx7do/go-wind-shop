@@ -1,7 +1,7 @@
 {
   "dashboard": {
     "title": "概览",
-    "analytics": "分析页",
+    "analytics": "经营分析",
     "workspace": "工作台"
   },
   "opm": {
@@ -54,7 +54,8 @@
     "scripts": "脚本管理",
     "config": "参数管理",
     "accessKeys": "OpenAPI 凭证",
-    "monitorAlerts": "监控告警"
+    "monitorAlerts": "监控告警",
+    "backupArchives": "备份管理"
   },
   "notification": {
     "moduleName": "通知管理",
@@ -81,7 +82,7 @@
     "productEdit": "编辑商品",
     "productAttribute": "属性管理",
     "productAttributeValue": "属性值管理",
-    "sku": "SKU管理",
+    "sku": "SKU 管理",
     "comment": "评论审核"
   },
   "trade": {
@@ -92,22 +93,22 @@
     "inventoryLogistics": "库存物流",
     "order": "订单管理",
     "paymentTransaction": "支付流水",
-    "refund": "退款管理",
+    "refund": "退款售后",
     "financeOverview": "财务总览",
-    "shipment": "物流管理",
+    "shipment": "物流发货",
     "shippingRate": "运费模板",
     "taxRate": "税率规则",
     "couponTemplate": "优惠券模板",
     "userCoupon": "用户优惠券",
-    "invoice": "发票",
-    "lowStock": "低库存管理台",
-    "stockAlert": "库存预警管理",
-    "promotion": "促销活动管理",
-    "paymentChannel": "支付渠道配置",
-    "seckill": "秒杀活动管理",
+    "invoice": "发票管理",
+    "lowStock": "低库存台账",
+    "stockAlert": "库存预警",
+    "promotion": "促销活动",
+    "paymentChannel": "支付渠道",
+    "seckill": "秒杀活动",
     "pointsLedger": "积分台账",
-    "groupon": "拼团活动管理",
+    "groupon": "拼团活动",
     "memberTier": "会员等级",
-    "stockOpLog": "库存操作流水"
+    "stockOpLog": "库存流水"
   }
 }

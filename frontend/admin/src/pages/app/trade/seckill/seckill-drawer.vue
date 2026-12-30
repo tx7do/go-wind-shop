@@ -2,88 +2,129 @@
   <ProModal
     v-model:visible="visible"
     :title="title"
-    :config="{ component: 'drawer', drawer: { size: DRAWER_WIDTH } }"
+    :config="{ component: 'drawer', drawer: { size: '540px' } }"
     :close-guard="guard.allowClose"
   >
     <ElForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="140px"
+      label-position="top"
       class="drawer-form"
     >
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
+      <div class="space-y-4">
+        <!-- 基本信息 -->
+        <div
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            {{ $t("common.section.basic") }}
+          </div>
 
-      <ElFormItem :label="$t('pages.mall.seckill.name')" prop="name">
-        <ElInput v-model="formData.name" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.seckill.name')" prop="name">
+            <ElInput
+              v-model="formData.name"
+              placeholder="请输入秒杀活动名称"
+              clearable
+            />
+          </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.seckill.skuId')" prop="skuId">
-        <ElInputNumber
-          v-model="formData.skuId"
-          :min="1"
-          :step="1"
-          :step-strictly="true"
-          :precision="0"
-          controls-position="right"
-          :placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
-        />
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.seckill.status')" prop="status" class="!mb-0">
+            <div class="segment-control">
+              <button
+                type="button"
+                class="segment-control__btn"
+                :class="{ 'is-active is-success': formData.status === 'ACTIVE' }"
+                @click="formData.status = 'ACTIVE'"
+              >
+                {{ $t("pages.mall.seckill.statusLabel.active") }}
+              </button>
+              <button
+                type="button"
+                class="segment-control__btn"
+                :class="{ 'is-active is-info': formData.status === 'INACTIVE' }"
+                @click="formData.status = 'INACTIVE'"
+              >
+                {{ $t("pages.mall.seckill.statusLabel.inactive") }}
+              </button>
+            </div>
+          </ElFormItem>
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.seckill.seckillPrice')" prop="seckillPriceYuan">
-        <!-- 元输入，提交时转分（后端为最小货币单位） -->
-        <ElInputNumber
-          v-model="formData.seckillPriceYuan"
-          :min="0.01"
-          :precision="2"
-          controls-position="right"
-          :placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
-        />
-      </ElFormItem>
+        <!-- 价格、库存与时间 -->
+        <div
+          class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+        >
+          <div
+            class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+          >
+            价格、库存与时间
+          </div>
 
-      <ElFormItem :label="$t('pages.mall.seckill.totalStock')" prop="totalStock">
-        <ElInputNumber
-          v-model="formData.totalStock"
-          :min="1"
-          :step="1"
-          :step-strictly="true"
-          :precision="0"
-          controls-position="right"
-          style="width: 100%"
-        />
-      </ElFormItem>
+          <div class="grid grid-cols-2 gap-3">
+            <ElFormItem :label="$t('pages.mall.seckill.skuId')" prop="skuId">
+              <ElInputNumber
+                v-model="formData.skuId"
+                :min="1"
+                :step="1"
+                :step-strictly="true"
+                :precision="0"
+                style="width: 100%"
+              />
+            </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.seckill.perUserLimit')" prop="perUserLimit">
-        <ElInputNumber
-          v-model="formData.perUserLimit"
-          :min="1"
-          :step="1"
-          :step-strictly="true"
-          :precision="0"
-          controls-position="right"
-          style="width: 100%"
-        />
-      </ElFormItem>
+            <ElFormItem label="秒杀价（元）" prop="seckillPriceYuan">
+              <ElInputNumber
+                v-model="formData.seckillPriceYuan"
+                :min="0.01"
+                :precision="2"
+                :step="1"
+                style="width: 100%"
+              />
+            </ElFormItem>
+          </div>
 
-      <ElFormItem :label="$t('pages.mall.seckill.validRange')" prop="validRange">
-        <ElDatePicker
-          v-model="formData.validRange"
-          type="datetimerange"
-          value-format="YYYY-MM-DDTHH:mm:ss[Z]"
-          :start-placeholder="$t('common.placeholder.input')"
-          :end-placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
-        />
-      </ElFormItem>
+          <div class="grid grid-cols-2 gap-3">
+            <ElFormItem :label="$t('pages.mall.seckill.totalStock')" prop="totalStock">
+              <ElInputNumber
+                v-model="formData.totalStock"
+                :min="1"
+                :step="1"
+                :step-strictly="true"
+                :precision="0"
+                style="width: 100%"
+              />
+            </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.seckill.status')" prop="status">
-        <ElSelect v-model="formData.status" :placeholder="$t('common.placeholder.select')">
-          <ElOption :label="$t('pages.mall.seckill.statusLabel.active')" value="ACTIVE" />
-          <ElOption :label="$t('pages.mall.seckill.statusLabel.inactive')" value="INACTIVE" />
-        </ElSelect>
-      </ElFormItem>
+            <ElFormItem :label="$t('pages.mall.seckill.perUserLimit')" prop="perUserLimit">
+              <ElInputNumber
+                v-model="formData.perUserLimit"
+                :min="1"
+                :step="1"
+                :step-strictly="true"
+                :precision="0"
+                style="width: 100%"
+              />
+            </ElFormItem>
+          </div>
+
+          <ElFormItem :label="$t('pages.mall.seckill.validRange')" prop="validRange" class="!mb-0">
+            <ElDatePicker
+              v-model="formData.validRange"
+              type="datetimerange"
+              placement="bottom-end"
+              value-format="YYYY-MM-DDTHH:mm:ss[Z]"
+              format="YYYY-MM-DD HH:mm"
+              :shortcuts="ACTIVITY_DATE_RANGE_SHORTCUTS"
+              start-placeholder="开始时间"
+              end-placeholder="结束时间"
+              style="width: 100%"
+            />
+          </ElFormItem>
+        </div>
+      </div>
     </ElForm>
 
     <template #footer>
@@ -108,7 +149,7 @@ import {
   useUpdateSeckillActivity,
 } from "@/api/composables";
 import { $t } from "@/core/i18n";
-import { DRAWER_WIDTH } from "@/constants";
+import { ACTIVITY_DATE_RANGE_SHORTCUTS } from "@/constants";
 import ProModal from "@/components/Pro/ProModal/index.vue";
 import { useDrawerCloseGuard } from "@/components/Pro/composables/use-drawer-close-guard";
 
@@ -125,7 +166,6 @@ const isCreate = ref(true);
 const currentId = ref<number>();
 const formRef = ref<FormInstance>();
 
-// 编辑回填基线（时间窗口字符串数组）
 const formData = reactive<{
   name: string;
   skuId: number;
@@ -154,7 +194,6 @@ const title = computed(() =>
   isCreate.value ? $t("pages.mall.seckill.button.create") : $t("pages.mall.seckill.button.update")
 );
 
-// 关闭守卫：遮罩/ESC/X/取消统一，脏数据先确认（docs/form_drawer_close_guard.md）
 const guard = useDrawerCloseGuard(() => ({ ...formData }));
 
 function resetForm() {
@@ -175,10 +214,10 @@ function open(row?: any) {
     isCreate.value = false;
     currentId.value = row.id;
     formData.name = row.name ?? "";
-    formData.skuId = row.skuId ?? 1;
-    formData.seckillPriceYuan = (row.seckillPrice ?? 0) / 100;
-    formData.totalStock = row.totalStock ?? 100;
-    formData.perUserLimit = row.perUserLimit ?? 1;
+    formData.skuId = Number(row.skuId ?? 1);
+    formData.seckillPriceYuan = (Number(row.seckillPrice ?? 0)) / 100;
+    formData.totalStock = Number(row.totalStock ?? 100);
+    formData.perUserLimit = Number(row.perUserLimit ?? 1);
     formData.validRange =
       row.validFrom && row.validUntil ? [row.validFrom, row.validUntil] : null;
     formData.status = row.status ?? "ACTIVE";
@@ -251,7 +290,48 @@ defineExpose({
 
 <style lang="scss" scoped>
 .drawer-form {
-  padding-right: 10px;
+  padding-right: 4px;
+}
+
+.segment-control {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--el-border-color-lighter);
+
+  &__btn {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--el-text-color-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &.is-active.is-success {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #059669;
+      font-weight: 600;
+
+      html.dark & {
+        color: #34d399;
+      }
+    }
+
+    &.is-active.is-info {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: var(--el-text-color-primary);
+      font-weight: 600;
+    }
+  }
 }
 
 .drawer-footer {

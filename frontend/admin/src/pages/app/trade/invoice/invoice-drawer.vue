@@ -9,80 +9,99 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="140px"
-      class="drawer-form"
+      label-position="top"
+      class="drawer-form space-y-4"
     >
-      <ElDivider content-position="left">{{ $t("common.section.basic") }}</ElDivider>
+      <!-- 卡片 1：发票基础信息 -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+        >
+          发票信息
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.invoice.orderId')" prop="orderId">
-        <ElInputNumber
-          v-model="formData.orderId"
-          :min="0"
-          controls-position="right"
-          :placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
-        />
-      </ElFormItem>
+        <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+          <ElFormItem :label="$t('pages.mall.invoice.orderId')" prop="orderId">
+            <ElInputNumber v-model="formData.orderId" :min="0" style="width: 100%" />
+          </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.invoice.userId')" prop="userId">
-        <ElInputNumber
-          v-model="formData.userId"
-          :min="0"
-          controls-position="right"
-          :placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
-        />
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.invoice.userId')" prop="userId">
+            <ElInputNumber v-model="formData.userId" :min="0" style="width: 100%" />
+          </ElFormItem>
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.invoice.invoiceNumber')" prop="invoiceNumber">
-        <ElInput v-model="formData.invoiceNumber" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+        <ElFormItem :label="$t('pages.mall.invoice.invoiceNumber')" prop="invoiceNumber">
+          <ElInput v-model="formData.invoiceNumber" placeholder="如 INV-2026-10006" clearable />
+        </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.invoice.invoiceType')" prop="invoiceType">
-        <ElSelect v-model="formData.invoiceType" :placeholder="$t('common.placeholder.select')">
-          <ElOption :label="$t('pages.mall.invoice.typeLabel.VAT_GENERAL')" value="VAT_GENERAL" />
-          <ElOption :label="$t('pages.mall.invoice.typeLabel.VAT_SPECIAL')" value="VAT_SPECIAL" />
-          <ElOption :label="$t('pages.mall.invoice.typeLabel.ELECTRONIC')" value="ELECTRONIC" />
-        </ElSelect>
-      </ElFormItem>
+        <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+          <ElFormItem :label="$t('pages.mall.invoice.invoiceType')" prop="invoiceType">
+            <ElSelect v-model="formData.invoiceType" style="width: 100%">
+              <ElOption :label="$t('pages.mall.invoice.typeLabel.VAT_GENERAL')" value="VAT_GENERAL" />
+              <ElOption :label="$t('pages.mall.invoice.typeLabel.VAT_SPECIAL')" value="VAT_SPECIAL" />
+              <ElOption :label="$t('pages.mall.invoice.typeLabel.ELECTRONIC')" value="ELECTRONIC" />
+            </ElSelect>
+          </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.invoice.status')" prop="status">
-        <ElSelect v-model="formData.status" :placeholder="$t('common.placeholder.select')">
-          <ElOption :label="$t('pages.mall.invoice.statusLabel.PENDING')" value="PENDING" />
-          <ElOption :label="$t('pages.mall.invoice.statusLabel.ISSUED')" value="ISSUED" />
-          <ElOption :label="$t('pages.mall.invoice.statusLabel.CANCELLED')" value="CANCELLED" />
-        </ElSelect>
-      </ElFormItem>
+          <ElFormItem label="开票金额 (元)" prop="amountYuan">
+            <ElInputNumber
+              v-model="formData.amountYuan"
+              :min="0"
+              :precision="2"
+              style="width: 100%"
+            />
+          </ElFormItem>
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.invoice.buyerName')" prop="buyerName">
-        <ElInput v-model="formData.buyerName" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+        <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+          <ElFormItem :label="$t('pages.mall.invoice.status')" prop="status">
+            <ElSelect v-model="formData.status" style="width: 100%">
+              <ElOption :label="$t('pages.mall.invoice.statusLabel.PENDING')" value="PENDING" />
+              <ElOption :label="$t('pages.mall.invoice.statusLabel.ISSUED')" value="ISSUED" />
+              <ElOption :label="$t('pages.mall.invoice.statusLabel.CANCELLED')" value="CANCELLED" />
+            </ElSelect>
+          </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.invoice.buyerTaxId')" prop="buyerTaxId">
-        <ElInput v-model="formData.buyerTaxId" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.invoice.currency')" prop="currency">
+            <ElSelect v-model="formData.currency" style="width: 100%">
+              <ElOption label="CNY (¥)" value="CNY" />
+              <ElOption label="USD ($)" value="USD" />
+              <ElOption label="EUR (€)" value="EUR" />
+            </ElSelect>
+          </ElFormItem>
+        </div>
+      </div>
 
-      <ElFormItem :label="$t('pages.mall.invoice.buyerAddress')" prop="buyerAddress">
-        <ElInput v-model="formData.buyerAddress" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+      <!-- 卡片 2：购方抬头信息 -->
+      <div
+        class="rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#243247] dark:bg-[#0f172a]/55"
+      >
+        <div
+          class="mb-3 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
+        >
+          购方抬头
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.invoice.buyerPhone')" prop="buyerPhone">
-        <ElInput v-model="formData.buyerPhone" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+        <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+          <ElFormItem :label="$t('pages.mall.invoice.buyerName')" prop="buyerName">
+            <ElInput v-model="formData.buyerName" placeholder="个人姓名或公司全称" clearable />
+          </ElFormItem>
 
-      <ElFormItem :label="$t('pages.mall.invoice.amount')" prop="amount">
-        <ElInputNumber
-          v-model="formData.amount"
-          :min="0"
-          controls-position="right"
-          :placeholder="$t('common.placeholder.input')"
-          style="width: 100%"
-        />
-      </ElFormItem>
+          <ElFormItem :label="$t('pages.mall.invoice.buyerPhone')" prop="buyerPhone">
+            <ElInput v-model="formData.buyerPhone" placeholder="联系电话" clearable />
+          </ElFormItem>
+        </div>
 
-      <ElFormItem :label="$t('pages.mall.invoice.currency')" prop="currency">
-        <ElInput v-model="formData.currency" :placeholder="$t('common.placeholder.input')" />
-      </ElFormItem>
+        <ElFormItem :label="$t('pages.mall.invoice.buyerTaxId')" prop="buyerTaxId">
+          <ElInput v-model="formData.buyerTaxId" placeholder="企业纳税人识别号（选填）" clearable />
+        </ElFormItem>
+
+        <ElFormItem :label="$t('pages.mall.invoice.buyerAddress')" prop="buyerAddress">
+          <ElInput v-model="formData.buyerAddress" placeholder="单位注册地址（选填）" clearable />
+        </ElFormItem>
+      </div>
     </ElForm>
 
     <template #footer>
@@ -91,7 +110,7 @@
           {{ $t("common.button.cancel") }}
         </ElButton>
         <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-          {{ $t("common.button.confirm") }}
+          {{ isCreate ? "创建发票" : "保存修改" }}
         </ElButton>
       </div>
     </template>
@@ -131,7 +150,7 @@ const formData = reactive<{
   buyerTaxId: string;
   buyerAddress: string;
   buyerPhone: string;
-  amount: number;
+  amountYuan: number;
   currency: string;
 }>({
   orderId: 0,
@@ -143,22 +162,21 @@ const formData = reactive<{
   buyerTaxId: "",
   buyerAddress: "",
   buyerPhone: "",
-  amount: 0,
+  amountYuan: 0,
   currency: "CNY",
 });
 
 const formRules: FormRules = {
-  invoiceNumber: [{ required: true, message: $t("common.validate.required"), trigger: "blur" }],
+  invoiceNumber: [{ required: true, message: "请输入发票号", trigger: "blur" }],
   invoiceType: [{ required: true, message: $t("common.validate.required"), trigger: "change" }],
   status: [{ required: true, message: $t("common.validate.required"), trigger: "change" }],
-  currency: [{ required: true, message: $t("common.validate.required"), trigger: "blur" }],
+  currency: [{ required: true, message: $t("common.validate.required"), trigger: "change" }],
 };
 
 const title = computed(() =>
   isCreate.value ? $t("pages.mall.invoice.button.create") : $t("pages.mall.invoice.button.update")
 );
 
-// 关闭守卫：遮罩/ESC/X/取消统一，脏数据先确认（docs/form_drawer_close_guard.md）
 const guard = useDrawerCloseGuard(() => ({ ...formData }));
 
 function open(row?: any) {
@@ -169,7 +187,19 @@ function open(row?: any) {
     currentId.value = row.id;
     fetchGetInvoice({ id: row.id })
       .then((resp: any) => {
-        Object.assign(formData, resp);
+        Object.assign(formData, {
+          orderId: Number(resp.orderId ?? 0),
+          userId: Number(resp.userId ?? 0),
+          invoiceNumber: resp.invoiceNumber ?? "",
+          invoiceType: resp.invoiceType || "VAT_GENERAL",
+          status: resp.status || "PENDING",
+          buyerName: resp.buyerName ?? "",
+          buyerTaxId: resp.buyerTaxId ?? "",
+          buyerAddress: resp.buyerAddress ?? "",
+          buyerPhone: resp.buyerPhone ?? "",
+          amountYuan: Number(resp.amount ?? 0) / 100,
+          currency: resp.currency || "CNY",
+        });
         guard.syncBaseline();
       })
       .catch(() => {
@@ -181,7 +211,6 @@ function open(row?: any) {
     resetForm();
   }
 
-  // 填充完成后记录基线快照（回填不算脏；编辑异步回填在 then 里重记）
   guard.syncBaseline();
 }
 
@@ -200,7 +229,7 @@ function resetForm() {
   formData.buyerTaxId = "";
   formData.buyerAddress = "";
   formData.buyerPhone = "";
-  formData.amount = 0;
+  formData.amountYuan = 0;
   formData.currency = "CNY";
   formRef.value?.clearValidate();
 }
@@ -212,7 +241,11 @@ async function handleSubmit() {
     await formRef.value.validate();
     submitLoading.value = true;
 
-    const values = { ...formData };
+    const { amountYuan, ...rest } = formData;
+    const values = {
+      ...rest,
+      amount: Math.round(Number(amountYuan ?? 0) * 100),
+    };
 
     if (isCreate.value) {
       await createInvoice(values);
@@ -248,7 +281,16 @@ defineExpose({
 
 <style lang="scss" scoped>
 .drawer-form {
-  padding-right: 10px;
+  :deep(.el-form-item:last-child) {
+    margin-bottom: 0;
+  }
+
+  :deep(.el-form-item__label) {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    padding-bottom: 6px;
+  }
 }
 
 .drawer-footer {

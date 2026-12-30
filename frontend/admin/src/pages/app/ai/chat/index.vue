@@ -1,8 +1,11 @@
 <template>
   <div class="app-container chat-page h-full flex min-h-0 flex-col">
-    <div class="flex min-h-0 flex-1 gap-3">
+    <!-- 窄屏（<md）会话栏改顶部横条（高度封顶），消息区拿满宽度——对齐 react 基准 -->
+    <div class="flex min-h-0 flex-1 flex-col gap-3 md:flex-row">
       <!-- 左栏：会话列表 -->
-      <aside class="chat-card flex w-60 shrink-0 flex-col">
+      <aside
+        class="chat-card flex max-h-[168px] w-full shrink-0 flex-col md:max-h-none md:w-60"
+      >
         <div class="panel-head">
           <Icon icon="lucide:messages-square" :width="15" />
           <span class="panel-head__title">{{ t("pages.ai_chat.conversations") }}</span>
@@ -28,7 +31,7 @@
             :key="conv.id"
             class="conv-item"
             :class="{ 'is-active': activeId === conv.id }"
-            @click="activeId = String(conv.id)"
+            @click="activeId = conv.id"
           >
             <div class="conv-item__text">
               <span class="conv-item__title">{{ conv.title || `#${conv.id}` }}</span>
@@ -265,7 +268,7 @@ async function loadConversations() {
     conversations.value = (r.items || []) as AiConversation[];
     if (!autoSelected && conversations.value.length > 0) {
       autoSelected = true;
-      activeId.value = String(conversations.value[0]!.id);
+      activeId.value = conversations.value[0]!.id;
     }
   } catch (error) {
     console.error("load ai conversations failed:", error);
@@ -316,13 +319,13 @@ function scrollToBottom() {
 }
 
 interface ChatChunk {
-  conversationId?: number;
+  conversationId?: string;
   seq?: number;
   delta?: string;
 }
 
 interface ChatToolEvent {
-  conversationId?: number;
+  conversationId?: string;
   name?: string;
   arguments?: string;
   result?: string;
@@ -332,7 +335,7 @@ function handleChunk(data: ChatChunk) {
   if (!data || typeof data !== "object" || !data.conversationId) return;
   // 只渲染当前打开会话的片段；其余会话的 chunk 静默丢弃（响应到达后列表刷新）。
   // 新会话（activeId 未定）放行：首条消息的会话由响应才创建，过滤会让新会话流式全丢。
-  if (activeId.value !== undefined && String(data.conversationId) !== String(activeId.value)) return;
+  if (activeId.value !== undefined && data.conversationId !== activeId.value) return;
   streamingText.value += data.delta || "";
   scrollToBottom();
 }
@@ -340,7 +343,7 @@ function handleChunk(data: ChatChunk) {
 function handleToolEvent(data: ChatToolEvent) {
   if (!data || typeof data !== "object" || !data.name) return;
   // 同 handleChunk：新会话（activeId 未定）放行，工具帧才对首条消息可见
-  if (activeId.value !== undefined && String(data.conversationId) !== String(activeId.value)) return;
+  if (activeId.value !== undefined && data.conversationId !== activeId.value) return;
   toolCalls.value.push(data);
   scrollToBottom();
 }
@@ -360,7 +363,7 @@ onBeforeUnmount(() => {
 
 // ── 知识库选择（RAG：发送时携带 knowledgeBaseId） ─────────────────
 const knowledgeBases = ref<AiKnowledgeBase[]>([]);
-const knowledgeBaseId = ref<number | undefined>(undefined);
+const knowledgeBaseId = ref<string | undefined>(undefined);
 
 const activeKbName = computed(() => {
   if (knowledgeBaseId.value === undefined) return "";
@@ -389,9 +392,9 @@ async function handleSend() {
   scrollToBottom();
   try {
     const resp = await sendAiChat({
-      conversationId: activeId.value ?? "0",
+      conversationId: activeId.value,
       content,
-      knowledgeBaseId: knowledgeBaseId.value ? String(knowledgeBaseId.value) : "0",
+      knowledgeBaseId: knowledgeBaseId.value,
     });
     input.value = "";
     streamingText.value = "";
@@ -399,7 +402,7 @@ async function handleSend() {
     if (resp.conversation?.id) {
       const exists = conversations.value.some((c) => c.id === resp.conversation!.id);
       if (!exists) {
-        activeId.value = String(resp.conversation.id);
+        activeId.value = resp.conversation.id;
         await loadConversations();
       }
     }
@@ -427,8 +430,11 @@ async function handleRename(conv: AiConversation) {
     await updateAiConversation(conv.id!, { title });
     ElMessage.success(t("pages.ai_chat.renameSuccess"));
     await loadConversations();
-  } catch {
-    // 用户取消
+  } catch (error) {
+    // 用户取消是 ElMessageBox 的正常拒绝路径；其余错误留痕
+    if (error !== "cancel" && error !== "close") {
+      console.error("重命名会话失败", error);
+    }
   }
 }
 
@@ -1116,5 +1122,60 @@ function handleNewConversation() {
 .tool-call__result {
   color: var(--el-text-color-primary);
   word-break: break-all;
+}
+</style>
+
+<style lang="scss">
+// 暗色模式冷海军蓝调优（对齐 react chat-page.css）；放非 scoped 块避开 data-v 属性导致 html.dark 不匹配。
+html.dark .chat-page {
+  .chat-card {
+    background: #0d1424;
+    border-color: #202c40;
+    box-shadow: none;
+  }
+
+  .panel-head {
+    background: #10192b;
+    border-bottom-color: #202c40;
+  }
+
+  .conv-item:focus,
+  .conv-item:focus-visible {
+    outline: 1px solid rgba(148, 163, 184, 0.35);
+    outline-offset: -1px;
+  }
+
+  .conv-item.is-active .conv-item__time {
+    opacity: 0.78;
+  }
+
+  .msg__bubble--ai {
+    background: #142038;
+    border-color: #263652;
+  }
+
+  .msg__foot {
+    padding-top: 6px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(36, 50, 71, 0.7);
+  }
+
+  .composer {
+    background: #10192b;
+    border-top-color: #202c40;
+  }
+
+  .composer__box {
+    background: #0d1424;
+    border-color: #243247;
+
+    &:hover {
+      border-color: var(--el-border-color-hover);
+    }
+
+    &:focus-within {
+      border-color: var(--el-color-primary);
+    }
+  }
 }
 </style>

@@ -1,5 +1,6 @@
 import { useAccessStore } from "@/stores";
 import type { PaginationQuery } from "@/core/transport/rest";
+import { newRequestId } from "@/utils/request-id";
 
 /** 服务端审计导出支持的日志类型（与后端 ExportService 的 type 参数一致） */
 export type AuditExportLogType =
@@ -32,11 +33,13 @@ export async function exportAuditLogsServer(
   }
   // 基址与 RequestClient.init 同源（直连后端）：裸相对路径会被本端 vite 代理剥前缀，404。
   const apiBase = (import.meta.env.VITE_APP_API_URL ?? "").replace(/\/$/, "");
+  const headers: Record<string, string> = { "X-Request-ID": newRequestId() };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
   const res = await fetch(
     `${apiBase}/admin/v1/audit-logs:export?${params.toString()}`,
-    {
-    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-  });
+    { headers });
   if (!res.ok) {
     throw new Error(`export failed (${res.status})`);
   }

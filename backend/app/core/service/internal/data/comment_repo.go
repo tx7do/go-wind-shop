@@ -1,4 +1,4 @@
-package data
+﻿package data
 
 import (
 	"context"
@@ -215,7 +215,7 @@ func (r *CommentRepo) Update(ctx context.Context, req *commentV1.UpdateCommentRe
 		}
 	}
 
-	builder := r.entClient.Client().Debug().Comment.Update()
+	builder := r.entClient.Client().Comment.Update()
 
 	err := r.repository.UpdateX(ctx, builder, req.Data, req.GetUpdateMask(),
 		func(dto *commentV1.Comment) {
@@ -241,7 +241,7 @@ func (r *CommentRepo) Delete(ctx context.Context, req *commentV1.DeleteCommentRe
 		return commentV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().Comment.Delete()
+	builder := r.entClient.Client().Comment.Delete()
 
 	var err error
 	_, err = r.repository.Delete(ctx, builder, func(s *sql.Selector) {

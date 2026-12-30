@@ -1,54 +1,114 @@
 <template>
-  <div class="page-container">
-    <ElForm
-      ref="formRef"
-      :model="formData"
-      :rules="formRules"
-      label-width="120px"
-      class="profile-form"
+  <div
+    class="max-w-[540px] rounded-lg border border-slate-200 bg-slate-50/70 p-5 dark:border-[#243247] dark:bg-[#0f172a]/55"
+  >
+    <div
+      class="mb-4 flex items-center gap-2 border-b border-slate-200 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-[#243247] dark:text-slate-400"
     >
+      <IconifyIcon icon="ri:lock-password-line" class="text-sm" />
+      <span>修改登录密码</span>
+    </div>
+
+    <ElForm ref="formRef" :model="formData" :rules="formRules" label-position="top">
       <ElFormItem :label="$t('pages.user.form.oldPassword')" prop="oldPassword">
         <ElInput
           v-model="formData.oldPassword"
-          type="password"
+          :type="oldPwdVisible ? 'text' : 'password'"
           :placeholder="$t('common.placeholder.input')"
-          show-password
           clearable
-        />
+        >
+          <template #suffix>
+            <!-- 自实现眼睛：EP 2.14 的 show-password 空值不渲染图标，见 PasswordToggle -->
+            <PasswordToggle v-model="oldPwdVisible" />
+          </template>
+        </ElInput>
       </ElFormItem>
 
       <ElFormItem :label="$t('pages.user.form.newPassword')" prop="newPassword">
         <ElInput
           v-model="formData.newPassword"
-          type="password"
+          :type="newPwdVisible ? 'text' : 'password'"
           :placeholder="$t('common.placeholder.input')"
-          show-password
-          strength="strong"
           clearable
-        />
+        >
+          <template #suffix>
+            <PasswordToggle v-model="newPwdVisible" />
+          </template>
+        </ElInput>
       </ElFormItem>
 
-      <ElFormItem :label="$t('pages.user.form.confirmPassword')" prop="confirmPassword">
+      <div
+        v-if="formData.newPassword"
+        class="mb-4 rounded-md border border-slate-200 bg-white/80 p-3 dark:border-[#243247] dark:bg-[#131c2e]"
+      >
+        <div class="mb-2 flex items-center justify-between text-xs">
+          <span class="text-slate-500 dark:text-slate-400">密码强度</span>
+          <span class="font-medium" :class="strength.meta.textColor">
+            {{ strength.meta.text }}
+          </span>
+        </div>
+        <div class="mb-2.5 grid grid-cols-4 gap-1.5">
+          <div
+            v-for="idx in 4"
+            :key="idx"
+            class="h-1.5 rounded-full transition-colors"
+            :class="
+              idx <= strength.score
+                ? strength.meta.color
+                : 'bg-slate-200 dark:bg-slate-700/60'
+            "
+          />
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+          <span
+            v-for="rule in strength.rules"
+            :key="rule.key"
+            class="inline-flex items-center gap-1"
+            :class="
+              rule.ok
+                ? 'text-emerald-600 dark:text-emerald-400'
+                : 'text-slate-400 dark:text-slate-500'
+            "
+          >
+            <IconifyIcon
+              :icon="rule.ok ? 'ri:checkbox-circle-fill' : 'ri:close-circle-line'"
+              class="text-sm"
+            />
+            {{ rule.label }}
+          </span>
+        </div>
+      </div>
+
+      <ElFormItem :label="$t('pages.user.form.confirmPassword')" prop="confirmPassword" class="!mb-5">
         <ElInput
           v-model="formData.confirmPassword"
-          type="password"
+          :type="confirmPwdVisible ? 'text' : 'password'"
           :placeholder="$t('common.placeholder.input')"
-          show-password
           clearable
-        />
+        >
+          <template #suffix>
+            <PasswordToggle v-model="confirmPwdVisible" />
+          </template>
+        </ElInput>
       </ElFormItem>
-    </ElForm>
 
-    <div class="form-actions">
-      <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
-        {{ $t("pages.user.button.updatePassword") }}
-      </ElButton>
-    </div>
+      <div
+        class="flex items-center justify-between border-t border-slate-200 pt-4 dark:border-[#243247]"
+      >
+        <span class="text-xs text-slate-500 dark:text-slate-400">
+          修改成功后需重新登录
+        </span>
+        <ElButton type="primary" :loading="submitLoading" @click="handleSubmit">
+          {{ $t("pages.user.button.updatePassword") }}
+        </ElButton>
+      </div>
+    </ElForm>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { reactive, ref } from "vue";
+import { computed, reactive, ref } from "vue";
+import { Icon as IconifyIcon } from "@iconify/vue";
 import { ElMessage } from "element-plus";
 
 import { useChangePassword } from "@/api/composables";
@@ -66,6 +126,31 @@ const formData = reactive({
   oldPassword: "",
   newPassword: "",
   confirmPassword: "",
+});
+
+// 各密码字段明文开关（PasswordToggle 眼睛）
+const oldPwdVisible = ref(false);
+const newPwdVisible = ref(false);
+const confirmPwdVisible = ref(false);
+
+const strength = computed(() => {
+  const pwd = formData.newPassword;
+  const rules = [
+    { key: "len", label: "至少 8 位", ok: pwd.length >= 8 },
+    { key: "letter", label: "包含字母", ok: /[A-Za-z]/.test(pwd) },
+    { key: "digit", label: "包含数字", ok: /\d/.test(pwd) },
+    { key: "special", label: "包含特殊字符", ok: /[^A-Za-z0-9]/.test(pwd) },
+  ];
+  const score = rules.filter((r) => r.ok).length;
+  const meta =
+    score <= 1
+      ? { text: "弱", color: "bg-rose-500", textColor: "text-rose-500" }
+      : score === 2
+        ? { text: "一般", color: "bg-amber-500", textColor: "text-amber-500" }
+        : score === 3
+          ? { text: "强", color: "bg-blue-500", textColor: "text-blue-500" }
+          : { text: "极强", color: "bg-emerald-500", textColor: "text-emerald-500" };
+  return { rules, score, meta };
 });
 
 // 表单验证规则
@@ -110,18 +195,3 @@ async function handleSubmit() {
   }
 }
 </script>
-
-<style lang="scss" scoped>
-.page-container {
-  width: 100%;
-  max-width: 800px;
-}
-
-.profile-form {
-  padding-top: 20px;
-}
-
-.form-actions {
-  padding-top: 20px;
-}
-</style>

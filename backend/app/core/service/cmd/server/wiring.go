@@ -158,6 +158,8 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 	loginPolicyService := service.NewLoginPolicyService(ctx, loginPolicyRepo)
 	userCredentialService := service.NewUserCredentialService(ctx, userCredentialRepo)
 	taskService := service.NewTaskService(ctx, taskRepo, userRepo)
+	backupRepo := data.NewBackupRepo(ctx, entClient)
+	backupArchiveService := service.NewBackupArchiveService(ctx, backupRepo, minIOClient)
 	fileService := service.NewFileService(ctx, fileRepo, minIOClient)
 	languageService := service.NewLanguageService(ctx, languageRepo)
 	tenantService := service.NewTenantService(ctx, tenantRepo, tenantUsageRepo, userRepo, userCredentialRepo, roleRepo)
@@ -318,6 +320,7 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		mfaService,
 		userCredentialService,
 		taskService,
+		backupArchiveService,
 		fileService,
 		languageService,
 		tenantService,

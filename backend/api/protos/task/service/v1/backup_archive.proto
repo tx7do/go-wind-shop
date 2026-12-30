@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package task.service.v1;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "go-wind-shop/api/gen/go/task/service/v1;taskv1";
+
+// 平台逻辑备份档案服务（core gRPC 面；admin 网关代理并强制平台超管鉴权）。
+service BackupArchiveService {
+  rpc ListBackupArchives(ListBackupArchivesRequest) returns (ListBackupArchivesResponse) {}
+  rpc VerifyBackupArchive(VerifyBackupArchiveRequest) returns (VerifyBackupArchiveResponse) {}
+  rpc TriggerBackupArchive(TriggerBackupArchiveRequest) returns (TriggerBackupArchiveResponse) {}
+  rpc DeleteBackupArchive(DeleteBackupArchiveRequest) returns (google.protobuf.Empty) {}
+  rpc DownloadBackupArchive(DownloadBackupArchiveRequest) returns (DownloadBackupArchiveResponse) {}
+}
+
+// 备份档案条目（OSS backups 桶对象元数据）
+message BackupArchiveItem {
+  // 对象完整键（如 shop/2026/12/30/backup-20261230-010000.json.gz）
+  string key = 1 [json_name = "key"];
+  // 展示用文件名（键的最后一段）
+  string file_name = 2 [json_name = "fileName"];
+  // 压缩包字节大小
+  int64 size = 3 [json_name = "size"];
+  // 内容类型（如 application/gzip）
+  string content_type = 4 [json_name = "contentType"];
+  // 上传/最后修改时间
+  google.protobuf.Timestamp last_modified = 5 [json_name = "lastModified"];
+  // 对象存储 ETag（完整性参考值）
+  string etag = 6 [json_name = "etag"];
+  // 是否为当前最新一份备份（删除保护基准）
+  bool is_latest = 7 [json_name = "isLatest"];
+}
+
+// 备份档案汇总统计
+message BackupArchiveSummary {
+  int32 total_count = 1 [json_name = "totalCount"];
+  int64 total_size = 2 [json_name = "totalSize"];
+  google.protobuf.Timestamp latest_backup_at = 3 [json_name = "latestBackupAt"];
+  int32 retention_days = 4 [json_name = "retentionDays"];
+  bool retention_enabled = 5 [json_name = "retentionEnabled"];
+  string bucket = 6 [json_name = "bucket"];
+  repeated string covered_tables = 7 [json_name = "coveredTables"];
+  bool storage_configured = 8 [json_name = "storageConfigured"];
+}
+
+// 单表统计（只返回行数，不向前端返回原始行数据）
+message BackupArchiveTableStat {
+  string name = 1 [json_name = "name"];
+  int64 row_count = 2 [json_name = "rowCount"];
+}
+
+message ListBackupArchivesRequest {
+  optional string keyword = 1 [json_name = "keyword"];
+}
+
+message ListBackupArchivesResponse {
+  repeated BackupArchiveItem items = 1 [json_name = "items"];
+  BackupArchiveSummary summary = 2 [json_name = "summary"];
+}
+
+message VerifyBackupArchiveRequest {
+  string key = 1 [json_name = "key"];
+}
+
+message VerifyBackupArchiveResponse {
+  string key = 1 [json_name = "key"];
+  bool valid = 2 [json_name = "valid"];
+  string sha256 = 3 [json_name = "sha256"];
+  int64 raw_size = 4 [json_name = "rawSize"];
+  int64 compressed_size = 5 [json_name = "compressedSize"];
+  string exported_at = 6 [json_name = "exportedAt"];
+  string backup_name = 7 [json_name = "backupName"];
+  repeated BackupArchiveTableStat tables = 8 [json_name = "tables"];
+  repeated string missing_tables = 9 [json_name = "missingTables"];
+  string error_message = 10 [json_name = "errorMessage"];
+}
+
+message TriggerBackupArchiveRequest {
+  optional string name = 1 [json_name = "name"];
+}
+
+message TriggerBackupArchiveResponse {
+  string object_key = 1 [json_name = "objectKey"];
+  string backup_name = 2 [json_name = "backupName"];
+  int64 raw_size = 3 [json_name = "rawSize"];
+  int64 compressed_size = 4 [json_name = "compressedSize"];
+  string exported_at = 5 [json_name = "exportedAt"];
+  repeated string tables = 6 [json_name = "tables"];
+}
+
+message DeleteBackupArchiveRequest {
+  string key = 1 [json_name = "key"];
+}
+
+message DownloadBackupArchiveRequest {
+  string key = 1 [json_name = "key"];
+}
+
+message DownloadBackupArchiveResponse {
+  string content_type = 1 [json_name = "contentType"];
+  string file_name = 2 [json_name = "fileName"];
+  bytes file = 3 [json_name = "file"];
+}

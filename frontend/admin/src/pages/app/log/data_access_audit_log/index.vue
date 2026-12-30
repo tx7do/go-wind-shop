@@ -76,11 +76,12 @@ async function handleServerExport() {
   exporting.value = true;
   try {
     await exportAuditLogsServer(
-      "data_access",
+      'data_access',
       new PaginationQuery({ formValues: latestFormValuesRef.value }),
     );
     ElMessage.success($t("pages.data_access_audit_log.exportServerSuccess"));
   } catch (error: any) {
+    // 原始错误必须留在控制台：用户可见的那句翻译不包含服务端的原因
     console.error("server-side audit export failed", error);
     ElMessage.error(error?.message || $t("pages.data_access_audit_log.exportServerFailed"));
   } finally {

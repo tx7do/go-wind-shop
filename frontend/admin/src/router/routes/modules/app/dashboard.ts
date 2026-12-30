@@ -21,7 +21,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           order: 1,
           affixTab: true,
-          icon: "lucide:area-chart",
+          icon: "lucide:bar-chart-3",
           title: "routes.dashboard.analytics",
           authority: ["sys:platform_admin", "sys:tenant_manager"],
         },
@@ -32,7 +32,7 @@ const routes: RouteRecordRaw[] = [
         component: () => import("@/pages/app/dashboard/workspace/index.vue"),
         meta: {
           order: 2,
-          icon: "lucide:armchair",
+          icon: "lucide:layout-grid",
           title: "routes.dashboard.workspace",
           authority: ["sys:platform_admin", "sys:tenant_manager"],
         },

@@ -8,7 +8,12 @@
       :class="formClass"
     >
       <template v-for="(field, index) in fields" :key="field.field">
-        <ElFormItem v-show="!isFieldHidden(index)" :label="field.label" :prop="String(field.field)">
+        <ElFormItem
+          v-show="!isFieldHidden(index)"
+          :label="field.label"
+          :prop="String(field.field)"
+          :class="{ 'pro-search__item--range': isRangeField(field) }"
+        >
           <template #label>
             <span class="flex items-center gap-1">
               {{ field.label }}
@@ -47,11 +52,28 @@
             v-bind="{ style: { width: '100%' }, clearable: true, ...field.attrs }"
             @keyup.enter="handleSearch"
           >
-            <template v-if="['select', 'radio', 'checkbox'].includes(field.type ?? '')">
+            <template v-if="field.type === 'select'">
+              <template v-for="(opt, idx) in field.options || []" :key="opt.value ?? `${opt.label}-${idx}`">
+                <ElOptionGroup v-if="Array.isArray((opt as any).options)" :label="opt.label">
+                  <ElOption
+                    v-for="sub in (opt as any).options"
+                    :key="sub.value"
+                    :label="sub.label"
+                    :value="sub.value"
+                    :disabled="sub.disabled"
+                  />
+                </ElOptionGroup>
+                <ElOption
+                  v-else
+                  :label="opt.label"
+                  :value="opt.value"
+                  :disabled="opt.disabled"
+                />
+              </template>
+            </template>
+            <template v-else-if="['radio', 'checkbox'].includes(field.type ?? '')">
               <component
-                :is="
-                  field.type === 'select' ? ElOption : field.type === 'radio' ? ElRadio : ElCheckbox
-                "
+                :is="field.type === 'radio' ? ElRadio : ElCheckbox"
                 v-for="opt in field.options"
                 :key="opt.value"
                 :label="opt.label"
@@ -81,16 +103,19 @@
           </ElButton>
 
           <!-- 展开/收起 -->
-          <span
+          <button
             v-if="isExpandable && hasHiddenFields"
+            type="button"
             class="pro-search__collapse-btn"
+            :aria-expanded="expanded"
+            :aria-label="expanded ? t('common.button.collapse') : t('common.button.expand')"
             @click="toggleExpand"
           >
             {{ expanded ? t("common.button.collapse") : t("common.button.expand") }}
             <ElIcon class="ml-1">
               <component :is="expanded ? ArrowUp : ArrowDown" />
             </ElIcon>
-          </span>
+          </button>
         </div>
       </ElFormItem>
     </ElForm>
@@ -106,6 +131,7 @@ import {
   ElInputNumber,
   ElSelect,
   ElOption,
+  ElOptionGroup,
   ElRadio,
   ElCheckbox,
   ElCascader,
@@ -148,6 +174,13 @@ const visible = ref(true);
 function isFieldHidden(index: number): boolean {
   if (!props.isExpandable || expanded.value) return false;
   return index >= (props.showNumber ?? 3);
+}
+
+// 判断是否为范围日期类字段（宽控件在多列网格下占 2 列避免时间截断）
+function isRangeField(field: { type?: string; attrs?: Record<string, any> }): boolean {
+  if (field.type === "daterange") return true;
+  const subType = String(field.attrs?.type ?? "");
+  return ["daterange", "datetimerange", "monthrange", "yearrange"].includes(subType);
 }
 
 // 是否有可展开的隐藏字段
@@ -291,106 +324,153 @@ defineExpose({
 <style lang="scss" scoped>
 .pro-search {
   /* 四边 20px（§2.2 p-5），与列表卡同一档内缩：EP 的 ElForm 自身不带 padding，
-     所以这里只有一个内缩来源（react 端要额外归零 ProComponents 的 24px，本端无此问题）。
-     原 `16px 20px` 上下比左右浅 4px，字段行贴卡片上下边、却与列表内容左右对齐，读起来不一致。 */
+     所以这里只有一个内缩来源（react 端要额外归零 ProComponents 的 24px，本端无此问题）。 */
   padding: 20px;
   background: var(--el-bg-color);
-  /* 描边与投影走 §2.2/§2.3 的卡片档（`--gowind-card-*`，定义见 _element-plus.scss 的
-   * :root 与 html.dark）：不走 `--el-box-shadow-light`，那是浮层用的 12px 全向晕，
-   * 比本端悬浮档还重；静止卡片只需要 1px/2px 的浅落影。骨架卡 .ts-search 是这里的镜像。 */
   border: 1px solid var(--gowind-card-border);
-  /* 卡片圆角 12（§2.4 大容器用 LG）：原先 8 与 .el-input__wrapper 的 8 同档，
-     卡片不比它装的内容更圆；react/vben 的列表卡实测都是 12/控件 8，本端对齐到同一档。
-     骨架卡的 .ts-search 是这里的镜像，两处必须一起改。 */
   border-radius: 12px;
   box-shadow: var(--gowind-card-shadow);
+  /* 启用容器查询：SplitPane 子列表在大屏下同样可能窄于 720px */
+  container-type: inline-size;
+  container-name: pro-search;
 }
 
-// === Grid 布局模式（参考 Vben） ===
-// 列数按容器宽度自适应，不能用视口断点：
-// 本组件常嵌在 ElSplitter 栏位等窄容器里，视口断点会把输入框挤成细条。
-// 列宽下限须同时约束「绝对 240px」和「容器 20%」：只给 240px 下限时超宽容器会
-// 生成大量窄列，字段挤在左侧、按钮被 grid-column:-1 孤立在最右，中间全是空洞。
-// 用 auto-fit（非 auto-fill）：未占用的轨道塌缩为 0 并由 1fr 均分拉伸，
-// 字段少时铺满整行、按钮紧跟在同一行末尾，不会留下空轨道。
-.pro-search--grid {
-  display: grid;
-  // 下限 200px：Splitter 40% 栏（约 550px）扣掉卡片内边距后只剩 ~510px，
-  // 240px 下限时布局解析出的轨道+按钮隐式列会超出容器（权限点管理左栏实测
-  // 溢出 144px）；200px 仍能在超宽容器被 20% 约束压制，不会产生大量窄列。
-  grid-template-columns: repeat(auto-fit, minmax(max(200px, 20%), 1fr));
-  // 兜底：actions 的 grid-column:-1 在 auto-fit 解析异常掉进隐式列时，
-  // 隐式列默认按内容宽（按钮组 ~144px）会把表单撑出容器，这里强制均分
-  grid-auto-columns: 1fr;
-  gap: 16px;
-
-  // 让表单项内容拉伸
-  :deep(.el-form-item__content) {
-    flex: 1;
-    min-width: 0;
-    width: 100%;
-  }
-
-  // 按钮区域包装器 - 靠右对齐。不用 grid-column:-1 强制定到最后一列：
-  // Splitter 首帧宽度未定时 auto-fit 只解析出 1 条显式轨道，-1 会创建按
-  // 内容宽（~144px）的隐式列并把表单撑出容器（权限点管理左栏实测）；
-  // 自然流布局下按钮组跟随最后一个字段，配合 justify-self 永远靠右。
-  :deep(.pro-search__actions-wrapper) {
-    justify-self: end;
-    align-self: end;
-  }
-}
-
-// === Inline 布局模式 ===
+// === 响应式网格布局（grid 与 inline 两模式共用）===
+// 使用 auto-fill + minmax 替代 flex-grow，避免 1~2 个筛选条件时输入框被拉满整屏；
+// 宽范围选择器（daterange/datetimerange）在宽屏占 2 列，操作钮始终贴齐末列右侧。
+.pro-search--grid,
 .pro-search--inline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px 20px;
+  align-items: center;
 
-  // 表单项 - 允许自动换行和拉伸
   :deep(.el-form-item) {
-    flex: 1 1 auto;
-    min-width: 240px;
-    max-width: 100%;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 0;
   }
 
-  // 表单项内容区域
+  :deep(.pro-search__item--range) {
+    grid-column: span 2;
+  }
+
   :deep(.el-form-item__content) {
     min-width: 0;
+    flex: 1 1 auto;
     width: 100%;
   }
 
-  // 输入框宽度自适应
   :deep(.el-input),
   :deep(.el-select),
   :deep(.el-cascader),
   :deep(.el-tree-select),
-  :deep(.el-date-editor) {
+  :deep(.el-date-editor),
+  :deep(.el-input-number) {
     width: 100%;
   }
 
-  // 按钮区域包装器 - 保持固定宽度靠右
+  // 操作按钮区域：靠右对齐，空间不足时落到新行最右侧
   :deep(.pro-search__actions-wrapper) {
-    flex: 0 0 auto !important;
-    margin-left: auto;
-    min-width: fit-content;
+    grid-column: -2 / -1;
+    justify-self: end;
     width: auto;
 
-    // 当空间不足时，按钮区域换到下一行并占满整行
-    @media (max-width: 768px) {
-      margin-left: 0;
-      width: 100%;
-      margin-top: 8px;
+    :deep(.el-form-item__content),
+    .el-form-item__content {
+      flex: 0 0 auto;
+      justify-content: flex-end;
     }
   }
 }
 
-// 窄屏适配：当容器宽度小于 640px 时，表单项占满整行
-@media (max-width: 640px) {
+// 容器查询：窄分栏或平板下优雅降级为单/双列，范围选择器不溢出
+@container pro-search (max-width: 720px) {
+  .pro-search--grid,
   .pro-search--inline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    :deep(.pro-search__item--range) {
+      grid-column: 1 / -1;
+    }
+
     :deep(.el-form-item) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    :deep(.el-form-item__label) {
+      justify-content: flex-start;
+      text-align: left;
+      min-width: 0;
+      padding-bottom: 6px;
+      height: auto;
+      line-height: 1.4;
+      max-width: none;
+    }
+
+    :deep(.pro-search__actions-wrapper) {
+      grid-column: 1 / -1;
+      justify-self: end;
       width: 100%;
-      min-width: unset;
+    }
+
+    :deep(.pro-search__actions) {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+}
+
+// 超窄容器 / 手机视口：单列堆叠
+@container pro-search (max-width: 480px) {
+  .pro-search--grid,
+  .pro-search--inline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pro-search {
+    padding: 16px;
+  }
+
+  .pro-search--grid,
+  .pro-search--inline {
+    grid-template-columns: minmax(0, 1fr);
+
+    :deep(.pro-search__item--range) {
+      grid-column: 1 / -1;
+    }
+
+    :deep(.el-form-item) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    :deep(.el-form-item__label) {
+      justify-content: flex-start;
+      text-align: left;
+      min-width: 0;
+      padding-bottom: 6px;
+      height: auto;
+      line-height: 1.4;
+      max-width: none;
+    }
+
+    :deep(.pro-search__actions-wrapper) {
+      grid-column: 1 / -1;
+      justify-self: end;
+      width: 100%;
+    }
+
+    :deep(.pro-search__actions) {
+      width: 100%;
+      justify-content: flex-end;
+      flex-wrap: wrap;
     }
   }
 }
@@ -404,7 +484,11 @@ defineExpose({
   font-size: 13px;
   user-select: none;
   white-space: nowrap;
-  margin-left: 12px;
+  margin-left: 4px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  height: 32px;
 
   &:hover {
     opacity: 0.85;
@@ -419,9 +503,16 @@ defineExpose({
 
 // === 按钮统一规范 ===
 :deep(.pro-search__actions) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+
   .el-button {
+    margin-left: 0;
     height: 32px;
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 0 16px;
     font-size: 14px;
     line-height: normal;
@@ -453,7 +544,7 @@ defineExpose({
     // 此处仅保留尺寸规范，不覆盖其颜色/背景，确保 text 语义在亮/暗模式下都正确。
     &.is-text {
       height: 32px;
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 0 16px;
       font-size: 14px;
       line-height: normal;
@@ -461,12 +552,15 @@ defineExpose({
   }
 }
 
-// 表单项标签样式优化
+// 表单项标签样式优化：桌面水平布局统一最小宽度并右对齐，使上下行控件左边缘垂直对齐
 :deep(.el-form-item__label) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 76px;
   max-width: 120px;
+  justify-content: flex-end;
+  text-align: right;
 }
 
 :deep(.el-input-number .el-input__inner) {

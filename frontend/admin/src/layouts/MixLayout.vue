@@ -87,7 +87,8 @@ import { useWindowSize } from "@vueuse/core";
 import { useAccessStore } from "@/stores";
 import { isExternal } from "@/utils";
 import { translateRouteTitle } from "@/core/i18n";
-import { preferences, preferencesManager, usePreferences } from "@/core/preferences";
+import { preferences, usePreferences } from "@/core/preferences";
+import { preferencesManager } from "@/core/preferences";
 import SvgIcon from "@/components/SvgIcon/index.vue";
 
 import variables from "@/styles/variables.module.scss";
@@ -154,7 +155,7 @@ const sidebarStyle = computed(() => ({
         position: "absolute" as const,
         zIndex: 1000,
         // 展开时添加阴影
-        ...(isHoverExpanded.value ? { boxShadow: "6px 0 16px rgba(0, 0, 0, 0.08)" } : {}),
+        ...(isHoverExpanded.value ? { boxShadow: "var(--el-box-shadow-light)" } : {}),
       }
     : {}),
 }));

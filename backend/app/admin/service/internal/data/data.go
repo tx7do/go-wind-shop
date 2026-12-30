@@ -334,6 +334,15 @@ func NewTaskServiceClient(ctx *bootstrap.Context, r registry.Discovery) taskV1.T
 	return taskV1.NewTaskServiceClient(cli)
 }
 
+func NewBackupArchiveServiceClient(ctx *bootstrap.Context, r registry.Discovery) taskV1.BackupArchiveServiceClient {
+	cli, err := rpc.CreateGrpcClient(ctx.Context(), r, serviceid.NewDiscoveryName(serviceid.CoreService), ctx.GetConfig())
+	if err != nil {
+		return nil
+	}
+
+	return taskV1.NewBackupArchiveServiceClient(cli)
+}
+
 func NewCategoryServiceClient(ctx *bootstrap.Context, r registry.Discovery) catalogV1.CategoryServiceClient {
 	cli, err := rpc.CreateGrpcClient(ctx.Context(), r, serviceid.NewDiscoveryName(serviceid.CoreService), ctx.GetConfig())
 	if err != nil {
