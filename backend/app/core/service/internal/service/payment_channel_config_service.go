@@ -11,7 +11,7 @@ import (
 
 	paginationV1 "github.com/tx7do/go-crud/api/gen/go/pagination/v1"
 
-	"go-wind-shop/pkg/crypto"
+	"github.com/tx7do/go-utils/crypto"
 	"go-wind-shop/pkg/logx"
 
 	"go-wind-shop/app/core/service/internal/data"

@@ -40,14 +40,14 @@ require (
 	github.com/tx7do/go-utils/aggregator v0.0.5
 	github.com/tx7do/go-utils/captcha v0.0.4
 	github.com/tx7do/go-utils/copierutil v0.0.8
-	github.com/tx7do/go-utils/crypto v0.0.4
+	github.com/tx7do/go-utils/crypto v0.0.6
 	github.com/tx7do/go-utils/doctext v0.1.0
 	github.com/tx7do/go-utils/geoip v1.1.8
 	github.com/tx7do/go-utils/id v0.0.7
 	github.com/tx7do/go-utils/jwtutil v0.0.3
 	github.com/tx7do/go-utils/mailer v0.1.1
 	github.com/tx7do/go-utils/mapper v0.0.4
-	github.com/tx7do/go-utils/netutil v0.1.0
+	github.com/tx7do/go-utils/netutil v0.2.1
 	github.com/tx7do/go-utils/notify v0.0.6
 	github.com/tx7do/go-utils/ossutil v0.1.0
 	github.com/tx7do/go-utils/password v0.0.2

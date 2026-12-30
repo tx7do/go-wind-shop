@@ -12,7 +12,7 @@ import (
 	"github.com/tx7do/kratos-bootstrap/bootstrap"
 	"go-wind-shop/pkg/logx"
 
-	pkgcrypto "go-wind-shop/pkg/crypto"
+	pkgcrypto "github.com/tx7do/go-utils/crypto"
 
 	"go-wind-shop/app/core/service/internal/data/ent"
 	"go-wind-shop/app/core/service/internal/data/ent/notificationchannel"

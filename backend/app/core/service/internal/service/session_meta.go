@@ -10,7 +10,7 @@ import (
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	authenticationV1 "go-wind-shop/api/gen/go/authentication/service/v1"
-	"go-wind-shop/pkg/netutil"
+	"github.com/tx7do/go-utils/netutil"
 
 	identityV1 "go-wind-shop/api/gen/go/identity/service/v1"
 	"go-wind-shop/app/core/service/internal/data"

@@ -15,7 +15,7 @@ import (
 
 	"go-wind-shop/app/admin/service/internal/data"
 	"go-wind-shop/pkg/middleware/auth"
-	"go-wind-shop/pkg/netutil"
+	"github.com/tx7do/go-utils/netutil"
 )
 
 // 验证码相关请求头（H5：登录强制验证码，通过 header 传递以避免改动 proto 与三套前端生成代码）。

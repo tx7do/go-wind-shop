@@ -25,7 +25,7 @@ import (
 	"go-wind-shop/app/core/service/internal/data/ent"
 	"go-wind-shop/app/core/service/internal/data/ent/aiprovider"
 	pkgAi "go-wind-shop/pkg/ai"
-	"go-wind-shop/pkg/crypto"
+	"github.com/tx7do/go-utils/crypto"
 )
 
 const aiContentCallTimeout = 60 * time.Second
