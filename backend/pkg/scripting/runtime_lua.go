@@ -258,24 +258,29 @@ func (c *luaCallback) Call(ctx context.Context, execCtx *Context) (any, error) {
 	errChan := make(chan error, 1)
 	go func() {
 		L.SetContext(timeoutCtx)
-		defer L.SetContext(context.Background()) // 重置 context，避免 LState 残留已取消的 ctx
 
-		L.Push(c.Function)
-		L.Push(contextToLuaTable(L, execCtx))
+		// defer 必须挂在内层闭包里："先重置 ctx、后发结果"。若挂在外层
+		// goroutine 函数上，重置会在 errChan 发送之后才执行，调用方一拿到
+		// 结果就可能复用/归还该 LState，迟到的重置与之构成数据竞争（与
+		// go-scripts/lua withVMContext 的顺序约定一致）。
+		errChan <- func() error {
+			defer L.SetContext(context.Background()) // 重置 context，避免 LState 残留已取消的 ctx
 
-		if err := L.PCall(1, 1, nil); err != nil {
-			errChan <- fmt.Errorf("callback execution error: %w", err)
-			return
-		}
+			L.Push(c.Function)
+			L.Push(contextToLuaTable(L, execCtx))
 
-		ret := L.Get(-1)
-		L.Pop(1)
+			if err := L.PCall(1, 1, nil); err != nil {
+				return fmt.Errorf("callback execution error: %w", err)
+			}
 
-		if ret.Type() == lua.LTBool && !lua.LVAsBool(ret) {
-			errChan <- fmt.Errorf("callback returned false")
-			return
-		}
-		errChan <- nil
+			ret := L.Get(-1)
+			L.Pop(1)
+
+			if ret.Type() == lua.LTBool && !lua.LVAsBool(ret) {
+				return fmt.Errorf("callback returned false")
+			}
+			return nil
+		}()
 	}()
 
 	select {

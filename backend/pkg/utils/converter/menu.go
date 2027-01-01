@@ -1,4 +1,4 @@
-﻿package converter
+package converter
 
 import (
 	"go-wind-shop/pkg/constants"

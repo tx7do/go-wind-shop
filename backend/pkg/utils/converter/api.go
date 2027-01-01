@@ -36,16 +36,6 @@ func (c *ApiPermissionConverter) ConvertCodeByOperationID(operationID string) st
 	}
 
 	action = stringcase.KebabCase(action)
-	switch action {
-	case "list", "get", "retrieve", "query", "exist":
-		action = "view"
-	case "create", "add", "new":
-		action = "create"
-	case "update", "edit", "modify", "change":
-		action = "edit"
-	case "delete", "remove", "del":
-		action = "delete"
-	}
 
 	return resource + ":" + action
 }
