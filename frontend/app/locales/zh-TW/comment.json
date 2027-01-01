@@ -1,0 +1,18 @@
+{
+  "sectionTitle": "評論",
+  "empty": "目前沒有評論，快來搶頭香吧。",
+  "author": "使用者",
+  "reply": "回覆",
+  "replyPlaceholder": "寫下您的回覆...",
+  "postPlaceholder": "分享您對這件商品的看法...",
+  "submit": "發表",
+  "pendingApproval": "您的評論已送出，正在等待審核。",
+  "loginToPost": "請登入後發表評論。",
+  "filterAll": "全部",
+  "filterPositive": "好評",
+  "filterNegative": "中負評",
+  "emptyFiltered": "此篩選下暫無評論",
+  "replyTag": "回覆",
+  "loadMore": "載入更多評論（剩餘 {count} 則）",
+  "collapse": "收合評論"
+}

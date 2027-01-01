@@ -1,0 +1,24 @@
+{
+  "title": "Pengembalian dana saya",
+  "subtitle": "Tinjau permintaan pengembalian dana Anda dan statusnya",
+  "empty": "Anda belum memiliki catatan pengembalian dana.",
+  "table": {
+    "id": "ID Pengembalian",
+    "transactionId": "Transaksi",
+    "amount": "Jumlah",
+    "status": "Status",
+    "createdAt": "Diajukan",
+    "reason": "Alasan"
+  },
+  "status": {
+    "pending": "Diproses",
+    "succeeded": "Dikembalikan",
+    "failed": "Gagal",
+    "status_unspecified": "Tidak diketahui"
+  },
+  "filterAll": "Semua",
+  "totalCount": "{count} catatan",
+  "emptyFiltered": "Tidak ada pengembalian dana yang cocok dengan filter ini",
+  "infoCol": "Info Pengembalian",
+  "refundNo": "Pengembalian #{id}"
+}

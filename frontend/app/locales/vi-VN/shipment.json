@@ -1,0 +1,11 @@
+{
+  "title": "Vận chuyển",
+  "subtitle": "Xem trạng thái giao hàng và hành trình vận chuyển của đơn hàng",
+  "carrier": "Đơn vị vận chuyển",
+  "trackingNumber": "Mã vận đơn",
+  "noTracking": "Chưa có thông tin vận chuyển",
+  "noTrackingDesc": "Đơn hàng này chưa có thông tin vận chuyển, vui lòng quay lại kiểm tra sau",
+  "timeline": {
+    "title": "Lịch sử hành trình"
+  }
+}

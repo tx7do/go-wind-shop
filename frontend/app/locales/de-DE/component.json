@@ -1,0 +1,19 @@
+{
+  "editor": {
+    "markdown": "Markdown",
+    "richtext": "Rich Text",
+    "richText": "Rich Text",
+    "html": "HTML",
+    "code": "Code",
+    "json": "JSON",
+    "text": "Klartext",
+    "edit": "Bearbeiten",
+    "preview": "Vorschau"
+  },
+  "viewer": {
+    "title": "Inhaltsansicht"
+  },
+  "productPlaceholder": {
+    "ariaLabel": "Produkt-Platzhalterillustration"
+  }
+}

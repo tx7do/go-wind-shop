@@ -1,0 +1,24 @@
+{
+  "title": "Meine Erstattungen",
+  "subtitle": "Prüfen Sie Ihre Erstattungsanträge und deren Status",
+  "empty": "Sie haben keine Erstattungseinträge.",
+  "table": {
+    "id": "Erstattungs-ID",
+    "transactionId": "Transaktion",
+    "amount": "Betrag",
+    "status": "Status",
+    "createdAt": "Angefordert am",
+    "reason": "Grund"
+  },
+  "status": {
+    "pending": "In Bearbeitung",
+    "succeeded": "Erstattet",
+    "failed": "Fehlgeschlagen",
+    "status_unspecified": "Unbekannt"
+  },
+  "filterAll": "Alle",
+  "totalCount": "{count} Einträge",
+  "emptyFiltered": "Keine Erstattungen entsprechen diesem Filter",
+  "infoCol": "Erstattungsinfo",
+  "refundNo": "Erstattung #{id}"
+}

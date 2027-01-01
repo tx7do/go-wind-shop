@@ -1,0 +1,11 @@
+{
+  "title": "Logística",
+  "subtitle": "Veja o status de entrega e o histórico de rastreamento do seu pedido",
+  "carrier": "Transportadora",
+  "trackingNumber": "Código de rastreamento",
+  "noTracking": "Sem informações de logística",
+  "noTrackingDesc": "Nenhum registro de logística foi gerado para este pedido ainda; verifique novamente mais tarde",
+  "timeline": {
+    "title": "Histórico de rastreamento"
+  }
+}

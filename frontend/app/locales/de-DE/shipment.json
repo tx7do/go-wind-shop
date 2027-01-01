@@ -1,0 +1,11 @@
+{
+  "title": "Logistik",
+  "subtitle": "Sehen Sie den Lieferstatus und den Sendungsverlauf Ihrer Bestellung ein",
+  "carrier": "Versanddienstleister",
+  "trackingNumber": "Sendungsnummer",
+  "noTracking": "Keine Logistikinformationen",
+  "noTrackingDesc": "Für diese Bestellung wurde noch kein Logistikeintrag erstellt. Bitte schauen Sie später noch einmal vorbei.",
+  "timeline": {
+    "title": "Sendungsverlauf"
+  }
+}

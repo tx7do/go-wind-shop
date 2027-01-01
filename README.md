@@ -23,7 +23,7 @@ GoWind Shop is an enterprise-grade multi-language e-commerce platform built for 
 
 ## Highlights
 
-- **Multi-language native support**: i18n-based multi-language content distribution, designed for cross-border scenarios.
+- **14 Languages & RTL Ready**: built-in language packs mirrored across the admin console (`frontend/admin`), storefront (`frontend/app`), and backend seed data (`zh-CN`, `en-US`, `zh-TW`, `ja-JP`, `ko-KR`, `es-ES`, `fr-FR`, `ar-SA`, `de-DE`, `pt-BR`, `ru-RU`, `vi-VN`, `th-TH`, `id-ID`); RTL layout foundation (`dir="rtl"` sync, logical shell CSS, LTR-only isolation for code/editors/URLs) switches automatically for `ar-SA`.
 - **Contract-driven (Protobuf-first)**: interfaces, data models, and error codes use proto as the single source of truth, auto-generating Go / TypeScript / OpenAPI.
 - **Three-service BFF architecture**: `admin` / `app` thin gateways plus a `core` implementation, decoupling business logic from the transport layer.
 - **Full-stack code generation**: Ent schema → ORM, one-click CRUD scaffolding.

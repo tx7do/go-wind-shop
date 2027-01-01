@@ -1,0 +1,63 @@
+{
+  "recipientTitle": "Informations de livraison",
+  "recipientDesc": "Veuillez fournir des coordonnées de livraison exactes afin que votre commande puisse être livrée.",
+  "recipientName": "Nom du destinataire",
+  "recipientNamePlaceholder": "Entrez le nom du destinataire",
+  "recipientPhone": "Téléphone du destinataire",
+  "recipientPhonePlaceholder": "Entrez le téléphone du destinataire",
+  "shippingAddress": "Adresse de livraison",
+  "shippingAddressPlaceholder": "Entrez l'adresse de livraison complète",
+  "summary": "Récapitulatif de la commande",
+  "placeOrder": "Passer la commande",
+  "orderCreated": "Commande créée.",
+  "paymentSuccess": "Paiement effectué.",
+  "disclaimer": "En passant cette commande, vous acceptez les conditions de la place de marché.",
+  "errors": {
+    "invalidForm": "Veuillez compléter les informations de livraison.",
+    "emptyCart": "Votre panier est vide ; impossible de passer la commande.",
+    "orderFailed": "Échec de la création de la commande. Veuillez réessayer plus tard.",
+    "paymentFailed": "Échec du paiement. Veuillez réessayer plus tard.",
+    "noChannel": "Veuillez d'abord sélectionner un mode de paiement."
+  },
+  "steps": {
+    "cart": "Panier",
+    "confirm": "Vérifier la commande",
+    "pay": "Paiement en ligne",
+    "done": "Terminé"
+  },
+  "useSavedAddress": "Choisir dans le carnet d'adresses",
+  "noSavedAddress": "Aucune adresse enregistrée. Ajoutez-en une dans Mon profil - Adresses de livraison.",
+  "couponLabel": "Coupon",
+  "couponPlaceholder": "Sélectionner un coupon",
+  "couponNone": "Aucun coupon",
+  "couponItem": "Coupon {id}",
+  "discount": "Remise",
+  "promotion": "Promotion",
+  "payChannels": {
+    "label": "Mode de paiement",
+    "mock": "Paiement simulé (démo)",
+    "wechat": "WeChat Pay",
+    "alipay": "Alipay",
+    "sandboxBadge": "Bac à sable",
+    "empty": "Aucun canal de paiement en ligne n'est encore disponible. Veuillez contacter l'assistance.",
+    "wechatH5": "WeChat Pay H5 (mobile)"
+  },
+  "payDialog": {
+    "title": "Paiement",
+    "qrHint": "Scannez le code QR avec WeChat pour payer",
+    "qrAlt": "Code QR WeChat Pay",
+    "redirectHint": "La page de paiement Alipay s'est ouverte dans une nouvelle fenêtre. Cette page se mettra à jour automatiquement une fois le paiement effectué.",
+    "reopenPayPage": "Rouvrir la page de paiement",
+    "mockHint": "Il s'agit d'un canal simulé — aucun argent réel n'est impliqué. Cliquez ci-dessous pour simuler un paiement réussi.",
+    "mockConfirm": "Simuler un paiement réussi",
+    "polling": "En attente du résultat du paiement…",
+    "payLater": "Payer plus tard",
+    "laterHint": "Votre commande est enregistrée. Vous pourrez payer plus tard depuis « Mes commandes ».",
+    "timeout": "Délai d'attente du paiement dépassé. La commande reste en attente ; vous pouvez payer plus tard.",
+    "failed": "Le paiement n'a pas été effectué. Veuillez réessayer."
+  },
+  "manageAddresses": "Gérer les adresses",
+  "subtotal": "Sous-total",
+  "amountDue": "Montant dû",
+  "orderNo": "Commande #{id}"
+}

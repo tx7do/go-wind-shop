@@ -1,0 +1,32 @@
+{
+  "about": {
+    "title": "Về chúng tôi",
+    "description": "Tìm hiểu về đội ngũ và sứ mệnh của WindShop",
+    "item1": "Trang này đang được xây dựng. Vui lòng liên hệ chăm sóc khách hàng nếu bạn có thắc mắc.",
+    "item2": "Chúng tôi sẽ sớm bổ sung nội dung giới thiệu đầy đủ."
+  },
+  "contact": {
+    "title": "Liên hệ",
+    "description": "Kết nối với WindShop",
+    "item1": "Trang này đang được xây dựng. Vui lòng liên hệ chăm sóc khách hàng nếu bạn có thắc mắc.",
+    "item2": "Chúng tôi sẽ sớm bổ sung thông tin liên hệ đầy đủ."
+  },
+  "disclaimer": {
+    "title": "Tuyên bố miễn trừ trách nhiệm",
+    "description": "Tuyên bố miễn trừ trách nhiệm của WindShop",
+    "item1": "Trang này đang được xây dựng. Vui lòng liên hệ chăm sóc khách hàng nếu bạn có thắc mắc.",
+    "item2": "Chúng tôi sẽ sớm bổ sung nội dung tuyên bố miễn trừ trách nhiệm đầy đủ."
+  },
+  "privacy": {
+    "title": "Chính sách bảo mật",
+    "description": "Chính sách bảo vệ quyền riêng tư của WindShop",
+    "item1": "Trang này đang được xây dựng. Vui lòng liên hệ chăm sóc khách hàng nếu bạn có thắc mắc.",
+    "item2": "Chúng tôi sẽ sớm bổ sung nội dung chính sách bảo mật đầy đủ."
+  },
+  "terms": {
+    "title": "Điều khoản dịch vụ",
+    "description": "Điều khoản dịch vụ của WindShop",
+    "item1": "Trang này đang được xây dựng. Vui lòng liên hệ chăm sóc khách hàng nếu bạn có thắc mắc.",
+    "item2": "Chúng tôi sẽ sớm bổ sung nội dung điều khoản dịch vụ đầy đủ."
+  }
+}

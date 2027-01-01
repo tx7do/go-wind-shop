@@ -1,0 +1,49 @@
+{
+  "title": "배송지",
+  "subtitle": "주소록 관리",
+  "empty": "아직 등록된 배송지가 없습니다.",
+  "add": "주소 추가",
+  "edit": "편집",
+  "delete": "삭제",
+  "setDefault": "기본 주소로 설정",
+  "defaultBadge": "기본",
+  "form": {
+    "titleAdd": "배송지 추가",
+    "titleEdit": "배송지 편집",
+    "recipientName": "받는 분",
+    "recipientNamePlaceholder": "받는 분 이름을 입력하세요",
+    "recipientPhone": "연락처",
+    "recipientPhonePlaceholder": "받는 분 연락처를 입력하세요",
+    "region": "지역",
+    "regionPlaceholder": "시/도 / 시/군/구",
+    "detailAddress": "상세 주소",
+    "detailAddressPlaceholder": "도로명, 건물명, 동/호수",
+    "postalCode": "우편번호",
+    "postalCodePlaceholder": "우편번호 (선택)",
+    "tag": "태그",
+    "tagPlaceholder": "예: 집, 회사, 학교 (선택)",
+    "isDefault": "기본 배송지로 설정",
+    "save": "저장",
+    "cancel": "취소"
+  },
+  "confirm": {
+    "delete": "이 배송지를 삭제하시겠습니까?"
+  },
+  "result": {
+    "created": "주소가 추가되었습니다.",
+    "updated": "주소가 수정되었습니다.",
+    "deleted": "주소가 삭제되었습니다.",
+    "defaultSet": "기본 배송지로 설정되었습니다."
+  },
+  "errors": {
+    "invalidForm": "받는 분, 연락처, 상세 주소를 모두 입력해 주세요.",
+    "createFailed": "주소 추가에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "updateFailed": "주소 수정에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "deleteFailed": "주소 삭제에 실패했습니다. 잠시 후 다시 시도해 주세요."
+  },
+  "tagPresets": {
+    "home": "집",
+    "company": "회사",
+    "school": "학교"
+  }
+}

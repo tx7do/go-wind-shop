@@ -32,10 +32,21 @@ defineProps({
 const { locale, t } = useI18n();
 
 // 可用语言列表
-const availableLanguages = [
-  { code: "zh-CN" as SupportedLanguagesType, name: "简体中文", locale: "zh-CN" },
-  { code: "en-US" as SupportedLanguagesType, name: "English", locale: "en-US" },
-  { code: "ja-JP" as SupportedLanguagesType, name: "日本語", locale: "ja-JP" },
+const availableLanguages: { code: SupportedLanguagesType; name: string; locale: string }[] = [
+  { code: "zh-CN", name: "简体中文", locale: "zh-CN" },
+  { code: "zh-TW", name: "繁體中文", locale: "zh-TW" },
+  { code: "en-US", name: "English", locale: "en-US" },
+  { code: "ja-JP", name: "日本語", locale: "ja-JP" },
+  { code: "ko-KR", name: "한국어", locale: "ko-KR" },
+  { code: "es-ES", name: "Español", locale: "es-ES" },
+  { code: "fr-FR", name: "Français", locale: "fr-FR" },
+  { code: "ar-SA", name: "العربية", locale: "ar-SA" },
+  { code: "de-DE", name: "Deutsch", locale: "de-DE" },
+  { code: "pt-BR", name: "Português", locale: "pt-BR" },
+  { code: "ru-RU", name: "Русский", locale: "ru-RU" },
+  { code: "vi-VN", name: "Tiếng Việt", locale: "vi-VN" },
+  { code: "th-TH", name: "ไทย", locale: "th-TH" },
+  { code: "id-ID", name: "Bahasa Indonesia", locale: "id-ID" },
 ];
 
 /**

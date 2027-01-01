@@ -8,6 +8,7 @@ import {
 } from '@/core/preferences'
 import { usePreferences } from '@/core/preferences/use-preferences'
 import type { Preferences, ThemeModeType } from '@/core/preferences/types'
+import { SUPPORTED_LOCALES } from '@/utils/locale'
 
 import {
   Sheet,
@@ -51,11 +52,7 @@ const themeModes = computed<{ label: string; value: ThemeModeType; icon: typeof 
 ])
 
 // 语言选项
-const locales = [
-  { label: '中文', value: 'zh-CN' },
-  { label: 'English', value: 'en-US' },
-  { label: '日本語', value: 'ja-JP' },
-]
+const locales = SUPPORTED_LOCALES.map((item) => ({ label: item.name, value: item.code }))
 
 // 页面切换动画选项
 const transitionOptions = computed(() => [

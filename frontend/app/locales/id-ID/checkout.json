@@ -1,0 +1,63 @@
+{
+  "recipientTitle": "Detail pengiriman",
+  "recipientDesc": "Harap berikan detail pengiriman yang akurat agar pesanan Anda dapat diantar.",
+  "recipientName": "Nama penerima",
+  "recipientNamePlaceholder": "Masukkan nama penerima",
+  "recipientPhone": "Nomor telepon penerima",
+  "recipientPhonePlaceholder": "Masukkan nomor telepon penerima",
+  "shippingAddress": "Alamat pengiriman",
+  "shippingAddressPlaceholder": "Masukkan alamat pengiriman lengkap",
+  "summary": "Ringkasan pesanan",
+  "placeOrder": "Buat pesanan",
+  "orderCreated": "Pesanan dibuat.",
+  "paymentSuccess": "Pembayaran selesai.",
+  "disclaimer": "Dengan membuat pesanan ini, Anda menyetujui ketentuan marketplace.",
+  "errors": {
+    "invalidForm": "Harap lengkapi detail pengiriman.",
+    "emptyCart": "Keranjang Anda kosong; pesanan tidak dapat dibuat.",
+    "orderFailed": "Gagal membuat pesanan. Silakan coba lagi nanti.",
+    "paymentFailed": "Pembayaran gagal. Silakan coba lagi nanti.",
+    "noChannel": "Silakan pilih metode pembayaran terlebih dahulu."
+  },
+  "steps": {
+    "cart": "Keranjang",
+    "confirm": "Tinjau pesanan",
+    "pay": "Pembayaran online",
+    "done": "Selesai"
+  },
+  "useSavedAddress": "Pilih dari buku alamat",
+  "noSavedAddress": "Belum ada alamat tersimpan. Tambahkan di Profil Saya - Alamat pengiriman.",
+  "couponLabel": "Kupon",
+  "couponPlaceholder": "Pilih kupon",
+  "couponNone": "Tanpa kupon",
+  "couponItem": "Kupon {id}",
+  "discount": "Diskon",
+  "promotion": "Promo",
+  "payChannels": {
+    "label": "Metode pembayaran",
+    "mock": "Pembayaran simulasi (demo)",
+    "wechat": "WeChat Pay",
+    "alipay": "Alipay",
+    "sandboxBadge": "Sandbox",
+    "empty": "Belum ada saluran pembayaran online yang tersedia. Silakan hubungi dukungan.",
+    "wechatH5": "WeChat Pay H5 (seluler)"
+  },
+  "payDialog": {
+    "title": "Checkout",
+    "qrHint": "Pindai kode QR dengan WeChat untuk membayar",
+    "qrAlt": "Kode QR WeChat Pay",
+    "redirectHint": "Kasir Alipay dibuka di jendela baru. Halaman ini akan diperbarui otomatis setelah dibayar.",
+    "reopenPayPage": "Buka kembali halaman pembayaran",
+    "mockHint": "Ini adalah saluran simulasi — tidak ada uang sungguhan yang terlibat. Klik di bawah untuk menyimulasikan pembayaran berhasil.",
+    "mockConfirm": "Simulasikan pembayaran berhasil",
+    "polling": "Menunggu hasil pembayaran…",
+    "payLater": "Bayar nanti",
+    "laterHint": "Pesanan Anda tersimpan. Anda dapat membayar nanti dari \"Pesanan Saya\".",
+    "timeout": "Waktu tunggu pembayaran habis. Pesanan tetap tertunda; Anda dapat membayar nanti.",
+    "failed": "Pembayaran tidak selesai. Silakan coba lagi."
+  },
+  "manageAddresses": "Kelola alamat",
+  "subtotal": "Subtotal",
+  "amountDue": "Total tagihan",
+  "orderNo": "Pesanan #{id}"
+}

@@ -1,0 +1,680 @@
+{
+  "moduleName": "إدارة الكتالوج",
+  "common": {
+    "multilingual": "معلومات متعددة اللغات",
+    "configuredLocales": "اللغات المهيّأة",
+    "unset": "غير محدد",
+    "saveChanges": "حفظ التغييرات",
+    "sortOrderRequired": "يرجى إدخال ترتيب الفرز",
+    "allStatus": "جميع الحالات",
+    "allProducts": "جميع المنتجات",
+    "productRef": "منتج #{id}",
+    "userRef": "مستخدم #{id}"
+  },
+  "category": {
+    "moduleName": "إدارة الفئات",
+    "name": "اسم الفئة",
+    "slug": "الاسم اللطيف للفئة",
+    "description": "وصف الفئة",
+    "fullPath": "المسار الكامل",
+    "sortOrder": "ترتيب الفرز",
+    "parent": "الفئة الرئيسية",
+    "createdAt": "تاريخ الإنشاء",
+    "imageUrl": "رابط الصورة (URL)",
+    "namePlaceholder": "أدخل اسم الفئة",
+    "parentPlaceholder": "اتركه فارغاً للفئة الرئيسية",
+    "sortOrderPlaceholder": "تظهر الأرقام الأصغر أولاً",
+    "imageUrlPlaceholder": "أدخل رابط الصورة أو مسار الموقع، مثل: /demo-images/cat-home.webp",
+    "level": "مستوى الفئة",
+    "levelAll": "جميع المستويات",
+    "levelRoot": "فئة رئيسية",
+    "levelChild": "فئة فرعية",
+    "expandAll": "توسيع الكل",
+    "collapseAll": "طي الكل",
+    "subItemsCount": "{count} عنصر فرعي",
+    "addChild": "عنصر فرعي",
+    "button": {
+      "create": "إنشاء فئة",
+      "update": "تعديل الفئة"
+    }
+  },
+  "brand": {
+    "moduleName": "إدارة العلامات التجارية",
+    "name": "اسم العلامة التجارية",
+    "slug": "الاسم اللطيف للعلامة التجارية",
+    "description": "وصف العلامة التجارية",
+    "logoUrl": "رابط شعار العلامة التجارية (URL)",
+    "sortOrder": "ترتيب الفرز",
+    "createdAt": "تاريخ الإنشاء",
+    "namePlaceholder": "أدخل اسم العلامة التجارية",
+    "slugPlaceholder": "أدخل الاسم اللطيف للعلامة التجارية، مثل: windbell",
+    "logoUrlPlaceholder": "أدخل رابط الصورة أو مسار الموقع، مثل: /demo-images/brand-100.webp",
+    "button": {
+      "create": "إنشاء علامة تجارية",
+      "update": "تعديل العلامة التجارية"
+    }
+  },
+  "product": {
+    "moduleName": "إدارة المنتجات",
+    "settings": "الإعدادات",
+    "name": "اسم المنتج",
+    "slug": "الاسم اللطيف للمنتج",
+    "shortDescription": "وصف مختصر",
+    "longDescription": "وصف تفصيلي",
+    "status": "حالة المنتج",
+    "category": "الفئة",
+    "brand": "العلامة التجارية",
+    "sortOrder": "ترتيب الفرز",
+    "imageUrl": "رابط الصورة (URL)",
+    "createdAt": "تاريخ الإنشاء",
+    "salesEntry": "معلومات المبيعات",
+    "button": {
+      "create": "إنشاء منتج",
+      "update": "تعديل المنتج"
+    },
+    "aiGenerate": "كتابة المحتوى بالذكاء الاصطناعي (AI)",
+    "aiNeedName": "املأ اسم المنتج أولاً (أو تلميحاً مختصراً على الأقل)",
+    "aiGenerateSuccess": "تم إنشاء المحتوى وتعبئته في النموذج",
+    "aiGenerateFailed": "فشل الإنشاء بالذكاء الاصطناعي (AI). يرجى إعداد مزود في «مزودو الذكاء الاصطناعي» أولاً",
+    "aiOverwriteConfirm": "سيؤدي هذا إلى الكتابة فوق الوصف المختصر/التفصيلي الحالي. هل تريد المتابعة؟",
+    "discardConfirm": "لديك تغييرات غير محفوظة. هل تريد المغادرة دون حفظ؟",
+    "tabContent": "البيانات الأساسية والتفاصيل",
+    "tabSales": "المبيعات و SKU",
+    "saveProduct": "حفظ المنتج",
+    "basicMultilingual": "معلومات أساسية متعددة اللغات",
+    "filledCount": "تمت تعبئة {filled}/{total}",
+    "filledTag": "مكتمل",
+    "oneClickTranslate": "ترجمة",
+    "translateNeedSource": "أدخل اسماً أو وصفاً بأي لغة قبل الترجمة",
+    "translateSuccess": "تمت الترجمة من {src} إلى {target}",
+    "translateFailed": "فشلت الترجمة. يرجى التحقق من خدمة الترجمة في الخادم أو الشبكة",
+    "nameRequired": "يرجى إدخال اسم المنتج",
+    "namePlaceholder": "أدخل اسم المنتج",
+    "slugPlaceholder": "مثل: p-119",
+    "slugSearchPlaceholder": "أدخل الاسم اللطيف، مثل: p-119",
+    "shortDescPlaceholder": "لخّص أبرز نقاط البيع في جملة واحدة (تظهر في البطاقات ونتائج البحث)",
+    "longDescPlaceholder": "أدخل وصف المنتج التفصيلي...",
+    "coverImage": "صورة الغلاف",
+    "coverLoadFailed": "فشل تحميل الصورة",
+    "coverEmpty": "لا توجد معاينة للغلاف",
+    "coverUrlPlaceholder": "/demo-images/prod-119.webp أو رابط URL كامل",
+    "publishSettings": "إعدادات النشر",
+    "ownership": "التصنيف",
+    "categoryPlaceholder": "اختر الفئة",
+    "brandPlaceholder": "اختر العلامة التجارية",
+    "creatingDraftForSku": "جارٍ إنشاء مسودة للمنتج لتفعيل إعداد SKU...",
+    "wizard": {
+      "basic": "المعلومات الأساسية",
+      "sales": "معلومات المبيعات",
+      "rich": "محتوى غني",
+      "prev": "السابق",
+      "next": "التالي",
+      "needSaveFirst": "احفظ المعلومات الأساسية أولاً (انقر «التالي» لإنشاء المنتج تلقائياً) قبل الانتقال إلى الخطوات التالية"
+    },
+    "salesInfo": {
+      "specSection": "السمات والمواصفات",
+      "skuSection": "تفاصيل SKU",
+      "addSpec": "+ إضافة مواصفة",
+      "addValue": "إضافة قيمة",
+      "newValuePrompt": "أدخل اسماً جديداً للقيمة لـ «{0}»",
+      "specValuePlaceholder": "اختر قيم المواصفات من القاموس",
+      "specEmptyTip": "لم يتم تحديد مواصفات بيع بعد. بدون مواصفات سيتم إنشاء SKU «افتراضي» واحد.",
+      "defaultSpec": "المواصفة الافتراضية",
+      "specCombo": "تركيبة المواصفات",
+      "price": "السعر (CNY)",
+      "pricePlaceholder": "غير مسعّر",
+      "stock": "المخزون",
+      "skuCode": "رمز SKU",
+      "skuCodePlaceholder": "يُنشأ تلقائياً، قابل للتعديل",
+      "batchApply": "تطبيق جماعي",
+      "batchPrice": "سعر جماعي",
+      "batchStock": "مخزون جماعي",
+      "applyAll": "تطبيق على الكل",
+      "clear": "مسح الأسعار",
+      "matrixTip": "تُنشأ تركيبات المواصفات من المواصفات المحددة؛ وتُسجل تغييرات المخزون في وحدات SKU الحالية ضمن سجل المخزون كفروقات.",
+      "adjustRemark": "تم تعديل المخزون من محرر المنتج",
+      "needProductFirst": "احفظ المنتج في «المعلومات الأساسية» أولاً (انقر «التالي» للإنشاء تلقائياً)، ثم عدّل معلومات المبيعات.",
+      "errorRows": "فشل حفظ صفوف SKU",
+      "errorDelete": "فشل حذف SKU #{0}"
+    }
+  },
+  "productAttribute": {
+    "moduleName": "إدارة السمات",
+    "name": "اسم السمة",
+    "sortOrder": "ترتيب الفرز",
+    "createdAt": "تاريخ الإنشاء",
+    "namePlaceholder": "أدخل اسم السمة",
+    "values": "القيم",
+    "button": {
+      "create": "إنشاء سمة",
+      "update": "تعديل السمة"
+    }
+  },
+  "productAttributeValue": {
+    "moduleName": "إدارة قيم السمات",
+    "displayName": "اسم قيمة السمة",
+    "sortOrder": "ترتيب الفرز",
+    "createdAt": "تاريخ الإنشاء",
+    "noAttributeContext": "تنتمي قيم السمات إلى سمة محددة. اختر سمة من إدارة السمات أولاً",
+    "goAttributes": "الانتقال إلى إدارة السمات",
+    "button": {
+      "create": "إنشاء قيمة سمة",
+      "update": "تعديل قيمة السمة"
+    },
+    "currentAttribute": "السمة الحالية: {name} (جميع القيم التابعة لها)"
+  },
+  "sku": {
+    "moduleName": "إدارة SKU",
+    "skuCode": "رمز SKU",
+    "stockQty": "كمية المخزون",
+    "productId": "المنتج",
+    "createdAt": "تاريخ الإنشاء",
+    "skuCodePlaceholder": "أدخل رمز SKU، مثل: VISTA-1115",
+    "outOfStock": "نفدت الكمية · 0",
+    "lowStockBadge": "منخفض · {qty}",
+    "button": {
+      "create": "إنشاء SKU",
+      "update": "تعديل SKU"
+    }
+  },
+  "lowStock": {
+    "moduleName": "إدارة المخزون المنخفض",
+    "title": "إدارة المخزون المنخفض",
+    "threshold": "حد المخزون",
+    "alert": "هذا عرض لمراقبة المخزون المنخفض يعرض وحدات SKU التي يقل مخزونها عن الحد المحدد. يطابق هذا الحد عتبة الفحص في مهمة تنبيه المخزون الدورية؛ استخدم هذا العرض لتحديد العناصر التي تحتاج إلى إعادة تعبئة."
+  },
+  "order": {
+    "moduleName": "إدارة الطلبات",
+    "title": "إدارة الطلبات",
+    "detailTitle": "تفاصيل الطلب",
+    "orderItemsTitle": "تفاصيل عناصر الطلب",
+    "id": "رقم الطلب (ID)",
+    "userId": "رقم المستخدم (ID)",
+    "totalAmount": "المبلغ الإجمالي",
+    "originalAmount": "المبلغ الأصلي",
+    "discountAmount": "مبلغ الخصم",
+    "currency": "العملة",
+    "status": "حالة الطلب",
+    "recipientName": "اسم المستلم",
+    "recipientPhone": "رقم هاتف المستلم",
+    "shippingAddress": "عنوان الشحن",
+    "createdAt": "تاريخ الإنشاء",
+    "updatedAt": "تاريخ التحديث",
+    "statusTransition": "إجراء الحالة",
+    "close": "إغلاق الطلب",
+    "cancel": "إلغاء الطلب",
+    "cancelConfirm": "هل تريد إلغاء هذا الطلب غير المدفوع؟ سيتم تحرير المخزون المحجوز.",
+    "orderItems": {
+      "id": "رقم عنصر الطلب (ID)",
+      "skuId": "رقم SKU (ID)",
+      "quantity": "الكمية",
+      "unitPrice": "سعر الوحدة",
+      "subtotal": "المجموع الفرعي",
+      "skuSnapshot": "لقطة SKU",
+      "createdAt": "تاريخ الإنشاء"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "غير معروف",
+      "PENDING_PAYMENT": "بانتظار الدفع",
+      "PAID": "مدفوع",
+      "CANCELLED": "ملغي",
+      "FULFILLED": "تم التنفيذ",
+      "CLOSED": "مغلق"
+    }
+  },
+  "paymentTransaction": {
+    "moduleName": "معاملات الدفع",
+    "title": "مراقبة معاملات الدفع",
+    "id": "رقم المعاملة (ID)",
+    "orderId": "رقم الطلب (ID)",
+    "userId": "رقم المستخدم (ID)",
+    "amount": "المبلغ",
+    "currency": "العملة",
+    "status": "حالة الدفع",
+    "paymentMethod": "طريقة الدفع",
+    "businessType": "نوع العملية",
+    "createdAt": "تاريخ الإنشاء",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "غير معروف",
+      "PENDING": "معلّق",
+      "SUCCEEDED": "ناجح",
+      "FAILED": "فاشل",
+      "REFUNDED": "مُسترد"
+    },
+    "methodLabel": {
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "BALANCE": "الرصيد",
+      "CARD": "بطاقة",
+      "MOCK": "تجريبي"
+    },
+    "businessTypeLabel": {
+      "BUSINESS_TYPE_CONSUME": "شراء",
+      "BUSINESS_TYPE_REFUND": "استرداد",
+      "BUSINESS_TYPE_RECHARGE": "شحن رصيد"
+    }
+  },
+  "refund": {
+    "moduleName": "إدارة الاستردادات",
+    "title": "مراقبة معاملات الاسترداد",
+    "id": "رقم الاسترداد (ID)",
+    "transactionId": "رقم المعاملة (ID)",
+    "amount": "مبلغ الاسترداد",
+    "currency": "العملة",
+    "status": "حالة الاسترداد",
+    "businessRefId": "المرجع التجاري",
+    "createdAt": "تاريخ الإنشاء",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "غير معروف",
+      "PENDING": "قيد المعالجة",
+      "SUCCEEDED": "ناجح",
+      "FAILED": "فاشل"
+    }
+  },
+  "financeOverview": {
+    "title": "نظرة عامة مالية",
+    "disclaimer": "ملاحظة: المدفوعات حالياً عبارة عن محاكاة تجريبية (نجاح قسري). المبالغ أدناه هي عينات عرض وليست بيانات تسوية فعلية، ولا يجب استخدامها في المطابقة المالية.",
+    "metricCardTransactionVolumeTitle": "حجم المعاملات (عينة)",
+    "metricCardTransactionVolumeDesc": "مجموع مبالغ المدفوعات الناجحة الأخيرة",
+    "metricCardRefundVolumeTitle": "حجم الاستردادات (عينة)",
+    "metricCardRefundVolumeDesc": "مجموع مبالغ الاستردادات الناجحة الأخيرة",
+    "metricCardNetRevenueTitle": "صافي الإيرادات (عينة)",
+    "metricCardNetRevenueDesc": "حجم المعاملات مطروحاً منه حجم الاستردادات",
+    "chartTrendTitle": "اتجاه حجم المعاملات",
+    "chartTrendDesc": "مبلغ المدفوعات الناجحة المجمّع يومياً",
+    "chartTxStatusTitle": "توزيع حجم حالات الدفع",
+    "chartTxStatusDesc": "حصة المبلغ حسب حالة معاملة الدفع",
+    "exportOrders": "تصدير الطلبات (XLSX)"
+  },
+  "shipment": {
+    "moduleName": "إدارة الشحنات",
+    "title": "إدارة الشحنات",
+    "id": "رقم الشحنة (ID)",
+    "orderId": "الطلب المرتبط",
+    "carrier": "شركة الشحن",
+    "trackingNumber": "رقم التتبع",
+    "status": "حالة الشحنة",
+    "createdAt": "تاريخ الإنشاء",
+    "fulfill": "شحن",
+    "deliver": "تعيين كمُسلَّم",
+    "create": {
+      "title": "إنشاء شحنة",
+      "orderId": "الطلب المرتبط",
+      "orderIdPlaceholder": "اختر طلباً للشحن",
+      "carrier": "شركة الشحن",
+      "carrierPlaceholder": "أدخل شركة الشحن",
+      "trackingNumber": "رقم التتبع",
+      "trackingNumberPlaceholder": "أدخل رقم التتبع"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "غير معروف",
+      "PENDING": "معلّق",
+      "SHIPPED": "تم الشحن",
+      "DELIVERED": "تم التوصيل"
+    },
+    "confirm": {
+      "fulfill": "هل تؤكد شحن هذه الشحنة؟ سيتم تعيين الطلب المرتبط كمُنفّذ.",
+      "deliver": "هل تؤكد توصيل هذه الشحنة؟ سيتم إنهاء مسار الشحن."
+    }
+  },
+  "couponTemplate": {
+    "moduleName": "قالب القسيمة",
+    "title": "إدارة قوالب القسائم",
+    "discountType": "نوع الخصم",
+    "discountValue": "قيمة الخصم (سنت)",
+    "discountPercentage": "نسبة الخصم",
+    "validFrom": "صالحة من",
+    "validUntil": "صالحة حتى",
+    "maxRedemptions": "الحد الأقصى للاستبدال",
+    "maxRedemptionsPerUser": "الحد الأقصى لكل مستخدم",
+    "redeemedCount": "عدد مرات الاستبدال",
+    "status": "الحالة",
+    "claimable": "قابلة للمطالبة",
+    "claimableLabel": {
+      "true": "قابلة للمطالبة",
+      "false": "غير قابلة للمطالبة"
+    },
+    "currency": "العملة",
+    "createdAt": "تاريخ الإنشاء",
+    "button": {
+      "create": "إنشاء قالب قسيمة",
+      "update": "تعديل قالب القسيمة"
+    },
+    "typeLabel": {
+      "DISCOUNT_TYPE_UNSPECIFIED": "غير معروف",
+      "FIXED_AMOUNT": "مبلغ ثابت",
+      "PERCENTAGE": "نسبة مئوية"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "غير معروف",
+      "ACTIVE": "نشط",
+      "INACTIVE": "غير نشط"
+    }
+  },
+  "shippingRate": {
+    "moduleName": "تعرفة الشحن",
+    "title": "إدارة قوالب تعرفة الشحن",
+    "region": "منطقة الوجهة",
+    "baseFee": "الرسوم الأساسية (سنت)",
+    "perUnitFee": "رسوم كل وحدة (سنت)",
+    "status": "الحالة",
+    "currency": "العملة",
+    "createdAt": "تاريخ الإنشاء",
+    "button": {
+      "create": "إنشاء تعرفة شحن",
+      "update": "تعديل تعرفة الشحن"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "غير معروف",
+      "ACTIVE": "نشط",
+      "INACTIVE": "غير نشط"
+    }
+  },
+  "stockAlert": {
+    "moduleName": "تنبيه المخزون",
+    "title": "إدارة تنبيهات المخزون",
+    "skuId": "رقم SKU (ID)",
+    "stockQtyAtTrigger": "المخزون عند التفعيل",
+    "threshold": "الحد الأدنى",
+    "status": "الحالة",
+    "createdAt": "تاريخ الإنشاء",
+    "alert": "يعرض هذا القسم سجلات تنبيه المخزون المحفوظة بواسطة مهمة الفحص الدورية. يمكن فقط تعيين التنبيهات كمحلولة؛ لا يمكن إنشاؤها أو حذفها.",
+    "statusLabel": {
+      "OPEN": "مفتوح",
+      "RESOLVED": "محلول"
+    },
+    "button": {
+      "update": "حل التنبيه"
+    }
+  },
+  "taxRate": {
+    "moduleName": "معدل الضريبة",
+    "title": "إدارة قواعد معدل الضريبة",
+    "region": "منطقة الوجهة",
+    "taxRate": "معدل الضريبة (%)",
+    "status": "الحالة",
+    "currency": "العملة",
+    "createdAt": "تاريخ الإنشاء",
+    "button": {
+      "create": "إنشاء معدل ضريبة",
+      "update": "تعديل معدل الضريبة"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "غير معروف",
+      "ACTIVE": "نشط",
+      "INACTIVE": "غير نشط"
+    }
+  },
+  "userCoupon": {
+    "moduleName": "قسائم المستخدمين",
+    "title": "إدارة إصدار قسائم المستخدمين",
+    "userId": "رقم المستخدم (ID)",
+    "couponTemplateId": "رقم القالب (ID)",
+    "status": "الحالة",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "غير معروف",
+      "UNUSED": "غير مستخدمة",
+      "USED": "مُستبدلة",
+      "EXPIRED": "منتهية الصلاحية"
+    },
+    "statusTip": "تُصدر كغير مستخدمة افتراضياً؛ الحالتان «مُستبدلة» و«منتهية الصلاحية» مخصصتان للتسوية اليدوية",
+    "createdAt": "تاريخ الإنشاء",
+    "button": {
+      "create": "إصدار قسيمة"
+    }
+  },
+  "comment": {
+    "moduleName": "التعليقات",
+    "title": "إشراف التعليقات",
+    "objectId": "رقم العنصر (ID)",
+    "contentType": "نوع المحتوى",
+    "status": "الحالة",
+    "content": "المحتوى",
+    "createdBy": "رقم الكاتب (ID)",
+    "createdAt": "تاريخ الإنشاء",
+    "button": {
+      "update": "تعديل التعليق"
+    },
+    "replySection": "الردود",
+    "noReplies": "لا توجد ردود بعد",
+    "replyContent": "رد",
+    "replyPlaceholder": "الرد بصفتك التاجر (يظهر للمشترين فور نشره)",
+    "replyTip": "يُنشأ الرد كتعليق فرعي ويُنشر كموافَق عليه",
+    "replySubmit": "نشر الرد",
+    "replySuccess": "تم نشر الرد",
+    "replyFailed": "فشل نشر الرد",
+    "review": "مراجعة",
+    "saveReviewStatus": "حفظ حالة المراجعة",
+    "replyCount": "{count} ردود",
+    "aiReply": "رد بالذكاء الاصطناعي (AI)",
+    "allTypes": "جميع الأنواع",
+    "relatedProduct": "المنتج المرتبط",
+    "relatedObject": "العنصر المرتبط",
+    "author": "الكاتب",
+    "typeLabel": {
+      "CONTENT_TYPE_PRODUCT": "مراجعة منتج",
+      "CONTENT_TYPE_SHOP": "متجر",
+      "CONTENT_TYPE_POST": "مقال"
+    },
+    "statusLabel": {
+      "STATUS_PENDING": "قيد المراجعة",
+      "STATUS_APPROVED": "موافَق عليه",
+      "STATUS_REJECTED": "مرفوض",
+      "STATUS_SPAM": "محتوى مزعج"
+    }
+  },
+  "invoice": {
+    "moduleName": "الفواتير",
+    "title": "إدارة الفواتير",
+    "orderId": "رقم الطلب (ID)",
+    "userId": "رقم المستخدم (ID)",
+    "invoiceNumber": "رقم الفاتورة",
+    "invoiceType": "نوع الفاتورة",
+    "status": "الحالة",
+    "typeLabel": {
+      "INVOICE_TYPE_UNSPECIFIED": "غير معروف",
+      "VAT_GENERAL": "فاتورة ضريبة قيمة مضافة عامة",
+      "VAT_SPECIAL": "فاتورة ضريبة قيمة مضافة خاصة",
+      "ELECTRONIC": "فاتورة إلكترونية"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "غير معروف",
+      "PENDING": "معلّقة",
+      "ISSUED": "صادرة",
+      "CANCELLED": "ملغاة"
+    },
+    "buyerName": "اسم المشتري",
+    "buyerTaxId": "الرقم الضريبي للمشتري",
+    "buyerAddress": "عنوان المشتري",
+    "buyerPhone": "هاتف المشتري",
+    "amount": "المبلغ (سنت)",
+    "currency": "العملة",
+    "createdAt": "تاريخ الإنشاء",
+    "button": {
+      "create": "إنشاء فاتورة",
+      "update": "تعديل الفاتورة"
+    }
+  },
+  "promotion": {
+    "moduleName": "إدارة العروض الترويجية",
+    "title": "إدارة العروض الترويجية",
+    "name": "الاسم",
+    "promoType": "النوع",
+    "promoTypeLabel": {
+      "SPECIAL_PRICE": "سعر خاص",
+      "FULL_REDUCTION": "خصم عند حد الإنفاق"
+    },
+    "productId": "المنتج",
+    "productIdTip": "تتطلب عروض السعر الخاص رقم منتج (ID)؛ ويُباع المنتج بالسعر الخاص خلال فترة العرض",
+    "storeWide": "على مستوى المتجر",
+    "specialPrice": "السعر الخاص",
+    "thresholdAmount": "الحد الأدنى",
+    "reductionAmount": "مبلغ الخصم",
+    "currency": "العملة",
+    "validity": "الصلاحية",
+    "validFrom": "من",
+    "validUntil": "حتى",
+    "priority": "الأولوية",
+    "priorityTip": "عند تداخل عدة عروض سعر خاص على منتج واحد، تُطبق الأولوية الأعلى",
+    "status": "الحالة",
+    "statusLabel": {
+      "ACTIVE": "نشط",
+      "INACTIVE": "غير نشط"
+    },
+    "amountUnitTip": "الوحدة: يوان (تُخزن بالسنت في الخادم وتُحوّل تلقائياً)",
+    "button": {
+      "create": "إنشاء عرض ترويجي",
+      "update": "تعديل العرض الترويجي"
+    }
+  },
+  "stockOpLog": {
+    "alert": "سجلات عمليات المخزون هي سجلات تدقيق للإضافة فقط: يتم تتبع خصومات الطلبات واستعادة الإلغاء/الاسترداد والتعديلات اليدوية هنا. للقراءة فقط.",
+    "skuId": "رقم SKU (ID)",
+    "productId": "رقم المنتج (ID)",
+    "delta": "التغيير",
+    "stockBefore": "قبل",
+    "stockAfter": "بعد",
+    "reason": "السبب",
+    "reasonLabel": {
+      "ORDER_DEDUCT": "خصم طلب",
+      "CANCEL_RESTORE": "استعادة إلغاء",
+      "REFUND_RESTORE": "استعادة استرداد",
+      "MANUAL_ADJUST": "تعديل يدوي"
+    },
+    "refId": "المرجع",
+    "remark": "ملاحظة",
+    "createdBy": "المنفّذ",
+    "createdAt": "الوقت"
+  },
+  "stockAdjust": {
+    "title": "تعديل المخزون",
+    "button": "تعديل",
+    "skuId": "رقم SKU (ID)",
+    "currentStock": "المخزون الحالي",
+    "delta": "مقدار التغيير",
+    "deltaTip": "قيمة موجبة للإدخال وسالبة للإخراج؛ يُرفض التعديل إذا أصبح المخزون الناتج سالباً",
+    "deltaZero": "يجب ألا يكون مقدار التغيير صفراً",
+    "remark": "ملاحظة",
+    "preview": "معاينة المخزون",
+    "expectedStock": "المخزون المتوقع",
+    "sectionTitle": "تعديل المخزون",
+    "clear": "مسح",
+    "negativeError": "لا يمكن أن يكون المخزون الناتج سالباً. تحقق من كمية الإخراج",
+    "negativeRuleError": "لا يمكن أن يقل المخزون الناتج عن 0",
+    "remarkPlaceholder": "مثل: إعادة تعبئة، جرد مخزون، إرجاع...",
+    "confirmInbound": "تأكيد الإدخال (+{delta})",
+    "confirmOutbound": "تأكيد الإخراج ({delta})"
+  },
+  "paymentChannel": {
+    "name": "اسم القناة",
+    "channel": "نوع القناة",
+    "channelType": {
+      "mock": "تجريبي (عرض)",
+      "wechatNative": "WeChat Pay Native (QR)",
+      "alipayPage": "Alipay (دفع عبر الصفحة)",
+      "wechatH5": "WeChat Pay H5 (للجوال)"
+    },
+    "appId": "App ID",
+    "mchId": "رقم التاجر (mch_id)",
+    "sandbox": "بيئة تجريبية",
+    "sandboxOn": "تجريبية",
+    "sandboxOff": "إنتاجية",
+    "enabled": "مفعّلة",
+    "enabledOn": "مفعّلة",
+    "enabledOff": "معطّلة",
+    "credentials": "بيانات الاعتماد",
+    "credentialsConfigured": "مهيّأة",
+    "credentialsMissing": "غير مهيّأة",
+    "credentialsKeepPlaceholder": "مهيّأة — اتركها فارغة للاحتفاظ بها، أو أدخل قيمة جديدة للاستبدال",
+    "sectionCredentials": "بيانات اعتماد البوابة (حساب التاجر الخاص بالناشر)",
+    "mchCertSerialNo": "الرقم التسلسلي لشهادة التاجر",
+    "apiV3Key": "مفتاح APIv3",
+    "privateKeyPem": "المفتاح الخاص للتاجر (apiclient_key.pem)",
+    "alipayPrivateKey": "المفتاح الخاص للتطبيق",
+    "alipayPublicKey": "المفتاح العام لـ Alipay",
+    "mockNoCredentials": "لا تتطلب القناة التجريبية بيانات اعتماد",
+    "mockHint": "لا تتضمن القناة التجريبية أي أموال حقيقية وهي مخصصة للتطوير والعرض فقط. أبقها معطّلة في بيئة الإنتاج واستخدم قنوات حقيقية.",
+    "wechatNoSandbox": "لا يحتوي WeChat Pay v3 على بيئة تجريبية؛ تحقق باستخدام مدفوعات حقيقية صغيرة عبر حساب التاجر الخاص بك",
+    "remark": "ملاحظة",
+    "button": {
+      "create": "قناة دفع جديدة",
+      "update": "تعديل قناة الدفع"
+    },
+    "updatedAt": "تاريخ التحديث"
+  },
+  "seckill": {
+    "name": "اسم النشاط",
+    "skuId": "رقم SKU (ID)",
+    "seckillPrice": "سعر العرض الخاطف",
+    "totalStock": "إجمالي المخزون",
+    "soldProgress": "المباع / الحد",
+    "perUserLimit": "الحد لكل مستخدم",
+    "validFrom": "وقت البدء",
+    "validUntil": "وقت الانتهاء",
+    "validRange": "فترة النشاط",
+    "status": "الحالة",
+    "statusLabel": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "button": {
+      "create": "نشاط عرض خاطف جديد",
+      "update": "تعديل نشاط العرض الخاطف"
+    }
+  },
+  "points": {
+    "userId": "رقم المستخدم (ID)",
+    "type": "النوع",
+    "typeLabel": {
+      "earn": "كسب",
+      "deduct": "خصم",
+      "redeem": "استبدال",
+      "adjust": "تعديل",
+      "checkIn": "تسجيل حضور"
+    },
+    "delta": "التغيير",
+    "balanceAfter": "الرصيد بعد",
+    "reason": "السبب",
+    "refOrderId": "الطلب",
+    "createdAt": "الوقت"
+  },
+  "groupon": {
+    "name": "اسم النشاط",
+    "skuId": "رقم SKU (ID)",
+    "groupPrice": "سعر المجموعة",
+    "groupSize": "حجم المجموعة",
+    "groupValidHours": "ساعات صلاحية المجموعة",
+    "status": "الحالة",
+    "statusLabel": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "groups": "المجموعات",
+    "groupsOf": "المجموعات: {name}",
+    "noGroups": "لا توجد مجموعات بعد",
+    "leaderOrder": "طلب القائد",
+    "paidProgress": "المدفوع / المستهدف",
+    "groupStatus": "حالة المجموعة",
+    "groupStatusLabel": {
+      "opening": "مفتوحة",
+      "success": "مكتملة",
+      "failed": "فاشلة"
+    },
+    "expireAt": "تنتهي في",
+    "button": {
+      "create": "نشاط شراء جماعي جديد",
+      "update": "تعديل نشاط الشراء الجماعي"
+    }
+  },
+  "memberTier": {
+    "name": "اسم المستوى",
+    "level": "المستوى",
+    "minSpend": "الحد الأدنى للإنفاق",
+    "pointsMultiplier": "مضاعف النقاط",
+    "status": "الحالة",
+    "button": {
+      "create": "مستوى جديد",
+      "update": "تعديل المستوى"
+    }
+  }
+}

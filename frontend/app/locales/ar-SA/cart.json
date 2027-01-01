@@ -1,0 +1,32 @@
+{
+  "empty": "سلة التسوق فارغة.",
+  "continueShopping": "مواصلة التسوق",
+  "skuId": "SKU",
+  "lineItemNote": "تُعرض عناصر السلة فقط؛ ويتم تأكيد تفاصيل المنتج عند إتمام الشراء.",
+  "total": "الإجمالي",
+  "totalNote": "يتم التحقق من المبلغ النهائي عند إتمام الشراء.",
+  "checkout": "إتمام الشراء",
+  "goCheckout": "الانتقال إلى الدفع",
+  "selectAll": "تحديد الكل",
+  "selectedAmount": "إجمالي المحدد",
+  "emptySelected": "يرجى تحديد المنتجات قبل إتمام الشراء",
+  "decreaseQty": "تقليل الكمية",
+  "increaseQty": "زيادة الكمية",
+  "table": {
+    "item": "المنتج",
+    "unitPrice": "سعر الوحدة",
+    "quantity": "الكمية",
+    "action": "إجراء"
+  },
+  "errors": {
+    "updateFailed": "فشل تحديث الكمية. يرجى المحاولة مرة أخرى لاحقاً.",
+    "removeFailed": "فشل حذف المنتج. يرجى المحاولة مرة أخرى لاحقاً.",
+    "empty": "سلة التسوق فارغة؛ لا يمكن إتمام الشراء."
+  },
+  "subtotal": "المجموع الفرعي",
+  "selectedSummary": "{qty} منتج ({kinds} SKU)",
+  "selectedItems": "المنتجات المحددة",
+  "qtyUnit": "{count}",
+  "shipping": "الشحن",
+  "shippingCalc": "يُحسب عند إتمام الشراء"
+}

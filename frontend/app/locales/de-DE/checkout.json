@@ -1,0 +1,63 @@
+{
+  "recipientTitle": "Versanddetails",
+  "recipientDesc": "Bitte geben Sie genaue Versanddetails an, damit Ihre Bestellung zugestellt werden kann.",
+  "recipientName": "Name des Empfängers",
+  "recipientNamePlaceholder": "Name des Empfängers eingeben",
+  "recipientPhone": "Telefonnummer des Empfängers",
+  "recipientPhonePlaceholder": "Telefonnummer des Empfängers eingeben",
+  "shippingAddress": "Lieferadresse",
+  "shippingAddressPlaceholder": "Vollständige Lieferadresse eingeben",
+  "summary": "Bestellübersicht",
+  "placeOrder": "Bestellung aufgeben",
+  "orderCreated": "Bestellung erstellt.",
+  "paymentSuccess": "Zahlung abgeschlossen.",
+  "disclaimer": "Mit dem Aufgeben dieser Bestellung stimmen Sie den Marktplatzbedingungen zu.",
+  "errors": {
+    "invalidForm": "Bitte vervollständigen Sie die Versanddetails.",
+    "emptyCart": "Ihr Warenkorb ist leer; Bestellung kann nicht aufgegeben werden.",
+    "orderFailed": "Bestellung konnte nicht aufgegeben werden. Bitte versuchen Sie es später erneut.",
+    "paymentFailed": "Zahlung fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "noChannel": "Bitte wählen Sie zuerst eine Zahlungsmethode aus."
+  },
+  "steps": {
+    "cart": "Warenkorb",
+    "confirm": "Bestellung prüfen",
+    "pay": "Online-Zahlung",
+    "done": "Fertig"
+  },
+  "useSavedAddress": "Aus Adressbuch auswählen",
+  "noSavedAddress": "Noch keine gespeicherte Adresse. Fügen Sie eine unter Mein Profil - Lieferadressen hinzu.",
+  "couponLabel": "Gutschein",
+  "couponPlaceholder": "Gutschein auswählen",
+  "couponNone": "Kein Gutschein",
+  "couponItem": "Gutschein {id}",
+  "discount": "Rabatt",
+  "promotion": "Aktion",
+  "payChannels": {
+    "label": "Zahlungsmethode",
+    "mock": "Testzahlung (Demo)",
+    "wechat": "WeChat Pay",
+    "alipay": "Alipay",
+    "sandboxBadge": "Sandbox",
+    "empty": "Derzeit ist kein Online-Zahlungskanal verfügbar. Bitte wenden Sie sich an den Support.",
+    "wechatH5": "WeChat Pay H5 (mobil)"
+  },
+  "payDialog": {
+    "title": "Kasse",
+    "qrHint": "Scannen Sie den QR-Code mit WeChat, um zu bezahlen",
+    "qrAlt": "WeChat Pay QR-Code",
+    "redirectHint": "Die Alipay-Kasse wurde in einem neuen Fenster geöffnet. Diese Seite wird nach erfolgter Zahlung automatisch aktualisiert.",
+    "reopenPayPage": "Zahlungsseite erneut öffnen",
+    "mockHint": "Dies ist ein Testkanal – es fließt kein echtes Geld. Klicken Sie unten, um eine erfolgreiche Zahlung zu simulieren.",
+    "mockConfirm": "Erfolgreiche Zahlung simulieren",
+    "polling": "Warten auf Zahlungsergebnis…",
+    "payLater": "Später bezahlen",
+    "laterHint": "Ihre Bestellung wurde gespeichert. Sie können später unter „Meine Bestellungen“ bezahlen.",
+    "timeout": "Zeitüberschreitung beim Warten auf die Zahlung. Die Bestellung bleibt ausstehend; Sie können später bezahlen.",
+    "failed": "Die Zahlung wurde nicht abgeschlossen. Bitte versuchen Sie es erneut."
+  },
+  "manageAddresses": "Adressen verwalten",
+  "subtotal": "Zwischensumme",
+  "amountDue": "Fälliger Betrag",
+  "orderNo": "Bestellung #{id}"
+}

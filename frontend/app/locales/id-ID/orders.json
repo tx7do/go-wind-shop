@@ -1,0 +1,23 @@
+{
+  "empty": "Anda belum memiliki pesanan.",
+  "emptyFiltered": "Tidak ada pesanan dengan status ini.",
+  "detail": "Detail",
+  "filter": {
+    "all": "Semua",
+    "pending_payment": "Belum dibayar",
+    "paid": "Menunggu pengiriman",
+    "fulfilled": "Menunggu diterima",
+    "closed": "Selesai",
+    "cancelled": "Dibatalkan"
+  },
+  "table": {
+    "id": "Pesanan",
+    "status": "Status",
+    "total": "Total",
+    "createdAt": "Dibuat",
+    "action": "Aksi"
+  },
+  "title": "Pesanan Saya",
+  "subtitle": "Lihat riwayat lengkap pesanan Anda",
+  "totalCount": "{count} pesanan"
+}

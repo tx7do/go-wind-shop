@@ -1,0 +1,24 @@
+{
+  "title": "Meus reembolsos",
+  "subtitle": "Consulte suas solicitações de reembolso e o status delas",
+  "empty": "Você não possui registros de reembolso.",
+  "table": {
+    "id": "ID do Reembolso",
+    "transactionId": "Transação",
+    "amount": "Valor",
+    "status": "Status",
+    "createdAt": "Solicitado em",
+    "reason": "Motivo"
+  },
+  "status": {
+    "pending": "Em processamento",
+    "succeeded": "Reembolsado",
+    "failed": "Falhou",
+    "status_unspecified": "Desconhecido"
+  },
+  "filterAll": "Todos",
+  "totalCount": "{count} registros",
+  "emptyFiltered": "Nenhum reembolso corresponde a este filtro",
+  "infoCol": "Informações do Reembolso",
+  "refundNo": "Reembolso #{id}"
+}

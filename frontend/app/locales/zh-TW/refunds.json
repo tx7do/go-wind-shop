@@ -1,0 +1,24 @@
+{
+  "title": "我的退款",
+  "subtitle": "查看您的退款申請紀錄與處理狀態",
+  "empty": "您還沒有任何退款紀錄。",
+  "table": {
+    "id": "退款單號",
+    "transactionId": "付款紀錄",
+    "amount": "退款金額",
+    "status": "狀態",
+    "createdAt": "申請時間",
+    "reason": "退款原因"
+  },
+  "status": {
+    "pending": "處理中",
+    "succeeded": "已入帳",
+    "failed": "已失敗",
+    "status_unspecified": "未知"
+  },
+  "filterAll": "全部",
+  "totalCount": "共 {count} 筆紀錄",
+  "emptyFiltered": "目前篩選下暫無退款紀錄",
+  "infoCol": "退款資訊",
+  "refundNo": "退款單 #{id}"
+}

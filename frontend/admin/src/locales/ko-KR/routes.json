@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "대시보드",
+    "analytics": "분석",
+    "workspace": "워크벤치"
+  },
+  "opm": {
+    "moduleName": "조직",
+    "orgUnit": "조직 단위",
+    "position": "직위",
+    "user": "사용자",
+    "userDetail": "사용자 상세"
+  },
+  "permission": {
+    "moduleName": "권한",
+    "code": "권한 코드",
+    "role": "역할",
+    "menu": "메뉴",
+    "api": "API"
+  },
+  "internalMessage": {
+    "moduleName": "메시지",
+    "internalMessage": "메시지",
+    "internalMessageCategory": "카테고리"
+  },
+  "log": {
+    "moduleName": "감사 로그",
+    "loginAuditLog": "로그인 로그",
+    "apiAuditLog": "API 로그",
+    "operationAuditLog": "작업 로그",
+    "dataAccessAuditLog": "데이터 접근 로그",
+    "permissionAuditLog": "권한 로그",
+    "policyEvaluationLog": "정책 평가 로그",
+    "redisCacheMonitor": "Redis 모니터"
+  },
+  "ai": {
+    "moduleName": "AI 어시스턴트",
+    "agents": "에이전트 앱",
+    "chat": "AI 어시스턴트",
+    "providers": "AI 공급자",
+    "knowledge": "지식 베이스",
+    "query": "AI 쿼리",
+    "usage": "사용량"
+  },
+  "system": {
+    "moduleName": "시스템",
+    "dict": "사전",
+    "file": "파일",
+    "task": "작업",
+    "loginPolicy": "로그인 정책",
+    "language": "언어",
+    "onlineSessions": "온라인 사용자",
+    "serverMonitor": "서버 모니터",
+    "scripts": "스크립트",
+    "config": "설정",
+    "accessKeys": "API 자격 증명",
+    "monitorAlerts": "모니터 알림",
+    "backupArchives": "백업"
+  },
+  "notification": {
+    "moduleName": "알림",
+    "channels": "채널",
+    "rules": "라우팅 규칙",
+    "deliveries": "발송 내역",
+    "templates": "템플릿"
+  },
+  "tenant": {
+    "moduleName": "테넌트",
+    "member": "테넌트 목록",
+    "plan": "플랜"
+  },
+  "profile": {
+    "settings": "프로필",
+    "internalMessage": "메시지"
+  },
+  "mall": {
+    "moduleName": "카탈로그",
+    "category": "카테고리",
+    "brand": "브랜드",
+    "product": "상품",
+    "productCreate": "상품 등록",
+    "productEdit": "상품 수정",
+    "productAttribute": "속성",
+    "productAttributeValue": "속성 값",
+    "sku": "SKU",
+    "comment": "리뷰"
+  },
+  "trade": {
+    "moduleName": "커머스",
+    "orderFulfillment": "주문 처리",
+    "paymentFinance": "결제/재무",
+    "marketingMember": "마케팅",
+    "inventoryLogistics": "재고/물류",
+    "order": "주문",
+    "paymentTransaction": "거래 내역",
+    "refund": "환불",
+    "financeOverview": "재무 개요",
+    "shipment": "배송",
+    "shippingRate": "배송비 요율",
+    "taxRate": "세율",
+    "couponTemplate": "쿠폰 템플릿",
+    "userCoupon": "사용자 쿠폰",
+    "invoice": "청구서",
+    "lowStock": "재고 부족",
+    "stockAlert": "재고 알림",
+    "promotion": "프로모션",
+    "paymentChannel": "결제 채널",
+    "seckill": "타임 세일",
+    "pointsLedger": "포인트 내역",
+    "groupon": "공동 구매",
+    "memberTier": "회원 등급",
+    "stockOpLog": "재고 로그"
+  }
+}

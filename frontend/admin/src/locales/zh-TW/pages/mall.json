@@ -1,0 +1,680 @@
+{
+  "moduleName": "商品管理",
+  "common": {
+    "multilingual": "多語言資訊",
+    "configuredLocales": "已設定語言",
+    "unset": "未設定",
+    "saveChanges": "儲存變更",
+    "sortOrderRequired": "請輸入排序值",
+    "allStatus": "全部狀態",
+    "allProducts": "全部商品",
+    "productRef": "商品 #{id}",
+    "userRef": "使用者 #{id}"
+  },
+  "category": {
+    "moduleName": "分類管理",
+    "name": "分類名稱",
+    "slug": "分類識別碼",
+    "description": "分類描述",
+    "fullPath": "完整路徑",
+    "sortOrder": "排序",
+    "parent": "上層分類",
+    "createdAt": "建立時間",
+    "imageUrl": "圖片網址",
+    "namePlaceholder": "請輸入分類名稱",
+    "parentPlaceholder": "不選則為頂層分類",
+    "sortOrderPlaceholder": "數字越小越靠前",
+    "imageUrlPlaceholder": "輸入圖片 URL 或站內路徑，如 /demo-images/cat-home.webp",
+    "level": "分類層級",
+    "levelAll": "全部層級",
+    "levelRoot": "頂層分類",
+    "levelChild": "子分類",
+    "expandAll": "展開全部",
+    "collapseAll": "收合全部",
+    "subItemsCount": "{count} 子項目",
+    "addChild": "子項目",
+    "button": {
+      "create": "建立分類",
+      "update": "編輯分類"
+    }
+  },
+  "brand": {
+    "moduleName": "品牌管理",
+    "name": "品牌名稱",
+    "slug": "品牌識別碼",
+    "description": "品牌描述",
+    "logoUrl": "品牌 Logo 網址",
+    "sortOrder": "排序",
+    "createdAt": "建立時間",
+    "namePlaceholder": "請輸入品牌名稱",
+    "slugPlaceholder": "請輸入品牌識別碼，如 windbell",
+    "logoUrlPlaceholder": "輸入圖片 URL 或站內路徑，如 /demo-images/brand-100.webp",
+    "button": {
+      "create": "建立品牌",
+      "update": "編輯品牌"
+    }
+  },
+  "product": {
+    "moduleName": "商品管理",
+    "settings": "設定",
+    "name": "商品名稱",
+    "slug": "商品識別碼",
+    "shortDescription": "商品簡述",
+    "longDescription": "商品詳情",
+    "status": "商品狀態",
+    "category": "所屬分類",
+    "brand": "所屬品牌",
+    "sortOrder": "排序",
+    "imageUrl": "圖片網址",
+    "createdAt": "建立時間",
+    "salesEntry": "銷售資訊",
+    "button": {
+      "create": "建立商品",
+      "update": "編輯商品"
+    },
+    "aiGenerate": "AI 生成文案",
+    "aiNeedName": "請先填寫商品名稱（或至少填寫簡述提示）",
+    "aiGenerateSuccess": "文案已生成並填入表單",
+    "aiGenerateFailed": "AI 生成失敗，請確認已在「AI 服務商」設定可用模型",
+    "aiOverwriteConfirm": "將覆蓋已有的商品簡述與詳情，是否繼續？",
+    "discardConfirm": "表單內容已修改，離開將遺失未儲存的變更，是否離開？",
+    "tabContent": "基礎與詳情",
+    "tabSales": "銷售與 SKU",
+    "saveProduct": "儲存商品",
+    "basicMultilingual": "多語言基本資訊",
+    "filledCount": "已填 {filled}/{total}",
+    "filledTag": "已填",
+    "oneClickTranslate": "一鍵翻譯",
+    "translateNeedSource": "請先在任意一種語言下填寫名稱或描述，再一鍵翻譯",
+    "translateSuccess": "已從 {src} 翻譯到 {target}",
+    "translateFailed": "一鍵翻譯失敗，請檢查後端翻譯服務設定或網路",
+    "nameRequired": "請輸入商品名稱",
+    "namePlaceholder": "請輸入商品名稱",
+    "slugPlaceholder": "如 p-119",
+    "slugSearchPlaceholder": "請輸入識別碼，如 p-119",
+    "shortDescPlaceholder": "一句話概括核心賣點（展示於商品卡片與搜尋結果中）",
+    "longDescPlaceholder": "請輸入商品詳細圖文介紹...",
+    "coverImage": "商品主圖",
+    "coverLoadFailed": "圖片載入失敗",
+    "coverEmpty": "暫無主圖預覽",
+    "coverUrlPlaceholder": "/demo-images/prod-119.webp 或完整 URL",
+    "publishSettings": "發布設定",
+    "ownership": "商品歸屬",
+    "categoryPlaceholder": "請選擇所屬分類",
+    "brandPlaceholder": "請選擇所屬品牌",
+    "creatingDraftForSku": "正在建立商品草稿以開啟 SKU 設定...",
+    "wizard": {
+      "basic": "基本資訊",
+      "sales": "銷售資訊",
+      "rich": "圖文詳情",
+      "prev": "上一步",
+      "next": "下一步",
+      "needSaveFirst": "請先儲存基本資訊（點擊「下一步」自動建檔）後再瀏覽後續步驟"
+    },
+    "salesInfo": {
+      "specSection": "屬性與規格",
+      "skuSection": "SKU 明細",
+      "addSpec": "+ 新增規格",
+      "addValue": "新增值",
+      "newValuePrompt": "輸入「{0}」的新規格值名稱",
+      "specValuePlaceholder": "從字典值中勾選規格值",
+      "specEmptyTip": "尚未選擇銷售規格。不選規格時將產生單一「預設規格」SKU。",
+      "defaultSpec": "預設規格",
+      "specCombo": "規格組合",
+      "price": "一口價 (元)",
+      "pricePlaceholder": "未報價",
+      "stock": "庫存",
+      "skuCode": "SKU 編碼",
+      "skuCodePlaceholder": "自動產生，可修改",
+      "batchApply": "批次設定",
+      "batchPrice": "批次一口價",
+      "batchStock": "批次庫存",
+      "applyAll": "套用到全部",
+      "clear": "清空價格",
+      "matrixTip": "規格組合由所選規格自動產生；已有 SKU 的庫存修改將按變動量記入庫存異動紀錄。",
+      "adjustRemark": "商品編輯頁調整庫存",
+      "needProductFirst": "請先在「基本資訊」儲存商品（點擊「下一步」自動建檔），再編輯銷售資訊。",
+      "errorRows": "以下 SKU 列儲存失敗",
+      "errorDelete": "刪除 SKU #{0} 失敗"
+    }
+  },
+  "productAttribute": {
+    "moduleName": "屬性管理",
+    "name": "屬性名稱",
+    "sortOrder": "排序",
+    "createdAt": "建立時間",
+    "namePlaceholder": "請輸入屬性名稱",
+    "values": "屬性值",
+    "button": {
+      "create": "建立屬性",
+      "update": "編輯屬性"
+    }
+  },
+  "productAttributeValue": {
+    "moduleName": "屬性值管理",
+    "displayName": "屬性值名稱",
+    "sortOrder": "排序",
+    "createdAt": "建立時間",
+    "noAttributeContext": "屬性值隸屬於特定屬性，請先從屬性管理中選擇一個屬性",
+    "goAttributes": "前往屬性管理",
+    "button": {
+      "create": "建立屬性值",
+      "update": "編輯屬性值"
+    },
+    "currentAttribute": "目前屬性：{name}（管理此屬性下的全部屬性值）"
+  },
+  "sku": {
+    "moduleName": "SKU 管理",
+    "skuCode": "SKU 編碼",
+    "stockQty": "庫存數量",
+    "productId": "所屬商品",
+    "createdAt": "建立時間",
+    "skuCodePlaceholder": "請輸入編碼，如 VISTA-1115",
+    "outOfStock": "缺貨 · 0",
+    "lowStockBadge": "偏低 · {qty}",
+    "button": {
+      "create": "建立 SKU",
+      "update": "編輯 SKU"
+    }
+  },
+  "lowStock": {
+    "moduleName": "低庫存管理台",
+    "title": "低庫存管理台",
+    "threshold": "庫存門檻值",
+    "alert": "此為低庫存監控檢視，顯示庫存量低於門檻值的 SKU。此門檻值與庫存預警週期任務的掃描門檻一致，請據此定位並補貨。"
+  },
+  "order": {
+    "moduleName": "訂單管理",
+    "title": "訂單管理",
+    "detailTitle": "訂單詳情",
+    "orderItemsTitle": "訂單項目明細",
+    "id": "訂單 ID",
+    "userId": "使用者 ID",
+    "totalAmount": "訂單金額",
+    "originalAmount": "原始金額",
+    "discountAmount": "優惠折抵",
+    "currency": "幣別",
+    "status": "訂單狀態",
+    "recipientName": "收件人",
+    "recipientPhone": "收件電話",
+    "shippingAddress": "收貨地址",
+    "createdAt": "建立時間",
+    "updatedAt": "更新時間",
+    "statusTransition": "狀態操作",
+    "close": "關閉訂單",
+    "cancel": "取消訂單",
+    "cancelConfirm": "確定取消此未付款訂單嗎？取消後將釋放佔用的庫存。",
+    "orderItems": {
+      "id": "訂單項目 ID",
+      "skuId": "SKU ID",
+      "quantity": "數量",
+      "unitPrice": "單價",
+      "subtotal": "小計",
+      "skuSnapshot": "SKU 快照",
+      "createdAt": "建立時間"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "未知",
+      "PENDING_PAYMENT": "待付款",
+      "PAID": "已付款",
+      "CANCELLED": "已取消",
+      "FULFILLED": "已出貨",
+      "CLOSED": "已關閉"
+    }
+  },
+  "paymentTransaction": {
+    "moduleName": "支付交易明細",
+    "title": "支付交易明細監控",
+    "id": "交易 ID",
+    "orderId": "訂單 ID",
+    "userId": "使用者 ID",
+    "amount": "金額",
+    "currency": "幣別",
+    "status": "支付狀態",
+    "paymentMethod": "付款方式",
+    "businessType": "業務類型",
+    "createdAt": "建立時間",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "未知",
+      "PENDING": "處理中",
+      "SUCCEEDED": "成功",
+      "FAILED": "失敗",
+      "REFUNDED": "已退款"
+    },
+    "methodLabel": {
+      "ALIPAY": "支付寶",
+      "WECHAT": "微信支付",
+      "BALANCE": "餘額支付",
+      "CARD": "銀行卡",
+      "MOCK": "模擬支付"
+    },
+    "businessTypeLabel": {
+      "BUSINESS_TYPE_CONSUME": "消費",
+      "BUSINESS_TYPE_REFUND": "退款",
+      "BUSINESS_TYPE_RECHARGE": "儲值"
+    }
+  },
+  "refund": {
+    "moduleName": "退款管理",
+    "title": "退款交易明細監控",
+    "id": "退款 ID",
+    "transactionId": "關聯交易 ID",
+    "amount": "退款金額",
+    "currency": "幣別",
+    "status": "退款狀態",
+    "businessRefId": "業務單號",
+    "createdAt": "建立時間",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "未知",
+      "PENDING": "處理中",
+      "SUCCEEDED": "成功",
+      "FAILED": "失敗"
+    }
+  },
+  "financeOverview": {
+    "title": "財務總覽",
+    "disclaimer": "提示：目前支付為模擬樁（強制成功），以下金額為展示樣本而非真實結算依據，不可用作對帳。",
+    "metricCardTransactionVolumeTitle": "交易總額（樣本）",
+    "metricCardTransactionVolumeDesc": "近期成功支付交易金額加總",
+    "metricCardRefundVolumeTitle": "退款總額（樣本）",
+    "metricCardRefundVolumeDesc": "近期成功退款金額加總",
+    "metricCardNetRevenueTitle": "淨收入（樣本）",
+    "metricCardNetRevenueDesc": "交易總額減退款總額",
+    "chartTrendTitle": "交易額趨勢",
+    "chartTrendDesc": "按日彙總的成功支付交易金額",
+    "chartTxStatusTitle": "支付狀態金額分布",
+    "chartTxStatusDesc": "按支付交易狀態彙總的金額佔比",
+    "exportOrders": "匯出訂單明細 (XLSX)"
+  },
+  "shipment": {
+    "moduleName": "物流管理",
+    "title": "物流單管理",
+    "id": "物流單 ID",
+    "orderId": "關聯訂單",
+    "carrier": "物流業者",
+    "trackingNumber": "追蹤編號",
+    "status": "物流狀態",
+    "createdAt": "建立時間",
+    "fulfill": "出貨",
+    "deliver": "簽收",
+    "create": {
+      "title": "建立物流單",
+      "orderId": "關聯訂單",
+      "orderIdPlaceholder": "請選擇待出貨訂單",
+      "carrier": "物流業者",
+      "carrierPlaceholder": "請輸入物流業者",
+      "trackingNumber": "追蹤編號",
+      "trackingNumberPlaceholder": "請輸入追蹤編號"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "未知",
+      "PENDING": "待出貨",
+      "SHIPPED": "已出貨",
+      "DELIVERED": "已簽收"
+    },
+    "confirm": {
+      "fulfill": "確認對此物流單執行出貨？出貨後關聯訂單將標記為已出貨。",
+      "deliver": "確認此物流單已簽收？簽收後物流流程結束。"
+    }
+  },
+  "couponTemplate": {
+    "moduleName": "優惠券範本",
+    "title": "優惠券範本管理",
+    "discountType": "折抵類型",
+    "discountValue": "折抵面額（分）",
+    "discountPercentage": "折抵百分比",
+    "validFrom": "有效期間起",
+    "validUntil": "有效期間止",
+    "maxRedemptions": "核銷上限",
+    "maxRedemptionsPerUser": "每人核銷上限",
+    "redeemedCount": "已核銷次數",
+    "status": "狀態",
+    "claimable": "可領取",
+    "claimableLabel": {
+      "true": "可領取",
+      "false": "不可領取"
+    },
+    "currency": "幣別",
+    "createdAt": "建立時間",
+    "button": {
+      "create": "新增優惠券範本",
+      "update": "編輯優惠券範本"
+    },
+    "typeLabel": {
+      "DISCOUNT_TYPE_UNSPECIFIED": "未知",
+      "FIXED_AMOUNT": "固定金額",
+      "PERCENTAGE": "折扣百分比"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "未知",
+      "ACTIVE": "生效",
+      "INACTIVE": "停用"
+    }
+  },
+  "shippingRate": {
+    "moduleName": "運費範本",
+    "title": "運費範本管理",
+    "region": "目的地區域",
+    "baseFee": "基礎運費（分）",
+    "perUnitFee": "按件加收（分）",
+    "status": "狀態",
+    "currency": "幣別",
+    "createdAt": "建立時間",
+    "button": {
+      "create": "新增運費範本",
+      "update": "編輯運費範本"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "未知",
+      "ACTIVE": "生效",
+      "INACTIVE": "停用"
+    }
+  },
+  "stockAlert": {
+    "moduleName": "庫存預警",
+    "title": "庫存預警管理",
+    "skuId": "SKU ID",
+    "stockQtyAtTrigger": "觸發時庫存",
+    "threshold": "門檻值",
+    "status": "狀態",
+    "createdAt": "建立時間",
+    "alert": "此處顯示庫存預警週期任務寫入資料庫的告警紀錄。僅可將告警標記為已解決，無法新增或刪除。",
+    "statusLabel": {
+      "OPEN": "待處理",
+      "RESOLVED": "已解決"
+    },
+    "button": {
+      "update": "處置告警"
+    }
+  },
+  "taxRate": {
+    "moduleName": "稅率規則",
+    "title": "稅率規則管理",
+    "region": "目的地區域",
+    "taxRate": "稅率（%）",
+    "status": "狀態",
+    "currency": "幣別",
+    "createdAt": "建立時間",
+    "button": {
+      "create": "新增稅率規則",
+      "update": "編輯稅率規則"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "未知",
+      "ACTIVE": "生效",
+      "INACTIVE": "停用"
+    }
+  },
+  "userCoupon": {
+    "moduleName": "使用者優惠券",
+    "title": "使用者優惠券發放管理",
+    "userId": "使用者 ID",
+    "couponTemplateId": "範本 ID",
+    "status": "狀態",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "未知",
+      "UNUSED": "未使用",
+      "USED": "已核銷",
+      "EXPIRED": "已過期"
+    },
+    "statusTip": "發放預設為未使用；已核銷/已過期用於線下補登",
+    "createdAt": "建立時間",
+    "button": {
+      "create": "發放優惠券"
+    }
+  },
+  "comment": {
+    "moduleName": "評論",
+    "title": "評論審核",
+    "objectId": "物件 ID",
+    "contentType": "內容類型",
+    "status": "狀態",
+    "content": "內容",
+    "createdBy": "作者 ID",
+    "createdAt": "建立時間",
+    "button": {
+      "update": "編輯評論"
+    },
+    "replySection": "回覆管理",
+    "noReplies": "暫無回覆",
+    "replyContent": "回覆內容",
+    "replyPlaceholder": "以商家身分回覆此評論（發布後直接顯示給買家）",
+    "replyTip": "回覆將建立為此評論的子評論，狀態直接為已核准",
+    "replySubmit": "發布回覆",
+    "replySuccess": "回覆已發布",
+    "replyFailed": "回覆發布失敗",
+    "review": "審核",
+    "saveReviewStatus": "儲存審核狀態",
+    "replyCount": "{count} 則",
+    "aiReply": "AI 生成回覆",
+    "allTypes": "全部類型",
+    "relatedProduct": "關聯商品",
+    "relatedObject": "關聯物件",
+    "author": "作者",
+    "typeLabel": {
+      "CONTENT_TYPE_PRODUCT": "商品評論",
+      "CONTENT_TYPE_SHOP": "店鋪",
+      "CONTENT_TYPE_POST": "文章"
+    },
+    "statusLabel": {
+      "STATUS_PENDING": "待審核",
+      "STATUS_APPROVED": "已核准",
+      "STATUS_REJECTED": "已拒絕",
+      "STATUS_SPAM": "垃圾訊息"
+    }
+  },
+  "invoice": {
+    "moduleName": "發票",
+    "title": "發票管理",
+    "orderId": "訂單 ID",
+    "userId": "使用者 ID",
+    "invoiceNumber": "發票號碼",
+    "invoiceType": "發票類型",
+    "status": "狀態",
+    "typeLabel": {
+      "INVOICE_TYPE_UNSPECIFIED": "未知",
+      "VAT_GENERAL": "增值稅普通發票",
+      "VAT_SPECIAL": "增值稅專用發票",
+      "ELECTRONIC": "電子發票"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "未知",
+      "PENDING": "待開立",
+      "ISSUED": "已開立",
+      "CANCELLED": "已作廢"
+    },
+    "buyerName": "買方名稱",
+    "buyerTaxId": "買方統一編號",
+    "buyerAddress": "買方地址",
+    "buyerPhone": "買方電話",
+    "amount": "開立金額（分）",
+    "currency": "幣別",
+    "createdAt": "建立時間",
+    "button": {
+      "create": "建立發票",
+      "update": "編輯發票"
+    }
+  },
+  "promotion": {
+    "moduleName": "促銷活動管理",
+    "title": "促銷活動管理",
+    "name": "活動名稱",
+    "promoType": "促銷類型",
+    "promoTypeLabel": {
+      "SPECIAL_PRICE": "商品特價",
+      "FULL_REDUCTION": "滿額折抵"
+    },
+    "productId": "生效商品",
+    "productIdTip": "僅特價活動需要填寫商品 ID，填寫後該商品於活動期間內按特價售出",
+    "storeWide": "全店",
+    "specialPrice": "特價",
+    "thresholdAmount": "滿額門檻",
+    "reductionAmount": "折抵金額",
+    "currency": "幣別",
+    "validity": "有效期間",
+    "validFrom": "開始時間",
+    "validUntil": "結束時間",
+    "priority": "優先權",
+    "priorityTip": "同商品多個特價活動重疊時取優先權最高者",
+    "status": "狀態",
+    "statusLabel": {
+      "ACTIVE": "生效中",
+      "INACTIVE": "已停用"
+    },
+    "amountUnitTip": "單位：元（後端以分儲存，自動換算）",
+    "button": {
+      "create": "新增促銷活動",
+      "update": "編輯促銷活動"
+    }
+  },
+  "stockOpLog": {
+    "alert": "庫存操作紀錄為 append-only 稽核紀錄：下單扣減、取消/退款回補、手動調整皆在此留存，僅供查詢。",
+    "skuId": "SKU ID",
+    "productId": "商品 ID",
+    "delta": "變動量",
+    "stockBefore": "變動前",
+    "stockAfter": "變動後",
+    "reason": "原因",
+    "reasonLabel": {
+      "ORDER_DEDUCT": "下單扣減",
+      "CANCEL_RESTORE": "取消回補",
+      "REFUND_RESTORE": "退款回補",
+      "MANUAL_ADJUST": "手動調整"
+    },
+    "refId": "關聯單據",
+    "remark": "備註",
+    "createdBy": "操作者",
+    "createdAt": "操作時間"
+  },
+  "stockAdjust": {
+    "title": "調整庫存",
+    "button": "調庫存",
+    "skuId": "SKU ID",
+    "currentStock": "目前庫存",
+    "delta": "變動量",
+    "deltaTip": "正數入庫、負數出庫；伺服器端列鎖驗證後庫存不足將拒絕",
+    "deltaZero": "變動量不能為 0",
+    "remark": "備註",
+    "preview": "庫存預覽",
+    "expectedStock": "預計結果",
+    "sectionTitle": "庫存調整",
+    "clear": "歸零",
+    "negativeError": "調整後庫存不能為負數，請檢查出庫數量",
+    "negativeRuleError": "調整後庫存不能小於 0",
+    "remarkPlaceholder": "如：採購入庫、盤點校正、售後退回...",
+    "confirmInbound": "確認入庫 (+{delta})",
+    "confirmOutbound": "確認出庫 ({delta})"
+  },
+  "paymentChannel": {
+    "name": "管道名稱",
+    "channel": "管道類型",
+    "channelType": {
+      "mock": "模擬支付（示範）",
+      "wechatNative": "微信支付 Native（掃碼）",
+      "alipayPage": "支付寶（電腦網站支付）",
+      "wechatH5": "微信支付 H5（手機瀏覽器）"
+    },
+    "appId": "應用 ID（appid）",
+    "mchId": "特店代號（mch_id）",
+    "sandbox": "沙盒模式",
+    "sandboxOn": "沙盒",
+    "sandboxOff": "正式",
+    "enabled": "啟用狀態",
+    "enabledOn": "已啟用",
+    "enabledOff": "已停用",
+    "credentials": "閘道憑證",
+    "credentialsConfigured": "已設定",
+    "credentialsMissing": "未設定",
+    "credentialsKeepPlaceholder": "已設定——留空保持不變，填入新值則取代",
+    "sectionCredentials": "閘道憑證（部署方自有商戶資質）",
+    "mchCertSerialNo": "商戶憑證序號",
+    "apiV3Key": "APIv3 金鑰",
+    "privateKeyPem": "商戶私鑰（apiclient_key.pem）",
+    "alipayPrivateKey": "應用私鑰",
+    "alipayPublicKey": "支付寶公鑰",
+    "mockNoCredentials": "模擬管道無需憑證",
+    "mockHint": "模擬管道不產生真實資金，僅用於開發/示範；正式部署請保持停用並改用真實管道。",
+    "wechatNoSandbox": "微信支付 V3 無沙盒環境，請以真實商戶號小額驗收",
+    "remark": "備註",
+    "button": {
+      "create": "新增支付管道",
+      "update": "編輯支付管道"
+    },
+    "updatedAt": "更新時間"
+  },
+  "seckill": {
+    "name": "活動名稱",
+    "skuId": "SKU ID",
+    "seckillPrice": "搶購價",
+    "totalStock": "總限量",
+    "soldProgress": "已搶/限量",
+    "perUserLimit": "每人限購",
+    "validFrom": "開始時間",
+    "validUntil": "結束時間",
+    "validRange": "活動期間",
+    "status": "狀態",
+    "statusLabel": {
+      "active": "生效",
+      "inactive": "停用"
+    },
+    "button": {
+      "create": "新增限時搶購活動",
+      "update": "編輯限時搶購活動"
+    }
+  },
+  "points": {
+    "userId": "使用者 ID",
+    "type": "類型",
+    "typeLabel": {
+      "earn": "入帳",
+      "deduct": "沖回",
+      "redeem": "兌換",
+      "adjust": "調整",
+      "checkIn": "簽到"
+    },
+    "delta": "變動",
+    "balanceAfter": "變動後餘額",
+    "reason": "事由",
+    "refOrderId": "關聯訂單",
+    "createdAt": "時間"
+  },
+  "groupon": {
+    "name": "活動名稱",
+    "skuId": "SKU ID",
+    "groupPrice": "成團價",
+    "groupSize": "成團人數",
+    "groupValidHours": "成團時限（小時）",
+    "status": "狀態",
+    "statusLabel": {
+      "active": "生效",
+      "inactive": "停用"
+    },
+    "groups": "團購列表",
+    "groupsOf": "團購列表：{name}",
+    "noGroups": "暫無團購",
+    "leaderOrder": "團主訂單",
+    "paidProgress": "已付款/成團",
+    "groupStatus": "團購狀態",
+    "groupStatusLabel": {
+      "opening": "揪團中",
+      "success": "已成團",
+      "failed": "已失敗"
+    },
+    "expireAt": "成團截止",
+    "button": {
+      "create": "新增團購活動",
+      "update": "編輯團購活動"
+    }
+  },
+  "memberTier": {
+    "name": "等級名稱",
+    "level": "等級",
+    "minSpend": "累計消費門檻",
+    "pointsMultiplier": "點數倍率",
+    "status": "狀態",
+    "button": {
+      "create": "新增等級",
+      "update": "編輯等級"
+    }
+  }
+}

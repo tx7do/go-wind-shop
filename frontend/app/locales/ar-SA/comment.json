@@ -1,0 +1,18 @@
+{
+  "sectionTitle": "التعليقات",
+  "empty": "لا توجد تعليقات بعد. كن أول من يشارك رأيه.",
+  "author": "مستخدم",
+  "reply": "رد",
+  "replyPlaceholder": "اكتب رداً...",
+  "postPlaceholder": "شارك رأيك حول هذا المنتج...",
+  "submit": "نشر",
+  "pendingApproval": "تم إرسال تعليقك وهو بانتظار المراجعة.",
+  "loginToPost": "يرجى تسجيل الدخول لنشر تعليق.",
+  "filterAll": "الكل",
+  "filterPositive": "إيجابية",
+  "filterNegative": "انتقادية",
+  "emptyFiltered": "لا توجد تقييمات تطابق هذا الفلتر",
+  "replyTag": "رد",
+  "loadMore": "تحميل المزيد من التقييمات ({count} متبقية)",
+  "collapse": "طي التقييمات"
+}

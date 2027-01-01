@@ -1,0 +1,32 @@
+{
+  "empty": "您的購物車是空的。",
+  "continueShopping": "繼續購物",
+  "skuId": "SKU",
+  "lineItemNote": "僅顯示購物車項目，商品資訊以結帳頁為準。",
+  "total": "合計",
+  "totalNote": "金額以結帳頁即時驗證結果為準。",
+  "checkout": "結帳",
+  "goCheckout": "前往結帳",
+  "selectAll": "全選",
+  "selectedAmount": "已選商品總額",
+  "emptySelected": "請勾選商品後再結帳",
+  "decreaseQty": "減少數量",
+  "increaseQty": "增加數量",
+  "table": {
+    "item": "商品",
+    "unitPrice": "單價",
+    "quantity": "數量",
+    "action": "操作"
+  },
+  "errors": {
+    "updateFailed": "更新數量失敗，請稍後再試。",
+    "removeFailed": "移除商品失敗，請稍後再試。",
+    "empty": "購物車為空，無法結帳。"
+  },
+  "subtotal": "小計",
+  "selectedSummary": "已選 {qty} 件（{kinds} 種）",
+  "selectedItems": "已選商品",
+  "qtyUnit": "{count} 件",
+  "shipping": "運費",
+  "shippingCalc": "結帳時計算"
+}

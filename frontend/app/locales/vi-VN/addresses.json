@@ -1,0 +1,49 @@
+{
+  "title": "Địa chỉ giao hàng",
+  "subtitle": "Quản lý sổ địa chỉ của bạn",
+  "empty": "Bạn chưa thêm địa chỉ giao hàng nào.",
+  "add": "Thêm địa chỉ",
+  "edit": "Chỉnh sửa",
+  "delete": "Xóa",
+  "setDefault": "Đặt làm mặc định",
+  "defaultBadge": "Mặc định",
+  "form": {
+    "titleAdd": "Thêm địa chỉ giao hàng",
+    "titleEdit": "Chỉnh sửa địa chỉ giao hàng",
+    "recipientName": "Tên người nhận",
+    "recipientNamePlaceholder": "Nhập tên người nhận",
+    "recipientPhone": "Số điện thoại người nhận",
+    "recipientPhonePlaceholder": "Nhập số điện thoại người nhận",
+    "region": "Khu vực",
+    "regionPlaceholder": "Tỉnh / Thành phố / Quận, Huyện",
+    "detailAddress": "Địa chỉ chi tiết",
+    "detailAddressPlaceholder": "Đường, tòa nhà, số căn hộ",
+    "postalCode": "Mã bưu chính",
+    "postalCodePlaceholder": "Mã bưu chính (tùy chọn)",
+    "tag": "Nhãn",
+    "tagPlaceholder": "VD: Nhà riêng, Văn phòng, Trường học (tùy chọn)",
+    "isDefault": "Đặt làm địa chỉ mặc định",
+    "save": "Lưu",
+    "cancel": "Hủy"
+  },
+  "confirm": {
+    "delete": "Xóa địa chỉ giao hàng này?"
+  },
+  "result": {
+    "created": "Đã thêm địa chỉ.",
+    "updated": "Đã cập nhật địa chỉ.",
+    "deleted": "Đã xóa địa chỉ.",
+    "defaultSet": "Đã đặt làm địa chỉ mặc định."
+  },
+  "errors": {
+    "invalidForm": "Vui lòng điền đầy đủ người nhận, số điện thoại và địa chỉ chi tiết.",
+    "createFailed": "Thêm địa chỉ thất bại. Vui lòng thử lại sau.",
+    "updateFailed": "Cập nhật địa chỉ thất bại. Vui lòng thử lại sau.",
+    "deleteFailed": "Xóa địa chỉ thất bại. Vui lòng thử lại sau."
+  },
+  "tagPresets": {
+    "home": "Nhà riêng",
+    "company": "Công ty",
+    "school": "Trường học"
+  }
+}

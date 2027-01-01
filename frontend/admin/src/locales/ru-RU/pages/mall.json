@@ -1,0 +1,680 @@
+{
+  "moduleName": "Управление каталогом",
+  "common": {
+    "multilingual": "Мультиязычная информация",
+    "configuredLocales": "Настроенные языки",
+    "unset": "Не задано",
+    "saveChanges": "Сохранить изменения",
+    "sortOrderRequired": "Пожалуйста, введите порядок сортировки",
+    "allStatus": "Все статусы",
+    "allProducts": "Все товары",
+    "productRef": "Товар №{id}",
+    "userRef": "Пользователь №{id}"
+  },
+  "category": {
+    "moduleName": "Управление категориями",
+    "name": "Название категории",
+    "slug": "Slug категории",
+    "description": "Описание категории",
+    "fullPath": "Полный путь",
+    "sortOrder": "Порядок сортировки",
+    "parent": "Родительская категория",
+    "createdAt": "Дата создания",
+    "imageUrl": "URL изображения",
+    "namePlaceholder": "Введите название категории",
+    "parentPlaceholder": "Оставьте пустым для корневой категории",
+    "sortOrderPlaceholder": "Меньшие числа отображаются первыми",
+    "imageUrlPlaceholder": "Введите URL изображения или путь на сайте, напр. /demo-images/cat-home.webp",
+    "level": "Уровень категории",
+    "levelAll": "Все уровни",
+    "levelRoot": "Корневая категория",
+    "levelChild": "Подкатегория",
+    "expandAll": "Развернуть все",
+    "collapseAll": "Свернуть все",
+    "subItemsCount": "Подкатегорий: {count}",
+    "addChild": "Подкатегория",
+    "button": {
+      "create": "Создать категорию",
+      "update": "Редактировать категорию"
+    }
+  },
+  "brand": {
+    "moduleName": "Управление брендами",
+    "name": "Название бренда",
+    "slug": "Slug бренда",
+    "description": "Описание бренда",
+    "logoUrl": "URL логотипа бренда",
+    "sortOrder": "Порядок сортировки",
+    "createdAt": "Дата создания",
+    "namePlaceholder": "Введите название бренда",
+    "slugPlaceholder": "Введите slug бренда, напр. windbell",
+    "logoUrlPlaceholder": "Введите URL изображения или путь на сайте, напр. /demo-images/brand-100.webp",
+    "button": {
+      "create": "Создать бренд",
+      "update": "Редактировать бренд"
+    }
+  },
+  "product": {
+    "moduleName": "Управление товарами",
+    "settings": "Настройки",
+    "name": "Название товара",
+    "slug": "Slug товара",
+    "shortDescription": "Краткое описание",
+    "longDescription": "Полное описание",
+    "status": "Статус товара",
+    "category": "Категория",
+    "brand": "Бренд",
+    "sortOrder": "Порядок сортировки",
+    "imageUrl": "URL изображения",
+    "createdAt": "Дата создания",
+    "salesEntry": "Информация о продажах",
+    "button": {
+      "create": "Создать товар",
+      "update": "Редактировать товар"
+    },
+    "aiGenerate": "ИИ-копирайтинг",
+    "aiNeedName": "Сначала заполните название товара (или хотя бы краткую подсказку)",
+    "aiGenerateSuccess": "Текст сгенерирован и добавлен в форму",
+    "aiGenerateFailed": "Ошибка генерации ИИ. Сначала настройте провайдера в разделе ИИ-провайдеры",
+    "aiOverwriteConfirm": "Это перезапишет текущее краткое и полное описание. Продолжить?",
+    "discardConfirm": "У вас есть несохраненные изменения. Выйти без сохранения?",
+    "tabContent": "Основное и описание",
+    "tabSales": "Продажи и SKU",
+    "saveProduct": "Сохранить товар",
+    "basicMultilingual": "Мультиязычная основная информация",
+    "filledCount": "Заполнено {filled}/{total}",
+    "filledTag": "Заполнено",
+    "oneClickTranslate": "Перевести",
+    "translateNeedSource": "Заполните название или описание на любом языке перед переводом",
+    "translateSuccess": "Переведено с {src} на {target}",
+    "translateFailed": "Ошибка перевода. Проверьте сервис перевода на сервере или сеть",
+    "nameRequired": "Пожалуйста, введите название товара",
+    "namePlaceholder": "Введите название товара",
+    "slugPlaceholder": "напр. p-119",
+    "slugSearchPlaceholder": "Введите slug, напр. p-119",
+    "shortDescPlaceholder": "Кратко опишите главные преимущества одним предложением (отображается в карточках и поиске)",
+    "longDescPlaceholder": "Введите подробное описание товара...",
+    "coverImage": "Обложка",
+    "coverLoadFailed": "Не удалось загрузить изображение",
+    "coverEmpty": "Нет предпросмотра обложки",
+    "coverUrlPlaceholder": "/demo-images/prod-119.webp или полный URL",
+    "publishSettings": "Настройки публикации",
+    "ownership": "Принадлежность",
+    "categoryPlaceholder": "Выберите категорию",
+    "brandPlaceholder": "Выберите бренд",
+    "creatingDraftForSku": "Создание черновика товара для настройки SKU...",
+    "wizard": {
+      "basic": "Основная информация",
+      "sales": "Информация о продажах",
+      "rich": "Расширенный контент",
+      "prev": "Назад",
+      "next": "Далее",
+      "needSaveFirst": "Сначала сохраните основную информацию (нажмите «Далее», чтобы создать товар автоматически), прежде чем переходить к следующим шагам"
+    },
+    "salesInfo": {
+      "specSection": "Атрибуты и характеристики",
+      "skuSection": "Детали SKU",
+      "addSpec": "+ Добавить характеристику",
+      "addValue": "Добавить значение",
+      "newValuePrompt": "Введите название нового значения для «{0}»",
+      "specValuePlaceholder": "Выберите значения характеристик из справочника",
+      "specEmptyTip": "Характеристики продажи еще не выбраны. Без них будет создан один SKU «По умолчанию».",
+      "defaultSpec": "Характеристика по умолчанию",
+      "specCombo": "Комбинация характеристик",
+      "price": "Цена (CNY)",
+      "pricePlaceholder": "Цена не указана",
+      "stock": "Остаток",
+      "skuCode": "Код SKU",
+      "skuCodePlaceholder": "Генерируется автоматически, можно изменить",
+      "batchApply": "Массовое применение",
+      "batchPrice": "Массовая цена",
+      "batchStock": "Массовый остаток",
+      "applyAll": "Применить ко всем",
+      "clear": "Очистить цены",
+      "matrixTip": "Комбинации характеристик создаются из выбранных параметров; изменения остатков существующих SKU фиксируются в журнале остатков как дельты.",
+      "adjustRemark": "Остаток изменен в редакторе товара",
+      "needProductFirst": "Сначала сохраните товар в разделе «Основная информация» (нажмите «Далее» для автоматического создания), затем редактируйте информацию о продажах.",
+      "errorRows": "Не удалось сохранить строки SKU",
+      "errorDelete": "Не удалось удалить SKU №{0}"
+    }
+  },
+  "productAttribute": {
+    "moduleName": "Управление атрибутами",
+    "name": "Название атрибута",
+    "sortOrder": "Порядок сортировки",
+    "createdAt": "Дата создания",
+    "namePlaceholder": "Введите название атрибута",
+    "values": "Значения",
+    "button": {
+      "create": "Создать атрибут",
+      "update": "Редактировать атрибут"
+    }
+  },
+  "productAttributeValue": {
+    "moduleName": "Управление значениями атрибутов",
+    "displayName": "Название значения атрибута",
+    "sortOrder": "Порядок сортировки",
+    "createdAt": "Дата создания",
+    "noAttributeContext": "Значения атрибутов относятся к конкретному атрибуту. Сначала выберите его в разделе «Управление атрибутами»",
+    "goAttributes": "Перейти к управлению атрибутами",
+    "button": {
+      "create": "Создать значение атрибута",
+      "update": "Редактировать значение атрибута"
+    },
+    "currentAttribute": "Текущий атрибут: {name} (все его значения)"
+  },
+  "sku": {
+    "moduleName": "Управление SKU",
+    "skuCode": "Код SKU",
+    "stockQty": "Количество на складе",
+    "productId": "Товар",
+    "createdAt": "Дата создания",
+    "skuCodePlaceholder": "Введите код SKU, напр. VISTA-1115",
+    "outOfStock": "Нет в наличии · 0",
+    "lowStockBadge": "Мало · {qty}",
+    "button": {
+      "create": "Создать SKU",
+      "update": "Редактировать SKU"
+    }
+  },
+  "lowStock": {
+    "moduleName": "Управление низкими остатками",
+    "title": "Управление низкими остатками",
+    "threshold": "Порог остатка",
+    "alert": "Это представление мониторинга низких остатков показывает SKU с остатком ниже порога. Порог совпадает с порогом периодической задачи уведомлений об остатках; используйте этот раздел для поиска товаров, требующих пополнения."
+  },
+  "order": {
+    "moduleName": "Управление заказами",
+    "title": "Управление заказами",
+    "detailTitle": "Детали заказа",
+    "orderItemsTitle": "Состав заказа",
+    "id": "ID заказа",
+    "userId": "ID пользователя",
+    "totalAmount": "Итоговая сумма",
+    "originalAmount": "Исходная сумма",
+    "discountAmount": "Сумма скидки",
+    "currency": "Валюта",
+    "status": "Статус заказа",
+    "recipientName": "Имя получателя",
+    "recipientPhone": "Телефон получателя",
+    "shippingAddress": "Адрес доставки",
+    "createdAt": "Дата создания",
+    "updatedAt": "Дата обновления",
+    "statusTransition": "Смена статуса",
+    "close": "Закрыть заказ",
+    "cancel": "Отменить заказ",
+    "cancelConfirm": "Отменить этот неоплаченный заказ? Зарезервированный остаток будет освобожден.",
+    "orderItems": {
+      "id": "ID позиции",
+      "skuId": "ID SKU",
+      "quantity": "Количество",
+      "unitPrice": "Цена за шт.",
+      "subtotal": "Подытог",
+      "skuSnapshot": "Снимок SKU",
+      "createdAt": "Дата создания"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Неизвестно",
+      "PENDING_PAYMENT": "Ожидает оплаты",
+      "PAID": "Оплачен",
+      "CANCELLED": "Отменен",
+      "FULFILLED": "Выполнен",
+      "CLOSED": "Закрыт"
+    }
+  },
+  "paymentTransaction": {
+    "moduleName": "Платежные транзакции",
+    "title": "Мониторинг платежных транзакций",
+    "id": "ID транзакции",
+    "orderId": "ID заказа",
+    "userId": "ID пользователя",
+    "amount": "Сумма",
+    "currency": "Валюта",
+    "status": "Статус оплаты",
+    "paymentMethod": "Способ оплаты",
+    "businessType": "Тип операции",
+    "createdAt": "Дата создания",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Неизвестно",
+      "PENDING": "В ожидании",
+      "SUCCEEDED": "Успешно",
+      "FAILED": "Ошибка",
+      "REFUNDED": "Возвращено"
+    },
+    "methodLabel": {
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "BALANCE": "Баланс",
+      "CARD": "Карта",
+      "MOCK": "Тестовый"
+    },
+    "businessTypeLabel": {
+      "BUSINESS_TYPE_CONSUME": "Оплата",
+      "BUSINESS_TYPE_REFUND": "Возврат",
+      "BUSINESS_TYPE_RECHARGE": "Пополнение"
+    }
+  },
+  "refund": {
+    "moduleName": "Управление возвратами",
+    "title": "Мониторинг транзакций возврата",
+    "id": "ID возврата",
+    "transactionId": "ID транзакции",
+    "amount": "Сумма возврата",
+    "currency": "Валюта",
+    "status": "Статус возврата",
+    "businessRefId": "Бизнес-ссылка",
+    "createdAt": "Дата создания",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Неизвестно",
+      "PENDING": "В обработке",
+      "SUCCEEDED": "Успешно",
+      "FAILED": "Ошибка"
+    }
+  },
+  "financeOverview": {
+    "title": "Финансовый обзор",
+    "disclaimer": "Примечание: в настоящее время платежи работают в режиме имитации (принудительный успех). Указанные ниже суммы являются демонстрационными примерами, не расчетными данными, и не должны использоваться для сверки.",
+    "metricCardTransactionVolumeTitle": "Объем транзакций (пример)",
+    "metricCardTransactionVolumeDesc": "Сумма недавних успешных платежей",
+    "metricCardRefundVolumeTitle": "Объем возвратов (пример)",
+    "metricCardRefundVolumeDesc": "Сумма недавних успешных возвратов",
+    "metricCardNetRevenueTitle": "Чистая выручка (пример)",
+    "metricCardNetRevenueDesc": "Объем транзакций за вычетом возвратов",
+    "chartTrendTitle": "Динамика объема транзакций",
+    "chartTrendDesc": "Ежедневная сумма успешных платежей",
+    "chartTxStatusTitle": "Распределение объема по статусу оплаты",
+    "chartTxStatusDesc": "Доля сумм по статусам платежных транзакций",
+    "exportOrders": "Экспорт заказов (XLSX)"
+  },
+  "shipment": {
+    "moduleName": "Управление доставками",
+    "title": "Управление доставками",
+    "id": "ID доставки",
+    "orderId": "Связанный заказ",
+    "carrier": "Перевозчик",
+    "trackingNumber": "Трек-номер",
+    "status": "Статус доставки",
+    "createdAt": "Дата создания",
+    "fulfill": "Отправить",
+    "deliver": "Отметить доставленным",
+    "create": {
+      "title": "Создать доставку",
+      "orderId": "Связанный заказ",
+      "orderIdPlaceholder": "Выберите заказ для отправки",
+      "carrier": "Перевозчик",
+      "carrierPlaceholder": "Введите перевозчика",
+      "trackingNumber": "Трек-номер",
+      "trackingNumberPlaceholder": "Введите трек-номер"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Неизвестно",
+      "PENDING": "В ожидании",
+      "SHIPPED": "Отправлен",
+      "DELIVERED": "Доставлен"
+    },
+    "confirm": {
+      "fulfill": "Подтвердить отправку? Связанный заказ будет отмечен как выполненный.",
+      "deliver": "Подтвердить, что отправление доставлено? Процесс доставки будет завершен."
+    }
+  },
+  "couponTemplate": {
+    "moduleName": "Шаблон купона",
+    "title": "Управление шаблонами купонов",
+    "discountType": "Тип скидки",
+    "discountValue": "Размер скидки (в копейках/центах)",
+    "discountPercentage": "Процент скидки",
+    "validFrom": "Действует с",
+    "validUntil": "Действует до",
+    "maxRedemptions": "Макс. использований",
+    "maxRedemptionsPerUser": "Макс. на пользователя",
+    "redeemedCount": "Использовано",
+    "status": "Статус",
+    "claimable": "Доступен для получения",
+    "claimableLabel": {
+      "true": "Доступен",
+      "false": "Недоступен"
+    },
+    "currency": "Валюта",
+    "createdAt": "Дата создания",
+    "button": {
+      "create": "Создать шаблон купона",
+      "update": "Редактировать шаблон купона"
+    },
+    "typeLabel": {
+      "DISCOUNT_TYPE_UNSPECIFIED": "Неизвестно",
+      "FIXED_AMOUNT": "Фиксированная сумма",
+      "PERCENTAGE": "Процент"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Неизвестно",
+      "ACTIVE": "Активен",
+      "INACTIVE": "Неактивен"
+    }
+  },
+  "shippingRate": {
+    "moduleName": "Тариф доставки",
+    "title": "Управление шаблонами тарифов доставки",
+    "region": "Регион назначения",
+    "baseFee": "Базовая стоимость (центы)",
+    "perUnitFee": "Стоимость за единицу (центы)",
+    "status": "Статус",
+    "currency": "Валюта",
+    "createdAt": "Дата создания",
+    "button": {
+      "create": "Создать тариф доставки",
+      "update": "Редактировать тариф доставки"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Неизвестно",
+      "ACTIVE": "Активен",
+      "INACTIVE": "Неактивен"
+    }
+  },
+  "stockAlert": {
+    "moduleName": "Уведомления об остатках",
+    "title": "Управление уведомлениями об остатках",
+    "skuId": "ID SKU",
+    "stockQtyAtTrigger": "Остаток при срабатывании",
+    "threshold": "Порог",
+    "status": "Статус",
+    "createdAt": "Дата создания",
+    "alert": "В этом разделе отображаются уведомления об остатках, созданные периодической задачей сканирования. Уведомления можно только отметить как решенные; создавать или удалять их нельзя.",
+    "statusLabel": {
+      "OPEN": "Открыто",
+      "RESOLVED": "Решено"
+    },
+    "button": {
+      "update": "Решить уведомление"
+    }
+  },
+  "taxRate": {
+    "moduleName": "Налоговая ставка",
+    "title": "Управление правилами налоговых ставок",
+    "region": "Регион назначения",
+    "taxRate": "Налоговая ставка (%)",
+    "status": "Статус",
+    "currency": "Валюта",
+    "createdAt": "Дата создания",
+    "button": {
+      "create": "Создать налоговую ставку",
+      "update": "Редактировать налоговую ставку"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Неизвестно",
+      "ACTIVE": "Активна",
+      "INACTIVE": "Неактивна"
+    }
+  },
+  "userCoupon": {
+    "moduleName": "Купон пользователя",
+    "title": "Управление выдачей купонов пользователям",
+    "userId": "ID пользователя",
+    "couponTemplateId": "ID шаблона",
+    "status": "Статус",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Неизвестно",
+      "UNUSED": "Не использован",
+      "USED": "Использован",
+      "EXPIRED": "Истек"
+    },
+    "statusTip": "По умолчанию выдается как «Не использован»; «Использован»/«Истек» предназначены для офлайн-корректировки",
+    "createdAt": "Дата создания",
+    "button": {
+      "create": "Выдать купон"
+    }
+  },
+  "comment": {
+    "moduleName": "Комментарий",
+    "title": "Модерация отзывов",
+    "objectId": "ID объекта",
+    "contentType": "Тип контента",
+    "status": "Статус",
+    "content": "Содержимое",
+    "createdBy": "ID автора",
+    "createdAt": "Дата создания",
+    "button": {
+      "update": "Редактировать отзыв"
+    },
+    "replySection": "Ответы",
+    "noReplies": "Ответов пока нет",
+    "replyContent": "Ответ",
+    "replyPlaceholder": "Ответить от имени продавца (видно покупателям после публикации)",
+    "replyTip": "Ответ создается как дочерний комментарий и публикуется сразу как одобренный",
+    "replySubmit": "Опубликовать ответ",
+    "replySuccess": "Ответ опубликован",
+    "replyFailed": "Не удалось опубликовать ответ",
+    "review": "Модерация",
+    "saveReviewStatus": "Сохранить статус модерации",
+    "replyCount": "Ответов: {count}",
+    "aiReply": "ИИ-ответ",
+    "allTypes": "Все типы",
+    "relatedProduct": "Связанный товар",
+    "relatedObject": "Связанный объект",
+    "author": "Автор",
+    "typeLabel": {
+      "CONTENT_TYPE_PRODUCT": "Отзыв о товаре",
+      "CONTENT_TYPE_SHOP": "Магазин",
+      "CONTENT_TYPE_POST": "Статья"
+    },
+    "statusLabel": {
+      "STATUS_PENDING": "На модерации",
+      "STATUS_APPROVED": "Одобрено",
+      "STATUS_REJECTED": "Отклонено",
+      "STATUS_SPAM": "Спам"
+    }
+  },
+  "invoice": {
+    "moduleName": "Счет",
+    "title": "Управление счетами",
+    "orderId": "ID заказа",
+    "userId": "ID пользователя",
+    "invoiceNumber": "Номер счета",
+    "invoiceType": "Тип счета",
+    "status": "Статус",
+    "typeLabel": {
+      "INVOICE_TYPE_UNSPECIFIED": "Неизвестно",
+      "VAT_GENERAL": "Обычный счет НДС",
+      "VAT_SPECIAL": "Специальный счет НДС",
+      "ELECTRONIC": "Электронный счет"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Неизвестно",
+      "PENDING": "В ожидании",
+      "ISSUED": "Выставлен",
+      "CANCELLED": "Аннулирован"
+    },
+    "buyerName": "Имя покупателя",
+    "buyerTaxId": "ИНН покупателя",
+    "buyerAddress": "Адрес покупателя",
+    "buyerPhone": "Телефон покупателя",
+    "amount": "Сумма (центы)",
+    "currency": "Валюта",
+    "createdAt": "Дата создания",
+    "button": {
+      "create": "Создать счет",
+      "update": "Редактировать счет"
+    }
+  },
+  "promotion": {
+    "moduleName": "Управление акциями",
+    "title": "Управление акциями",
+    "name": "Название",
+    "promoType": "Тип",
+    "promoTypeLabel": {
+      "SPECIAL_PRICE": "Спеццена",
+      "FULL_REDUCTION": "Скидка от суммы"
+    },
+    "productId": "Товар",
+    "productIdTip": "Для акций со спецценой требуется ID товара; товар продается по спеццене в период действия акции",
+    "storeWide": "На весь магазин",
+    "specialPrice": "Спеццена",
+    "thresholdAmount": "Порог суммы",
+    "reductionAmount": "Сумма скидки",
+    "currency": "Валюта",
+    "validity": "Срок действия",
+    "validFrom": "С",
+    "validUntil": "По",
+    "priority": "Приоритет",
+    "priorityTip": "Если на один товар действуют несколько акций со спецценой, применяется акция с наивысшим приоритетом",
+    "status": "Статус",
+    "statusLabel": {
+      "ACTIVE": "Активна",
+      "INACTIVE": "Неактивна"
+    },
+    "amountUnitTip": "Единица: юань (на сервере хранится в центах, конвертируется автоматически)",
+    "button": {
+      "create": "Создать акцию",
+      "update": "Редактировать акцию"
+    }
+  },
+  "stockOpLog": {
+    "alert": "Журнал операций со складом ведется в режиме только добавления (audit log): списания по заказам, возвраты при отмене/возврате средств и ручные корректировки фиксируются здесь. Только для чтения.",
+    "skuId": "ID SKU",
+    "productId": "ID товара",
+    "delta": "Изменение",
+    "stockBefore": "До",
+    "stockAfter": "После",
+    "reason": "Причина",
+    "reasonLabel": {
+      "ORDER_DEDUCT": "Списание по заказу",
+      "CANCEL_RESTORE": "Возврат при отмене",
+      "REFUND_RESTORE": "Возврат при возврате средств",
+      "MANUAL_ADJUST": "Ручная корректировка"
+    },
+    "refId": "Ссылка",
+    "remark": "Примечание",
+    "createdBy": "Оператор",
+    "createdAt": "Время"
+  },
+  "stockAdjust": {
+    "title": "Корректировка остатка",
+    "button": "Изменить",
+    "skuId": "ID SKU",
+    "currentStock": "Текущий остаток",
+    "delta": "Изменение",
+    "deltaTip": "Положительное значение — приход, отрицательное — списание; отклоняется, если итоговый остаток станет отрицательным",
+    "deltaZero": "Изменение не может быть равно нулю",
+    "remark": "Примечание",
+    "preview": "Предпросмотр остатка",
+    "expectedStock": "Ожидаемый остаток",
+    "sectionTitle": "Корректировка остатка",
+    "clear": "Очистить",
+    "negativeError": "Итоговый остаток не может быть отрицательным. Проверьте количество списания",
+    "negativeRuleError": "Итоговый остаток не может быть меньше 0",
+    "remarkPlaceholder": "напр. пополнение, инвентаризация, возврат...",
+    "confirmInbound": "Подтвердить приход (+{delta})",
+    "confirmOutbound": "Подтвердить списание ({delta})"
+  },
+  "paymentChannel": {
+    "name": "Название канала",
+    "channel": "Тип канала",
+    "channelType": {
+      "mock": "Тестовый (демо)",
+      "wechatNative": "WeChat Pay Native (QR)",
+      "alipayPage": "Alipay (Page Pay)",
+      "wechatH5": "WeChat Pay H5 (мобильный)"
+    },
+    "appId": "App ID",
+    "mchId": "ID продавца (mch_id)",
+    "sandbox": "Песочница",
+    "sandboxOn": "Песочница",
+    "sandboxOff": "Продакшн",
+    "enabled": "Включен",
+    "enabledOn": "Включен",
+    "enabledOff": "Выключен",
+    "credentials": "Учетные данные",
+    "credentialsConfigured": "Настроено",
+    "credentialsMissing": "Не настроено",
+    "credentialsKeepPlaceholder": "Настроено — оставьте пустым, чтобы сохранить, или введите новое значение для замены",
+    "sectionCredentials": "Учетные данные шлюза (аккаунт продавца)",
+    "mchCertSerialNo": "Серийный номер сертификата продавца",
+    "apiV3Key": "Ключ APIv3",
+    "privateKeyPem": "Приватный ключ продавца (apiclient_key.pem)",
+    "alipayPrivateKey": "Приватный ключ приложения",
+    "alipayPublicKey": "Публичный ключ Alipay",
+    "mockNoCredentials": "Тестовому каналу не требуются учетные данные",
+    "mockHint": "Тестовый канал не использует реальные деньги и предназначен только для разработки и демонстрации. Держите его выключенным в продакшне и используйте реальные каналы.",
+    "wechatNoSandbox": "У WeChat Pay v3 нет песочницы; проверяйте небольшими реальными платежами на своем аккаунте продавца",
+    "remark": "Примечание",
+    "button": {
+      "create": "Новый платежный канал",
+      "update": "Редактировать платежный канал"
+    },
+    "updatedAt": "Дата обновления"
+  },
+  "seckill": {
+    "name": "Название акции",
+    "skuId": "ID SKU",
+    "seckillPrice": "Цена распродажи",
+    "totalStock": "Общий запас",
+    "soldProgress": "Продано / Лимит",
+    "perUserLimit": "Лимит на пользователя",
+    "validFrom": "Время начала",
+    "validUntil": "Время окончания",
+    "validRange": "Период проведения",
+    "status": "Статус",
+    "statusLabel": {
+      "active": "Активна",
+      "inactive": "Неактивна"
+    },
+    "button": {
+      "create": "Новая молниеносная распродажа",
+      "update": "Редактировать распродажу"
+    }
+  },
+  "points": {
+    "userId": "ID пользователя",
+    "type": "Тип",
+    "typeLabel": {
+      "earn": "Начисление",
+      "deduct": "Списание",
+      "redeem": "Обмен",
+      "adjust": "Корректировка",
+      "checkIn": "Отметка"
+    },
+    "delta": "Изменение",
+    "balanceAfter": "Баланс после",
+    "reason": "Причина",
+    "refOrderId": "Заказ",
+    "createdAt": "Время"
+  },
+  "groupon": {
+    "name": "Название акции",
+    "skuId": "ID SKU",
+    "groupPrice": "Групповая цена",
+    "groupSize": "Размер группы",
+    "groupValidHours": "Срок действия группы (ч)",
+    "status": "Статус",
+    "statusLabel": {
+      "active": "Активна",
+      "inactive": "Неактивна"
+    },
+    "groups": "Группы",
+    "groupsOf": "Группы: {name}",
+    "noGroups": "Групп пока нет",
+    "leaderOrder": "Заказ лидера",
+    "paidProgress": "Оплачено / Цель",
+    "groupStatus": "Статус группы",
+    "groupStatusLabel": {
+      "opening": "Набор",
+      "success": "Сформирована",
+      "failed": "Не состоялась"
+    },
+    "expireAt": "Истекает",
+    "button": {
+      "create": "Новая групповая покупка",
+      "update": "Редактировать групповую покупку"
+    }
+  },
+  "memberTier": {
+    "name": "Название уровня",
+    "level": "Уровень",
+    "minSpend": "Мин. сумма покупок",
+    "pointsMultiplier": "Множитель баллов",
+    "status": "Статус",
+    "button": {
+      "create": "Новый уровень",
+      "update": "Редактировать уровень"
+    }
+  }
+}

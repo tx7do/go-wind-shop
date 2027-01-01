@@ -1,0 +1,32 @@
+{
+  "about": {
+    "title": "Tentang Kami",
+    "description": "Kenali tim dan misi WindShop",
+    "item1": "Halaman ini sedang dalam pengembangan. Silakan hubungi layanan pelanggan jika Anda memiliki pertanyaan.",
+    "item2": "Kami akan segera melengkapi deskripsi Tentang Kami secara lengkap."
+  },
+  "contact": {
+    "title": "Hubungi Kami",
+    "description": "Hubungi WindShop",
+    "item1": "Halaman ini sedang dalam pengembangan. Silakan hubungi layanan pelanggan jika Anda memiliki pertanyaan.",
+    "item2": "Kami akan segera melengkapi informasi kontak secara lengkap."
+  },
+  "disclaimer": {
+    "title": "Sangkalan",
+    "description": "Sangkalan WindShop",
+    "item1": "Halaman ini sedang dalam pengembangan. Silakan hubungi layanan pelanggan jika Anda memiliki pertanyaan.",
+    "item2": "Kami akan segera melengkapi isi sangkalan secara lengkap."
+  },
+  "privacy": {
+    "title": "Kebijakan Privasi",
+    "description": "Kebijakan perlindungan privasi WindShop",
+    "item1": "Halaman ini sedang dalam pengembangan. Silakan hubungi layanan pelanggan jika Anda memiliki pertanyaan.",
+    "item2": "Kami akan segera melengkapi isi kebijakan privasi secara lengkap."
+  },
+  "terms": {
+    "title": "Ketentuan Layanan",
+    "description": "Ketentuan layanan WindShop",
+    "item1": "Halaman ini sedang dalam pengembangan. Silakan hubungi layanan pelanggan jika Anda memiliki pertanyaan.",
+    "item2": "Kami akan segera melengkapi isi ketentuan layanan secara lengkap."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "Магазин",
+    "subtitle": "Отборные товары на расстоянии вытянутой руки",
+    "featured": "Рекомендуемые товары",
+    "categories": "Категории товаров",
+    "heroDescription": "Открывайте отличные товары разных категорий с удобным опытом покупок.",
+    "promoBanner": {
+      "title": "Эксклюзивное предложение для новых пользователей",
+      "subtitle": "Скидка на первый заказ — отборные товары ждут вас",
+      "cta": "К покупкам"
+    }
+  },
+  "category": {
+    "products": "Товары в этой категории",
+    "empty": "В этой категории пока нет товаров.",
+    "notFound": "Категория не найдена.",
+    "breadcrumbHome": "Главная",
+    "filters": "Фильтры",
+    "filterCategories": "Категории",
+    "filterBrands": "Бренды",
+    "sortBy": "Сортировка",
+    "sortFeatured": "Рекомендуемые",
+    "sortLatest": "Новинки",
+    "title": "Категории"
+  },
+  "product": {
+    "addToCart": "В корзину",
+    "buyNow": "Купить сейчас",
+    "outOfStock": "Нет в наличии",
+    "inStockCount": "В наличии · {count}",
+    "temporarilyOutOfStock": "Временно нет в наличии",
+    "selectSku": "Пожалуйста, выберите вариант",
+    "description": "Описание товара",
+    "price": "Цена",
+    "priceFrom": "От",
+    "viewDetail": "Подробнее",
+    "notFound": "Товар не найден.",
+    "selectAttribute": "Выберите",
+    "skuUnavailable": "Этот вариант недоступен.",
+    "currencyCny": "¥",
+    "serviceAuthentic": "Гарантия подлинности",
+    "serviceReturn": "Возврат в течение 7 дней без причины",
+    "serviceShipping": "Быстрая отправка"
+  },
+  "loading": "Загрузка…",
+  "cart": {
+    "title": "Корзина",
+    "subtitle": "Управление товарами перед оформлением заказа"
+  },
+  "wishlist": {
+    "title": "Избранное",
+    "subtitle": "Управление сохраненными товарами",
+    "empty": "Вы еще не добавили ни одного товара в избранное.",
+    "table": {
+      "product": "Товар",
+      "createdAt": "Добавлено",
+      "action": "Действие"
+    },
+    "errors": {
+      "removeFailed": "Не удалось удалить из избранного. Пожалуйста, попробуйте позже."
+    },
+    "totalCount": "{count} товаров"
+  },
+  "productRating": {
+    "average": "Средний рейтинг",
+    "count": "Оценки",
+    "noRating": "Оценок пока нет",
+    "selectRating": "Выберите оценку",
+    "aiSummary": "ИИ-анализ отзывов",
+    "aiSummaryEmpty": ""
+  },
+  "coupons": {
+    "title": "Центр купонов",
+    "myPoints": "Мои баллы",
+    "empty": "Доступных купонов нет",
+    "off": "СКИДКА",
+    "validUntil": "Действует до",
+    "redeemed": "Получен",
+    "exchange": "{points} баллов",
+    "exchanging": "Обмен…",
+    "exchangeSuccess": "Обмен выполнен! Купон добавлен",
+    "exchangeFailed": "Не удалось обменять купон"
+  },
+  "checkout": {
+    "title": "Оформление заказа",
+    "subtitle": "Подтвердите данные доставки и оформите заказ"
+  },
+  "orderStatus": {
+    "status_unspecified": "Неизвестно",
+    "pending_payment": "Ожидает оплаты",
+    "paid": "Оплачен",
+    "cancelled": "Отменен",
+    "fulfilled": "Выполнен",
+    "closed": "Закрыт"
+  },
+  "promotion": {
+    "specialPriceTag": "Спеццена",
+    "fullReductionTag": "При заказе от {threshold} скидка {reduction}"
+  },
+  "orders": {
+    "title": "Мои заказы"
+  },
+  "mall": {
+    "seckill": {
+      "tag": "Молниеносная распродажа"
+    }
+  },
+  "points": {
+    "title": "Мои баллы",
+    "reason": "Детали баллов",
+    "checkIn": "Отметиться",
+    "checkedIn": "Отмечено",
+    "checkInSuccess": "Отметка выполнена: +{awarded} баллов",
+    "alreadyCheckedIn": "Вы уже отметились сегодня",
+    "checkInFailed": "Не удалось отметиться, попробуйте еще раз",
+    "consecutiveDays": "Серия: {days} дн."
+  },
+  "seckill": {
+    "tag": "Молниеносная распродажа"
+  },
+  "groupon": {
+    "tag": "Групповая покупка",
+    "tagSize": "от {size} чел."
+  },
+  "tab": {
+    "home": "Главная",
+    "category": "Категории",
+    "cart": "Корзина",
+    "mine": "Профиль"
+  },
+  "profile": {
+    "subtitle": "Управление профилем, баллами и быстрым доступом",
+    "pointsHint": "Обменивайте баллы на купоны",
+    "goRedeem": "Обменять",
+    "quickServices": "Быстрые сервисы",
+    "pointsLedger": "История баллов",
+    "recentCount": "Последние {count}",
+    "emptyLedger": "Истории баллов пока нет"
+  }
+}

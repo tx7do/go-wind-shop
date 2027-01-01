@@ -1,0 +1,36 @@
+{
+  "title": "Mes messages",
+  "subtitle": "Consultez vos notifications intégrées",
+  "empty": "Aucun message.",
+  "markRead": "Marquer comme lu",
+  "delete": "Supprimer",
+  "viewDetail": "Voir le détail",
+  "unread": "Non lus {count}",
+  "status": {
+    "sent": "Non lu",
+    "received": "Non lu",
+    "read": "Lu",
+    "revoked": "Révoqué",
+    "deleted": "Supprimé"
+  },
+  "confirm": {
+    "delete": "Supprimer ce message ?"
+  },
+  "result": {
+    "markedRead": "Marqué comme lu.",
+    "deleted": "Message supprimé."
+  },
+  "errors": {
+    "markReadFailed": "Échec du marquage comme lu. Veuillez réessayer plus tard.",
+    "deleteFailed": "Échec de la suppression. Veuillez réessayer plus tard."
+  },
+  "filterAll": "Tous",
+  "filterUnread": "Non lus",
+  "filterRead": "Lus",
+  "markAllRead": "Tout marquer comme lu",
+  "emptyUnread": "Aucun message non lu",
+  "unreadAria": "Non lu",
+  "markReadShort": "Lu",
+  "loadMore": "Charger plus de messages ({count} restants)",
+  "collapse": "Réduire les messages"
+}

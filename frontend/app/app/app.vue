@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Toaster } from '@/components/ui/sonner'
+import { getLocaleDirection } from '@/utils/locale'
 
 const isDev = import.meta.dev
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const config = useRuntimeConfig()
 
 /**
@@ -17,11 +18,15 @@ const config = useRuntimeConfig()
  */
 const THEME_NO_FLASH = `(function(){try{var P='gowind-shop';var keys=[P+':preferences-theme',P+':preferences'];var mode=null;for(var i=0;i<keys.length;i++){var raw=localStorage.getItem(keys[i]);if(!raw)continue;try{var d=JSON.parse(raw);d=(d&&typeof d==='object'&&'data'in d)?d.data:d;if(i===0){if(d==='dark'||d==='light'||d==='auto'){mode=d;break}}else{var m=d&&d.theme&&d.theme.mode;if(m==='dark'||m==='light'||m==='auto'){mode=m;break}}}catch(e){}}if(mode!=='dark'&&mode!=='light'){mode=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}var r=document.documentElement;r.classList.remove('dark','light');r.classList.add(mode)}catch(e){}})();`
 
-useHead({
+useHead(() => ({
+  htmlAttrs: {
+    lang: locale.value,
+    dir: getLocaleDirection(locale.value),
+  },
   titleTemplate: (title) => title ? `${title} - ${config.public.appTitle}` : config.public.appTitle,
   link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
   script: [{ innerHTML: THEME_NO_FLASH }],
-})
+}))
 </script>
 
 <template>

@@ -1,0 +1,10 @@
+{
+  "status": {
+    "ON": "نشط",
+    "OFF": "غير نشط"
+  },
+  "successStatus": {
+    "success": "ناجح",
+    "failed": "فاشل"
+  }
+}

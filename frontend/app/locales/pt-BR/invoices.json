@@ -1,0 +1,18 @@
+{
+  "title": "Minhas Notas Fiscais",
+  "subtitle": "Consulte as notas fiscais emitidas para seus pedidos",
+  "empty": "Você não possui registros de notas fiscais.",
+  "table": {
+    "id": "ID da Nota",
+    "invoiceNumber": "Número da Nota",
+    "invoiceType": "Tipo",
+    "amount": "Valor",
+    "createdAt": "Emitida em"
+  },
+  "invoiceType": {
+    "vat_general": "Geral",
+    "vat_special": "Especial",
+    "electronic": "Eletrônica",
+    "unspecified": "Desconhecido"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "التفضيلات",
+  "subtitle": "خصص تجربة التصفح الخاصة بك",
+  "themeMode": "وضع المظهر",
+  "themeColor": "لون المظهر",
+  "language": "اللغة",
+  "transition": "انتقال الصفحة",
+  "transitionPlaceholder": "اختر تأثير الانتقال",
+  "transitions": {
+    "fade": "تلاشي",
+    "fadeDown": "تلاشي للأسفل",
+    "fadeSlide": "انزلاق",
+    "fadeUp": "تلاشي للأعلى"
+  },
+  "theme": {
+    "light": "فاتح",
+    "dark": "داكن",
+    "auto": "تلقائي"
+  },
+  "content": {
+    "hide_sensitive": "إخفاء المحتوى الحساس",
+    "compact_mode": "الوضع المدمج",
+    "show_recommendations": "إظهار التوصيات"
+  },
+  "reset": "إعادة التعيين للافتراضي",
+  "reset_btn": "إعادة تعيين"
+}

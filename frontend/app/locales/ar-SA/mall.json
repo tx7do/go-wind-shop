@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "المتجر",
+    "subtitle": "مختارات منتقاة في متناول يدك",
+    "featured": "المنتجات المميزة",
+    "categories": "تصفح الفئات",
+    "heroDescription": "اكتشف منتجات رائعة عبر مختلف الفئات، مع تجربة تسوق مريحة.",
+    "promoBanner": {
+      "title": "عرض حصري للمستخدمين الجدد",
+      "subtitle": "خصم على طلبك الأول — مختارات منتقاة بانتظارك",
+      "cta": "تسوق الآن"
+    }
+  },
+  "category": {
+    "products": "المنتجات في هذه الفئة",
+    "empty": "لا توجد منتجات في هذه الفئة بعد.",
+    "notFound": "الفئة غير موجودة.",
+    "breadcrumbHome": "الرئيسية",
+    "filters": "الفلاتر",
+    "filterCategories": "الفئات",
+    "filterBrands": "العلامات التجارية",
+    "sortBy": "الترتيب حسب",
+    "sortFeatured": "المميزة",
+    "sortLatest": "الأحدث",
+    "title": "الفئات"
+  },
+  "product": {
+    "addToCart": "إضافة إلى السلة",
+    "buyNow": "شراء الآن",
+    "outOfStock": "نفدت الكمية",
+    "inStockCount": "متوفر في المخزون · {count}",
+    "temporarilyOutOfStock": "نفدت الكمية مؤقتاً",
+    "selectSku": "يرجى اختيار المواصفة",
+    "description": "وصف المنتج",
+    "price": "السعر",
+    "priceFrom": "ابتداءً من",
+    "viewDetail": "عرض التفاصيل",
+    "notFound": "المنتج غير موجود.",
+    "selectAttribute": "يرجى الاختيار",
+    "skuUnavailable": "هذه المواصفة غير متوفرة.",
+    "currencyCny": "¥",
+    "serviceAuthentic": "أصالة مضمونة",
+    "serviceReturn": "إرجاع مجاني خلال 7 أيام دون سبب",
+    "serviceShipping": "شحن سريع"
+  },
+  "loading": "جارٍ التحميل…",
+  "cart": {
+    "title": "سلة التسوق",
+    "subtitle": "إدارة المنتجات التي توشك على شرائها"
+  },
+  "wishlist": {
+    "title": "قائمة المفضلة",
+    "subtitle": "إدارة المنتجات التي قمت بحفظها",
+    "empty": "لم تحفظ أي منتجات بعد.",
+    "table": {
+      "product": "المنتج",
+      "createdAt": "تاريخ الحفظ",
+      "action": "إجراء"
+    },
+    "errors": {
+      "removeFailed": "فشلت إزالة المنتج من المفضلة. يرجى المحاولة مرة أخرى لاحقاً."
+    },
+    "totalCount": "{count} منتج"
+  },
+  "productRating": {
+    "average": "متوسط التقييم",
+    "count": "التقييمات",
+    "noRating": "لا توجد تقييمات بعد",
+    "selectRating": "اختر التقييم",
+    "aiSummary": "ملخص مراجعات الذكاء الاصطناعي",
+    "aiSummaryEmpty": ""
+  },
+  "coupons": {
+    "title": "مركز القسائم",
+    "myPoints": "نقاطي",
+    "empty": "لا توجد قسائم متاحة",
+    "off": "خصم",
+    "validUntil": "صالحة حتى",
+    "redeemed": "تم الاستبدال",
+    "exchange": "{points} نقطة",
+    "exchanging": "جارٍ الاستبدال…",
+    "exchangeSuccess": "تم الاستبدال بنجاح! تمت إضافة القسيمة",
+    "exchangeFailed": "فشل الاستبدال"
+  },
+  "checkout": {
+    "title": "إتمام الشراء",
+    "subtitle": "تأكيد تفاصيل الشحن وتقديم طلبك"
+  },
+  "orderStatus": {
+    "status_unspecified": "غير معروف",
+    "pending_payment": "بانتظار الدفع",
+    "paid": "تم الدفع",
+    "cancelled": "ملغي",
+    "fulfilled": "تم التنفيذ",
+    "closed": "مغلق"
+  },
+  "promotion": {
+    "specialPriceTag": "سعر خاص",
+    "fullReductionTag": "أنفق {threshold} ووفر {reduction}"
+  },
+  "orders": {
+    "title": "طلباتي"
+  },
+  "mall": {
+    "seckill": {
+      "tag": "عرض خاطف"
+    }
+  },
+  "points": {
+    "title": "نقاطي",
+    "reason": "تفاصيل النقاط",
+    "checkIn": "تسجيل حضور",
+    "checkedIn": "تم تسجيل الحضور",
+    "checkInSuccess": "تم تسجيل الحضور بنجاح +{awarded} نقطة",
+    "alreadyCheckedIn": "تم تسجيل الحضور اليوم بالفعل",
+    "checkInFailed": "فشل تسجيل الحضور، يرجى المحاولة مرة أخرى",
+    "consecutiveDays": "سلسلة {days} أيام"
+  },
+  "seckill": {
+    "tag": "عرض خاطف"
+  },
+  "groupon": {
+    "tag": "شراء جماعي",
+    "tagSize": "يلزم {size} لاكتمال المجموعة"
+  },
+  "tab": {
+    "home": "الرئيسية",
+    "category": "الفئات",
+    "cart": "السلة",
+    "mine": "حسابي"
+  },
+  "profile": {
+    "subtitle": "إدارة ملفك الشخصي ونقاطك والاختصارات",
+    "pointsHint": "استبدل النقاط بقسائم خصم",
+    "goRedeem": "استبدال",
+    "quickServices": "الخدمات السريعة",
+    "pointsLedger": "سجل النقاط",
+    "recentCount": "أحدث {count}",
+    "emptyLedger": "لا يوجد سجل نقاط بعد"
+  }
+}

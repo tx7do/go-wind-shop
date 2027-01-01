@@ -1,0 +1,32 @@
+{
+  "empty": "Tu carrito de compras está vacío.",
+  "continueShopping": "Seguir comprando",
+  "skuId": "SKU",
+  "lineItemNote": "Muestra solo los artículos del carrito; los detalles del producto se confirman al finalizar la compra.",
+  "total": "Total",
+  "totalNote": "El importe final se valida al finalizar la compra.",
+  "checkout": "Finalizar compra",
+  "goCheckout": "Ir a pagar",
+  "selectAll": "Seleccionar todo",
+  "selectedAmount": "Total seleccionado",
+  "emptySelected": "Selecciona artículos antes de finalizar la compra",
+  "decreaseQty": "Reducir cantidad",
+  "increaseQty": "Aumentar cantidad",
+  "table": {
+    "item": "Artículo",
+    "unitPrice": "Precio unitario",
+    "quantity": "Cantidad",
+    "action": "Acción"
+  },
+  "errors": {
+    "updateFailed": "No se pudo actualizar la cantidad. Inténtalo de nuevo más tarde.",
+    "removeFailed": "No se pudo eliminar el artículo. Inténtalo de nuevo más tarde.",
+    "empty": "Tu carrito está vacío; no se puede finalizar la compra."
+  },
+  "subtotal": "Subtotal",
+  "selectedSummary": "{qty} artículos ({kinds} SKUs)",
+  "selectedItems": "Artículos seleccionados",
+  "qtyUnit": "{count}",
+  "shipping": "Envío",
+  "shippingCalc": "Se calcula al finalizar la compra"
+}

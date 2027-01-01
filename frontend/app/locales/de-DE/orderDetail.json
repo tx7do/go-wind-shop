@@ -1,0 +1,51 @@
+{
+  "notFound": "Bestellung nicht gefunden.",
+  "noItems": "Diese Bestellung enthält keine Artikel.",
+  "orderId": "Bestell-ID",
+  "status": "Status",
+  "createdAt": "Erstellt am",
+  "total": "Bestellsumme",
+  "recipientTitle": "Versanddetails",
+  "recipientName": "Empfänger",
+  "recipientPhone": "Telefon",
+  "shippingAddress": "Adresse",
+  "skuId": "SKU",
+  "backToList": "Zurück zu den Bestellungen",
+  "table": {
+    "item": "Artikel",
+    "unitPrice": "Einzelpreis",
+    "quantity": "Menge",
+    "subtotal": "Zwischensumme"
+  },
+  "actions": {
+    "title": "Bestellaktionen",
+    "payNow": "Jetzt bezahlen",
+    "cancel": "Bestellung stornieren",
+    "confirmReceipt": "Empfang bestätigen",
+    "requestRefund": "Erstattung anfordern"
+  },
+  "confirm": {
+    "cancel": "Diese Bestellung stornieren? Dies kann nicht rückgängig gemacht werden.",
+    "confirmReceipt": "Bestätigen Sie, dass Sie die Artikel erhalten haben? Die Bestellung wird abgeschlossen.",
+    "requestRefund": "Eine Erstattung für diese Bestellung anfordern?",
+    "requestRefundReason": "Grund für die Erstattung (optional, wird an den Händler gesendet):"
+  },
+  "result": {
+    "cancelled": "Bestellung storniert.",
+    "confirmed": "Empfang bestätigt.",
+    "refundRequested": "Erstattungsantrag eingereicht.",
+    "paid": "Zahlung abgeschlossen."
+  },
+  "errors": {
+    "cancelFailed": "Bestellung konnte nicht storniert werden. Bitte versuchen Sie es später erneut.",
+    "confirmFailed": "Empfang konnte nicht bestätigt werden. Bitte versuchen Sie es später erneut.",
+    "refundFailed": "Erstattung konnte nicht angefordert werden. Bitte versuchen Sie es später erneut.",
+    "payFailed": "Zahlung fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "noTransaction": "Keine Zahlungstransaktion gefunden; Erstattung kann nicht angefordert werden."
+  },
+  "title": "Bestelldetails",
+  "orderNoDesc": "Bestellung #{id}",
+  "itemCount": "{count} Artikel",
+  "subtotal": "Zwischensumme",
+  "discount": "Rabatt"
+}

@@ -1,0 +1,32 @@
+{
+  "empty": "Keranjang belanja Anda kosong.",
+  "continueShopping": "Lanjut belanja",
+  "skuId": "SKU",
+  "lineItemNote": "Hanya menampilkan item keranjang; detail produk dikonfirmasi saat checkout.",
+  "total": "Total",
+  "totalNote": "Jumlah akhir divalidasi saat checkout.",
+  "checkout": "Checkout",
+  "goCheckout": "Lanjut ke checkout",
+  "selectAll": "Pilih semua",
+  "selectedAmount": "Total terpilih",
+  "emptySelected": "Silakan pilih item sebelum checkout",
+  "decreaseQty": "Kurangi jumlah",
+  "increaseQty": "Tambah jumlah",
+  "table": {
+    "item": "Item",
+    "unitPrice": "Harga satuan",
+    "quantity": "Jumlah",
+    "action": "Aksi"
+  },
+  "errors": {
+    "updateFailed": "Gagal memperbarui jumlah. Silakan coba lagi nanti.",
+    "removeFailed": "Gagal menghapus item. Silakan coba lagi nanti.",
+    "empty": "Keranjang Anda kosong; checkout tidak tersedia."
+  },
+  "subtotal": "Subtotal",
+  "selectedSummary": "{qty} item ({kinds} SKU)",
+  "selectedItems": "Item terpilih",
+  "qtyUnit": "{count}",
+  "shipping": "Pengiriman",
+  "shippingCalc": "Dihitung saat checkout"
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Adresses de livraison",
+  "subtitle": "Gérer votre carnet d'adresses",
+  "empty": "Vous n'avez encore ajouté aucune adresse de livraison.",
+  "add": "Ajouter une adresse",
+  "edit": "Modifier",
+  "delete": "Supprimer",
+  "setDefault": "Définir par défaut",
+  "defaultBadge": "Par défaut",
+  "form": {
+    "titleAdd": "Ajouter une adresse de livraison",
+    "titleEdit": "Modifier l'adresse de livraison",
+    "recipientName": "Nom du destinataire",
+    "recipientNamePlaceholder": "Entrez le nom du destinataire",
+    "recipientPhone": "Téléphone du destinataire",
+    "recipientPhonePlaceholder": "Entrez le téléphone du destinataire",
+    "region": "Région",
+    "regionPlaceholder": "Province / Ville / District",
+    "detailAddress": "Adresse détaillée",
+    "detailAddressPlaceholder": "Rue, bâtiment, appartement",
+    "postalCode": "Code postal",
+    "postalCodePlaceholder": "Code postal (facultatif)",
+    "tag": "Étiquette",
+    "tagPlaceholder": "ex. Domicile, Bureau, École (facultatif)",
+    "isDefault": "Définir comme adresse par défaut",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
+  },
+  "confirm": {
+    "delete": "Supprimer cette adresse de livraison ?"
+  },
+  "result": {
+    "created": "Adresse ajoutée.",
+    "updated": "Adresse mise à jour.",
+    "deleted": "Adresse supprimée.",
+    "defaultSet": "Définie comme adresse par défaut."
+  },
+  "errors": {
+    "invalidForm": "Veuillez renseigner le destinataire, le téléphone et l'adresse détaillée.",
+    "createFailed": "Échec de l'ajout de l'adresse. Veuillez réessayer plus tard.",
+    "updateFailed": "Échec de la mise à jour de l'adresse. Veuillez réessayer plus tard.",
+    "deleteFailed": "Échec de la suppression de l'adresse. Veuillez réessayer plus tard."
+  },
+  "tagPresets": {
+    "home": "Domicile",
+    "company": "Travail",
+    "school": "École"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Tùy chọn",
+  "subtitle": "Tùy chỉnh trải nghiệm duyệt web của bạn",
+  "themeMode": "Chế độ giao diện",
+  "themeColor": "Màu chủ đề",
+  "language": "Ngôn ngữ",
+  "transition": "Hiệu ứng chuyển trang",
+  "transitionPlaceholder": "Chọn hiệu ứng chuyển trang",
+  "transitions": {
+    "fade": "Mờ dần",
+    "fadeDown": "Mờ xuống",
+    "fadeSlide": "Trượt",
+    "fadeUp": "Mờ lên"
+  },
+  "theme": {
+    "light": "Sáng",
+    "dark": "Tối",
+    "auto": "Tự động"
+  },
+  "content": {
+    "hide_sensitive": "Ẩn nội dung nhạy cảm",
+    "compact_mode": "Chế độ thu gọn",
+    "show_recommendations": "Hiển thị gợi ý"
+  },
+  "reset": "Khôi phục mặc định",
+  "reset_btn": "Đặt lại"
+}

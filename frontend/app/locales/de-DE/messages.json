@@ -1,0 +1,36 @@
+{
+  "title": "Meine Nachrichten",
+  "subtitle": "Sehen Sie Ihre In-App-Benachrichtigungen ein",
+  "empty": "Keine Nachrichten.",
+  "markRead": "Als gelesen markieren",
+  "delete": "Löschen",
+  "viewDetail": "Details ansehen",
+  "unread": "Ungelesen {count}",
+  "status": {
+    "sent": "Ungelesen",
+    "received": "Ungelesen",
+    "read": "Gelesen",
+    "revoked": "Widerrufen",
+    "deleted": "Gelöscht"
+  },
+  "confirm": {
+    "delete": "Diese Nachricht löschen?"
+  },
+  "result": {
+    "markedRead": "Als gelesen markiert.",
+    "deleted": "Nachricht gelöscht."
+  },
+  "errors": {
+    "markReadFailed": "Konnte nicht als gelesen markiert werden. Bitte versuchen Sie es später erneut.",
+    "deleteFailed": "Löschen fehlgeschlagen. Bitte versuchen Sie es später erneut."
+  },
+  "filterAll": "Alle",
+  "filterUnread": "Ungelesen",
+  "filterRead": "Gelesen",
+  "markAllRead": "Alle als gelesen markieren",
+  "emptyUnread": "Keine ungelesenen Nachrichten",
+  "unreadAria": "Ungelesen",
+  "markReadShort": "Gelesen",
+  "loadMore": "Weitere Nachrichten laden ({count} verbleibend)",
+  "collapse": "Nachrichten einklappen"
+}

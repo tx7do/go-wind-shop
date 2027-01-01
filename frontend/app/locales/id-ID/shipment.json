@@ -1,0 +1,11 @@
+{
+  "title": "Logistik",
+  "subtitle": "Lihat status pengiriman dan riwayat pelacakan pesanan Anda",
+  "carrier": "Kurir",
+  "trackingNumber": "Nomor Resi",
+  "noTracking": "Tidak ada informasi logistik",
+  "noTrackingDesc": "Belum ada catatan logistik yang dibuat untuk pesanan ini, silakan periksa kembali nanti",
+  "timeline": {
+    "title": "Riwayat Pelacakan"
+  }
+}

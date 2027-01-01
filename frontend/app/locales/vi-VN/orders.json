@@ -1,0 +1,23 @@
+{
+  "empty": "Bạn chưa có đơn hàng nào.",
+  "emptyFiltered": "Không có đơn hàng nào ở trạng thái này.",
+  "detail": "Chi tiết",
+  "filter": {
+    "all": "Tất cả",
+    "pending_payment": "Chờ thanh toán",
+    "paid": "Chờ giao hàng",
+    "fulfilled": "Chờ nhận hàng",
+    "closed": "Hoàn tất",
+    "cancelled": "Đã hủy"
+  },
+  "table": {
+    "id": "Đơn hàng",
+    "status": "Trạng thái",
+    "total": "Tổng tiền",
+    "createdAt": "Ngày tạo",
+    "action": "Thao tác"
+  },
+  "title": "Đơn hàng của tôi",
+  "subtitle": "Xem toàn bộ lịch sử đơn hàng của bạn",
+  "totalCount": "{count} đơn hàng"
+}

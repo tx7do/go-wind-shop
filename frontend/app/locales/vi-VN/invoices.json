@@ -1,0 +1,18 @@
+{
+  "title": "Hóa đơn của tôi",
+  "subtitle": "Xem các hóa đơn đã xuất cho đơn hàng của bạn",
+  "empty": "Bạn chưa có hóa đơn nào.",
+  "table": {
+    "id": "ID hóa đơn",
+    "invoiceNumber": "Số hóa đơn",
+    "invoiceType": "Loại",
+    "amount": "Số tiền",
+    "createdAt": "Ngày xuất"
+  },
+  "invoiceType": {
+    "vat_general": "Thông thường",
+    "vat_special": "Đặc biệt",
+    "electronic": "Điện tử",
+    "unspecified": "Không xác định"
+  }
+}

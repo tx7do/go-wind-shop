@@ -1,0 +1,49 @@
+{
+  "title": "Alamat pengiriman",
+  "subtitle": "Kelola buku alamat Anda",
+  "empty": "Anda belum menambahkan alamat pengiriman.",
+  "add": "Tambah alamat",
+  "edit": "Edit",
+  "delete": "Hapus",
+  "setDefault": "Jadikan utama",
+  "defaultBadge": "Utama",
+  "form": {
+    "titleAdd": "Tambah alamat pengiriman",
+    "titleEdit": "Edit alamat pengiriman",
+    "recipientName": "Nama penerima",
+    "recipientNamePlaceholder": "Masukkan nama penerima",
+    "recipientPhone": "Nomor telepon penerima",
+    "recipientPhonePlaceholder": "Masukkan nomor telepon penerima",
+    "region": "Wilayah",
+    "regionPlaceholder": "Provinsi / Kota / Kecamatan",
+    "detailAddress": "Alamat lengkap",
+    "detailAddressPlaceholder": "Jalan, gedung, unit",
+    "postalCode": "Kode pos",
+    "postalCodePlaceholder": "Kode pos (opsional)",
+    "tag": "Label",
+    "tagPlaceholder": "mis. Rumah, Kantor, Sekolah (opsional)",
+    "isDefault": "Jadikan sebagai alamat utama",
+    "save": "Simpan",
+    "cancel": "Batal"
+  },
+  "confirm": {
+    "delete": "Hapus alamat pengiriman ini?"
+  },
+  "result": {
+    "created": "Alamat ditambahkan.",
+    "updated": "Alamat diperbarui.",
+    "deleted": "Alamat dihapus.",
+    "defaultSet": "Dijadikan sebagai alamat utama."
+  },
+  "errors": {
+    "invalidForm": "Harap lengkapi penerima, nomor telepon, dan alamat lengkap.",
+    "createFailed": "Gagal menambahkan alamat. Silakan coba lagi nanti.",
+    "updateFailed": "Gagal memperbarui alamat. Silakan coba lagi nanti.",
+    "deleteFailed": "Gagal menghapus alamat. Silakan coba lagi nanti."
+  },
+  "tagPresets": {
+    "home": "Rumah",
+    "company": "Kantor",
+    "school": "Sekolah"
+  }
+}

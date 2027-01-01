@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "Dasbor",
+    "analytics": "Analitik",
+    "workspace": "Ruang Kerja"
+  },
+  "opm": {
+    "moduleName": "Organisasi",
+    "orgUnit": "Unit Org.",
+    "position": "Jabatan",
+    "user": "Pengguna",
+    "userDetail": "Detail Pengguna"
+  },
+  "permission": {
+    "moduleName": "Izin",
+    "code": "Kode Izin",
+    "role": "Peran",
+    "menu": "Menu",
+    "api": "API"
+  },
+  "internalMessage": {
+    "moduleName": "Pesan",
+    "internalMessage": "Pesan",
+    "internalMessageCategory": "Kategori"
+  },
+  "log": {
+    "moduleName": "Log Audit",
+    "loginAuditLog": "Log Login",
+    "apiAuditLog": "Log API",
+    "operationAuditLog": "Log Operasi",
+    "dataAccessAuditLog": "Akses Data",
+    "permissionAuditLog": "Log Izin",
+    "policyEvaluationLog": "Evaluasi Kebijakan",
+    "redisCacheMonitor": "Monitor Redis"
+  },
+  "ai": {
+    "moduleName": "Asisten AI",
+    "agents": "Aplikasi Agen",
+    "chat": "Asisten AI",
+    "providers": "Penyedia AI",
+    "knowledge": "Basis Pengetahuan",
+    "query": "Kueri AI",
+    "usage": "Penggunaan"
+  },
+  "system": {
+    "moduleName": "Sistem",
+    "dict": "Kamus",
+    "file": "Berkas",
+    "task": "Tugas",
+    "loginPolicy": "Kebijakan Login",
+    "language": "Bahasa",
+    "onlineSessions": "Pengguna Online",
+    "serverMonitor": "Monitor Server",
+    "scripts": "Skrip",
+    "config": "Konfigurasi",
+    "accessKeys": "Kredensial API",
+    "monitorAlerts": "Peringatan",
+    "backupArchives": "Cadangan"
+  },
+  "notification": {
+    "moduleName": "Notifikasi",
+    "channels": "Saluran",
+    "rules": "Aturan Rute",
+    "deliveries": "Pengiriman",
+    "templates": "Templat"
+  },
+  "tenant": {
+    "moduleName": "Penyewa",
+    "member": "Daftar Penyewa",
+    "plan": "Paket"
+  },
+  "profile": {
+    "settings": "Profil",
+    "internalMessage": "Pesan"
+  },
+  "mall": {
+    "moduleName": "Katalog",
+    "category": "Kategori",
+    "brand": "Merek",
+    "product": "Produk",
+    "productCreate": "Buat Produk",
+    "productEdit": "Edit Produk",
+    "productAttribute": "Atribut",
+    "productAttributeValue": "Nilai Atribut",
+    "sku": "SKU",
+    "comment": "Ulasan"
+  },
+  "trade": {
+    "moduleName": "Perdagangan",
+    "orderFulfillment": "Pemenuhan",
+    "paymentFinance": "Keuangan",
+    "marketingMember": "Pemasaran",
+    "inventoryLogistics": "Inventaris",
+    "order": "Pesanan",
+    "paymentTransaction": "Transaksi",
+    "refund": "Pengembalian Dana",
+    "financeOverview": "Ringkasan Keuangan",
+    "shipment": "Pengiriman",
+    "shippingRate": "Tarif Pengiriman",
+    "taxRate": "Tarif Pajak",
+    "couponTemplate": "Templat Kupon",
+    "userCoupon": "Kupon Pengguna",
+    "invoice": "Faktur",
+    "lowStock": "Stok Menipis",
+    "stockAlert": "Peringatan Stok",
+    "promotion": "Promosi",
+    "paymentChannel": "Saluran Pembayaran",
+    "seckill": "Flash Sale",
+    "pointsLedger": "Buku Poin",
+    "groupon": "Beli Bareng",
+    "memberTier": "Tingkat Anggota",
+    "stockOpLog": "Log Stok"
+  }
+}

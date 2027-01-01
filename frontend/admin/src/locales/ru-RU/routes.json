@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "Панель",
+    "analytics": "Аналитика",
+    "workspace": "Рабочий стол"
+  },
+  "opm": {
+    "moduleName": "Организация",
+    "orgUnit": "Подразделения",
+    "position": "Должности",
+    "user": "Пользователи",
+    "userDetail": "Детали пользователя"
+  },
+  "permission": {
+    "moduleName": "Права доступа",
+    "code": "Коды прав",
+    "role": "Роли",
+    "menu": "Меню",
+    "api": "API"
+  },
+  "internalMessage": {
+    "moduleName": "Сообщения",
+    "internalMessage": "Сообщения",
+    "internalMessageCategory": "Категории"
+  },
+  "log": {
+    "moduleName": "Журналы аудита",
+    "loginAuditLog": "Журнал входов",
+    "apiAuditLog": "Журнал API",
+    "operationAuditLog": "Журнал операций",
+    "dataAccessAuditLog": "Доступ к данным",
+    "permissionAuditLog": "Журнал прав",
+    "policyEvaluationLog": "Оценка политик",
+    "redisCacheMonitor": "Монитор Redis"
+  },
+  "ai": {
+    "moduleName": "ИИ-ассистент",
+    "agents": "Приложения агентов",
+    "chat": "ИИ-ассистент",
+    "providers": "Провайдеры ИИ",
+    "knowledge": "Базы знаний",
+    "query": "ИИ-запрос",
+    "usage": "Использование"
+  },
+  "system": {
+    "moduleName": "Система",
+    "dict": "Словари",
+    "file": "Файлы",
+    "task": "Задачи",
+    "loginPolicy": "Политика входа",
+    "language": "Языки",
+    "onlineSessions": "Онлайн-пользователи",
+    "serverMonitor": "Монитор сервера",
+    "scripts": "Скрипты",
+    "config": "Конфигурация",
+    "accessKeys": "Учётные данные API",
+    "monitorAlerts": "Оповещения",
+    "backupArchives": "Резервные копии"
+  },
+  "notification": {
+    "moduleName": "Уведомления",
+    "channels": "Каналы",
+    "rules": "Правила маршрутизации",
+    "deliveries": "Доставки",
+    "templates": "Шаблоны"
+  },
+  "tenant": {
+    "moduleName": "Арендаторы",
+    "member": "Список арендаторов",
+    "plan": "Тарифы"
+  },
+  "profile": {
+    "settings": "Профиль",
+    "internalMessage": "Сообщения"
+  },
+  "mall": {
+    "moduleName": "Каталог",
+    "category": "Категории",
+    "brand": "Бренды",
+    "product": "Товары",
+    "productCreate": "Создать товар",
+    "productEdit": "Редактировать товар",
+    "productAttribute": "Атрибуты",
+    "productAttributeValue": "Значения атрибутов",
+    "sku": "SKU",
+    "comment": "Отзывы"
+  },
+  "trade": {
+    "moduleName": "Торговля",
+    "orderFulfillment": "Исполнение",
+    "paymentFinance": "Финансы",
+    "marketingMember": "Маркетинг",
+    "inventoryLogistics": "Склад",
+    "order": "Заказы",
+    "paymentTransaction": "Транзакции",
+    "refund": "Возвраты",
+    "financeOverview": "Финансовый обзор",
+    "shipment": "Доставки",
+    "shippingRate": "Тарифы доставки",
+    "taxRate": "Налоговые ставки",
+    "couponTemplate": "Шаблоны купонов",
+    "userCoupon": "Купоны пользователей",
+    "invoice": "Счета",
+    "lowStock": "Низкий остаток",
+    "stockAlert": "Оповещения склада",
+    "promotion": "Акции",
+    "paymentChannel": "Платёжные каналы",
+    "seckill": "Флеш-распродажи",
+    "pointsLedger": "Журнал баллов",
+    "groupon": "Групповые покупки",
+    "memberTier": "Уровни участников",
+    "stockOpLog": "Журнал склада"
+  }
+}

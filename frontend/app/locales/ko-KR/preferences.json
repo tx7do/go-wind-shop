@@ -1,0 +1,27 @@
+{
+  "title": "환경설정",
+  "subtitle": "브라우징 경험을 맞춤 설정하세요",
+  "themeMode": "테마 모드",
+  "themeColor": "테마 색상",
+  "language": "언어",
+  "transition": "페이지 전환 효과",
+  "transitionPlaceholder": "전환 효과를 선택하세요",
+  "transitions": {
+    "fade": "페이드",
+    "fadeDown": "아래로 페이드",
+    "fadeSlide": "슬라이드",
+    "fadeUp": "위로 페이드"
+  },
+  "theme": {
+    "light": "라이트",
+    "dark": "다크",
+    "auto": "자동"
+  },
+  "content": {
+    "hide_sensitive": "민감한 콘텐츠 숨기기",
+    "compact_mode": "컴팩트 모드",
+    "show_recommendations": "추천 표시"
+  },
+  "reset": "기본값으로 재설정",
+  "reset_btn": "초기화"
+}

@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "Tienda",
+    "subtitle": "Selecciones curadas, a tu alcance",
+    "featured": "Productos destacados",
+    "categories": "Explorar categorías",
+    "heroDescription": "Descubre grandes productos en todas las categorías, con una experiencia de compra cómoda.",
+    "promoBanner": {
+      "title": "Oferta exclusiva para nuevos usuarios",
+      "subtitle": "Descuento en tu primer pedido — te esperan selecciones curadas",
+      "cta": "Comprar ahora"
+    }
+  },
+  "category": {
+    "products": "Productos en esta categoría",
+    "empty": "Todavía no hay productos en esta categoría.",
+    "notFound": "Categoría no encontrada.",
+    "breadcrumbHome": "Inicio",
+    "filters": "Filtros",
+    "filterCategories": "Categorías",
+    "filterBrands": "Marcas",
+    "sortBy": "Ordenar por",
+    "sortFeatured": "Destacados",
+    "sortLatest": "Más recientes",
+    "title": "Categorías"
+  },
+  "product": {
+    "addToCart": "Añadir al carrito",
+    "buyNow": "Comprar ahora",
+    "outOfStock": "Agotado",
+    "inStockCount": "En stock · {count}",
+    "temporarilyOutOfStock": "Temporalmente agotado",
+    "selectSku": "Por favor, selecciona una especificación",
+    "description": "Descripción del producto",
+    "price": "Precio",
+    "priceFrom": "Desde",
+    "viewDetail": "Ver detalles",
+    "notFound": "Producto no encontrado.",
+    "selectAttribute": "Por favor, selecciona",
+    "skuUnavailable": "Esta especificación no está disponible.",
+    "currencyCny": "¥",
+    "serviceAuthentic": "Autenticidad garantizada",
+    "serviceReturn": "Devolución sin motivo en 7 días",
+    "serviceShipping": "Envío rápido"
+  },
+  "loading": "Cargando…",
+  "cart": {
+    "title": "Carrito de compras",
+    "subtitle": "Gestiona los artículos que vas a comprar"
+  },
+  "wishlist": {
+    "title": "Mi lista de deseos",
+    "subtitle": "Gestiona los productos que has guardado",
+    "empty": "Todavía no has guardado ningún producto.",
+    "table": {
+      "product": "Producto",
+      "createdAt": "Guardado el",
+      "action": "Acción"
+    },
+    "errors": {
+      "removeFailed": "No se pudo eliminar de la lista de deseos. Inténtalo de nuevo más tarde."
+    },
+    "totalCount": "{count} artículos"
+  },
+  "productRating": {
+    "average": "Valoración media",
+    "count": "Valoraciones",
+    "noRating": "Sin valoraciones todavía",
+    "selectRating": "Seleccionar valoración",
+    "aiSummary": "Resumen de reseñas con IA",
+    "aiSummaryEmpty": ""
+  },
+  "coupons": {
+    "title": "Centro de cupones",
+    "myPoints": "Mis puntos",
+    "empty": "No hay cupones disponibles",
+    "off": "DTO.",
+    "validUntil": "Válido hasta",
+    "redeemed": "Canjeado",
+    "exchange": "{points} pts",
+    "exchanging": "Canjeando…",
+    "exchangeSuccess": "¡Canje exitoso! Cupón añadido",
+    "exchangeFailed": "Error al canjear"
+  },
+  "checkout": {
+    "title": "Finalizar compra",
+    "subtitle": "Confirma los datos de envío y realiza tu pedido"
+  },
+  "orderStatus": {
+    "status_unspecified": "Desconocido",
+    "pending_payment": "Pendiente de pago",
+    "paid": "Pagado",
+    "cancelled": "Cancelado",
+    "fulfilled": "Enviado",
+    "closed": "Completado"
+  },
+  "promotion": {
+    "specialPriceTag": "Precio especial",
+    "fullReductionTag": "Gasta {threshold}, ahorra {reduction}"
+  },
+  "orders": {
+    "title": "Mis pedidos"
+  },
+  "mall": {
+    "seckill": {
+      "tag": "Venta flash"
+    }
+  },
+  "points": {
+    "title": "Mis puntos",
+    "reason": "Detalle de puntos",
+    "checkIn": "Registrarse",
+    "checkedIn": "Registrado",
+    "checkInSuccess": "Registro exitoso +{awarded} pts",
+    "alreadyCheckedIn": "Ya te has registrado hoy",
+    "checkInFailed": "Error al registrarse, inténtalo de nuevo",
+    "consecutiveDays": "Racha de {days} días"
+  },
+  "seckill": {
+    "tag": "Venta flash"
+  },
+  "groupon": {
+    "tag": "Compra en grupo",
+    "tagSize": "{size} para formar grupo"
+  },
+  "tab": {
+    "home": "Inicio",
+    "category": "Categoría",
+    "cart": "Carrito",
+    "mine": "Mi cuenta"
+  },
+  "profile": {
+    "subtitle": "Gestiona tu perfil, puntos y accesos directos",
+    "pointsHint": "Canjea puntos por cupones",
+    "goRedeem": "Canjear",
+    "quickServices": "Servicios rápidos",
+    "pointsLedger": "Historial de puntos",
+    "recentCount": "Últimos {count}",
+    "emptyLedger": "Aún no hay historial de puntos"
+  }
+}

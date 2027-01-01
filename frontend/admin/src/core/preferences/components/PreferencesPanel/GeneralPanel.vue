@@ -15,7 +15,7 @@
           <ElOption
             v-for="opt in LANGUAGE_OPTIONS"
             :key="opt.value"
-            :label="t(`preferences.${opt.label}`)"
+            :label="opt.native"
             :value="opt.value"
           />
         </ElSelect>
@@ -133,9 +133,20 @@ const TRANSITION_OPTIONS = [
 ];
 
 const LANGUAGE_OPTIONS = [
-  { label: "general.languages.zhCN", value: "zh-CN" },
-  { label: "general.languages.enUS", value: "en-US" },
-  { label: "general.languages.jaJP", value: "ja-JP" },
+  { native: "简体中文", value: "zh-CN" },
+  { native: "繁體中文", value: "zh-TW" },
+  { native: "English", value: "en-US" },
+  { native: "日本語", value: "ja-JP" },
+  { native: "한국어", value: "ko-KR" },
+  { native: "Español", value: "es-ES" },
+  { native: "Français", value: "fr-FR" },
+  { native: "العربية", value: "ar-SA" },
+  { native: "Deutsch", value: "de-DE" },
+  { native: "Português", value: "pt-BR" },
+  { native: "Русский", value: "ru-RU" },
+  { native: "Tiếng Việt", value: "vi-VN" },
+  { native: "ไทย", value: "th-TH" },
+  { native: "Bahasa Indonesia", value: "id-ID" },
 ];
 </script>
 

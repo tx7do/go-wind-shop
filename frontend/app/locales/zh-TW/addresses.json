@@ -1,0 +1,49 @@
+{
+  "title": "收貨地址",
+  "subtitle": "管理您的收貨地址簿",
+  "empty": "您還沒有新增收貨地址。",
+  "add": "新增地址",
+  "edit": "編輯",
+  "delete": "刪除",
+  "setDefault": "設為預設",
+  "defaultBadge": "預設",
+  "form": {
+    "titleAdd": "新增收貨地址",
+    "titleEdit": "編輯收貨地址",
+    "recipientName": "收件人姓名",
+    "recipientNamePlaceholder": "請輸入收件人姓名",
+    "recipientPhone": "收件人電話",
+    "recipientPhonePlaceholder": "請輸入收件人電話",
+    "region": "所在地區",
+    "regionPlaceholder": "縣 / 市 / 區",
+    "detailAddress": "詳細地址",
+    "detailAddressPlaceholder": "街道、巷弄、門牌號碼",
+    "postalCode": "郵遞區號",
+    "postalCodePlaceholder": "郵遞區號（選填）",
+    "tag": "標籤",
+    "tagPlaceholder": "如：住家、公司、學校（選填）",
+    "isDefault": "設為預設地址",
+    "save": "儲存",
+    "cancel": "取消"
+  },
+  "confirm": {
+    "delete": "確認刪除此收貨地址？"
+  },
+  "result": {
+    "created": "地址已新增。",
+    "updated": "地址已更新。",
+    "deleted": "地址已刪除。",
+    "defaultSet": "已設為預設地址。"
+  },
+  "errors": {
+    "invalidForm": "請完整填寫收件人、電話與詳細地址。",
+    "createFailed": "新增地址失敗，請稍後再試。",
+    "updateFailed": "更新地址失敗，請稍後再試。",
+    "deleteFailed": "刪除地址失敗，請稍後再試。"
+  },
+  "tagPresets": {
+    "home": "住家",
+    "company": "公司",
+    "school": "學校"
+  }
+}

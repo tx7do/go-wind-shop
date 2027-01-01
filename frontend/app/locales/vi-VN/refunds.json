@@ -1,0 +1,24 @@
+{
+  "title": "Hoàn tiền của tôi",
+  "subtitle": "Xem các yêu cầu hoàn tiền và trạng thái của chúng",
+  "empty": "Bạn chưa có bản ghi hoàn tiền nào.",
+  "table": {
+    "id": "ID hoàn tiền",
+    "transactionId": "Giao dịch",
+    "amount": "Số tiền",
+    "status": "Trạng thái",
+    "createdAt": "Ngày yêu cầu",
+    "reason": "Lý do"
+  },
+  "status": {
+    "pending": "Đang xử lý",
+    "succeeded": "Đã hoàn tiền",
+    "failed": "Thất bại",
+    "status_unspecified": "Không xác định"
+  },
+  "filterAll": "Tất cả",
+  "totalCount": "{count} bản ghi",
+  "emptyFiltered": "Không có yêu cầu hoàn tiền nào phù hợp với bộ lọc",
+  "infoCol": "Thông tin hoàn tiền",
+  "refundNo": "Hoàn tiền #{id}"
+}

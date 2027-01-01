@@ -1,0 +1,49 @@
+{
+  "title": "Direcciones de envío",
+  "subtitle": "Gestiona tu libreta de direcciones",
+  "empty": "Todavía no has añadido ninguna dirección de envío.",
+  "add": "Añadir dirección",
+  "edit": "Editar",
+  "delete": "Eliminar",
+  "setDefault": "Establecer como predeterminada",
+  "defaultBadge": "Predeterminada",
+  "form": {
+    "titleAdd": "Añadir dirección de envío",
+    "titleEdit": "Editar dirección de envío",
+    "recipientName": "Nombre del destinatario",
+    "recipientNamePlaceholder": "Introduce el nombre del destinatario",
+    "recipientPhone": "Teléfono del destinatario",
+    "recipientPhonePlaceholder": "Introduce el teléfono del destinatario",
+    "region": "Región",
+    "regionPlaceholder": "Provincia / Ciudad / Distrito",
+    "detailAddress": "Dirección detallada",
+    "detailAddressPlaceholder": "Calle, edificio, piso o puerta",
+    "postalCode": "Código postal",
+    "postalCodePlaceholder": "Código postal (opcional)",
+    "tag": "Etiqueta",
+    "tagPlaceholder": "p. ej. Casa, Oficina, Escuela (opcional)",
+    "isDefault": "Establecer como dirección predeterminada",
+    "save": "Guardar",
+    "cancel": "Cancelar"
+  },
+  "confirm": {
+    "delete": "¿Eliminar esta dirección de envío?"
+  },
+  "result": {
+    "created": "Dirección añadida.",
+    "updated": "Dirección actualizada.",
+    "deleted": "Dirección eliminada.",
+    "defaultSet": "Establecida como dirección predeterminada."
+  },
+  "errors": {
+    "invalidForm": "Por favor, completa el destinatario, el teléfono y la dirección detallada.",
+    "createFailed": "No se pudo añadir la dirección. Inténtalo de nuevo más tarde.",
+    "updateFailed": "No se pudo actualizar la dirección. Inténtalo de nuevo más tarde.",
+    "deleteFailed": "No se pudo eliminar la dirección. Inténtalo de nuevo más tarde."
+  },
+  "tagPresets": {
+    "home": "Casa",
+    "company": "Trabajo",
+    "school": "Escuela"
+  }
+}

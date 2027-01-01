@@ -5,6 +5,8 @@ import { useAccessStore } from '@/stores/modules/core/access.state'
 import { useAuthStore } from '@/stores/modules/app/auth.state'
 import { useUserStore } from '@/stores/modules/core/user.state'
 import { useListCarts, useListCartItems, useListUserInbox } from '@/api/composables'
+import { SUPPORTED_LOCALES } from '@/utils/locale'
+import type { SupportedLanguagesType } from '@/core/preferences/types'
 
 const { t } = useI18n()
 const { themePreferences: themePref, setTheme: setThemeMode } = usePreferences()
@@ -15,7 +17,7 @@ const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const isSearchPage = computed(() => /\/search(\/|$)/.test(route.path))
 
-const changeLocale = (code: 'zh-CN' | 'en-US' | 'ja-JP') => {
+const changeLocale = (code: SupportedLanguagesType) => {
   navigateTo(switchLocalePath(code))
 }
 const accessStore = useAccessStore()
@@ -197,15 +199,13 @@ const handleClickLogout = async () => {
               <XIcon icon="lucide:globe" width="16" height="16" />
             </UiButton>
           </UiDropdownMenuTrigger>
-          <UiDropdownMenuContent align="end">
-            <UiDropdownMenuItem @click="changeLocale('zh-CN')">
-              {{ t('navbar.language.zh-CN') }}
-            </UiDropdownMenuItem>
-            <UiDropdownMenuItem @click="changeLocale('en-US')">
-              {{ t('navbar.language.en-US') }}
-            </UiDropdownMenuItem>
-            <UiDropdownMenuItem @click="changeLocale('ja-JP')">
-              {{ t('navbar.language.ja-JP') }}
+          <UiDropdownMenuContent align="end" class="max-h-80 overflow-y-auto">
+            <UiDropdownMenuItem
+              v-for="item in SUPPORTED_LOCALES"
+              :key="item.code"
+              @click="changeLocale(item.code)"
+            >
+              {{ item.name }}
             </UiDropdownMenuItem>
           </UiDropdownMenuContent>
         </UiDropdownMenu>

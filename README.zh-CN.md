@@ -23,7 +23,7 @@ GoWind Shop（风行商城）是一套面向出海场景的企业级多语言电
 
 ## 项目亮点
 
-- **多语言原生支持**：基于 i18n 的多语言内容分发，面向出海场景
+- **14 国语言 + RTL 支持**：管理后台（`frontend/admin`）、前台商城（`frontend/app`）与后端默认种子数据同步内置 14 语（`zh-CN`、`en-US`、`zh-TW`、`ja-JP`、`ko-KR`、`es-ES`、`fr-FR`、`ar-SA`、`de-DE`、`pt-BR`、`ru-RU`、`vi-VN`、`th-TH`、`id-ID`）；内置 RTL 布局底座（`<html dir>` 联动、逻辑 CSS 属性、代码/编辑器/URL 等区域自动锁 LTR），切换阿拉伯语（`ar-SA`）自动启用 RTL。
 - **契约驱动（Protobuf-first）**：接口、数据模型、错误码均以 proto 为单一事实源，自动生成 Go / TypeScript / OpenAPI
 - **三服务 BFF 架构**：`admin` / `app` 瘦网关 + `core` 核心实现，业务逻辑与传输层解耦
 - **全栈代码生成**：Ent Schema → ORM，一键 CRUD 脚手架

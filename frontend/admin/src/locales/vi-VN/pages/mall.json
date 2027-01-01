@@ -1,0 +1,680 @@
+{
+  "moduleName": "Quản lý danh mục hàng hóa",
+  "common": {
+    "multilingual": "Thông tin đa ngôn ngữ",
+    "configuredLocales": "Ngôn ngữ đã cấu hình",
+    "unset": "Chưa thiết lập",
+    "saveChanges": "Lưu thay đổi",
+    "sortOrderRequired": "Vui lòng nhập thứ tự sắp xếp",
+    "allStatus": "Tất cả trạng thái",
+    "allProducts": "Tất cả sản phẩm",
+    "productRef": "Sản phẩm #{id}",
+    "userRef": "Người dùng #{id}"
+  },
+  "category": {
+    "moduleName": "Quản lý danh mục",
+    "name": "Tên danh mục",
+    "slug": "Slug danh mục",
+    "description": "Mô tả danh mục",
+    "fullPath": "Đường dẫn đầy đủ",
+    "sortOrder": "Thứ tự sắp xếp",
+    "parent": "Danh mục cha",
+    "createdAt": "Ngày tạo",
+    "imageUrl": "URL hình ảnh",
+    "namePlaceholder": "Nhập tên danh mục",
+    "parentPlaceholder": "Để trống nếu là danh mục cấp cao nhất",
+    "sortOrderPlaceholder": "Số nhỏ hơn sẽ hiển thị trước",
+    "imageUrlPlaceholder": "Nhập URL hình ảnh hoặc đường dẫn nội bộ, VD: /demo-images/cat-home.webp",
+    "level": "Cấp danh mục",
+    "levelAll": "Tất cả các cấp",
+    "levelRoot": "Danh mục cấp 1",
+    "levelChild": "Danh mục con",
+    "expandAll": "Mở rộng tất cả",
+    "collapseAll": "Thu gọn tất cả",
+    "subItemsCount": "{count} mục con",
+    "addChild": "Mục con",
+    "button": {
+      "create": "Tạo danh mục",
+      "update": "Chỉnh sửa danh mục"
+    }
+  },
+  "brand": {
+    "moduleName": "Quản lý thương hiệu",
+    "name": "Tên thương hiệu",
+    "slug": "Slug thương hiệu",
+    "description": "Mô tả thương hiệu",
+    "logoUrl": "URL logo thương hiệu",
+    "sortOrder": "Thứ tự sắp xếp",
+    "createdAt": "Ngày tạo",
+    "namePlaceholder": "Nhập tên thương hiệu",
+    "slugPlaceholder": "Nhập slug thương hiệu, VD: windbell",
+    "logoUrlPlaceholder": "Nhập URL hình ảnh hoặc đường dẫn nội bộ, VD: /demo-images/brand-100.webp",
+    "button": {
+      "create": "Tạo thương hiệu",
+      "update": "Chỉnh sửa thương hiệu"
+    }
+  },
+  "product": {
+    "moduleName": "Quản lý sản phẩm",
+    "settings": "Cài đặt",
+    "name": "Tên sản phẩm",
+    "slug": "Slug sản phẩm",
+    "shortDescription": "Mô tả ngắn",
+    "longDescription": "Mô tả chi tiết",
+    "status": "Trạng thái sản phẩm",
+    "category": "Danh mục",
+    "brand": "Thương hiệu",
+    "sortOrder": "Thứ tự sắp xếp",
+    "imageUrl": "URL hình ảnh",
+    "createdAt": "Ngày tạo",
+    "salesEntry": "Thông tin bán hàng",
+    "button": {
+      "create": "Tạo sản phẩm",
+      "update": "Chỉnh sửa sản phẩm"
+    },
+    "aiGenerate": "Viết nội dung AI",
+    "aiNeedName": "Vui lòng điền tên sản phẩm trước (hoặc ít nhất một gợi ý ngắn)",
+    "aiGenerateSuccess": "Đã tạo nội dung và điền vào biểu mẫu",
+    "aiGenerateFailed": "Tạo bằng AI thất bại. Vui lòng cấu hình nhà cung cấp trong mục Nhà cung cấp AI trước",
+    "aiOverwriteConfirm": "Thao tác này sẽ ghi đè mô tả ngắn/chi tiết hiện có. Bạn có muốn tiếp tục?",
+    "discardConfirm": "Bạn có thay đổi chưa lưu. Rời khỏi mà không lưu?",
+    "tabContent": "Cơ bản & Chi tiết",
+    "tabSales": "Bán hàng & SKU",
+    "saveProduct": "Lưu sản phẩm",
+    "basicMultilingual": "Thông tin cơ bản đa ngôn ngữ",
+    "filledCount": "Đã điền {filled}/{total}",
+    "filledTag": "Đã điền",
+    "oneClickTranslate": "Dịch",
+    "translateNeedSource": "Vui lòng điền tên hoặc mô tả ở bất kỳ ngôn ngữ nào trước khi dịch",
+    "translateSuccess": "Đã dịch từ {src} sang {target}",
+    "translateFailed": "Dịch thất bại. Vui lòng kiểm tra dịch vụ dịch backend hoặc kết nối mạng",
+    "nameRequired": "Vui lòng nhập tên sản phẩm",
+    "namePlaceholder": "Nhập tên sản phẩm",
+    "slugPlaceholder": "VD: p-119",
+    "slugSearchPlaceholder": "Nhập slug, VD: p-119",
+    "shortDescPlaceholder": "Tóm tắt điểm nổi bật trong một câu (hiển thị trên thẻ sản phẩm & kết quả tìm kiếm)",
+    "longDescPlaceholder": "Nhập mô tả chi tiết sản phẩm...",
+    "coverImage": "Ảnh bìa",
+    "coverLoadFailed": "Tải hình ảnh thất bại",
+    "coverEmpty": "Chưa có ảnh bìa xem trước",
+    "coverUrlPlaceholder": "/demo-images/prod-119.webp hoặc URL đầy đủ",
+    "publishSettings": "Cài đặt xuất bản",
+    "ownership": "Phân loại",
+    "categoryPlaceholder": "Chọn danh mục",
+    "brandPlaceholder": "Chọn thương hiệu",
+    "creatingDraftForSku": "Đang tạo bản nháp sản phẩm để bật thiết lập SKU...",
+    "wizard": {
+      "basic": "Thông tin cơ bản",
+      "sales": "Thông tin bán hàng",
+      "rich": "Nội dung chi tiết",
+      "prev": "Trước",
+      "next": "Tiếp theo",
+      "needSaveFirst": "Vui lòng lưu thông tin cơ bản trước (nhấn \"Tiếp theo\" để tự động tạo sản phẩm) trước khi chuyển sang các bước sau"
+    },
+    "salesInfo": {
+      "specSection": "Thuộc tính & Phân loại",
+      "skuSection": "Chi tiết SKU",
+      "addSpec": "+ Thêm phân loại",
+      "addValue": "Thêm giá trị",
+      "newValuePrompt": "Nhập tên giá trị mới cho \"{0}\"",
+      "specValuePlaceholder": "Chọn giá trị phân loại từ từ điển",
+      "specEmptyTip": "Chưa chọn phân loại bán hàng nào. Nếu không có phân loại, hệ thống sẽ tạo một SKU \"Mặc định\".",
+      "defaultSpec": "Phân loại mặc định",
+      "specCombo": "Tổ hợp phân loại",
+      "price": "Giá (CNY)",
+      "pricePlaceholder": "Chưa định giá",
+      "stock": "Tồn kho",
+      "skuCode": "Mã SKU",
+      "skuCodePlaceholder": "Tự động tạo, có thể sửa",
+      "batchApply": "Áp dụng hàng loạt",
+      "batchPrice": "Giá hàng loạt",
+      "batchStock": "Tồn kho hàng loạt",
+      "applyAll": "Áp dụng cho tất cả",
+      "clear": "Xóa giá",
+      "matrixTip": "Các tổ hợp phân loại được tạo từ phân loại đã chọn; thay đổi tồn kho trên SKU hiện có sẽ được ghi vào sổ nhật ký tồn kho dưới dạng chênh lệch.",
+      "adjustRemark": "Điều chỉnh tồn kho từ trình chỉnh sửa sản phẩm",
+      "needProductFirst": "Vui lòng lưu sản phẩm ở bước \"Thông tin cơ bản\" trước (nhấn \"Tiếp theo\" để tự động tạo), sau đó mới chỉnh sửa thông tin bán hàng.",
+      "errorRows": "Lưu các dòng SKU thất bại",
+      "errorDelete": "Xóa SKU #{0} thất bại"
+    }
+  },
+  "productAttribute": {
+    "moduleName": "Quản lý thuộc tính",
+    "name": "Tên thuộc tính",
+    "sortOrder": "Thứ tự sắp xếp",
+    "createdAt": "Ngày tạo",
+    "namePlaceholder": "Nhập tên thuộc tính",
+    "values": "Giá trị",
+    "button": {
+      "create": "Tạo thuộc tính",
+      "update": "Chỉnh sửa thuộc tính"
+    }
+  },
+  "productAttributeValue": {
+    "moduleName": "Quản lý giá trị thuộc tính",
+    "displayName": "Tên giá trị thuộc tính",
+    "sortOrder": "Thứ tự sắp xếp",
+    "createdAt": "Ngày tạo",
+    "noAttributeContext": "Giá trị thuộc tính phải thuộc về một thuộc tính cụ thể. Vui lòng chọn một thuộc tính trong Quản lý thuộc tính trước",
+    "goAttributes": "Đi tới Quản lý thuộc tính",
+    "button": {
+      "create": "Tạo giá trị thuộc tính",
+      "update": "Chỉnh sửa giá trị thuộc tính"
+    },
+    "currentAttribute": "Thuộc tính hiện tại: {name} (tất cả giá trị thuộc thuộc tính này)"
+  },
+  "sku": {
+    "moduleName": "Quản lý SKU",
+    "skuCode": "Mã SKU",
+    "stockQty": "Số lượng tồn kho",
+    "productId": "Sản phẩm",
+    "createdAt": "Ngày tạo",
+    "skuCodePlaceholder": "Nhập mã SKU, VD: VISTA-1115",
+    "outOfStock": "Hết hàng · 0",
+    "lowStockBadge": "Thấp · {qty}",
+    "button": {
+      "create": "Tạo SKU",
+      "update": "Chỉnh sửa SKU"
+    }
+  },
+  "lowStock": {
+    "moduleName": "Quản lý tồn kho thấp",
+    "title": "Quản lý tồn kho thấp",
+    "threshold": "Ngưỡng tồn kho",
+    "alert": "Đây là giao diện giám sát tồn kho thấp, hiển thị các SKU có số lượng tồn dưới ngưỡng. Ngưỡng này khớp với ngưỡng quét của tác vụ cảnh báo tồn kho định kỳ; hãy dùng giao diện này để xác định các mặt hàng cần nhập thêm."
+  },
+  "order": {
+    "moduleName": "Quản lý đơn hàng",
+    "title": "Quản lý đơn hàng",
+    "detailTitle": "Chi tiết đơn hàng",
+    "orderItemsTitle": "Chi tiết sản phẩm trong đơn",
+    "id": "ID đơn hàng",
+    "userId": "ID người dùng",
+    "totalAmount": "Tổng tiền",
+    "originalAmount": "Số tiền gốc",
+    "discountAmount": "Số tiền giảm",
+    "currency": "Tiền tệ",
+    "status": "Trạng thái đơn hàng",
+    "recipientName": "Tên người nhận",
+    "recipientPhone": "Số điện thoại người nhận",
+    "shippingAddress": "Địa chỉ giao hàng",
+    "createdAt": "Ngày tạo",
+    "updatedAt": "Ngày cập nhật",
+    "statusTransition": "Thao tác trạng thái",
+    "close": "Đóng đơn hàng",
+    "cancel": "Hủy đơn hàng",
+    "cancelConfirm": "Hủy đơn hàng chưa thanh toán này? Tồn kho đã giữ sẽ được hoàn lại.",
+    "orderItems": {
+      "id": "ID mục đơn hàng",
+      "skuId": "ID SKU",
+      "quantity": "Số lượng",
+      "unitPrice": "Đơn giá",
+      "subtotal": "Tạm tính",
+      "skuSnapshot": "Bản chụp SKU",
+      "createdAt": "Ngày tạo"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Không xác định",
+      "PENDING_PAYMENT": "Chờ thanh toán",
+      "PAID": "Đã thanh toán",
+      "CANCELLED": "Đã hủy",
+      "FULFILLED": "Đã giao vận",
+      "CLOSED": "Đã đóng"
+    }
+  },
+  "paymentTransaction": {
+    "moduleName": "Giao dịch thanh toán",
+    "title": "Giám sát giao dịch thanh toán",
+    "id": "ID giao dịch",
+    "orderId": "ID đơn hàng",
+    "userId": "ID người dùng",
+    "amount": "Số tiền",
+    "currency": "Tiền tệ",
+    "status": "Trạng thái thanh toán",
+    "paymentMethod": "Phương thức thanh toán",
+    "businessType": "Loại nghiệp vụ",
+    "createdAt": "Ngày tạo",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Không xác định",
+      "PENDING": "Đang chờ",
+      "SUCCEEDED": "Thành công",
+      "FAILED": "Thất bại",
+      "REFUNDED": "Đã hoàn tiền"
+    },
+    "methodLabel": {
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "BALANCE": "Số dư",
+      "CARD": "Thẻ",
+      "MOCK": "Mô phỏng"
+    },
+    "businessTypeLabel": {
+      "BUSINESS_TYPE_CONSUME": "Thanh toán",
+      "BUSINESS_TYPE_REFUND": "Hoàn tiền",
+      "BUSINESS_TYPE_RECHARGE": "Nạp tiền"
+    }
+  },
+  "refund": {
+    "moduleName": "Quản lý hoàn tiền",
+    "title": "Giám sát giao dịch hoàn tiền",
+    "id": "ID hoàn tiền",
+    "transactionId": "ID giao dịch",
+    "amount": "Số tiền hoàn",
+    "currency": "Tiền tệ",
+    "status": "Trạng thái hoàn tiền",
+    "businessRefId": "Mã tham chiếu nghiệp vụ",
+    "createdAt": "Ngày tạo",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Không xác định",
+      "PENDING": "Đang chờ",
+      "SUCCEEDED": "Thành công",
+      "FAILED": "Thất bại"
+    }
+  },
+  "financeOverview": {
+    "title": "Tổng quan tài chính",
+    "disclaimer": "Lưu ý: Thanh toán hiện đang ở chế độ mô phỏng (luôn thành công). Các số tiền bên dưới là dữ liệu mẫu hiển thị, không phải dữ liệu đối soát thực tế và không được dùng cho kế toán.",
+    "metricCardTransactionVolumeTitle": "Tổng giao dịch (Mẫu)",
+    "metricCardTransactionVolumeDesc": "Tổng các giao dịch thanh toán thành công gần đây",
+    "metricCardRefundVolumeTitle": "Tổng hoàn tiền (Mẫu)",
+    "metricCardRefundVolumeDesc": "Tổng các giao dịch hoàn tiền thành công gần đây",
+    "metricCardNetRevenueTitle": "Doanh thu ròng (Mẫu)",
+    "metricCardNetRevenueDesc": "Tổng giao dịch trừ đi tổng hoàn tiền",
+    "chartTrendTitle": "Xu hướng khối lượng giao dịch",
+    "chartTrendDesc": "Số tiền thanh toán thành công tổng hợp theo ngày",
+    "chartTxStatusTitle": "Phân bổ số tiền theo trạng thái thanh toán",
+    "chartTxStatusDesc": "Tỷ trọng số tiền theo từng trạng thái giao dịch",
+    "exportOrders": "Xuất đơn hàng (XLSX)"
+  },
+  "shipment": {
+    "moduleName": "Quản lý vận chuyển",
+    "title": "Quản lý vận chuyển",
+    "id": "ID vận đơn",
+    "orderId": "Đơn hàng liên quan",
+    "carrier": "Đơn vị vận chuyển",
+    "trackingNumber": "Mã vận đơn",
+    "status": "Trạng thái vận chuyển",
+    "createdAt": "Ngày tạo",
+    "fulfill": "Giao hàng",
+    "deliver": "Đánh dấu đã giao",
+    "create": {
+      "title": "Tạo vận đơn",
+      "orderId": "Đơn hàng liên quan",
+      "orderIdPlaceholder": "Chọn đơn hàng cần giao",
+      "carrier": "Đơn vị vận chuyển",
+      "carrierPlaceholder": "Nhập đơn vị vận chuyển",
+      "trackingNumber": "Mã vận đơn",
+      "trackingNumberPlaceholder": "Nhập mã vận đơn"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Không xác định",
+      "PENDING": "Đang chờ",
+      "SHIPPED": "Đã gửi hàng",
+      "DELIVERED": "Đã giao hàng"
+    },
+    "confirm": {
+      "fulfill": "Xác nhận gửi vận đơn này? Đơn hàng liên quan sẽ được đánh dấu là đã giao vận.",
+      "deliver": "Xác nhận vận đơn này đã được giao? Quy trình vận chuyển sẽ kết thúc."
+    }
+  },
+  "couponTemplate": {
+    "moduleName": "Mẫu phiếu giảm giá",
+    "title": "Quản lý mẫu phiếu giảm giá",
+    "discountType": "Loại giảm giá",
+    "discountValue": "Giá trị giảm (xu)",
+    "discountPercentage": "Phần trăm giảm giá",
+    "validFrom": "Có hiệu lực từ",
+    "validUntil": "Có hiệu lực đến",
+    "maxRedemptions": "Tổng lượt sử dụng tối đa",
+    "maxRedemptionsPerUser": "Lượt sử dụng tối đa/người",
+    "redeemedCount": "Số lượt đã dùng",
+    "status": "Trạng thái",
+    "claimable": "Có thể nhận",
+    "claimableLabel": {
+      "true": "Có thể nhận",
+      "false": "Không thể nhận"
+    },
+    "currency": "Tiền tệ",
+    "createdAt": "Ngày tạo",
+    "button": {
+      "create": "Tạo mẫu phiếu giảm giá",
+      "update": "Chỉnh sửa mẫu phiếu giảm giá"
+    },
+    "typeLabel": {
+      "DISCOUNT_TYPE_UNSPECIFIED": "Không xác định",
+      "FIXED_AMOUNT": "Số tiền cố định",
+      "PERCENTAGE": "Phần trăm"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Không xác định",
+      "ACTIVE": "Đang hoạt động",
+      "INACTIVE": "Ngừng hoạt động"
+    }
+  },
+  "shippingRate": {
+    "moduleName": "Biểu phí vận chuyển",
+    "title": "Quản lý mẫu biểu phí vận chuyển",
+    "region": "Khu vực giao hàng",
+    "baseFee": "Phí cơ bản (xu)",
+    "perUnitFee": "Phí mỗi đơn vị (xu)",
+    "status": "Trạng thái",
+    "currency": "Tiền tệ",
+    "createdAt": "Ngày tạo",
+    "button": {
+      "create": "Tạo biểu phí vận chuyển",
+      "update": "Chỉnh sửa biểu phí vận chuyển"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Không xác định",
+      "ACTIVE": "Đang hoạt động",
+      "INACTIVE": "Ngừng hoạt động"
+    }
+  },
+  "stockAlert": {
+    "moduleName": "Cảnh báo tồn kho",
+    "title": "Quản lý cảnh báo tồn kho",
+    "skuId": "ID SKU",
+    "stockQtyAtTrigger": "Tồn kho khi kích hoạt",
+    "threshold": "Ngưỡng",
+    "status": "Trạng thái",
+    "createdAt": "Ngày tạo",
+    "alert": "Giao diện này liệt kê các bản ghi cảnh báo tồn kho được lưu bởi tác vụ quét định kỳ. Cảnh báo chỉ có thể được đánh dấu là đã xử lý; không thể tạo mới hoặc xóa.",
+    "statusLabel": {
+      "OPEN": "Đang mở",
+      "RESOLVED": "Đã xử lý"
+    },
+    "button": {
+      "update": "Xử lý cảnh báo"
+    }
+  },
+  "taxRate": {
+    "moduleName": "Thuế suất",
+    "title": "Quản lý quy tắc thuế suất",
+    "region": "Khu vực áp dụng",
+    "taxRate": "Thuế suất (%)",
+    "status": "Trạng thái",
+    "currency": "Tiền tệ",
+    "createdAt": "Ngày tạo",
+    "button": {
+      "create": "Tạo thuế suất",
+      "update": "Chỉnh sửa thuế suất"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Không xác định",
+      "ACTIVE": "Đang hoạt động",
+      "INACTIVE": "Ngừng hoạt động"
+    }
+  },
+  "userCoupon": {
+    "moduleName": "Phiếu giảm giá của người dùng",
+    "title": "Quản lý phát hành phiếu giảm giá",
+    "userId": "ID người dùng",
+    "couponTemplateId": "ID mẫu",
+    "status": "Trạng thái",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Không xác định",
+      "UNUSED": "Chưa sử dụng",
+      "USED": "Đã sử dụng",
+      "EXPIRED": "Hết hạn"
+    },
+    "statusTip": "Mặc định phát hành ở trạng thái Chưa sử dụng; Đã sử dụng/Hết hạn dùng để cập nhật ngoại tuyến",
+    "createdAt": "Ngày tạo",
+    "button": {
+      "create": "Phát hành phiếu giảm giá"
+    }
+  },
+  "comment": {
+    "moduleName": "Bình luận",
+    "title": "Kiểm duyệt bình luận",
+    "objectId": "ID đối tượng",
+    "contentType": "Loại nội dung",
+    "status": "Trạng thái",
+    "content": "Nội dung",
+    "createdBy": "ID tác giả",
+    "createdAt": "Ngày tạo",
+    "button": {
+      "update": "Chỉnh sửa bình luận"
+    },
+    "replySection": "Phản hồi",
+    "noReplies": "Chưa có phản hồi nào",
+    "replyContent": "Phản hồi",
+    "replyPlaceholder": "Trả lời với tư cách cửa hàng (hiển thị cho người mua sau khi đăng)",
+    "replyTip": "Phản hồi được tạo dưới dạng bình luận con và xuất bản ở trạng thái đã duyệt",
+    "replySubmit": "Đăng phản hồi",
+    "replySuccess": "Đã đăng phản hồi",
+    "replyFailed": "Đăng phản hồi thất bại",
+    "review": "Kiểm duyệt",
+    "saveReviewStatus": "Lưu trạng thái kiểm duyệt",
+    "replyCount": "{count} phản hồi",
+    "aiReply": "Trả lời AI",
+    "allTypes": "Tất cả các loại",
+    "relatedProduct": "Sản phẩm liên quan",
+    "relatedObject": "Đối tượng liên quan",
+    "author": "Tác giả",
+    "typeLabel": {
+      "CONTENT_TYPE_PRODUCT": "Đánh giá sản phẩm",
+      "CONTENT_TYPE_SHOP": "Cửa hàng",
+      "CONTENT_TYPE_POST": "Bài viết"
+    },
+    "statusLabel": {
+      "STATUS_PENDING": "Chờ duyệt",
+      "STATUS_APPROVED": "Đã duyệt",
+      "STATUS_REJECTED": "Từ chối",
+      "STATUS_SPAM": "Spam"
+    }
+  },
+  "invoice": {
+    "moduleName": "Hóa đơn",
+    "title": "Quản lý hóa đơn",
+    "orderId": "ID đơn hàng",
+    "userId": "ID người dùng",
+    "invoiceNumber": "Số hóa đơn",
+    "invoiceType": "Loại hóa đơn",
+    "status": "Trạng thái",
+    "typeLabel": {
+      "INVOICE_TYPE_UNSPECIFIED": "Không xác định",
+      "VAT_GENERAL": "Hóa đơn VAT thông thường",
+      "VAT_SPECIAL": "Hóa đơn VAT đặc biệt",
+      "ELECTRONIC": "Hóa đơn điện tử"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Không xác định",
+      "PENDING": "Đang chờ",
+      "ISSUED": "Đã xuất",
+      "CANCELLED": "Đã hủy"
+    },
+    "buyerName": "Tên người mua",
+    "buyerTaxId": "Mã số thuế người mua",
+    "buyerAddress": "Địa chỉ người mua",
+    "buyerPhone": "Số điện thoại người mua",
+    "amount": "Số tiền (xu)",
+    "currency": "Tiền tệ",
+    "createdAt": "Ngày tạo",
+    "button": {
+      "create": "Tạo hóa đơn",
+      "update": "Chỉnh sửa hóa đơn"
+    }
+  },
+  "promotion": {
+    "moduleName": "Quản lý khuyến mãi",
+    "title": "Quản lý khuyến mãi",
+    "name": "Tên",
+    "promoType": "Loại",
+    "promoTypeLabel": {
+      "SPECIAL_PRICE": "Giá đặc biệt",
+      "FULL_REDUCTION": "Giảm giá theo mức đơn"
+    },
+    "productId": "Sản phẩm",
+    "productIdTip": "Khuyến mãi giá đặc biệt yêu cầu ID sản phẩm; sản phẩm sẽ bán theo giá đặc biệt trong thời gian áp dụng",
+    "storeWide": "Toàn cửa hàng",
+    "specialPrice": "Giá đặc biệt",
+    "thresholdAmount": "Mức đơn tối thiểu",
+    "reductionAmount": "Số tiền giảm",
+    "currency": "Tiền tệ",
+    "validity": "Thời hạn hiệu lực",
+    "validFrom": "Từ",
+    "validUntil": "Đến",
+    "priority": "Độ ưu tiên",
+    "priorityTip": "Khi có nhiều khuyến mãi giá đặc biệt trùng thời gian trên cùng sản phẩm, mức ưu tiên cao nhất sẽ được áp dụng",
+    "status": "Trạng thái",
+    "statusLabel": {
+      "ACTIVE": "Đang hoạt động",
+      "INACTIVE": "Ngừng hoạt động"
+    },
+    "amountUnitTip": "Đơn vị: nhân dân tệ (hệ thống tự chuyển đổi và lưu theo xu)",
+    "button": {
+      "create": "Tạo khuyến mãi",
+      "update": "Chỉnh sửa khuyến mãi"
+    }
+  },
+  "stockOpLog": {
+    "alert": "Nhật ký thao tác tồn kho là bản ghi kiểm toán chỉ ghi thêm: trừ kho khi đặt hàng, hoàn kho khi hủy/hoàn tiền và điều chỉnh thủ công đều được lưu vết tại đây. Chỉ đọc.",
+    "skuId": "ID SKU",
+    "productId": "ID sản phẩm",
+    "delta": "Biến động",
+    "stockBefore": "Trước",
+    "stockAfter": "Sau",
+    "reason": "Lý do",
+    "reasonLabel": {
+      "ORDER_DEDUCT": "Trừ kho đơn hàng",
+      "CANCEL_RESTORE": "Hoàn kho hủy đơn",
+      "REFUND_RESTORE": "Hoàn kho hoàn tiền",
+      "MANUAL_ADJUST": "Điều chỉnh thủ công"
+    },
+    "refId": "Tham chiếu",
+    "remark": "Ghi chú",
+    "createdBy": "Người thao tác",
+    "createdAt": "Thời gian"
+  },
+  "stockAdjust": {
+    "title": "Điều chỉnh tồn kho",
+    "button": "Điều chỉnh",
+    "skuId": "ID SKU",
+    "currentStock": "Tồn kho hiện tại",
+    "delta": "Biến động",
+    "deltaTip": "Số dương để nhập kho, số âm để xuất kho; bị từ chối nếu tồn kho sau điều chỉnh bị âm",
+    "deltaZero": "Biến động không được bằng 0",
+    "remark": "Ghi chú",
+    "preview": "Xem trước tồn kho",
+    "expectedStock": "Tồn kho dự kiến",
+    "sectionTitle": "Điều chỉnh tồn kho",
+    "clear": "Xóa",
+    "negativeError": "Tồn kho sau điều chỉnh không thể âm. Vui lòng kiểm tra số lượng xuất kho",
+    "negativeRuleError": "Tồn kho sau điều chỉnh không được nhỏ hơn 0",
+    "remarkPlaceholder": "VD: nhập hàng, kiểm kê, hoàn trả...",
+    "confirmInbound": "Xác nhận nhập kho (+{delta})",
+    "confirmOutbound": "Xác nhận xuất kho ({delta})"
+  },
+  "paymentChannel": {
+    "name": "Tên kênh",
+    "channel": "Loại kênh",
+    "channelType": {
+      "mock": "Mô phỏng (demo)",
+      "wechatNative": "WeChat Pay Native (QR)",
+      "alipayPage": "Alipay (Thanh toán web)",
+      "wechatH5": "WeChat Pay H5 (di động)"
+    },
+    "appId": "App ID",
+    "mchId": "Merchant ID (mch_id)",
+    "sandbox": "Sandbox",
+    "sandboxOn": "Sandbox",
+    "sandboxOff": "Sản xuất",
+    "enabled": "Kích hoạt",
+    "enabledOn": "Đã bật",
+    "enabledOff": "Đã tắt",
+    "credentials": "Thông tin xác thực",
+    "credentialsConfigured": "Đã cấu hình",
+    "credentialsMissing": "Chưa cấu hình",
+    "credentialsKeepPlaceholder": "Đã cấu hình — để trống để giữ nguyên, nhập giá trị mới để thay thế",
+    "sectionCredentials": "Thông tin xác thực cổng thanh toán (tài khoản thương nhân riêng của người triển khai)",
+    "mchCertSerialNo": "Số sê-ri chứng chỉ thương nhân",
+    "apiV3Key": "Khóa APIv3",
+    "privateKeyPem": "Khóa riêng thương nhân (apiclient_key.pem)",
+    "alipayPrivateKey": "Khóa riêng ứng dụng",
+    "alipayPublicKey": "Khóa công khai Alipay",
+    "mockNoCredentials": "Kênh mô phỏng không yêu cầu thông tin xác thực",
+    "mockHint": "Kênh mô phỏng không phát sinh giao dịch tiền thật, chỉ dùng cho phát triển/demo. Hãy tắt kênh này trên môi trường sản xuất và sử dụng kênh thật.",
+    "wechatNoSandbox": "WeChat Pay v3 không có môi trường sandbox; vui lòng kiểm thử bằng giao dịch thật giá trị nhỏ trên tài khoản thương nhân của bạn",
+    "remark": "Ghi chú",
+    "button": {
+      "create": "Tạo kênh thanh toán mới",
+      "update": "Chỉnh sửa kênh thanh toán"
+    },
+    "updatedAt": "Ngày cập nhật"
+  },
+  "seckill": {
+    "name": "Tên chương trình",
+    "skuId": "ID SKU",
+    "seckillPrice": "Giá Flash Sale",
+    "totalStock": "Tổng tồn kho",
+    "soldProgress": "Đã bán / Giới hạn",
+    "perUserLimit": "Giới hạn/người",
+    "validFrom": "Thời gian bắt đầu",
+    "validUntil": "Thời gian kết thúc",
+    "validRange": "Khung thời gian chương trình",
+    "status": "Trạng thái",
+    "statusLabel": {
+      "active": "Đang hoạt động",
+      "inactive": "Ngừng hoạt động"
+    },
+    "button": {
+      "create": "Tạo chương trình Flash Sale",
+      "update": "Chỉnh sửa chương trình Flash Sale"
+    }
+  },
+  "points": {
+    "userId": "ID người dùng",
+    "type": "Loại",
+    "typeLabel": {
+      "earn": "Tích lũy",
+      "deduct": "Khấu trừ",
+      "redeem": "Đổi thưởng",
+      "adjust": "Điều chỉnh",
+      "checkIn": "Điểm danh"
+    },
+    "delta": "Biến động",
+    "balanceAfter": "Số dư sau",
+    "reason": "Lý do",
+    "refOrderId": "Đơn hàng",
+    "createdAt": "Thời gian"
+  },
+  "groupon": {
+    "name": "Tên chương trình",
+    "skuId": "ID SKU",
+    "groupPrice": "Giá mua chung",
+    "groupSize": "Số người/nhóm",
+    "groupValidHours": "Thời hạn nhóm (giờ)",
+    "status": "Trạng thái",
+    "statusLabel": {
+      "active": "Đang hoạt động",
+      "inactive": "Ngừng hoạt động"
+    },
+    "groups": "Nhóm mua chung",
+    "groupsOf": "Nhóm: {name}",
+    "noGroups": "Chưa có nhóm nào",
+    "leaderOrder": "Đơn trưởng nhóm",
+    "paidProgress": "Đã thanh toán / Mục tiêu",
+    "groupStatus": "Trạng thái nhóm",
+    "groupStatusLabel": {
+      "opening": "Đang mở",
+      "success": "Thành công",
+      "failed": "Thất bại"
+    },
+    "expireAt": "Hết hạn lúc",
+    "button": {
+      "create": "Tạo chương trình mua chung",
+      "update": "Chỉnh sửa chương trình mua chung"
+    }
+  },
+  "memberTier": {
+    "name": "Tên hạng",
+    "level": "Cấp bậc",
+    "minSpend": "Chi tiêu tối thiểu",
+    "pointsMultiplier": "Hệ số nhân điểm",
+    "status": "Trạng thái",
+    "button": {
+      "create": "Tạo hạng thành viên",
+      "update": "Chỉnh sửa hạng thành viên"
+    }
+  }
+}

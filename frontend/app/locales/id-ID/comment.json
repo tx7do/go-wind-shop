@@ -1,0 +1,18 @@
+{
+  "sectionTitle": "Komentar",
+  "empty": "Belum ada komentar. Jadilah yang pertama berbagi pendapat.",
+  "author": "Pengguna",
+  "reply": "Balas",
+  "replyPlaceholder": "Tulis balasan...",
+  "postPlaceholder": "Bagikan pendapat Anda tentang produk ini...",
+  "submit": "Kirim",
+  "pendingApproval": "Komentar Anda telah dikirim dan sedang menunggu tinjauan.",
+  "loginToPost": "Silakan masuk untuk mengirim komentar.",
+  "filterAll": "Semua",
+  "filterPositive": "Positif",
+  "filterNegative": "Kritis",
+  "emptyFiltered": "Tidak ada ulasan yang cocok dengan filter ini",
+  "replyTag": "Balasan",
+  "loadMore": "Muat ulasan lainnya ({count} tersisa)",
+  "collapse": "Ciutkan ulasan"
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Мои счета",
+  "subtitle": "Просмотр счетов, выставленных по вашим заказам",
+  "empty": "У вас нет записей о счетах.",
+  "table": {
+    "id": "ID счета",
+    "invoiceNumber": "Номер счета",
+    "invoiceType": "Тип",
+    "amount": "Сумма",
+    "createdAt": "Дата выставления"
+  },
+  "invoiceType": {
+    "vat_general": "Обычный",
+    "vat_special": "Специальный",
+    "electronic": "Электронный",
+    "unspecified": "Неизвестно"
+  }
+}

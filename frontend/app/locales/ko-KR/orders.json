@@ -1,0 +1,23 @@
+{
+  "empty": "아직 주문 내역이 없습니다.",
+  "emptyFiltered": "해당 상태의 주문이 없습니다.",
+  "detail": "상세",
+  "filter": {
+    "all": "전체",
+    "pending_payment": "미결제",
+    "paid": "배송 대기",
+    "fulfilled": "수령 대기",
+    "closed": "완료",
+    "cancelled": "취소됨"
+  },
+  "table": {
+    "id": "주문",
+    "status": "상태",
+    "total": "합계",
+    "createdAt": "주문일시",
+    "action": "작업"
+  },
+  "title": "내 주문",
+  "subtitle": "전체 주문 내역을 확인하세요",
+  "totalCount": "주문 {count}건"
+}

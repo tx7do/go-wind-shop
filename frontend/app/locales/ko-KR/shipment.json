@@ -1,0 +1,11 @@
+{
+  "title": "배송 조회",
+  "subtitle": "주문의 배송 상태와 이동 경로를 확인하세요",
+  "carrier": "택배사",
+  "trackingNumber": "운송장 번호",
+  "noTracking": "배송 정보 없음",
+  "noTrackingDesc": "이 주문의 배송 정보가 아직 생성되지 않았습니다. 잠시 후 다시 확인해 주세요.",
+  "timeline": {
+    "title": "배송 추적 내역"
+  }
+}

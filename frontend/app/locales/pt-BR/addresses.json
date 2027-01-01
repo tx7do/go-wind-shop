@@ -1,0 +1,49 @@
+{
+  "title": "Endereços de entrega",
+  "subtitle": "Gerencie sua agenda de endereços",
+  "empty": "Você ainda não adicionou nenhum endereço de entrega.",
+  "add": "Adicionar endereço",
+  "edit": "Editar",
+  "delete": "Excluir",
+  "setDefault": "Definir como padrão",
+  "defaultBadge": "Padrão",
+  "form": {
+    "titleAdd": "Adicionar endereço de entrega",
+    "titleEdit": "Editar endereço de entrega",
+    "recipientName": "Nome do destinatário",
+    "recipientNamePlaceholder": "Digite o nome do destinatário",
+    "recipientPhone": "Telefone do destinatário",
+    "recipientPhonePlaceholder": "Digite o telefone do destinatário",
+    "region": "Região",
+    "regionPlaceholder": "Estado / Cidade / Bairro",
+    "detailAddress": "Endereço completo",
+    "detailAddressPlaceholder": "Rua, número, complemento",
+    "postalCode": "CEP",
+    "postalCodePlaceholder": "CEP (opcional)",
+    "tag": "Etiqueta",
+    "tagPlaceholder": "ex.: Casa, Trabalho, Escola (opcional)",
+    "isDefault": "Definir como endereço padrão",
+    "save": "Salvar",
+    "cancel": "Cancelar"
+  },
+  "confirm": {
+    "delete": "Excluir este endereço de entrega?"
+  },
+  "result": {
+    "created": "Endereço adicionado.",
+    "updated": "Endereço atualizado.",
+    "deleted": "Endereço excluído.",
+    "defaultSet": "Definido como endereço padrão."
+  },
+  "errors": {
+    "invalidForm": "Preencha destinatário, telefone e endereço completo.",
+    "createFailed": "Falha ao adicionar o endereço. Tente novamente mais tarde.",
+    "updateFailed": "Falha ao atualizar o endereço. Tente novamente mais tarde.",
+    "deleteFailed": "Falha ao excluir o endereço. Tente novamente mais tarde."
+  },
+  "tagPresets": {
+    "home": "Casa",
+    "company": "Trabalho",
+    "school": "Escola"
+  }
+}

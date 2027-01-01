@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "analytics": "Analysen",
+    "workspace": "Arbeitsbereich"
+  },
+  "opm": {
+    "moduleName": "Organisation",
+    "orgUnit": "Org.-Einheiten",
+    "position": "Positionen",
+    "user": "Benutzer",
+    "userDetail": "Benutzerdetails"
+  },
+  "permission": {
+    "moduleName": "Berechtigungen",
+    "code": "Berechtigungscodes",
+    "role": "Rollen",
+    "menu": "Menüs",
+    "api": "APIs"
+  },
+  "internalMessage": {
+    "moduleName": "Nachrichten",
+    "internalMessage": "Nachrichten",
+    "internalMessageCategory": "Kategorien"
+  },
+  "log": {
+    "moduleName": "Audit-Protokolle",
+    "loginAuditLog": "Anmeldeprotokolle",
+    "apiAuditLog": "API-Protokolle",
+    "operationAuditLog": "Betriebsprotokolle",
+    "dataAccessAuditLog": "Datenzugriffsprotokolle",
+    "permissionAuditLog": "Berechtigungsprotokolle",
+    "policyEvaluationLog": "Richtlinienbewertung",
+    "redisCacheMonitor": "Redis-Monitor"
+  },
+  "ai": {
+    "moduleName": "KI-Assistent",
+    "agents": "Agenten-Apps",
+    "chat": "KI-Assistent",
+    "providers": "KI-Anbieter",
+    "knowledge": "Wissensdatenbanken",
+    "query": "KI-Abfrage",
+    "usage": "Nutzung"
+  },
+  "system": {
+    "moduleName": "System",
+    "dict": "Wörterbücher",
+    "file": "Dateien",
+    "task": "Aufgaben",
+    "loginPolicy": "Anmelderichtlinie",
+    "language": "Sprachen",
+    "onlineSessions": "Online-Benutzer",
+    "serverMonitor": "Server-Monitor",
+    "scripts": "Skripte",
+    "config": "Konfigurationen",
+    "accessKeys": "API-Zugangsdaten",
+    "monitorAlerts": "Überwachungswarnungen",
+    "backupArchives": "Sicherungen"
+  },
+  "notification": {
+    "moduleName": "Benachrichtigungen",
+    "channels": "Kanäle",
+    "rules": "Routing-Regeln",
+    "deliveries": "Zustellungen",
+    "templates": "Vorlagen"
+  },
+  "tenant": {
+    "moduleName": "Mandanten",
+    "member": "Mandantenliste",
+    "plan": "Pläne"
+  },
+  "profile": {
+    "settings": "Profil",
+    "internalMessage": "Nachrichten"
+  },
+  "mall": {
+    "moduleName": "Katalog",
+    "category": "Kategorien",
+    "brand": "Marken",
+    "product": "Produkte",
+    "productCreate": "Produkt erstellen",
+    "productEdit": "Produkt bearbeiten",
+    "productAttribute": "Attribute",
+    "productAttributeValue": "Attributwerte",
+    "sku": "SKUs",
+    "comment": "Bewertungen"
+  },
+  "trade": {
+    "moduleName": "Handel",
+    "orderFulfillment": "Auftragsabwicklung",
+    "paymentFinance": "Finanzen",
+    "marketingMember": "Marketing",
+    "inventoryLogistics": "Lagerbestand",
+    "order": "Bestellungen",
+    "paymentTransaction": "Transaktionen",
+    "refund": "Rückerstattungen",
+    "financeOverview": "Finanzübersicht",
+    "shipment": "Sendungen",
+    "shippingRate": "Versandtarife",
+    "taxRate": "Steuersätze",
+    "couponTemplate": "Gutschein-Vorlagen",
+    "userCoupon": "Benutzergutscheine",
+    "invoice": "Rechnungen",
+    "lowStock": "Niedriger Bestand",
+    "stockAlert": "Bestandswarnungen",
+    "promotion": "Aktionen",
+    "paymentChannel": "Zahlungskanäle",
+    "seckill": "Blitzverkäufe",
+    "pointsLedger": "Punktekonto",
+    "groupon": "Gruppenkäufe",
+    "memberTier": "Mitgliedsstufen",
+    "stockOpLog": "Bestandsprotokolle"
+  }
+}

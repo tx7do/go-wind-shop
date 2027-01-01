@@ -1,0 +1,18 @@
+{
+  "sectionTitle": "Comentários",
+  "empty": "Nenhum comentário ainda. Seja o primeiro a compartilhar sua opinião.",
+  "author": "Usuário",
+  "reply": "Responder",
+  "replyPlaceholder": "Escreva uma resposta...",
+  "postPlaceholder": "Compartilhe sua opinião sobre este produto...",
+  "submit": "Publicar",
+  "pendingApproval": "Seu comentário foi enviado e aguarda moderação.",
+  "loginToPost": "Faça login para publicar um comentário.",
+  "filterAll": "Todos",
+  "filterPositive": "Positivos",
+  "filterNegative": "Críticos",
+  "emptyFiltered": "Nenhuma avaliação corresponde a este filtro",
+  "replyTag": "Resposta",
+  "loadMore": "Carregar mais avaliações ({count} restantes)",
+  "collapse": "Recolher avaliações"
+}

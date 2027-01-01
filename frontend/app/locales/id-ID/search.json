@@ -1,0 +1,10 @@
+{
+  "title": "Hasil pencarian",
+  "resultFor": "Hasil pencarian untuk “{q}”",
+  "empty": "Tidak ada produk yang cocok dengan “{q}”.",
+  "resultCount": "{count} produk ditemukan",
+  "submitSearch": "Cari",
+  "placeholder": "Masukkan kata kunci produk",
+  "aiOptimized": "Kata kunci dioptimalkan AI",
+  "aiRestore": "Pulihkan asli"
+}

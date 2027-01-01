@@ -1,0 +1,23 @@
+{
+  "empty": "您還沒有任何訂單。",
+  "emptyFiltered": "此狀態下沒有訂單。",
+  "detail": "詳情",
+  "filter": {
+    "all": "全部",
+    "pending_payment": "待付款",
+    "paid": "待出貨",
+    "fulfilled": "待收貨",
+    "closed": "已完成",
+    "cancelled": "已取消"
+  },
+  "table": {
+    "id": "訂單編號",
+    "status": "狀態",
+    "total": "金額",
+    "createdAt": "建立時間",
+    "action": "操作"
+  },
+  "title": "我的訂單",
+  "subtitle": "查看您的全部訂單紀錄",
+  "totalCount": "共 {count} 筆訂單"
+}

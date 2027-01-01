@@ -1,0 +1,49 @@
+{
+  "title": "Lieferadressen",
+  "subtitle": "Verwalten Sie Ihr Adressbuch",
+  "empty": "Sie haben noch keine Lieferadresse hinzugefügt.",
+  "add": "Adresse hinzufügen",
+  "edit": "Bearbeiten",
+  "delete": "Löschen",
+  "setDefault": "Als Standard festlegen",
+  "defaultBadge": "Standard",
+  "form": {
+    "titleAdd": "Lieferadresse hinzufügen",
+    "titleEdit": "Lieferadresse bearbeiten",
+    "recipientName": "Name des Empfängers",
+    "recipientNamePlaceholder": "Name des Empfängers eingeben",
+    "recipientPhone": "Telefonnummer des Empfängers",
+    "recipientPhonePlaceholder": "Telefonnummer des Empfängers eingeben",
+    "region": "Region",
+    "regionPlaceholder": "Bundesland / Stadt / Bezirk",
+    "detailAddress": "Detaillierte Adresse",
+    "detailAddressPlaceholder": "Straße, Hausnummer, Wohnung",
+    "postalCode": "Postleitzahl",
+    "postalCodePlaceholder": "Postleitzahl (optional)",
+    "tag": "Tag",
+    "tagPlaceholder": "z. B. Zuhause, Büro, Schule (optional)",
+    "isDefault": "Als Standardadresse festlegen",
+    "save": "Speichern",
+    "cancel": "Abbrechen"
+  },
+  "confirm": {
+    "delete": "Diese Lieferadresse löschen?"
+  },
+  "result": {
+    "created": "Adresse hinzugefügt.",
+    "updated": "Adresse aktualisiert.",
+    "deleted": "Adresse gelöscht.",
+    "defaultSet": "Als Standardadresse festgelegt."
+  },
+  "errors": {
+    "invalidForm": "Bitte füllen Sie Empfänger, Telefonnummer und detaillierte Adresse aus.",
+    "createFailed": "Adresse konnte nicht hinzugefügt werden. Bitte versuchen Sie es später erneut.",
+    "updateFailed": "Adresse konnte nicht aktualisiert werden. Bitte versuchen Sie es später erneut.",
+    "deleteFailed": "Adresse konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut."
+  },
+  "tagPresets": {
+    "home": "Zuhause",
+    "company": "Arbeit",
+    "school": "Schule"
+  }
+}

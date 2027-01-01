@@ -1,0 +1,11 @@
+{
+  "title": "物流資訊",
+  "subtitle": "查看訂單的物流狀態與配送軌跡",
+  "carrier": "物流業者",
+  "trackingNumber": "追蹤編號",
+  "noTracking": "暫無物流資訊",
+  "noTrackingDesc": "此訂單尚未產生物流紀錄，請稍後查看",
+  "timeline": {
+    "title": "物流軌跡"
+  }
+}

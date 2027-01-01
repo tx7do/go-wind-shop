@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "Shop",
+    "subtitle": "Ausgewählte Produkte in Reichweite",
+    "featured": "Ausgewählte Produkte",
+    "categories": "Kategorien durchsuchen",
+    "heroDescription": "Entdecken Sie großartige Produkte aus allen Kategorien mit einem komfortablen Einkaufserlebnis.",
+    "promoBanner": {
+      "title": "Exklusives Neukundenangebot",
+      "subtitle": "Rabatt auf Ihre erste Bestellung – ausgewählte Favoriten warten auf Sie",
+      "cta": "Jetzt einkaufen"
+    }
+  },
+  "category": {
+    "products": "Produkte in dieser Kategorie",
+    "empty": "Noch keine Produkte in dieser Kategorie.",
+    "notFound": "Kategorie nicht gefunden.",
+    "breadcrumbHome": "Startseite",
+    "filters": "Filter",
+    "filterCategories": "Kategorien",
+    "filterBrands": "Marken",
+    "sortBy": "Sortieren nach",
+    "sortFeatured": "Empfohlen",
+    "sortLatest": "Neueste",
+    "title": "Kategorien"
+  },
+  "product": {
+    "addToCart": "In den Warenkorb",
+    "buyNow": "Jetzt kaufen",
+    "outOfStock": "Ausverkauft",
+    "inStockCount": "Auf Lager · {count}",
+    "temporarilyOutOfStock": "Vorübergehend ausverkauft",
+    "selectSku": "Bitte wählen Sie eine Variante",
+    "description": "Produktbeschreibung",
+    "price": "Preis",
+    "priceFrom": "Ab",
+    "viewDetail": "Details ansehen",
+    "notFound": "Produkt nicht gefunden.",
+    "selectAttribute": "Bitte auswählen",
+    "skuUnavailable": "Diese Variante ist nicht verfügbar.",
+    "currencyCny": "¥",
+    "serviceAuthentic": "Originalität garantiert",
+    "serviceReturn": "7 Tage Rückgaberecht ohne Angabe von Gründen",
+    "serviceShipping": "Schneller Versand"
+  },
+  "loading": "Laden…",
+  "cart": {
+    "title": "Warenkorb",
+    "subtitle": "Verwalten Sie die Artikel für Ihren Einkauf"
+  },
+  "wishlist": {
+    "title": "Meine Wunschliste",
+    "subtitle": "Verwalten Sie Ihre gespeicherten Produkte",
+    "empty": "Sie haben noch keine Produkte gespeichert.",
+    "table": {
+      "product": "Produkt",
+      "createdAt": "Gespeichert am",
+      "action": "Aktion"
+    },
+    "errors": {
+      "removeFailed": "Produkt konnte nicht von der Wunschliste entfernt werden. Bitte versuchen Sie es später erneut."
+    },
+    "totalCount": "{count} Artikel"
+  },
+  "productRating": {
+    "average": "Durchschnittliche Bewertung",
+    "count": "Bewertungen",
+    "noRating": "Noch keine Bewertungen",
+    "selectRating": "Bewertung auswählen",
+    "aiSummary": "KI-Bewertungszusammenfassung",
+    "aiSummaryEmpty": ""
+  },
+  "coupons": {
+    "title": "Gutscheincenter",
+    "myPoints": "Meine Punkte",
+    "empty": "Keine Gutscheine verfügbar",
+    "off": "RABATT",
+    "validUntil": "Gültig bis",
+    "redeemed": "Eingelöst",
+    "exchange": "{points} Pkt.",
+    "exchanging": "Wird eingelöst…",
+    "exchangeSuccess": "Erfolgreich eingelöst! Gutschein hinzugefügt",
+    "exchangeFailed": "Einlösung fehlgeschlagen"
+  },
+  "checkout": {
+    "title": "Kasse",
+    "subtitle": "Bestätigen Sie die Versanddetails und geben Sie Ihre Bestellung auf"
+  },
+  "orderStatus": {
+    "status_unspecified": "Unbekannt",
+    "pending_payment": "Zahlung ausstehend",
+    "paid": "Bezahlt",
+    "cancelled": "Storniert",
+    "fulfilled": "Versandt",
+    "closed": "Abgeschlossen"
+  },
+  "promotion": {
+    "specialPriceTag": "Sonderpreis",
+    "fullReductionTag": "Ab {threshold} bestellen, {reduction} sparen"
+  },
+  "orders": {
+    "title": "Meine Bestellungen"
+  },
+  "mall": {
+    "seckill": {
+      "tag": "Blitzangebot"
+    }
+  },
+  "points": {
+    "title": "Meine Punkte",
+    "reason": "Punktedetails",
+    "checkIn": "Einchecken",
+    "checkedIn": "Eingecheckt",
+    "checkInSuccess": "Check-in erfolgreich +{awarded} Pkt.",
+    "alreadyCheckedIn": "Heute bereits eingecheckt",
+    "checkInFailed": "Check-in fehlgeschlagen, bitte erneut versuchen",
+    "consecutiveDays": "{days} Tage in Folge"
+  },
+  "seckill": {
+    "tag": "Blitzangebot"
+  },
+  "groupon": {
+    "tag": "Gruppenkauf",
+    "tagSize": "{size} für Gruppe"
+  },
+  "tab": {
+    "home": "Start",
+    "category": "Kategorie",
+    "cart": "Warenkorb",
+    "mine": "Mein Konto"
+  },
+  "profile": {
+    "subtitle": "Verwalten Sie Ihr Profil, Ihre Punkte und Schnellzugriffe",
+    "pointsHint": "Punkte gegen Gutscheine einlösen",
+    "goRedeem": "Einlösen",
+    "quickServices": "Schnellzugriff",
+    "pointsLedger": "Punkteverlauf",
+    "recentCount": "Letzte {count}",
+    "emptyLedger": "Noch kein Punkteverlauf"
+  }
+}

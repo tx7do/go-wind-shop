@@ -1,0 +1,23 @@
+{
+  "empty": "Vous n'avez encore aucune commande.",
+  "emptyFiltered": "Aucune commande avec ce statut.",
+  "detail": "Détails",
+  "filter": {
+    "all": "Toutes",
+    "pending_payment": "Impayées",
+    "paid": "En attente d'expédition",
+    "fulfilled": "En attente de réception",
+    "closed": "Terminées",
+    "cancelled": "Annulées"
+  },
+  "table": {
+    "id": "Commande",
+    "status": "Statut",
+    "total": "Total",
+    "createdAt": "Créée le",
+    "action": "Action"
+  },
+  "title": "Mes commandes",
+  "subtitle": "Consultez l'historique complet de vos commandes",
+  "totalCount": "{count} commandes"
+}

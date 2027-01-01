@@ -1,0 +1,32 @@
+{
+  "about": {
+    "title": "關於我們",
+    "description": "了解 WindShop 的團隊與使命",
+    "item1": "本頁內容正在完善中，如有疑問請聯繫客服。",
+    "item2": "我們將儘快補充完整的關於我們介紹。"
+  },
+  "contact": {
+    "title": "聯繫我們",
+    "description": "取得 WindShop 的聯繫方式",
+    "item1": "本頁內容正在完善中，如有疑問請聯繫客服。",
+    "item2": "我們將儘快補充完整的聯繫方式資訊。"
+  },
+  "disclaimer": {
+    "title": "免責條款",
+    "description": "WindShop 的免責聲明",
+    "item1": "本頁內容正在完善中，如有疑問請聯繫客服。",
+    "item2": "我們將儘快補充完整的免責條款內容。"
+  },
+  "privacy": {
+    "title": "隱私權協議",
+    "description": "WindShop 的隱私保護政策",
+    "item1": "本頁內容正在完善中，如有疑問請聯繫客服。",
+    "item2": "我們將儘快補充完整的隱私權協議內容。"
+  },
+  "terms": {
+    "title": "服務條款",
+    "description": "WindShop 的服務條款",
+    "item1": "本頁內容正在完善中，如有疑問請聯繫客服。",
+    "item2": "我們將儘快補充完整的服務條款內容。"
+  }
+}

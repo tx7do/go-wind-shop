@@ -1,0 +1,27 @@
+{
+  "title": "การตั้งค่า",
+  "subtitle": "ปรับแต่งประสบการณ์การใช้งานของคุณ",
+  "themeMode": "โหมดธีม",
+  "themeColor": "สีธีม",
+  "language": "ภาษา",
+  "transition": "เอฟเฟกต์เปลี่ยนหน้า",
+  "transitionPlaceholder": "เลือกเอฟเฟกต์เปลี่ยนหน้า",
+  "transitions": {
+    "fade": "จางหาย",
+    "fadeDown": "จางลง",
+    "fadeSlide": "เลื่อน",
+    "fadeUp": "จางขึ้น"
+  },
+  "theme": {
+    "light": "สว่าง",
+    "dark": "มืด",
+    "auto": "อัตโนมัติ"
+  },
+  "content": {
+    "hide_sensitive": "ซ่อนเนื้อหาที่ละเอียดอ่อน",
+    "compact_mode": "โหมดกะทัดรัด",
+    "show_recommendations": "แสดงคำแนะนำ"
+  },
+  "reset": "รีเซ็ตเป็นค่าเริ่มต้น",
+  "reset_btn": "รีเซ็ต"
+}

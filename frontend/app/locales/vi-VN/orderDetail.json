@@ -1,0 +1,51 @@
+{
+  "notFound": "Không tìm thấy đơn hàng.",
+  "noItems": "Đơn hàng này không có sản phẩm nào.",
+  "orderId": "ID đơn hàng",
+  "status": "Trạng thái",
+  "createdAt": "Ngày tạo",
+  "total": "Tổng đơn hàng",
+  "recipientTitle": "Thông tin giao hàng",
+  "recipientName": "Người nhận",
+  "recipientPhone": "Số điện thoại",
+  "shippingAddress": "Địa chỉ",
+  "skuId": "SKU",
+  "backToList": "Quay lại danh sách đơn hàng",
+  "table": {
+    "item": "Sản phẩm",
+    "unitPrice": "Đơn giá",
+    "quantity": "Số lượng",
+    "subtotal": "Tạm tính"
+  },
+  "actions": {
+    "title": "Thao tác đơn hàng",
+    "payNow": "Thanh toán ngay",
+    "cancel": "Hủy đơn hàng",
+    "confirmReceipt": "Xác nhận đã nhận hàng",
+    "requestRefund": "Yêu cầu hoàn tiền"
+  },
+  "confirm": {
+    "cancel": "Hủy đơn hàng này? Thao tác này không thể hoàn tác.",
+    "confirmReceipt": "Xác nhận bạn đã nhận được hàng? Đơn hàng sẽ được hoàn tất.",
+    "requestRefund": "Gửi yêu cầu hoàn tiền cho đơn hàng này?",
+    "requestRefundReason": "Lý do hoàn tiền (tùy chọn, sẽ gửi đến người bán):"
+  },
+  "result": {
+    "cancelled": "Đã hủy đơn hàng.",
+    "confirmed": "Đã xác nhận nhận hàng.",
+    "refundRequested": "Đã gửi yêu cầu hoàn tiền.",
+    "paid": "Thanh toán hoàn tất."
+  },
+  "errors": {
+    "cancelFailed": "Hủy đơn hàng thất bại. Vui lòng thử lại sau.",
+    "confirmFailed": "Xác nhận nhận hàng thất bại. Vui lòng thử lại sau.",
+    "refundFailed": "Yêu cầu hoàn tiền thất bại. Vui lòng thử lại sau.",
+    "payFailed": "Thanh toán thất bại. Vui lòng thử lại sau.",
+    "noTransaction": "Không tìm thấy giao dịch thanh toán; không thể yêu cầu hoàn tiền."
+  },
+  "title": "Chi tiết đơn hàng",
+  "orderNoDesc": "Đơn hàng #{id}",
+  "itemCount": "{count} sản phẩm",
+  "subtotal": "Tạm tính",
+  "discount": "Giảm giá"
+}

@@ -1,0 +1,680 @@
+{
+  "moduleName": "จัดการแคตตาล็อก",
+  "common": {
+    "multilingual": "ข้อมูลหลายภาษา",
+    "configuredLocales": "ภาษาที่กำหนดค่าแล้ว",
+    "unset": "ไม่ได้ตั้งค่า",
+    "saveChanges": "บันทึกการเปลี่ยนแปลง",
+    "sortOrderRequired": "กรุณากรอกลำดับการเรียง",
+    "allStatus": "ทุกสถานะ",
+    "allProducts": "สินค้าทั้งหมด",
+    "productRef": "สินค้า #{id}",
+    "userRef": "ผู้ใช้ #{id}"
+  },
+  "category": {
+    "moduleName": "จัดการหมวดหมู่",
+    "name": "ชื่อหมวดหมู่",
+    "slug": "Slug หมวดหมู่",
+    "description": "คำอธิบายหมวดหมู่",
+    "fullPath": "เส้นทางเต็ม",
+    "sortOrder": "ลำดับการเรียง",
+    "parent": "หมวดหมู่หลัก",
+    "createdAt": "สร้างเมื่อ",
+    "imageUrl": "URL รูปภาพ",
+    "namePlaceholder": "กรอกชื่อหมวดหมู่",
+    "parentPlaceholder": "เว้นว่างไว้หากเป็นหมวดหมู่ระดับบนสุด",
+    "sortOrderPlaceholder": "ตัวเลขน้อยจะแสดงก่อน",
+    "imageUrlPlaceholder": "กรอก URL รูปภาพหรือพาธเว็บไซต์ เช่น /demo-images/cat-home.webp",
+    "level": "ระดับหมวดหมู่",
+    "levelAll": "ทุกระดับ",
+    "levelRoot": "หมวดหมู่ระดับบนสุด",
+    "levelChild": "หมวดหมู่ย่อย",
+    "expandAll": "ขยายทั้งหมด",
+    "collapseAll": "ยุบทั้งหมด",
+    "subItemsCount": "{count} รายการย่อย",
+    "addChild": "รายการย่อย",
+    "button": {
+      "create": "สร้างหมวดหมู่",
+      "update": "แก้ไขหมวดหมู่"
+    }
+  },
+  "brand": {
+    "moduleName": "จัดการแบรนด์",
+    "name": "ชื่อแบรนด์",
+    "slug": "Slug แบรนด์",
+    "description": "คำอธิบายแบรนด์",
+    "logoUrl": "URL โลโก้แบรนด์",
+    "sortOrder": "ลำดับการเรียง",
+    "createdAt": "สร้างเมื่อ",
+    "namePlaceholder": "กรอกชื่อแบรนด์",
+    "slugPlaceholder": "กรอก Slug แบรนด์ เช่น windbell",
+    "logoUrlPlaceholder": "กรอก URL รูปภาพหรือพาธเว็บไซต์ เช่น /demo-images/brand-100.webp",
+    "button": {
+      "create": "สร้างแบรนด์",
+      "update": "แก้ไขแบรนด์"
+    }
+  },
+  "product": {
+    "moduleName": "จัดการสินค้า",
+    "settings": "การตั้งค่า",
+    "name": "ชื่อสินค้า",
+    "slug": "Slug สินค้า",
+    "shortDescription": "คำอธิบายสั้น",
+    "longDescription": "คำอธิบายละเอียด",
+    "status": "สถานะสินค้า",
+    "category": "หมวดหมู่",
+    "brand": "แบรนด์",
+    "sortOrder": "ลำดับการเรียง",
+    "imageUrl": "URL รูปภาพ",
+    "createdAt": "สร้างเมื่อ",
+    "salesEntry": "ข้อมูลการขาย",
+    "button": {
+      "create": "สร้างสินค้า",
+      "update": "แก้ไขสินค้า"
+    },
+    "aiGenerate": "เขียนคำโฆษณาด้วย AI",
+    "aiNeedName": "กรอกชื่อสินค้าก่อน (หรืออย่างน้อยคำใบ้สั้นๆ)",
+    "aiGenerateSuccess": "สร้างข้อความและกรอกลงในแบบฟอร์มแล้ว",
+    "aiGenerateFailed": "สร้างด้วย AI ไม่สำเร็จ กรุณากำหนดค่าผู้ให้บริการใน AI Providers ก่อน",
+    "aiOverwriteConfirm": "การดำเนินการนี้จะเขียนทับคำอธิบายสั้น/ละเอียดที่มีอยู่ ดำเนินการต่อหรือไม่?",
+    "discardConfirm": "คุณมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก ออกจากหน้านี้โดยไม่บันทึกหรือไม่?",
+    "tabContent": "ข้อมูลพื้นฐานและรายละเอียด",
+    "tabSales": "การขายและ SKU",
+    "saveProduct": "บันทึกสินค้า",
+    "basicMultilingual": "ข้อมูลพื้นฐานหลายภาษา",
+    "filledCount": "กรอกแล้ว {filled}/{total}",
+    "filledTag": "กรอกแล้ว",
+    "oneClickTranslate": "แปลภาษา",
+    "translateNeedSource": "กรอกชื่อหรือคำอธิบายในภาษาใดภาษาหนึ่งก่อนแปล",
+    "translateSuccess": "แปลจาก {src} เป็น {target} แล้ว",
+    "translateFailed": "แปลไม่สำเร็จ กรุณาตรวจสอบบริการแปลฝั่งเซิร์ฟเวอร์หรือเครือข่าย",
+    "nameRequired": "กรุณากรอกชื่อสินค้า",
+    "namePlaceholder": "กรอกชื่อสินค้า",
+    "slugPlaceholder": "เช่น p-119",
+    "slugSearchPlaceholder": "กรอก Slug เช่น p-119",
+    "shortDescPlaceholder": "สรุปจุดขายสำคัญในหนึ่งประโยค (แสดงบนการ์ดและผลการค้นหา)",
+    "longDescPlaceholder": "กรอกรายละเอียดสินค้า...",
+    "coverImage": "รูปหน้าปก",
+    "coverLoadFailed": "โหลดรูปภาพไม่สำเร็จ",
+    "coverEmpty": "ไม่มีตัวอย่างรูปหน้าปก",
+    "coverUrlPlaceholder": "/demo-images/prod-119.webp หรือ URL แบบเต็ม",
+    "publishSettings": "การตั้งค่าการเผยแพร่",
+    "ownership": "สังกัด",
+    "categoryPlaceholder": "เลือกหมวดหมู่",
+    "brandPlaceholder": "เลือกแบรนด์",
+    "creatingDraftForSku": "กำลังสร้างฉบับร่างสินค้าเพื่อเปิดใช้การตั้งค่า SKU...",
+    "wizard": {
+      "basic": "ข้อมูลพื้นฐาน",
+      "sales": "ข้อมูลการขาย",
+      "rich": "เนื้อหาละเอียด",
+      "prev": "ก่อนหน้า",
+      "next": "ถัดไป",
+      "needSaveFirst": "บันทึกข้อมูลพื้นฐานก่อน (คลิก \"ถัดไป\" เพื่อสร้างสินค้าอัตโนมัติ) ก่อนไปยังขั้นตอนถัดไป"
+    },
+    "salesInfo": {
+      "specSection": "คุณสมบัติและตัวเลือก",
+      "skuSection": "รายละเอียด SKU",
+      "addSpec": "+ เพิ่มตัวเลือก",
+      "addValue": "เพิ่มค่า",
+      "newValuePrompt": "กรอกชื่อค่าใหม่สำหรับ \"{0}\"",
+      "specValuePlaceholder": "เลือกค่าตัวเลือกจากพจนานุกรม",
+      "specEmptyTip": "ยังไม่ได้เลือกตัวเลือกการขาย หากไม่เลือกจะสร้าง SKU \"เริ่มต้น\" เพียงรายการเดียว",
+      "defaultSpec": "ตัวเลือกเริ่มต้น",
+      "specCombo": "ชุดตัวเลือก",
+      "price": "ราคา (CNY)",
+      "pricePlaceholder": "ยังไม่ตั้งราคา",
+      "stock": "สต็อก",
+      "skuCode": "รหัส SKU",
+      "skuCodePlaceholder": "สร้างอัตโนมัติ แก้ไขได้",
+      "batchApply": "นำไปใช้เป็นชุด",
+      "batchPrice": "ราคาเป็นชุด",
+      "batchStock": "สต็อกเป็นชุด",
+      "applyAll": "ใช้กับทั้งหมด",
+      "clear": "ล้างราคา",
+      "matrixTip": "ชุดตัวเลือกถูกสร้างจากตัวเลือกที่เลือก การเปลี่ยนสต็อกของ SKU ที่มีอยู่จะถูกบันทึกเป็นส่วนต่างในบัญชีแยกประเภทสต็อก",
+      "adjustRemark": "ปรับสต็อกจากหน้าแก้ไขสินค้า",
+      "needProductFirst": "บันทึกสินค้าใน \"ข้อมูลพื้นฐาน\" ก่อน (คลิก \"ถัดไป\" เพื่อสร้างอัตโนมัติ) แล้วจึงแก้ไขข้อมูลการขาย",
+      "errorRows": "บันทึกแถว SKU ไม่สำเร็จ",
+      "errorDelete": "ลบ SKU #{0} ไม่สำเร็จ"
+    }
+  },
+  "productAttribute": {
+    "moduleName": "จัดการคุณสมบัติ",
+    "name": "ชื่อคุณสมบัติ",
+    "sortOrder": "ลำดับการเรียง",
+    "createdAt": "สร้างเมื่อ",
+    "namePlaceholder": "กรอกชื่อคุณสมบัติ",
+    "values": "ค่า",
+    "button": {
+      "create": "สร้างคุณสมบัติ",
+      "update": "แก้ไขคุณสมบัติ"
+    }
+  },
+  "productAttributeValue": {
+    "moduleName": "จัดการค่าคุณสมบัติ",
+    "displayName": "ชื่อค่าคุณสมบัติ",
+    "sortOrder": "ลำดับการเรียง",
+    "createdAt": "สร้างเมื่อ",
+    "noAttributeContext": "ค่าคุณสมบัติต้องอยู่ในคุณสมบัติที่ระบุ กรุณาเลือกคุณสมบัติในหน้าจัดการคุณสมบัติก่อน",
+    "goAttributes": "ไปที่จัดการคุณสมบัติ",
+    "button": {
+      "create": "สร้างค่าคุณสมบัติ",
+      "update": "แก้ไขค่าคุณสมบัติ"
+    },
+    "currentAttribute": "คุณสมบัติปัจจุบัน: {name} (ค่าทั้งหมดภายใต้คุณสมบัตินี้)"
+  },
+  "sku": {
+    "moduleName": "จัดการ SKU",
+    "skuCode": "รหัส SKU",
+    "stockQty": "จำนวนสต็อก",
+    "productId": "สินค้า",
+    "createdAt": "สร้างเมื่อ",
+    "skuCodePlaceholder": "กรอกรหัส SKU เช่น VISTA-1115",
+    "outOfStock": "สินค้าหมด · 0",
+    "lowStockBadge": "สต็อกต่ำ · {qty}",
+    "button": {
+      "create": "สร้าง SKU",
+      "update": "แก้ไข SKU"
+    }
+  },
+  "lowStock": {
+    "moduleName": "จัดการสต็อกต่ำ",
+    "title": "จัดการสต็อกต่ำ",
+    "threshold": "เกณฑ์สต็อก",
+    "alert": "นี่คือมุมมองตรวจสอบสต็อกต่ำที่แสดง SKU ซึ่งมีสต็อกต่ำกว่าเกณฑ์ เกณฑ์นี้ตรงกับเกณฑ์การสแกนของงานแจ้งเตือนสต็อกตามกำหนดเวลา ใช้มุมมองนี้เพื่อค้นหารายการที่ต้องเติมสต็อก"
+  },
+  "order": {
+    "moduleName": "จัดการคำสั่งซื้อ",
+    "title": "จัดการคำสั่งซื้อ",
+    "detailTitle": "รายละเอียดคำสั่งซื้อ",
+    "orderItemsTitle": "รายละเอียดรายการสินค้าในคำสั่งซื้อ",
+    "id": "ID คำสั่งซื้อ",
+    "userId": "ID ผู้ใช้",
+    "totalAmount": "ยอดรวมทั้งหมด",
+    "originalAmount": "ยอดเดิม",
+    "discountAmount": "ยอดส่วนลด",
+    "currency": "สกุลเงิน",
+    "status": "สถานะคำสั่งซื้อ",
+    "recipientName": "ชื่อผู้รับ",
+    "recipientPhone": "เบอร์โทรศัพท์ผู้รับ",
+    "shippingAddress": "ที่อยู่จัดส่ง",
+    "createdAt": "สร้างเมื่อ",
+    "updatedAt": "อัปเดตเมื่อ",
+    "statusTransition": "การดำเนินการสถานะ",
+    "close": "ปิดคำสั่งซื้อ",
+    "cancel": "ยกเลิกคำสั่งซื้อ",
+    "cancelConfirm": "ต้องการยกเลิกคำสั่งซื้อที่ยังไม่ชำระนี้หรือไม่? สต็อกที่จองไว้จะถูกคืนกลับ",
+    "orderItems": {
+      "id": "ID รายการคำสั่งซื้อ",
+      "skuId": "ID SKU",
+      "quantity": "จำนวน",
+      "unitPrice": "ราคาต่อหน่วย",
+      "subtotal": "ยอดรวมย่อย",
+      "skuSnapshot": "สแนปช็อต SKU",
+      "createdAt": "สร้างเมื่อ"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "ไม่ทราบ",
+      "PENDING_PAYMENT": "รอการชำระเงิน",
+      "PAID": "ชำระแล้ว",
+      "CANCELLED": "ยกเลิกแล้ว",
+      "FULFILLED": "จัดส่งแล้ว",
+      "CLOSED": "ปิดคำสั่งซื้อ"
+    }
+  },
+  "paymentTransaction": {
+    "moduleName": "รายการชำระเงิน",
+    "title": "ตรวจสอบรายการชำระเงิน",
+    "id": "ID รายการ",
+    "orderId": "ID คำสั่งซื้อ",
+    "userId": "ID ผู้ใช้",
+    "amount": "จำนวนเงิน",
+    "currency": "สกุลเงิน",
+    "status": "สถานะการชำระเงิน",
+    "paymentMethod": "วิธีการชำระเงิน",
+    "businessType": "ประเภทธุรกิจ",
+    "createdAt": "สร้างเมื่อ",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "ไม่ทราบ",
+      "PENDING": "รอดำเนินการ",
+      "SUCCEEDED": "สำเร็จ",
+      "FAILED": "ล้มเหลว",
+      "REFUNDED": "คืนเงินแล้ว"
+    },
+    "methodLabel": {
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "BALANCE": "ยอดคงเหลือ",
+      "CARD": "บัตร",
+      "MOCK": "จำลอง"
+    },
+    "businessTypeLabel": {
+      "BUSINESS_TYPE_CONSUME": "การชำระซื้อ",
+      "BUSINESS_TYPE_REFUND": "การคืนเงิน",
+      "BUSINESS_TYPE_RECHARGE": "การเติมเงิน"
+    }
+  },
+  "refund": {
+    "moduleName": "จัดการการคืนเงิน",
+    "title": "ตรวจสอบรายการคืนเงิน",
+    "id": "ID การคืนเงิน",
+    "transactionId": "ID รายการชำระเงิน",
+    "amount": "จำนวนเงินที่คืน",
+    "currency": "สกุลเงิน",
+    "status": "สถานะการคืนเงิน",
+    "businessRefId": "เลขอ้างอิงธุรกิจ",
+    "createdAt": "สร้างเมื่อ",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "ไม่ทราบ",
+      "PENDING": "รอดำเนินการ",
+      "SUCCEEDED": "สำเร็จ",
+      "FAILED": "ล้มเหลว"
+    }
+  },
+  "financeOverview": {
+    "title": "ภาพรวมการเงิน",
+    "disclaimer": "หมายเหตุ: ระบบชำระเงินปัจจุบันเป็นแบบจำลอง (บังคับสำเร็จ) จำนวนเงินด้านล่างเป็นเพียงตัวอย่างเพื่อการแสดงผล ไม่ใช่ข้อมูลสำหรับการกระทบยอดบัญชีจริง",
+    "metricCardTransactionVolumeTitle": "ยอดรายการชำระเงิน (ตัวอย่าง)",
+    "metricCardTransactionVolumeDesc": "ผลรวมของยอดการชำระเงินที่สำเร็จล่าสุด",
+    "metricCardRefundVolumeTitle": "ยอดการคืนเงิน (ตัวอย่าง)",
+    "metricCardRefundVolumeDesc": "ผลรวมของยอดการคืนเงินที่สำเร็จล่าสุด",
+    "metricCardNetRevenueTitle": "รายได้สุทธิ (ตัวอย่าง)",
+    "metricCardNetRevenueDesc": "ยอดรายการชำระเงินหักด้วยยอดการคืนเงิน",
+    "chartTrendTitle": "แนวโน้มยอดรายการชำระเงิน",
+    "chartTrendDesc": "ยอดชำระเงินที่สำเร็จรวมรายวัน",
+    "chartTxStatusTitle": "สัดส่วนยอดตามสถานะการชำระเงิน",
+    "chartTxStatusDesc": "สัดส่วนจำนวนเงินตามสถานะรายการชำระเงิน",
+    "exportOrders": "ส่งออกคำสั่งซื้อ (XLSX)"
+  },
+  "shipment": {
+    "moduleName": "จัดการการจัดส่ง",
+    "title": "จัดการการจัดส่ง",
+    "id": "ID การจัดส่ง",
+    "orderId": "คำสั่งซื้อที่เกี่ยวข้อง",
+    "carrier": "บริษัทขนส่ง",
+    "trackingNumber": "หมายเลขพัสดุ",
+    "status": "สถานะการจัดส่ง",
+    "createdAt": "สร้างเมื่อ",
+    "fulfill": "จัดส่ง",
+    "deliver": "ทำเครื่องหมายว่าส่งแล้ว",
+    "create": {
+      "title": "สร้างการจัดส่ง",
+      "orderId": "คำสั่งซื้อที่เกี่ยวข้อง",
+      "orderIdPlaceholder": "เลือกคำสั่งซื้อที่ต้องการจัดส่ง",
+      "carrier": "บริษัทขนส่ง",
+      "carrierPlaceholder": "กรอกบริษัทขนส่ง",
+      "trackingNumber": "หมายเลขพัสดุ",
+      "trackingNumberPlaceholder": "กรอกหมายเลขพัสดุ"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "ไม่ทราบ",
+      "PENDING": "รอดำเนินการ",
+      "SHIPPED": "จัดส่งแล้ว",
+      "DELIVERED": "ส่งถึงแล้ว"
+    },
+    "confirm": {
+      "fulfill": "ยืนยันการจัดส่งพัสดุนี้หรือไม่? คำสั่งซื้อที่เกี่ยวข้องจะถูกทำเครื่องหมายว่าจัดส่งแล้ว",
+      "deliver": "ยืนยันว่าพัสดุนี้ส่งถึงแล้วหรือไม่? ขั้นตอนการจัดส่งจะสิ้นสุดลง"
+    }
+  },
+  "couponTemplate": {
+    "moduleName": "เทมเพลตคูปอง",
+    "title": "จัดการเทมเพลตคูปอง",
+    "discountType": "ประเภทส่วนลด",
+    "discountValue": "มูลค่าส่วนลด (สตางค์/เซ็นต์)",
+    "discountPercentage": "เปอร์เซ็นต์ส่วนลด",
+    "validFrom": "เริ่มใช้ได้ตั้งแต่",
+    "validUntil": "ใช้ได้ถึง",
+    "maxRedemptions": "จำนวนสิทธิ์แลกสูงสุด",
+    "maxRedemptionsPerUser": "จำนวนสิทธิ์สูงสุดต่อผู้ใช้",
+    "redeemedCount": "จำนวนที่แลกแล้ว",
+    "status": "สถานะ",
+    "claimable": "สามารถรับได้",
+    "claimableLabel": {
+      "true": "รับได้",
+      "false": "รับไม่ได้"
+    },
+    "currency": "สกุลเงิน",
+    "createdAt": "สร้างเมื่อ",
+    "button": {
+      "create": "สร้างเทมเพลตคูปอง",
+      "update": "แก้ไขเทมเพลตคูปอง"
+    },
+    "typeLabel": {
+      "DISCOUNT_TYPE_UNSPECIFIED": "ไม่ทราบ",
+      "FIXED_AMOUNT": "ลดจำนวนคงที่",
+      "PERCENTAGE": "ลดเปอร์เซ็นต์"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "ไม่ทราบ",
+      "ACTIVE": "เปิดใช้งาน",
+      "INACTIVE": "ปิดใช้งาน"
+    }
+  },
+  "shippingRate": {
+    "moduleName": "อัตราค่าจัดส่ง",
+    "title": "จัดการเทมเพลตอัตราค่าจัดส่ง",
+    "region": "ภูมิภาคปลายทาง",
+    "baseFee": "ค่าบริการพื้นฐาน (สตางค์/เซ็นต์)",
+    "perUnitFee": "ค่าบริการต่อหน่วย (สตางค์/เซ็นต์)",
+    "status": "สถานะ",
+    "currency": "สกุลเงิน",
+    "createdAt": "สร้างเมื่อ",
+    "button": {
+      "create": "สร้างอัตราค่าจัดส่ง",
+      "update": "แก้ไขอัตราค่าจัดส่ง"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "ไม่ทราบ",
+      "ACTIVE": "เปิดใช้งาน",
+      "INACTIVE": "ปิดใช้งาน"
+    }
+  },
+  "stockAlert": {
+    "moduleName": "แจ้งเตือนสต็อก",
+    "title": "จัดการการแจ้งเตือนสต็อก",
+    "skuId": "ID SKU",
+    "stockQtyAtTrigger": "สต็อกขณะแจ้งเตือน",
+    "threshold": "เกณฑ์",
+    "status": "สถานะ",
+    "createdAt": "สร้างเมื่อ",
+    "alert": "มุมมองนี้แสดงรายการแจ้งเตือนสต็อกที่บันทึกโดยงานสแกนตามกำหนดเวลา การแจ้งเตือนสามารถทำเครื่องหมายว่าแก้ไขแล้วได้เท่านั้น ไม่สามารถสร้างหรือลบได้",
+    "statusLabel": {
+      "OPEN": "เปิดอยู่",
+      "RESOLVED": "แก้ไขแล้ว"
+    },
+    "button": {
+      "update": "แก้ไขการแจ้งเตือน"
+    }
+  },
+  "taxRate": {
+    "moduleName": "อัตราภาษี",
+    "title": "จัดการกฎอัตราภาษี",
+    "region": "ภูมิภาคปลายทาง",
+    "taxRate": "อัตราภาษี (%)",
+    "status": "สถานะ",
+    "currency": "สกุลเงิน",
+    "createdAt": "สร้างเมื่อ",
+    "button": {
+      "create": "สร้างอัตราภาษี",
+      "update": "แก้ไขอัตราภาษี"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "ไม่ทราบ",
+      "ACTIVE": "เปิดใช้งาน",
+      "INACTIVE": "ปิดใช้งาน"
+    }
+  },
+  "userCoupon": {
+    "moduleName": "คูปองผู้ใช้",
+    "title": "จัดการการออกคูปองให้ผู้ใช้",
+    "userId": "ID ผู้ใช้",
+    "couponTemplateId": "ID เทมเพลต",
+    "status": "สถานะ",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "ไม่ทราบ",
+      "UNUSED": "ยังไม่ใช้",
+      "USED": "ใช้แล้ว",
+      "EXPIRED": "หมดอายุ"
+    },
+    "statusTip": "ออกเป็นสถานะยังไม่ใช้โดยค่าเริ่มต้น ส่วนใช้แล้ว/หมดอายุใช้สำหรับบันทึกข้อมูลย้อนหลังแบบออฟไลน์",
+    "createdAt": "สร้างเมื่อ",
+    "button": {
+      "create": "ออกคูปอง"
+    }
+  },
+  "comment": {
+    "moduleName": "ความคิดเห็น",
+    "title": "ตรวจสอบความคิดเห็น",
+    "objectId": "ID ออบเจ็กต์",
+    "contentType": "ประเภทเนื้อหา",
+    "status": "สถานะ",
+    "content": "เนื้อหา",
+    "createdBy": "ID ผู้เขียน",
+    "createdAt": "สร้างเมื่อ",
+    "button": {
+      "update": "แก้ไขความคิดเห็น"
+    },
+    "replySection": "การตอบกลับ",
+    "noReplies": "ยังไม่มีการตอบกลับ",
+    "replyContent": "ตอบกลับ",
+    "replyPlaceholder": "ตอบกลับในนามร้านค้า (ผู้ซื้อจะมองเห็นได้เมื่อโพสต์)",
+    "replyTip": "การตอบกลับจะถูกสร้างเป็นความคิดเห็นย่อยและเผยแพร่ในสถานะอนุมัติแล้ว",
+    "replySubmit": "โพสต์คำตอบกลับ",
+    "replySuccess": "โพสต์คำตอบกลับแล้ว",
+    "replyFailed": "โพสต์คำตอบกลับไม่สำเร็จ",
+    "review": "ตรวจสอบ",
+    "saveReviewStatus": "บันทึกสถานะการตรวจสอบ",
+    "replyCount": "{count} คำตอบกลับ",
+    "aiReply": "ตอบกลับด้วย AI",
+    "allTypes": "ทุกประเภท",
+    "relatedProduct": "สินค้าที่เกี่ยวข้อง",
+    "relatedObject": "ออบเจ็กต์ที่เกี่ยวข้อง",
+    "author": "ผู้เขียน",
+    "typeLabel": {
+      "CONTENT_TYPE_PRODUCT": "รีวิวสินค้า",
+      "CONTENT_TYPE_SHOP": "ร้านค้า",
+      "CONTENT_TYPE_POST": "บทความ"
+    },
+    "statusLabel": {
+      "STATUS_PENDING": "รอตรวจสอบ",
+      "STATUS_APPROVED": "อนุมัติแล้ว",
+      "STATUS_REJECTED": "ปฏิเสธแล้ว",
+      "STATUS_SPAM": "สแปม"
+    }
+  },
+  "invoice": {
+    "moduleName": "ใบแจ้งหนี้",
+    "title": "จัดการใบแจ้งหนี้",
+    "orderId": "ID คำสั่งซื้อ",
+    "userId": "ID ผู้ใช้",
+    "invoiceNumber": "เลขที่ใบแจ้งหนี้",
+    "invoiceType": "ประเภทใบแจ้งหนี้",
+    "status": "สถานะ",
+    "typeLabel": {
+      "INVOICE_TYPE_UNSPECIFIED": "ไม่ทราบ",
+      "VAT_GENERAL": "ใบกำกับภาษี VAT ทั่วไป",
+      "VAT_SPECIAL": "ใบกำกับภาษี VAT พิเศษ",
+      "ELECTRONIC": "ใบแจ้งหนี้อิเล็กทรอนิกส์"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "ไม่ทราบ",
+      "PENDING": "รอดำเนินการ",
+      "ISSUED": "ออกแล้ว",
+      "CANCELLED": "ยกเลิกแล้ว"
+    },
+    "buyerName": "ชื่อผู้ซื้อ",
+    "buyerTaxId": "เลขประจำตัวผู้เสียภาษีผู้ซื้อ",
+    "buyerAddress": "ที่อยู่ผู้ซื้อ",
+    "buyerPhone": "เบอร์โทรศัพท์ผู้ซื้อ",
+    "amount": "จำนวนเงิน (สตางค์/เซ็นต์)",
+    "currency": "สกุลเงิน",
+    "createdAt": "สร้างเมื่อ",
+    "button": {
+      "create": "สร้างใบแจ้งหนี้",
+      "update": "แก้ไขใบแจ้งหนี้"
+    }
+  },
+  "promotion": {
+    "moduleName": "จัดการโปรโมชัน",
+    "title": "จัดการโปรโมชัน",
+    "name": "ชื่อ",
+    "promoType": "ประเภท",
+    "promoTypeLabel": {
+      "SPECIAL_PRICE": "ราคาพิเศษ",
+      "FULL_REDUCTION": "ลดเมื่อซื้อครบ"
+    },
+    "productId": "สินค้า",
+    "productIdTip": "โปรโมชันราคาพิเศษต้องระบุ ID สินค้า สินค้าจะขายในราคาพิเศษตลอดช่วงเวลาโปรโมชัน",
+    "storeWide": "ทั้งร้าน",
+    "specialPrice": "ราคาพิเศษ",
+    "thresholdAmount": "ยอดขั้นต่ำ",
+    "reductionAmount": "ส่วนลด",
+    "currency": "สกุลเงิน",
+    "validity": "ระยะเวลาที่ใช้ได้",
+    "validFrom": "เริ่มต้น",
+    "validUntil": "สิ้นสุด",
+    "priority": "ลำดับความสำคัญ",
+    "priorityTip": "เมื่อมีโปรโมชันราคาพิเศษหลายรายการซ้อนทับกันในสินค้าเดียว รายการที่มีลำดับความสำคัญสูงสุดจะมีผล",
+    "status": "สถานะ",
+    "statusLabel": {
+      "ACTIVE": "เปิดใช้งาน",
+      "INACTIVE": "ปิดใช้งาน"
+    },
+    "amountUnitTip": "หน่วย: หยวน (จัดเก็บเป็นสตางค์/เซ็นต์ฝั่งเซิร์ฟเวอร์ แปลงอัตโนมัติ)",
+    "button": {
+      "create": "สร้างโปรโมชัน",
+      "update": "แก้ไขโปรโมชัน"
+    }
+  },
+  "stockOpLog": {
+    "alert": "บันทึกการดำเนินการสต็อกเป็นบันทึกการตรวจสอบแบบเพิ่มได้อย่างเดียว: การตัดสต็อกจากคำสั่งซื้อ การคืนสต็อกจากการยกเลิก/คืนเงิน และการปรับด้วยตนเองจะถูกติดตามที่นี่ทั้งหมด (อ่านอย่างเดียว)",
+    "skuId": "ID SKU",
+    "productId": "ID สินค้า",
+    "delta": "ส่วนต่าง",
+    "stockBefore": "ก่อนหน้า",
+    "stockAfter": "หลังปรับ",
+    "reason": "เหตุผล",
+    "reasonLabel": {
+      "ORDER_DEDUCT": "ตัดสต็อกคำสั่งซื้อ",
+      "CANCEL_RESTORE": "คืนสต็อกจากการยกเลิก",
+      "REFUND_RESTORE": "คืนสต็อกจากการคืนเงิน",
+      "MANUAL_ADJUST": "ปรับด้วยตนเอง"
+    },
+    "refId": "อ้างอิง",
+    "remark": "หมายเหตุ",
+    "createdBy": "ผู้ดำเนินการ",
+    "createdAt": "เวลา"
+  },
+  "stockAdjust": {
+    "title": "ปรับสต็อก",
+    "button": "ปรับสต็อก",
+    "skuId": "ID SKU",
+    "currentStock": "สต็อกปัจจุบัน",
+    "delta": "ส่วนต่าง",
+    "deltaTip": "ค่าบวกสำหรับรับเข้า ค่าลบสำหรับเบิกออก ระบบจะปฏิเสธหากสต็อกสุทธิเป็นค่าลบ",
+    "deltaZero": "ส่วนต่างต้องไม่เป็นศูนย์",
+    "remark": "หมายเหตุ",
+    "preview": "ตัวอย่างสต็อก",
+    "expectedStock": "สต็อกที่คาดว่าจะเหลือ",
+    "sectionTitle": "การปรับสต็อก",
+    "clear": "ล้างค่า",
+    "negativeError": "สต็อกสุทธิไม่สามารถติดลบได้ กรุณาตรวจสอบจำนวนที่เบิกออก",
+    "negativeRuleError": "สต็อกสุทธิไม่สามารถน้อยกว่า 0",
+    "remarkPlaceholder": "เช่น เติมสต็อก นับสต็อก คืนสินค้า...",
+    "confirmInbound": "ยืนยันรับเข้า (+{delta})",
+    "confirmOutbound": "ยืนยันเบิกออก ({delta})"
+  },
+  "paymentChannel": {
+    "name": "ชื่อช่องทาง",
+    "channel": "ประเภทช่องทาง",
+    "channelType": {
+      "mock": "จำลอง (สาธิต)",
+      "wechatNative": "WeChat Pay Native (QR)",
+      "alipayPage": "Alipay (ชำระผ่านหน้าเว็บ)",
+      "wechatH5": "WeChat Pay H5 (มือถือ)"
+    },
+    "appId": "App ID",
+    "mchId": "Merchant ID (mch_id)",
+    "sandbox": "แซนด์บ็อกซ์",
+    "sandboxOn": "แซนด์บ็อกซ์",
+    "sandboxOff": "ใช้งานจริง",
+    "enabled": "เปิดใช้งาน",
+    "enabledOn": "เปิดใช้งาน",
+    "enabledOff": "ปิดใช้งาน",
+    "credentials": "ข้อมูลรับรอง",
+    "credentialsConfigured": "กำหนดค่าแล้ว",
+    "credentialsMissing": "ยังไม่ได้กำหนดค่า",
+    "credentialsKeepPlaceholder": "กำหนดค่าแล้ว — เว้นว่างเพื่อคงค่าเดิม หรือกรอกค่าใหม่เพื่อแทนที่",
+    "sectionCredentials": "ข้อมูลรับรองเกตเวย์ (บัญชีร้านค้าของผู้ติดตั้งระบบ)",
+    "mchCertSerialNo": "หมายเลขซีเรียลใบรับรองร้านค้า",
+    "apiV3Key": "APIv3 Key",
+    "privateKeyPem": "Private Key ร้านค้า (apiclient_key.pem)",
+    "alipayPrivateKey": "Application Private Key",
+    "alipayPublicKey": "Alipay Public Key",
+    "mockNoCredentials": "ช่องทางจำลองไม่จำเป็นต้องใช้ข้อมูลรับรอง",
+    "mockHint": "ช่องทางจำลองไม่มีเงินจริงเกี่ยวข้องและใช้สำหรับพัฒนา/สาธิตเท่านั้น กรุณาปิดใช้งานในสภาพแวดล้อมจริงและใช้ช่องทางจริงแทน",
+    "wechatNoSandbox": "WeChat Pay v3 ไม่มีแซนด์บ็อกซ์ กรุณาทดสอบด้วยการชำระเงินจริงจำนวนน้อยบนบัญชีร้านค้าของคุณ",
+    "remark": "หมายเหตุ",
+    "button": {
+      "create": "เพิ่มช่องทางชำระเงิน",
+      "update": "แก้ไขช่องทางชำระเงิน"
+    },
+    "updatedAt": "อัปเดตเมื่อ"
+  },
+  "seckill": {
+    "name": "ชื่อกิจกรรม",
+    "skuId": "ID SKU",
+    "seckillPrice": "ราคาแฟลชเซลล์",
+    "totalStock": "สต็อกทั้งหมด",
+    "soldProgress": "ขายแล้ว / จำกัด",
+    "perUserLimit": "จำกัดต่อผู้ใช้",
+    "validFrom": "เวลาเริ่มต้น",
+    "validUntil": "เวลาสิ้นสุด",
+    "validRange": "ช่วงเวลากิจกรรม",
+    "status": "สถานะ",
+    "statusLabel": {
+      "active": "เปิดใช้งาน",
+      "inactive": "ปิดใช้งาน"
+    },
+    "button": {
+      "create": "สร้างกิจกรรมแฟลชเซลล์",
+      "update": "แก้ไขกิจกรรมแฟลชเซลล์"
+    }
+  },
+  "points": {
+    "userId": "ID ผู้ใช้",
+    "type": "ประเภท",
+    "typeLabel": {
+      "earn": "ได้รับ",
+      "deduct": "หักออก",
+      "redeem": "แลกใช้",
+      "adjust": "ปรับปรุง",
+      "checkIn": "เช็คอิน"
+    },
+    "delta": "ส่วนต่าง",
+    "balanceAfter": "ยอดคงเหลือหลังรายการ",
+    "reason": "เหตุผล",
+    "refOrderId": "คำสั่งซื้อ",
+    "createdAt": "เวลา"
+  },
+  "groupon": {
+    "name": "ชื่อกิจกรรม",
+    "skuId": "ID SKU",
+    "groupPrice": "ราคากลุ่ม",
+    "groupSize": "จำนวนคนต่อกลุ่ม",
+    "groupValidHours": "อายุกลุ่ม (ชั่วโมง)",
+    "status": "สถานะ",
+    "statusLabel": {
+      "active": "เปิดใช้งาน",
+      "inactive": "ปิดใช้งาน"
+    },
+    "groups": "กลุ่ม",
+    "groupsOf": "กลุ่ม: {name}",
+    "noGroups": "ยังไม่มีกลุ่ม",
+    "leaderOrder": "คำสั่งซื้อหัวหน้ากลุ่ม",
+    "paidProgress": "ชำระแล้ว / เป้าหมาย",
+    "groupStatus": "สถานะกลุ่ม",
+    "groupStatusLabel": {
+      "opening": "กำลังเปิดรับ",
+      "success": "สำเร็จ",
+      "failed": "ล้มเหลว"
+    },
+    "expireAt": "หมดอายุเมื่อ",
+    "button": {
+      "create": "สร้างกิจกรรมซื้อแบบกลุ่ม",
+      "update": "แก้ไขกิจกรรมซื้อแบบกลุ่ม"
+    }
+  },
+  "memberTier": {
+    "name": "ชื่อระดับสมาชิก",
+    "level": "ระดับ",
+    "minSpend": "ยอดซื้อขั้นต่ำ",
+    "pointsMultiplier": "ตัวคูณคะแนน",
+    "status": "สถานะ",
+    "button": {
+      "create": "สร้างระดับสมาชิก",
+      "update": "แก้ไขระดับสมาชิก"
+    }
+  }
+}

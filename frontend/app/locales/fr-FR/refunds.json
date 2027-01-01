@@ -1,0 +1,24 @@
+{
+  "title": "Mes remboursements",
+  "subtitle": "Consultez vos demandes de remboursement et leur statut",
+  "empty": "Vous n'avez aucun enregistrement de remboursement.",
+  "table": {
+    "id": "ID remboursement",
+    "transactionId": "Transaction",
+    "amount": "Montant",
+    "status": "Statut",
+    "createdAt": "Demandé le",
+    "reason": "Motif"
+  },
+  "status": {
+    "pending": "En cours",
+    "succeeded": "Remboursé",
+    "failed": "Échec",
+    "status_unspecified": "Inconnu"
+  },
+  "filterAll": "Tous",
+  "totalCount": "{count} enregistrements",
+  "emptyFiltered": "Aucun remboursement ne correspond à ce filtre",
+  "infoCol": "Infos de remboursement",
+  "refundNo": "Remboursement #{id}"
+}

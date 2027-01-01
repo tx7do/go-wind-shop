@@ -1,0 +1,680 @@
+{
+  "moduleName": "Manajemen Katalog",
+  "common": {
+    "multilingual": "Info Multibahasa",
+    "configuredLocales": "Bahasa yang Dikonfigurasi",
+    "unset": "Belum diatur",
+    "saveChanges": "Simpan Perubahan",
+    "sortOrderRequired": "Silakan masukkan urutan pengurutan",
+    "allStatus": "Semua Status",
+    "allProducts": "Semua Produk",
+    "productRef": "Produk #{id}",
+    "userRef": "Pengguna #{id}"
+  },
+  "category": {
+    "moduleName": "Manajemen Kategori",
+    "name": "Nama Kategori",
+    "slug": "Slug Kategori",
+    "description": "Deskripsi Kategori",
+    "fullPath": "Jalur Lengkap",
+    "sortOrder": "Urutan Pengurutan",
+    "parent": "Kategori Induk",
+    "createdAt": "Dibuat Pada",
+    "imageUrl": "URL Gambar",
+    "namePlaceholder": "Masukkan nama kategori",
+    "parentPlaceholder": "Biarkan kosong untuk kategori tingkat atas",
+    "sortOrderPlaceholder": "Angka lebih kecil muncul lebih dulu",
+    "imageUrlPlaceholder": "Masukkan URL gambar atau jalur situs, mis. /demo-images/cat-home.webp",
+    "level": "Tingkat Kategori",
+    "levelAll": "Semua Tingkat",
+    "levelRoot": "Kategori Tingkat Atas",
+    "levelChild": "Subkategori",
+    "expandAll": "Bentangkan Semua",
+    "collapseAll": "Ciutkan Semua",
+    "subItemsCount": "{count} sub-item",
+    "addChild": "Sub-item",
+    "button": {
+      "create": "Buat Kategori",
+      "update": "Edit Kategori"
+    }
+  },
+  "brand": {
+    "moduleName": "Manajemen Merek",
+    "name": "Nama Merek",
+    "slug": "Slug Merek",
+    "description": "Deskripsi Merek",
+    "logoUrl": "URL Logo Merek",
+    "sortOrder": "Urutan Pengurutan",
+    "createdAt": "Dibuat Pada",
+    "namePlaceholder": "Masukkan nama merek",
+    "slugPlaceholder": "Masukkan slug merek, mis. windbell",
+    "logoUrlPlaceholder": "Masukkan URL gambar atau jalur situs, mis. /demo-images/brand-100.webp",
+    "button": {
+      "create": "Buat Merek",
+      "update": "Edit Merek"
+    }
+  },
+  "product": {
+    "moduleName": "Manajemen Produk",
+    "settings": "Pengaturan",
+    "name": "Nama Produk",
+    "slug": "Slug Produk",
+    "shortDescription": "Deskripsi Singkat",
+    "longDescription": "Deskripsi Lengkap",
+    "status": "Status Produk",
+    "category": "Kategori",
+    "brand": "Merek",
+    "sortOrder": "Urutan Pengurutan",
+    "imageUrl": "URL Gambar",
+    "createdAt": "Dibuat Pada",
+    "salesEntry": "Info Penjualan",
+    "button": {
+      "create": "Buat Produk",
+      "update": "Edit Produk"
+    },
+    "aiGenerate": "Copywriting AI",
+    "aiNeedName": "Isi nama produk terlebih dahulu (atau setidaknya petunjuk singkat)",
+    "aiGenerateSuccess": "Teks berhasil dibuat dan diisi ke dalam formulir",
+    "aiGenerateFailed": "Pembuatan AI gagal. Konfigurasikan penyedia di Penyedia AI terlebih dahulu",
+    "aiOverwriteConfirm": "Ini akan menimpa deskripsi singkat/lengkap yang ada. Lanjutkan?",
+    "discardConfirm": "Anda memiliki perubahan yang belum disimpan. Keluar tanpa menyimpan?",
+    "tabContent": "Dasar & Detail",
+    "tabSales": "Penjualan & SKU",
+    "saveProduct": "Simpan Produk",
+    "basicMultilingual": "Info Dasar Multibahasa",
+    "filledCount": "{filled}/{total} terisi",
+    "filledTag": "Terisi",
+    "oneClickTranslate": "Terjemahkan",
+    "translateNeedSource": "Isi nama atau deskripsi dalam bahasa apa pun sebelum menerjemahkan",
+    "translateSuccess": "Diterjemahkan dari {src} ke {target}",
+    "translateFailed": "Terjemahan gagal. Silakan periksa layanan terjemahan backend atau jaringan",
+    "nameRequired": "Silakan masukkan nama produk",
+    "namePlaceholder": "Masukkan nama produk",
+    "slugPlaceholder": "mis. p-119",
+    "slugSearchPlaceholder": "Masukkan slug, mis. p-119",
+    "shortDescPlaceholder": "Ringkas poin penjualan utama dalam satu kalimat (ditampilkan di kartu & hasil pencarian)",
+    "longDescPlaceholder": "Masukkan deskripsi produk lengkap...",
+    "coverImage": "Gambar Sampul",
+    "coverLoadFailed": "Gagal memuat gambar",
+    "coverEmpty": "Tidak ada pratinjau sampul",
+    "coverUrlPlaceholder": "/demo-images/prod-119.webp atau URL lengkap",
+    "publishSettings": "Pengaturan Publikasi",
+    "ownership": "Organisasi",
+    "categoryPlaceholder": "Pilih kategori",
+    "brandPlaceholder": "Pilih merek",
+    "creatingDraftForSku": "Membuat draf produk untuk mengaktifkan pengaturan SKU...",
+    "wizard": {
+      "basic": "Info Dasar",
+      "sales": "Info Penjualan",
+      "rich": "Konten Kaya",
+      "prev": "Sebelumnya",
+      "next": "Berikutnya",
+      "needSaveFirst": "Simpan info dasar terlebih dahulu (klik \"Berikutnya\" untuk membuat produk secara otomatis) sebelum mengunjungi langkah selanjutnya"
+    },
+    "salesInfo": {
+      "specSection": "Atribut & Spesifikasi",
+      "skuSection": "Detail SKU",
+      "addSpec": "+ Tambah Spesifikasi",
+      "addValue": "Tambah Nilai",
+      "newValuePrompt": "Masukkan nama nilai baru untuk \"{0}\"",
+      "specValuePlaceholder": "Pilih nilai spesifikasi dari kamus",
+      "specEmptyTip": "Belum ada spesifikasi penjualan yang dipilih. Tanpa spesifikasi, satu SKU \"Bawaan\" akan dibuat.",
+      "defaultSpec": "Spesifikasi Bawaan",
+      "specCombo": "Kombinasi Spesifikasi",
+      "price": "Harga (CNY)",
+      "pricePlaceholder": "Belum diberi harga",
+      "stock": "Stok",
+      "skuCode": "Kode SKU",
+      "skuCodePlaceholder": "Dibuat otomatis, dapat diedit",
+      "batchApply": "Terapkan Massal",
+      "batchPrice": "Harga massal",
+      "batchStock": "Stok massal",
+      "applyAll": "Terapkan ke Semua",
+      "clear": "Kosongkan Harga",
+      "matrixTip": "Kombinasi spesifikasi dibuat dari spesifikasi yang dipilih; perubahan stok pada SKU yang ada dicatat ke buku besar stok sebagai selisih.",
+      "adjustRemark": "Stok disesuaikan dari editor produk",
+      "needProductFirst": "Simpan produk di \"Info Dasar\" terlebih dahulu (klik \"Berikutnya\" untuk membuat secara otomatis), lalu edit info penjualan.",
+      "errorRows": "Gagal menyimpan baris SKU",
+      "errorDelete": "Gagal menghapus SKU #{0}"
+    }
+  },
+  "productAttribute": {
+    "moduleName": "Manajemen Atribut",
+    "name": "Nama Atribut",
+    "sortOrder": "Urutan Pengurutan",
+    "createdAt": "Dibuat Pada",
+    "namePlaceholder": "Masukkan nama atribut",
+    "values": "Nilai",
+    "button": {
+      "create": "Buat Atribut",
+      "update": "Edit Atribut"
+    }
+  },
+  "productAttributeValue": {
+    "moduleName": "Manajemen Nilai Atribut",
+    "displayName": "Nama Nilai Atribut",
+    "sortOrder": "Urutan Pengurutan",
+    "createdAt": "Dibuat Pada",
+    "noAttributeContext": "Nilai atribut milik atribut tertentu. Pilih satu di Manajemen Atribut terlebih dahulu",
+    "goAttributes": "Buka Manajemen Atribut",
+    "button": {
+      "create": "Buat Nilai Atribut",
+      "update": "Edit Nilai Atribut"
+    },
+    "currentAttribute": "Atribut saat ini: {name} (semua nilai di bawahnya)"
+  },
+  "sku": {
+    "moduleName": "Manajemen SKU",
+    "skuCode": "Kode SKU",
+    "stockQty": "Jumlah Stok",
+    "productId": "Produk",
+    "createdAt": "Dibuat Pada",
+    "skuCodePlaceholder": "Masukkan kode SKU, mis. VISTA-1115",
+    "outOfStock": "Stok habis · 0",
+    "lowStockBadge": "Menipis · {qty}",
+    "button": {
+      "create": "Buat SKU",
+      "update": "Edit SKU"
+    }
+  },
+  "lowStock": {
+    "moduleName": "Manajemen Stok Menipis",
+    "title": "Manajemen Stok Menipis",
+    "threshold": "Ambang Batas Stok",
+    "alert": "Ini adalah tampilan pemantauan stok menipis yang menampilkan SKU dengan stok di bawah ambang batas. Ambang batas ini sesuai dengan ambang pemindaian tugas berkala peringatan stok; gunakan tampilan ini untuk menemukan item yang perlu diisi ulang."
+  },
+  "order": {
+    "moduleName": "Manajemen Pesanan",
+    "title": "Manajemen Pesanan",
+    "detailTitle": "Detail Pesanan",
+    "orderItemsTitle": "Detail Item Pesanan",
+    "id": "ID Pesanan",
+    "userId": "ID Pengguna",
+    "totalAmount": "Total Jumlah",
+    "originalAmount": "Jumlah Asli",
+    "discountAmount": "Jumlah Diskon",
+    "currency": "Mata Uang",
+    "status": "Status Pesanan",
+    "recipientName": "Nama Penerima",
+    "recipientPhone": "Nomor Telepon Penerima",
+    "shippingAddress": "Alamat Pengiriman",
+    "createdAt": "Dibuat Pada",
+    "updatedAt": "Diperbarui Pada",
+    "statusTransition": "Aksi Status",
+    "close": "Tutup Pesanan",
+    "cancel": "Batalkan Pesanan",
+    "cancelConfirm": "Batalkan pesanan yang belum dibayar ini? Stok yang dipesan akan dilepaskan.",
+    "orderItems": {
+      "id": "ID Item Pesanan",
+      "skuId": "ID SKU",
+      "quantity": "Jumlah",
+      "unitPrice": "Harga Satuan",
+      "subtotal": "Subtotal",
+      "skuSnapshot": "Cuplikan SKU",
+      "createdAt": "Dibuat Pada"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Tidak diketahui",
+      "PENDING_PAYMENT": "Menunggu Pembayaran",
+      "PAID": "Dibayar",
+      "CANCELLED": "Dibatalkan",
+      "FULFILLED": "Dipenuhi",
+      "CLOSED": "Ditutup"
+    }
+  },
+  "paymentTransaction": {
+    "moduleName": "Transaksi Pembayaran",
+    "title": "Monitor Transaksi Pembayaran",
+    "id": "ID Transaksi",
+    "orderId": "ID Pesanan",
+    "userId": "ID Pengguna",
+    "amount": "Jumlah",
+    "currency": "Mata Uang",
+    "status": "Status Pembayaran",
+    "paymentMethod": "Metode Pembayaran",
+    "businessType": "Tipe Bisnis",
+    "createdAt": "Dibuat Pada",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Tidak diketahui",
+      "PENDING": "Tertunda",
+      "SUCCEEDED": "Berhasil",
+      "FAILED": "Gagal",
+      "REFUNDED": "Dikembalikan"
+    },
+    "methodLabel": {
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "BALANCE": "Saldo",
+      "CARD": "Kartu",
+      "MOCK": "Simulasi"
+    },
+    "businessTypeLabel": {
+      "BUSINESS_TYPE_CONSUME": "Pembelian",
+      "BUSINESS_TYPE_REFUND": "Pengembalian Dana",
+      "BUSINESS_TYPE_RECHARGE": "Isi Ulang"
+    }
+  },
+  "refund": {
+    "moduleName": "Manajemen Pengembalian Dana",
+    "title": "Monitor Transaksi Pengembalian Dana",
+    "id": "ID Pengembalian Dana",
+    "transactionId": "ID Transaksi",
+    "amount": "Jumlah Pengembalian Dana",
+    "currency": "Mata Uang",
+    "status": "Status Pengembalian Dana",
+    "businessRefId": "Referensi Bisnis",
+    "createdAt": "Dibuat Pada",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Tidak diketahui",
+      "PENDING": "Tertunda",
+      "SUCCEEDED": "Berhasil",
+      "FAILED": "Gagal"
+    }
+  },
+  "financeOverview": {
+    "title": "Ringkasan Keuangan",
+    "disclaimer": "Catatan: Pembayaran saat ini merupakan simulasi (selalu berhasil). Jumlah di bawah ini adalah contoh tampilan, bukan data penyelesaian sebenarnya, dan tidak boleh digunakan untuk rekonsiliasi.",
+    "metricCardTransactionVolumeTitle": "Volume Transaksi (Contoh)",
+    "metricCardTransactionVolumeDesc": "Jumlah pembayaran berhasil terbaru",
+    "metricCardRefundVolumeTitle": "Volume Pengembalian Dana (Contoh)",
+    "metricCardRefundVolumeDesc": "Jumlah pengembalian dana berhasil terbaru",
+    "metricCardNetRevenueTitle": "Pendapatan Bersih (Contoh)",
+    "metricCardNetRevenueDesc": "Volume transaksi dikurangi volume pengembalian dana",
+    "chartTrendTitle": "Tren Volume Transaksi",
+    "chartTrendDesc": "Jumlah pembayaran berhasil yang diagregasi per hari",
+    "chartTxStatusTitle": "Distribusi Volume Status Pembayaran",
+    "chartTxStatusDesc": "Proporsi jumlah berdasarkan status transaksi pembayaran",
+    "exportOrders": "Ekspor Pesanan (XLSX)"
+  },
+  "shipment": {
+    "moduleName": "Manajemen Pengiriman",
+    "title": "Manajemen Pengiriman",
+    "id": "ID Pengiriman",
+    "orderId": "Pesanan Terkait",
+    "carrier": "Kurir",
+    "trackingNumber": "Nomor Resi",
+    "status": "Status Pengiriman",
+    "createdAt": "Dibuat Pada",
+    "fulfill": "Kirim",
+    "deliver": "Tandai Terkirim",
+    "create": {
+      "title": "Buat Pengiriman",
+      "orderId": "Pesanan Terkait",
+      "orderIdPlaceholder": "Pilih pesanan untuk dikirim",
+      "carrier": "Kurir",
+      "carrierPlaceholder": "Masukkan kurir",
+      "trackingNumber": "Nomor Resi",
+      "trackingNumberPlaceholder": "Masukkan nomor resi"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Tidak diketahui",
+      "PENDING": "Tertunda",
+      "SHIPPED": "Dikirim",
+      "DELIVERED": "Terkirim"
+    },
+    "confirm": {
+      "fulfill": "Konfirmasi mengirim pengiriman ini? Pesanan terkait akan ditandai sebagai dipenuhi.",
+      "deliver": "Konfirmasi pengiriman ini telah terkirim? Alur pengiriman akan berakhir."
+    }
+  },
+  "couponTemplate": {
+    "moduleName": "Templat Kupon",
+    "title": "Manajemen Templat Kupon",
+    "discountType": "Tipe Diskon",
+    "discountValue": "Nilai Diskon (sen)",
+    "discountPercentage": "Persentase Diskon",
+    "validFrom": "Berlaku Dari",
+    "validUntil": "Berlaku Hingga",
+    "maxRedemptions": "Maks. Penukaran",
+    "maxRedemptionsPerUser": "Maks. Penukaran Per Pengguna",
+    "redeemedCount": "Jumlah Ditukar",
+    "status": "Status",
+    "claimable": "Dapat Diklaim",
+    "claimableLabel": {
+      "true": "Dapat diklaim",
+      "false": "Tidak dapat diklaim"
+    },
+    "currency": "Mata Uang",
+    "createdAt": "Dibuat Pada",
+    "button": {
+      "create": "Buat Templat Kupon",
+      "update": "Edit Templat Kupon"
+    },
+    "typeLabel": {
+      "DISCOUNT_TYPE_UNSPECIFIED": "Tidak diketahui",
+      "FIXED_AMOUNT": "Jumlah tetap",
+      "PERCENTAGE": "Persentase"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Tidak diketahui",
+      "ACTIVE": "Aktif",
+      "INACTIVE": "Nonaktif"
+    }
+  },
+  "shippingRate": {
+    "moduleName": "Tarif Pengiriman",
+    "title": "Manajemen Templat Tarif Pengiriman",
+    "region": "Wilayah Tujuan",
+    "baseFee": "Biaya Dasar (sen)",
+    "perUnitFee": "Biaya Per Unit (sen)",
+    "status": "Status",
+    "currency": "Mata Uang",
+    "createdAt": "Dibuat Pada",
+    "button": {
+      "create": "Buat Tarif Pengiriman",
+      "update": "Edit Tarif Pengiriman"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Tidak diketahui",
+      "ACTIVE": "Aktif",
+      "INACTIVE": "Nonaktif"
+    }
+  },
+  "stockAlert": {
+    "moduleName": "Peringatan Stok",
+    "title": "Manajemen Peringatan Stok",
+    "skuId": "ID SKU",
+    "stockQtyAtTrigger": "Stok Saat Dipicu",
+    "threshold": "Ambang Batas",
+    "status": "Status",
+    "createdAt": "Dibuat Pada",
+    "alert": "Tampilan ini menampilkan catatan peringatan stok yang disimpan oleh tugas pemindaian berkala. Peringatan hanya dapat ditandai selesai; tidak dapat dibuat atau dihapus.",
+    "statusLabel": {
+      "OPEN": "Terbuka",
+      "RESOLVED": "Selesai"
+    },
+    "button": {
+      "update": "Selesaikan Peringatan"
+    }
+  },
+  "taxRate": {
+    "moduleName": "Tarif Pajak",
+    "title": "Manajemen Aturan Tarif Pajak",
+    "region": "Wilayah Tujuan",
+    "taxRate": "Tarif Pajak (%)",
+    "status": "Status",
+    "currency": "Mata Uang",
+    "createdAt": "Dibuat Pada",
+    "button": {
+      "create": "Buat Tarif Pajak",
+      "update": "Edit Tarif Pajak"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Tidak diketahui",
+      "ACTIVE": "Aktif",
+      "INACTIVE": "Nonaktif"
+    }
+  },
+  "userCoupon": {
+    "moduleName": "Kupon Pengguna",
+    "title": "Manajemen Penerbitan Kupon Pengguna",
+    "userId": "ID Pengguna",
+    "couponTemplateId": "ID Templat",
+    "status": "Status",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Tidak diketahui",
+      "UNUSED": "Belum digunakan",
+      "USED": "Sudah ditukar",
+      "EXPIRED": "Kedaluwarsa"
+    },
+    "statusTip": "Diterbitkan sebagai Belum digunakan secara bawaan; Sudah ditukar/Kedaluwarsa untuk pengisian ulang luring",
+    "createdAt": "Dibuat Pada",
+    "button": {
+      "create": "Terbitkan Kupon"
+    }
+  },
+  "comment": {
+    "moduleName": "Komentar",
+    "title": "Moderasi Komentar",
+    "objectId": "ID Objek",
+    "contentType": "Tipe Konten",
+    "status": "Status",
+    "content": "Konten",
+    "createdBy": "ID Penulis",
+    "createdAt": "Dibuat Pada",
+    "button": {
+      "update": "Edit Komentar"
+    },
+    "replySection": "Balasan",
+    "noReplies": "Belum ada balasan",
+    "replyContent": "Balasan",
+    "replyPlaceholder": "Balas sebagai penjual (terlihat oleh pembeli setelah dikirim)",
+    "replyTip": "Balasan dibuat sebagai komentar turunan dan diterbitkan sebagai disetujui",
+    "replySubmit": "Kirim Balasan",
+    "replySuccess": "Balasan dikirim",
+    "replyFailed": "Gagal mengirim balasan",
+    "review": "Tinjau",
+    "saveReviewStatus": "Simpan Status Tinjauan",
+    "replyCount": "{count} balasan",
+    "aiReply": "Balasan AI",
+    "allTypes": "Semua Tipe",
+    "relatedProduct": "Produk Terkait",
+    "relatedObject": "Objek Terkait",
+    "author": "Penulis",
+    "typeLabel": {
+      "CONTENT_TYPE_PRODUCT": "Ulasan produk",
+      "CONTENT_TYPE_SHOP": "Toko",
+      "CONTENT_TYPE_POST": "Artikel"
+    },
+    "statusLabel": {
+      "STATUS_PENDING": "Tertunda",
+      "STATUS_APPROVED": "Disetujui",
+      "STATUS_REJECTED": "Ditolak",
+      "STATUS_SPAM": "Spam"
+    }
+  },
+  "invoice": {
+    "moduleName": "Faktur",
+    "title": "Manajemen Faktur",
+    "orderId": "ID Pesanan",
+    "userId": "ID Pengguna",
+    "invoiceNumber": "Nomor Faktur",
+    "invoiceType": "Tipe Faktur",
+    "status": "Status",
+    "typeLabel": {
+      "INVOICE_TYPE_UNSPECIFIED": "Tidak diketahui",
+      "VAT_GENERAL": "Faktur PPN Umum",
+      "VAT_SPECIAL": "Faktur PPN Khusus",
+      "ELECTRONIC": "Faktur Elektronik"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Tidak diketahui",
+      "PENDING": "Tertunda",
+      "ISSUED": "Diterbitkan",
+      "CANCELLED": "Dibatalkan"
+    },
+    "buyerName": "Nama Pembeli",
+    "buyerTaxId": "NPWP Pembeli",
+    "buyerAddress": "Alamat Pembeli",
+    "buyerPhone": "Telepon Pembeli",
+    "amount": "Jumlah (sen)",
+    "currency": "Mata Uang",
+    "createdAt": "Dibuat Pada",
+    "button": {
+      "create": "Buat Faktur",
+      "update": "Edit Faktur"
+    }
+  },
+  "promotion": {
+    "moduleName": "Manajemen Promo",
+    "title": "Manajemen Promo",
+    "name": "Nama",
+    "promoType": "Tipe",
+    "promoTypeLabel": {
+      "SPECIAL_PRICE": "Harga Spesial",
+      "FULL_REDUCTION": "Potongan Penuh"
+    },
+    "productId": "Produk",
+    "productIdTip": "Promo harga spesial memerlukan ID produk; produk dijual dengan harga spesial selama periode berlaku",
+    "storeWide": "Seluruh toko",
+    "specialPrice": "Harga Spesial",
+    "thresholdAmount": "Ambang Batas",
+    "reductionAmount": "Potongan",
+    "currency": "Mata Uang",
+    "validity": "Masa Berlaku",
+    "validFrom": "Dari",
+    "validUntil": "Hingga",
+    "priority": "Prioritas",
+    "priorityTip": "Jika beberapa promo harga spesial tumpang tindih pada satu produk, prioritas tertinggi yang berlaku",
+    "status": "Status",
+    "statusLabel": {
+      "ACTIVE": "Aktif",
+      "INACTIVE": "Nonaktif"
+    },
+    "amountUnitTip": "Satuan: yuan (disimpan dalam sen di sisi server, dikonversi otomatis)",
+    "button": {
+      "create": "Buat Promo",
+      "update": "Edit Promo"
+    }
+  },
+  "stockOpLog": {
+    "alert": "Log operasi stok adalah catatan audit tambah-saja: pengurangan pesanan, pemulihan pembatalan/pengembalian dana, dan penyesuaian manual semuanya dilacak di sini. Hanya-baca.",
+    "skuId": "ID SKU",
+    "productId": "ID Produk",
+    "delta": "Selisih",
+    "stockBefore": "Sebelum",
+    "stockAfter": "Sesudah",
+    "reason": "Alasan",
+    "reasonLabel": {
+      "ORDER_DEDUCT": "Pengurangan Pesanan",
+      "CANCEL_RESTORE": "Pemulihan Batal",
+      "REFUND_RESTORE": "Pemulihan Pengembalian",
+      "MANUAL_ADJUST": "Penyesuaian Manual"
+    },
+    "refId": "Ref",
+    "remark": "Catatan",
+    "createdBy": "Operator",
+    "createdAt": "Waktu"
+  },
+  "stockAdjust": {
+    "title": "Sesuaikan Stok",
+    "button": "Sesuaikan",
+    "skuId": "ID SKU",
+    "currentStock": "Stok Saat Ini",
+    "delta": "Selisih",
+    "deltaTip": "Positif untuk masuk, negatif untuk keluar; ditolak jika stok hasil akan menjadi negatif",
+    "deltaZero": "Selisih tidak boleh nol",
+    "remark": "Catatan",
+    "preview": "Pratinjau Stok",
+    "expectedStock": "Perkiraan Stok",
+    "sectionTitle": "Penyesuaian Stok",
+    "clear": "Bersihkan",
+    "negativeError": "Stok hasil tidak boleh negatif. Periksa jumlah keluar",
+    "negativeRuleError": "Stok hasil tidak boleh kurang dari 0",
+    "remarkPlaceholder": "mis. isi ulang, hitung inventaris, retur...",
+    "confirmInbound": "Konfirmasi Masuk (+{delta})",
+    "confirmOutbound": "Konfirmasi Keluar ({delta})"
+  },
+  "paymentChannel": {
+    "name": "Nama Saluran",
+    "channel": "Tipe Saluran",
+    "channelType": {
+      "mock": "Simulasi (demo)",
+      "wechatNative": "WeChat Pay Native (QR)",
+      "alipayPage": "Alipay (Pembayaran Halaman)",
+      "wechatH5": "WeChat Pay H5 (seluler)"
+    },
+    "appId": "App ID",
+    "mchId": "Merchant ID (mch_id)",
+    "sandbox": "Sandbox",
+    "sandboxOn": "Sandbox",
+    "sandboxOff": "Produksi",
+    "enabled": "Aktif",
+    "enabledOn": "Aktif",
+    "enabledOff": "Nonaktif",
+    "credentials": "Kredensial",
+    "credentialsConfigured": "Dikonfigurasi",
+    "credentialsMissing": "Belum dikonfigurasi",
+    "credentialsKeepPlaceholder": "Dikonfigurasi — biarkan kosong untuk menyimpan, masukkan nilai baru untuk mengganti",
+    "sectionCredentials": "Kredensial gateway (akun pedagang pengelola sendiri)",
+    "mchCertSerialNo": "No. Seri Sertifikat Pedagang",
+    "apiV3Key": "Kunci APIv3",
+    "privateKeyPem": "Kunci Privat Pedagang (apiclient_key.pem)",
+    "alipayPrivateKey": "Kunci Privat Aplikasi",
+    "alipayPublicKey": "Kunci Publik Alipay",
+    "mockNoCredentials": "Saluran simulasi tidak memerlukan kredensial",
+    "mockHint": "Saluran simulasi tidak melibatkan uang sungguhan dan hanya untuk pengembangan/demo. Biarkan nonaktif di produksi dan gunakan saluran asli.",
+    "wechatNoSandbox": "WeChat Pay v3 tidak memiliki sandbox; verifikasi dengan pembayaran nyata kecil di akun pedagang Anda",
+    "remark": "Catatan",
+    "button": {
+      "create": "Saluran Pembayaran Baru",
+      "update": "Edit Saluran Pembayaran"
+    },
+    "updatedAt": "Diperbarui Pada"
+  },
+  "seckill": {
+    "name": "Nama Aktivitas",
+    "skuId": "ID SKU",
+    "seckillPrice": "Harga Flash Sale",
+    "totalStock": "Total Stok",
+    "soldProgress": "Terjual / Batas",
+    "perUserLimit": "Batas Per Pengguna",
+    "validFrom": "Waktu Mulai",
+    "validUntil": "Waktu Selesai",
+    "validRange": "Periode Aktivitas",
+    "status": "Status",
+    "statusLabel": {
+      "active": "Aktif",
+      "inactive": "Nonaktif"
+    },
+    "button": {
+      "create": "Aktivitas Flash Sale Baru",
+      "update": "Edit Aktivitas Flash Sale"
+    }
+  },
+  "points": {
+    "userId": "ID Pengguna",
+    "type": "Tipe",
+    "typeLabel": {
+      "earn": "Peroleh",
+      "deduct": "Kurangi",
+      "redeem": "Tukar",
+      "adjust": "Sesuaikan",
+      "checkIn": "Check-in"
+    },
+    "delta": "Selisih",
+    "balanceAfter": "Saldo Sesudah",
+    "reason": "Alasan",
+    "refOrderId": "Pesanan",
+    "createdAt": "Waktu"
+  },
+  "groupon": {
+    "name": "Nama Aktivitas",
+    "skuId": "ID SKU",
+    "groupPrice": "Harga Grup",
+    "groupSize": "Ukuran Grup",
+    "groupValidHours": "Masa Berlaku Grup (jam)",
+    "status": "Status",
+    "statusLabel": {
+      "active": "Aktif",
+      "inactive": "Nonaktif"
+    },
+    "groups": "Grup",
+    "groupsOf": "Grup: {name}",
+    "noGroups": "Belum ada grup",
+    "leaderOrder": "Pesanan Ketua",
+    "paidProgress": "Dibayar / Target",
+    "groupStatus": "Status Grup",
+    "groupStatusLabel": {
+      "opening": "Dibuka",
+      "success": "Berhasil",
+      "failed": "Gagal"
+    },
+    "expireAt": "Kedaluwarsa Pada",
+    "button": {
+      "create": "Aktivitas Beli Grup Baru",
+      "update": "Edit Aktivitas Beli Grup"
+    }
+  },
+  "memberTier": {
+    "name": "Nama Tingkatan",
+    "level": "Tingkat",
+    "minSpend": "Min. Pengeluaran",
+    "pointsMultiplier": "Pengali Poin",
+    "status": "Status",
+    "button": {
+      "create": "Tingkatan Baru",
+      "update": "Edit Tingkatan"
+    }
+  }
+}

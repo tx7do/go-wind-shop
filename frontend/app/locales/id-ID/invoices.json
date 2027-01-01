@@ -1,0 +1,18 @@
+{
+  "title": "Faktur Saya",
+  "subtitle": "Tinjau faktur yang diterbitkan untuk pesanan Anda",
+  "empty": "Anda belum memiliki catatan faktur.",
+  "table": {
+    "id": "ID Faktur",
+    "invoiceNumber": "Nomor Faktur",
+    "invoiceType": "Tipe",
+    "amount": "Jumlah",
+    "createdAt": "Diterbitkan"
+  },
+  "invoiceType": {
+    "vat_general": "Umum",
+    "vat_special": "Khusus",
+    "electronic": "Elektronik",
+    "unspecified": "Tidak diketahui"
+  }
+}

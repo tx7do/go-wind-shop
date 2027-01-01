@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "儀表板",
+    "analytics": "數據分析",
+    "workspace": "工作台"
+  },
+  "opm": {
+    "moduleName": "組織管理",
+    "orgUnit": "組織單位",
+    "position": "職位",
+    "user": "使用者",
+    "userDetail": "使用者詳情"
+  },
+  "permission": {
+    "moduleName": "權限管理",
+    "code": "權限碼",
+    "role": "角色",
+    "menu": "選單",
+    "api": "API"
+  },
+  "internalMessage": {
+    "moduleName": "站內訊息",
+    "internalMessage": "訊息列表",
+    "internalMessageCategory": "訊息分類"
+  },
+  "log": {
+    "moduleName": "稽核日誌",
+    "loginAuditLog": "登入日誌",
+    "apiAuditLog": "API 日誌",
+    "operationAuditLog": "操作日誌",
+    "dataAccessAuditLog": "資料存取日誌",
+    "permissionAuditLog": "權限日誌",
+    "policyEvaluationLog": "策略評估日誌",
+    "redisCacheMonitor": "Redis 監控"
+  },
+  "ai": {
+    "moduleName": "AI 助手",
+    "agents": "智慧體應用",
+    "chat": "AI 助手",
+    "providers": "AI 供應商",
+    "knowledge": "知識庫",
+    "query": "AI 查詢",
+    "usage": "用量統計"
+  },
+  "system": {
+    "moduleName": "系統管理",
+    "dict": "字典管理",
+    "file": "檔案管理",
+    "task": "排程任務",
+    "loginPolicy": "登入策略",
+    "language": "語言管理",
+    "onlineSessions": "線上使用者",
+    "serverMonitor": "伺服器監控",
+    "scripts": "腳本管理",
+    "config": "系統設定",
+    "accessKeys": "API 憑證",
+    "monitorAlerts": "監控告警",
+    "backupArchives": "備份封存"
+  },
+  "notification": {
+    "moduleName": "通知中心",
+    "channels": "通知管道",
+    "rules": "路由規則",
+    "deliveries": "傳送紀錄",
+    "templates": "訊息範本"
+  },
+  "tenant": {
+    "moduleName": "租戶管理",
+    "member": "租戶列表",
+    "plan": "方案管理"
+  },
+  "profile": {
+    "settings": "個人中心",
+    "internalMessage": "站內訊息"
+  },
+  "mall": {
+    "moduleName": "商品目錄",
+    "category": "分類管理",
+    "brand": "品牌管理",
+    "product": "商品管理",
+    "productCreate": "新增商品",
+    "productEdit": "編輯商品",
+    "productAttribute": "商品屬性",
+    "productAttributeValue": "屬性值",
+    "sku": "SKU 管理",
+    "comment": "商品評價"
+  },
+  "trade": {
+    "moduleName": "交易中心",
+    "orderFulfillment": "訂單履約",
+    "paymentFinance": "支付財務",
+    "marketingMember": "行銷會員",
+    "inventoryLogistics": "庫存物流",
+    "order": "訂單管理",
+    "paymentTransaction": "支付交易",
+    "refund": "退款管理",
+    "financeOverview": "財務總覽",
+    "shipment": "物流發貨",
+    "shippingRate": "運費規則",
+    "taxRate": "稅率設定",
+    "couponTemplate": "優惠券範本",
+    "userCoupon": "使用者優惠券",
+    "invoice": "發票管理",
+    "lowStock": "低庫存預警",
+    "stockAlert": "庫存告警",
+    "promotion": "促銷活動",
+    "paymentChannel": "支付管道",
+    "seckill": "限時秒殺",
+    "pointsLedger": "積分明細",
+    "groupon": "拼團活動",
+    "memberTier": "會員等級",
+    "stockOpLog": "庫存日誌"
+  }
+}

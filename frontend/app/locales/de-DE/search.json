@@ -1,0 +1,10 @@
+{
+  "title": "Suchergebnisse",
+  "resultFor": "Suchergebnisse für „{q}“",
+  "empty": "Keine Produkte für „{q}“ gefunden.",
+  "resultCount": "{count} Produkte gefunden",
+  "submitSearch": "Suchen",
+  "placeholder": "Produktbegriff eingeben",
+  "aiOptimized": "KI-optimierte Suchbegriffe",
+  "aiRestore": "Original wiederherstellen"
+}

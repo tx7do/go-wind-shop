@@ -1,0 +1,18 @@
+{
+  "title": "我的發票",
+  "subtitle": "查看您訂單的發票紀錄",
+  "empty": "您還沒有任何發票紀錄。",
+  "table": {
+    "id": "發票編號",
+    "invoiceNumber": "發票號碼",
+    "invoiceType": "類型",
+    "amount": "金額",
+    "createdAt": "開立時間"
+  },
+  "invoiceType": {
+    "vat_general": "增值稅普通發票",
+    "vat_special": "增值稅專用發票",
+    "electronic": "電子發票",
+    "unspecified": "未知"
+  }
+}

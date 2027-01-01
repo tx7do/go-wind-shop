@@ -1,0 +1,10 @@
+{
+  "status": {
+    "ON": "Đang hoạt động",
+    "OFF": "Ngừng hoạt động"
+  },
+  "successStatus": {
+    "success": "Thành công",
+    "failed": "Thất bại"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Tin nhắn của tôi",
+  "subtitle": "Xem thông báo trong ứng dụng của bạn",
+  "empty": "Không có tin nhắn nào.",
+  "markRead": "Đánh dấu đã đọc",
+  "delete": "Xóa",
+  "viewDetail": "Xem chi tiết",
+  "unread": "Chưa đọc {count}",
+  "status": {
+    "sent": "Chưa đọc",
+    "received": "Chưa đọc",
+    "read": "Đã đọc",
+    "revoked": "Đã thu hồi",
+    "deleted": "Đã xóa"
+  },
+  "confirm": {
+    "delete": "Xóa tin nhắn này?"
+  },
+  "result": {
+    "markedRead": "Đã đánh dấu là đã đọc.",
+    "deleted": "Đã xóa tin nhắn."
+  },
+  "errors": {
+    "markReadFailed": "Đánh dấu đã đọc thất bại. Vui lòng thử lại sau.",
+    "deleteFailed": "Xóa thất bại. Vui lòng thử lại sau."
+  },
+  "filterAll": "Tất cả",
+  "filterUnread": "Chưa đọc",
+  "filterRead": "Đã đọc",
+  "markAllRead": "Đánh dấu tất cả đã đọc",
+  "emptyUnread": "Không có tin nhắn chưa đọc",
+  "unreadAria": "Chưa đọc",
+  "markReadShort": "Đã đọc",
+  "loadMore": "Tải thêm tin nhắn (còn {count})",
+  "collapse": "Thu gọn tin nhắn"
+}

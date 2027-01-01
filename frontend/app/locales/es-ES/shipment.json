@@ -1,0 +1,11 @@
+{
+  "title": "Logística",
+  "subtitle": "Consulta el estado de entrega y el historial de seguimiento de tu pedido",
+  "carrier": "Transportista",
+  "trackingNumber": "Número de seguimiento",
+  "noTracking": "Sin información logística",
+  "noTrackingDesc": "Aún no se ha generado ningún registro logístico para este pedido; vuelve a comprobarlo más tarde",
+  "timeline": {
+    "title": "Historial de seguimiento"
+  }
+}

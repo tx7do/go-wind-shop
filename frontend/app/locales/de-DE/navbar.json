@@ -1,0 +1,39 @@
+{
+  "top": {
+    "home": "Startseite",
+    "mine": "Mein Konto",
+    "about": "Über uns",
+    "search_placeholder": "Bitte geben Sie Suchbegriffe ein",
+    "dark_mode": "Dunkel",
+    "light_mode": "Hell",
+    "system_mode": "System",
+    "language": "Sprache"
+  },
+  "user": {
+    "register": "Registrieren",
+    "login": "Anmelden"
+  },
+  "theme": {
+    "title": "Design",
+    "dark": "Dunkel",
+    "light": "Hell",
+    "system": "System"
+  },
+  "language": {
+    "title": "Sprache",
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "en-US": "English",
+    "ja-JP": "日本語",
+    "ko-KR": "한국어",
+    "es-ES": "Español",
+    "fr-FR": "Français",
+    "ar-SA": "العربية",
+    "de-DE": "Deutsch",
+    "pt-BR": "Português",
+    "ru-RU": "Русский",
+    "vi-VN": "Tiếng Việt",
+    "th-TH": "ไทย",
+    "id-ID": "Bahasa Indonesia"
+  }
+}

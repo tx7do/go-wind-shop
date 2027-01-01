@@ -92,9 +92,20 @@
               clearable
               class="w-full"
             >
-              <ElOption label="中文" value="zh-CN" />
+              <ElOption label="简体中文" value="zh-CN" />
+              <ElOption label="繁體中文" value="zh-TW" />
               <ElOption label="English" value="en-US" />
               <ElOption label="日本語" value="ja-JP" />
+              <ElOption label="한국어" value="ko-KR" />
+              <ElOption label="Español" value="es-ES" />
+              <ElOption label="Français" value="fr-FR" />
+              <ElOption label="العربية" value="ar-SA" />
+              <ElOption label="Deutsch" value="de-DE" />
+              <ElOption label="Português" value="pt-BR" />
+              <ElOption label="Русский" value="ru-RU" />
+              <ElOption label="Tiếng Việt" value="vi-VN" />
+              <ElOption label="ไทย" value="th-TH" />
+              <ElOption label="Bahasa Indonesia" value="id-ID" />
             </ElSelect>
           </ElFormItem>
         </div>

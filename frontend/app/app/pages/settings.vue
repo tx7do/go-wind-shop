@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { XIcon } from '@/plugins/xicon'
 import { usePreferences } from '@/core/preferences/use-preferences'
+import { SUPPORTED_LOCALES } from '@/utils/locale'
+import type { SupportedLanguagesType } from '@/core/preferences/types'
 
 definePageMeta({
   layout: 'account',
@@ -20,13 +22,13 @@ const themeOptions: { key: 'light' | 'dark' | 'auto'; labelKey: string; icon: st
   { key: 'auto', labelKey: 'settings.preference.theme_auto', icon: 'lucide:sun-moon', descKey: 'settings.preference.theme_auto_desc' },
 ]
 
-const languageOptions: { key: 'zh-CN' | 'en-US' | 'ja-JP'; labelKey: string; native: string; tag: string }[] = [
-  { key: 'zh-CN', labelKey: 'settings.preference.language_chinese', native: '简体中文', tag: 'ZH' },
-  { key: 'en-US', labelKey: 'settings.preference.language_english', native: 'English', tag: 'EN' },
-  { key: 'ja-JP', labelKey: 'settings.preference.language_japanese', native: '日本語', tag: 'JA' },
-]
+const languageOptions = SUPPORTED_LOCALES.map((item) => ({
+  key: item.code,
+  native: item.name,
+  tag: item.tag,
+}))
 
-const handleLocaleChange = (v: 'zh-CN' | 'en-US' | 'ja-JP') => {
+const handleLocaleChange = (v: SupportedLanguagesType) => {
   if (v === locale.value) return
   navigateTo(switchLocalePath(v))
 }
@@ -96,7 +98,7 @@ const handleLocaleChange = (v: 'zh-CN' | 'en-US' | 'ja-JP') => {
             v-for="opt in languageOptions"
             :key="opt.key"
             type="button"
-            class="flex items-center gap-3.5 rounded-xl border p-4 text-left transition-colors"
+            class="flex items-center gap-3.5 rounded-xl border p-4 text-start transition-colors"
             :class="locale === opt.key
               ? 'border-primary bg-primary-soft/60'
               : 'border-border bg-secondary/35 hover:border-primary/40 hover:bg-secondary/60'"
@@ -112,7 +114,7 @@ const handleLocaleChange = (v: 'zh-CN' | 'en-US' | 'ja-JP') => {
             </span>
             <div class="min-w-0 flex-1">
               <p class="truncate text-sm font-semibold text-foreground">{{ opt.native }}</p>
-              <p class="mt-0.5 truncate text-xs text-muted-foreground">{{ t(opt.labelKey as any) }}</p>
+              <p class="mt-0.5 truncate text-xs text-muted-foreground">{{ opt.key }}</p>
             </div>
             <XIcon
               v-if="locale === opt.key"

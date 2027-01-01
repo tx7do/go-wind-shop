@@ -21,7 +21,22 @@ export default defineNuxtConfig({
             // Nitro 会把跳转目标重新入队，与显式的 '/zh-CN/' 任务并发渲染同一文件，
             // 两个写入方交错曾产出尾缀 '/html>' 的损坏 HTML（页面底部渲染出该文本）。
             // 根路径重定向页由下方 prerender:done 钩子生成，无需预渲染 '/'。
-            routes: ['/zh-CN/', '/en-US/', '/ja-JP/'],
+            routes: [
+                '/zh-CN/',
+                '/zh-TW/',
+                '/en-US/',
+                '/ja-JP/',
+                '/ko-KR/',
+                '/es-ES/',
+                '/fr-FR/',
+                '/ar-SA/',
+                '/de-DE/',
+                '/pt-BR/',
+                '/ru-RU/',
+                '/vi-VN/',
+                '/th-TH/',
+                '/id-ID/',
+            ],
             crawlLinks: true,
         },
         // SSG 构建后自动生成根路径 index.html 重定向页
@@ -79,9 +94,20 @@ export default defineNuxtConfig({
     i18n: {
         langDir: '../locales',
         locales: [
-            {code: 'zh-CN', iso: 'zh-CN', name: '中文', file: 'zh-CN/index.ts'},
+            {code: 'zh-CN', iso: 'zh-CN', name: '简体中文', file: 'zh-CN/index.ts'},
+            {code: 'zh-TW', iso: 'zh-TW', name: '繁體中文', file: 'zh-TW/index.ts'},
             {code: 'en-US', iso: 'en-US', name: 'English', file: 'en-US/index.ts'},
-            {code: 'ja-JP', iso: 'ja-JP', name: '日本語', file: 'ja-JP/index.ts'}
+            {code: 'ja-JP', iso: 'ja-JP', name: '日本語', file: 'ja-JP/index.ts'},
+            {code: 'ko-KR', iso: 'ko-KR', name: '한국어', file: 'ko-KR/index.ts'},
+            {code: 'es-ES', iso: 'es-ES', name: 'Español', file: 'es-ES/index.ts'},
+            {code: 'fr-FR', iso: 'fr-FR', name: 'Français', file: 'fr-FR/index.ts'},
+            {code: 'ar-SA', iso: 'ar-SA', name: 'العربية', dir: 'rtl', file: 'ar-SA/index.ts'},
+            {code: 'de-DE', iso: 'de-DE', name: 'Deutsch', file: 'de-DE/index.ts'},
+            {code: 'pt-BR', iso: 'pt-BR', name: 'Português', file: 'pt-BR/index.ts'},
+            {code: 'ru-RU', iso: 'ru-RU', name: 'Русский', file: 'ru-RU/index.ts'},
+            {code: 'vi-VN', iso: 'vi-VN', name: 'Tiếng Việt', file: 'vi-VN/index.ts'},
+            {code: 'th-TH', iso: 'th-TH', name: 'ไทย', file: 'th-TH/index.ts'},
+            {code: 'id-ID', iso: 'id-ID', name: 'Bahasa Indonesia', file: 'id-ID/index.ts'},
         ],
         defaultLocale: 'zh-CN',
         strategy: 'prefix',

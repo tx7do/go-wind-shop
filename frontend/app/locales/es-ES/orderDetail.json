@@ -1,0 +1,51 @@
+{
+  "notFound": "Pedido no encontrado.",
+  "noItems": "Este pedido no tiene artículos.",
+  "orderId": "ID de pedido",
+  "status": "Estado",
+  "createdAt": "Creado",
+  "total": "Total del pedido",
+  "recipientTitle": "Datos de envío",
+  "recipientName": "Destinatario",
+  "recipientPhone": "Teléfono",
+  "shippingAddress": "Dirección",
+  "skuId": "SKU",
+  "backToList": "Volver a los pedidos",
+  "table": {
+    "item": "Artículo",
+    "unitPrice": "Precio unitario",
+    "quantity": "Cantidad",
+    "subtotal": "Subtotal"
+  },
+  "actions": {
+    "title": "Acciones del pedido",
+    "payNow": "Pagar ahora",
+    "cancel": "Cancelar pedido",
+    "confirmReceipt": "Confirmar recepción",
+    "requestRefund": "Solicitar reembolso"
+  },
+  "confirm": {
+    "cancel": "¿Cancelar este pedido? Esta acción no se puede deshacer.",
+    "confirmReceipt": "¿Confirmas que has recibido los artículos? El pedido se completará.",
+    "requestRefund": "¿Solicitar un reembolso para este pedido?",
+    "requestRefundReason": "Motivo del reembolso (opcional, se envía al vendedor):"
+  },
+  "result": {
+    "cancelled": "Pedido cancelado.",
+    "confirmed": "Recepción confirmada.",
+    "refundRequested": "Solicitud de reembolso enviada.",
+    "paid": "Pago completado."
+  },
+  "errors": {
+    "cancelFailed": "No se pudo cancelar el pedido. Inténtalo de nuevo más tarde.",
+    "confirmFailed": "No se pudo confirmar la recepción. Inténtalo de nuevo más tarde.",
+    "refundFailed": "No se pudo solicitar el reembolso. Inténtalo de nuevo más tarde.",
+    "payFailed": "El pago ha fallado. Inténtalo de nuevo más tarde.",
+    "noTransaction": "No se encontró ninguna transacción de pago; no se puede solicitar el reembolso."
+  },
+  "title": "Detalles del pedido",
+  "orderNoDesc": "Pedido #{id}",
+  "itemCount": "{count} artículos",
+  "subtotal": "Subtotal",
+  "discount": "Descuento"
+}

@@ -1,19 +1,17 @@
 <script setup lang="ts">
 import { XIcon } from '@/plugins/xicon'
 import { usePreferences } from '@/core/preferences/use-preferences'
+import { SUPPORTED_LOCALES } from '@/utils/locale'
+import type { SupportedLanguagesType } from '@/core/preferences/types'
 
 const { isDark, toggleTheme } = usePreferences()
 const { locale } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 
-const languageOptions: { key: 'zh-CN' | 'en-US' | 'ja-JP'; label: string }[] = [
-  { key: 'zh-CN', label: '中文' },
-  { key: 'en-US', label: 'English' },
-  { key: 'ja-JP', label: '日本語' },
-]
+const languageOptions = SUPPORTED_LOCALES.map((item) => ({ key: item.code, label: item.name }))
 
 const handleSelectLanguage = (key: string) => {
-  navigateTo(switchLocalePath(key as 'zh-CN' | 'en-US' | 'ja-JP'))
+  navigateTo(switchLocalePath(key as SupportedLanguagesType))
 }
 </script>
 

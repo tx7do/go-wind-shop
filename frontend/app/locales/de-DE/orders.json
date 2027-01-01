@@ -1,0 +1,23 @@
+{
+  "empty": "Sie haben noch keine Bestellungen.",
+  "emptyFiltered": "Keine Bestellungen mit diesem Status.",
+  "detail": "Details",
+  "filter": {
+    "all": "Alle",
+    "pending_payment": "Unbezahlt",
+    "paid": "Wartet auf Versand",
+    "fulfilled": "Wartet auf Erhalt",
+    "closed": "Abgeschlossen",
+    "cancelled": "Storniert"
+  },
+  "table": {
+    "id": "Bestellung",
+    "status": "Status",
+    "total": "Gesamt",
+    "createdAt": "Erstellt am",
+    "action": "Aktion"
+  },
+  "title": "Meine Bestellungen",
+  "subtitle": "Sehen Sie Ihre vollständige Bestellhistorie ein",
+  "totalCount": "{count} Bestellungen"
+}

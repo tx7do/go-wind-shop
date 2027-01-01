@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "商城",
+    "subtitle": "精選好物，觸手可及",
+    "featured": "精選商品",
+    "categories": "瀏覽分類",
+    "heroDescription": "在這裡探索來自各分類的好物，享受便捷的購物體驗。",
+    "promoBanner": {
+      "title": "新戶專享優惠",
+      "subtitle": "首購現折，精選好物等您挑選",
+      "cta": "立即搶購"
+    }
+  },
+  "category": {
+    "products": "此分類下的商品",
+    "empty": "此分類下暫無商品。",
+    "notFound": "找不到此分類。",
+    "breadcrumbHome": "首頁",
+    "filters": "篩選",
+    "filterCategories": "分類",
+    "filterBrands": "品牌",
+    "sortBy": "排序方式",
+    "sortFeatured": "綜合",
+    "sortLatest": "最新",
+    "title": "分類"
+  },
+  "product": {
+    "addToCart": "加入購物車",
+    "buyNow": "立即購買",
+    "outOfStock": "已售罄",
+    "inStockCount": "有貨 · {count} 件",
+    "temporarilyOutOfStock": "暫時缺貨",
+    "selectSku": "請選擇規格",
+    "description": "商品詳情",
+    "price": "價格",
+    "priceFrom": "起售",
+    "viewDetail": "查看詳情",
+    "notFound": "找不到此商品。",
+    "selectAttribute": "請選擇",
+    "skuUnavailable": "目前規格無法購買。",
+    "currencyCny": "¥",
+    "serviceAuthentic": "正品保障",
+    "serviceReturn": "七天鑑賞期退貨",
+    "serviceShipping": "快速出貨"
+  },
+  "loading": "載入中…",
+  "cart": {
+    "title": "購物車",
+    "subtitle": "管理您準備結帳的商品"
+  },
+  "wishlist": {
+    "title": "我的收藏",
+    "subtitle": "管理您收藏的商品",
+    "empty": "您還沒有收藏任何商品。",
+    "table": {
+      "product": "商品",
+      "createdAt": "收藏時間",
+      "action": "操作"
+    },
+    "errors": {
+      "removeFailed": "取消收藏失敗，請稍後再試。"
+    },
+    "totalCount": "共 {count} 件"
+  },
+  "productRating": {
+    "average": "平均評分",
+    "count": "評分數",
+    "noRating": "暫無評分",
+    "selectRating": "選擇評分",
+    "aiSummary": "AI 評價洞察",
+    "aiSummaryEmpty": ""
+  },
+  "coupons": {
+    "title": "優惠券中心",
+    "myPoints": "我的點數",
+    "empty": "目前沒有可領優惠券",
+    "off": "現折",
+    "validUntil": "有效期限至",
+    "redeemed": "已領",
+    "exchange": "{points} 點數兌換",
+    "exchanging": "兌換中…",
+    "exchangeSuccess": "兌換成功！優惠券已發放",
+    "exchangeFailed": "兌換失敗"
+  },
+  "checkout": {
+    "title": "結帳",
+    "subtitle": "確認收貨資訊並提交訂單"
+  },
+  "orderStatus": {
+    "status_unspecified": "未知",
+    "pending_payment": "待付款",
+    "paid": "已付款",
+    "cancelled": "已取消",
+    "fulfilled": "已完成履約",
+    "closed": "已關閉"
+  },
+  "promotion": {
+    "specialPriceTag": "限時特價",
+    "fullReductionTag": "滿 {threshold} 折 {reduction}"
+  },
+  "orders": {
+    "title": "我的訂單"
+  },
+  "mall": {
+    "seckill": {
+      "tag": "限時搶購"
+    }
+  },
+  "points": {
+    "title": "我的點數",
+    "reason": "點數明細",
+    "checkIn": "簽到",
+    "checkedIn": "已簽到",
+    "checkInSuccess": "簽到成功 +{awarded} 點數",
+    "alreadyCheckedIn": "今日已簽到",
+    "checkInFailed": "簽到失敗，請重試",
+    "consecutiveDays": "連續簽到 {days} 天"
+  },
+  "seckill": {
+    "tag": "限時搶購"
+  },
+  "groupon": {
+    "tag": "團購價",
+    "tagSize": "{size} 人成團"
+  },
+  "tab": {
+    "home": "首頁",
+    "category": "分類",
+    "cart": "購物車",
+    "mine": "我的"
+  },
+  "profile": {
+    "subtitle": "管理個人資料、點數與常用捷徑",
+    "pointsHint": "點數可用於兌換優惠券",
+    "goRedeem": "前往兌換",
+    "quickServices": "常用服務",
+    "pointsLedger": "點數明細",
+    "recentCount": "最近 {count} 筆",
+    "emptyLedger": "暫無點數紀錄"
+  }
+}

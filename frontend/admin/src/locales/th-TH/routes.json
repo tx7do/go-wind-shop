@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "แดชบอร์ด",
+    "analytics": "การวิเคราะห์",
+    "workspace": "พื้นที่ทำงาน"
+  },
+  "opm": {
+    "moduleName": "องค์กร",
+    "orgUnit": "หน่วยงาน",
+    "position": "ตำแหน่ง",
+    "user": "ผู้ใช้",
+    "userDetail": "รายละเอียดผู้ใช้"
+  },
+  "permission": {
+    "moduleName": "สิทธิ์",
+    "code": "รหัสสิทธิ์",
+    "role": "บทบาท",
+    "menu": "เมนู",
+    "api": "API"
+  },
+  "internalMessage": {
+    "moduleName": "ข้อความ",
+    "internalMessage": "ข้อความ",
+    "internalMessageCategory": "หมวดหมู่"
+  },
+  "log": {
+    "moduleName": "บันทึกการตรวจสอบ",
+    "loginAuditLog": "บันทึกการเข้าสู่ระบบ",
+    "apiAuditLog": "บันทึก API",
+    "operationAuditLog": "บันทึกการทำงาน",
+    "dataAccessAuditLog": "การเข้าถึงข้อมูล",
+    "permissionAuditLog": "บันทึกสิทธิ์",
+    "policyEvaluationLog": "การประเมินนโยบาย",
+    "redisCacheMonitor": "มอนิเตอร์ Redis"
+  },
+  "ai": {
+    "moduleName": "ผู้ช่วย AI",
+    "agents": "แอปเอเจนต์",
+    "chat": "ผู้ช่วย AI",
+    "providers": "ผู้ให้บริการ AI",
+    "knowledge": "ฐานความรู้",
+    "query": "คำถาม AI",
+    "usage": "การใช้งาน"
+  },
+  "system": {
+    "moduleName": "ระบบ",
+    "dict": "พจนานุกรม",
+    "file": "ไฟล์",
+    "task": "งาน",
+    "loginPolicy": "นโยบายการเข้าสู่ระบบ",
+    "language": "ภาษา",
+    "onlineSessions": "ผู้ใช้ออนไลน์",
+    "serverMonitor": "มอนิเตอร์เซิร์ฟเวอร์",
+    "scripts": "สคริปต์",
+    "config": "การตั้งค่า",
+    "accessKeys": "ข้อมูลรับรอง API",
+    "monitorAlerts": "การแจ้งเตือน",
+    "backupArchives": "การสำรองข้อมูล"
+  },
+  "notification": {
+    "moduleName": "การแจ้งเตือน",
+    "channels": "ช่องทาง",
+    "rules": "กฎการกำหนดเส้นทาง",
+    "deliveries": "การส่ง",
+    "templates": "เทมเพลต"
+  },
+  "tenant": {
+    "moduleName": "ผู้เช่า",
+    "member": "รายการผู้เช่า",
+    "plan": "แผน"
+  },
+  "profile": {
+    "settings": "โปรไฟล์",
+    "internalMessage": "ข้อความ"
+  },
+  "mall": {
+    "moduleName": "แคตตาล็อก",
+    "category": "หมวดหมู่",
+    "brand": "แบรนด์",
+    "product": "สินค้า",
+    "productCreate": "สร้างสินค้า",
+    "productEdit": "แก้ไขสินค้า",
+    "productAttribute": "คุณลักษณะ",
+    "productAttributeValue": "ค่าคุณลักษณะ",
+    "sku": "SKU",
+    "comment": "รีวิว"
+  },
+  "trade": {
+    "moduleName": "การค้า",
+    "orderFulfillment": "การจัดการคำสั่งซื้อ",
+    "paymentFinance": "การเงิน",
+    "marketingMember": "การตลาด",
+    "inventoryLogistics": "คลังสินค้า",
+    "order": "คำสั่งซื้อ",
+    "paymentTransaction": "ธุรกรรม",
+    "refund": "การคืนเงิน",
+    "financeOverview": "ภาพรวมการเงิน",
+    "shipment": "การจัดส่ง",
+    "shippingRate": "อัตราค่าจัดส่ง",
+    "taxRate": "อัตราภาษี",
+    "couponTemplate": "เทมเพลตคูปอง",
+    "userCoupon": "คูปองผู้ใช้",
+    "invoice": "ใบแจ้งหนี้",
+    "lowStock": "สินค้าใกล้หมด",
+    "stockAlert": "แจ้งเตือนสต็อก",
+    "promotion": "โปรโมชัน",
+    "paymentChannel": "ช่องทางการชำระเงิน",
+    "seckill": "แฟลชเซลล์",
+    "pointsLedger": "บัญชีคะแนน",
+    "groupon": "ซื้อแบบกลุ่ม",
+    "memberTier": "ระดับสมาชิก",
+    "stockOpLog": "บันทึกสต็อก"
+  }
+}

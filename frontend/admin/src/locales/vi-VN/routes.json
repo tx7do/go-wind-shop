@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "Bảng điều khiển",
+    "analytics": "Phân tích",
+    "workspace": "Không gian làm việc"
+  },
+  "opm": {
+    "moduleName": "Tổ chức",
+    "orgUnit": "Đơn vị tổ chức",
+    "position": "Chức vụ",
+    "user": "Người dùng",
+    "userDetail": "Chi tiết người dùng"
+  },
+  "permission": {
+    "moduleName": "Phân quyền",
+    "code": "Mã quyền",
+    "role": "Vai trò",
+    "menu": "Menu",
+    "api": "API"
+  },
+  "internalMessage": {
+    "moduleName": "Tin nhắn",
+    "internalMessage": "Tin nhắn",
+    "internalMessageCategory": "Danh mục"
+  },
+  "log": {
+    "moduleName": "Nhật ký kiểm toán",
+    "loginAuditLog": "Nhật ký đăng nhập",
+    "apiAuditLog": "Nhật ký API",
+    "operationAuditLog": "Nhật ký thao tác",
+    "dataAccessAuditLog": "Truy cập dữ liệu",
+    "permissionAuditLog": "Nhật ký quyền",
+    "policyEvaluationLog": "Đánh giá chính sách",
+    "redisCacheMonitor": "Giám sát Redis"
+  },
+  "ai": {
+    "moduleName": "Trợ lý AI",
+    "agents": "Ứng dụng Agent",
+    "chat": "Trợ lý AI",
+    "providers": "Nhà cung cấp AI",
+    "knowledge": "Cơ sở tri thức",
+    "query": "Truy vấn AI",
+    "usage": "Sử dụng"
+  },
+  "system": {
+    "moduleName": "Hệ thống",
+    "dict": "Từ điển",
+    "file": "Tệp tin",
+    "task": "Tác vụ",
+    "loginPolicy": "Chính sách đăng nhập",
+    "language": "Ngôn ngữ",
+    "onlineSessions": "Người dùng trực tuyến",
+    "serverMonitor": "Giám sát máy chủ",
+    "scripts": "Kịch bản",
+    "config": "Cấu hình",
+    "accessKeys": "Thông tin API",
+    "monitorAlerts": "Cảnh báo",
+    "backupArchives": "Sao lưu"
+  },
+  "notification": {
+    "moduleName": "Thông báo",
+    "channels": "Kênh",
+    "rules": "Quy tắc định tuyến",
+    "deliveries": "Lượt gửi",
+    "templates": "Mẫu thông báo"
+  },
+  "tenant": {
+    "moduleName": "Khách thuê",
+    "member": "Danh sách khách thuê",
+    "plan": "Gói dịch vụ"
+  },
+  "profile": {
+    "settings": "Hồ sơ",
+    "internalMessage": "Tin nhắn"
+  },
+  "mall": {
+    "moduleName": "Danh mục hàng",
+    "category": "Danh mục",
+    "brand": "Thương hiệu",
+    "product": "Sản phẩm",
+    "productCreate": "Tạo sản phẩm",
+    "productEdit": "Sửa sản phẩm",
+    "productAttribute": "Thuộc tính",
+    "productAttributeValue": "Giá trị thuộc tính",
+    "sku": "SKU",
+    "comment": "Đánh giá"
+  },
+  "trade": {
+    "moduleName": "Thương mại",
+    "orderFulfillment": "Xử lý đơn",
+    "paymentFinance": "Tài chính",
+    "marketingMember": "Tiếp thị",
+    "inventoryLogistics": "Kho vận",
+    "order": "Đơn hàng",
+    "paymentTransaction": "Giao dịch",
+    "refund": "Hoàn tiền",
+    "financeOverview": "Tổng quan tài chính",
+    "shipment": "Vận chuyển",
+    "shippingRate": "Phí vận chuyển",
+    "taxRate": "Thuế suất",
+    "couponTemplate": "Mẫu mã giảm giá",
+    "userCoupon": "Mã giảm giá người dùng",
+    "invoice": "Hóa đơn",
+    "lowStock": "Tồn kho thấp",
+    "stockAlert": "Cảnh báo tồn kho",
+    "promotion": "Khuyến mãi",
+    "paymentChannel": "Kênh thanh toán",
+    "seckill": "Flash Sale",
+    "pointsLedger": "Sổ điểm",
+    "groupon": "Mua chung",
+    "memberTier": "Hạng thành viên",
+    "stockOpLog": "Nhật ký kho"
+  }
+}

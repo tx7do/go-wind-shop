@@ -1,0 +1,19 @@
+{
+  "editor": {
+    "markdown": "Markdown",
+    "richtext": "Rich Text",
+    "richText": "Rich Text",
+    "html": "HTML",
+    "code": "โค้ด",
+    "json": "JSON",
+    "text": "ข้อความธรรมดา",
+    "edit": "แก้ไข",
+    "preview": "ดูตัวอย่าง"
+  },
+  "viewer": {
+    "title": "ตัวแสดงเนื้อหา"
+  },
+  "productPlaceholder": {
+    "ariaLabel": "ภาพตัวอย่างสินค้า"
+  }
+}

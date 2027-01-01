@@ -1,0 +1,63 @@
+{
+  "recipientTitle": "تفاصيل الشحن",
+  "recipientDesc": "يرجى تقديم تفاصيل شحن دقيقة لضمان توصيل طلبك.",
+  "recipientName": "اسم المستلم",
+  "recipientNamePlaceholder": "أدخل اسم المستلم",
+  "recipientPhone": "رقم هاتف المستلم",
+  "recipientPhonePlaceholder": "أدخل رقم هاتف المستلم",
+  "shippingAddress": "عنوان الشحن",
+  "shippingAddressPlaceholder": "أدخل عنوان الشحن الكامل",
+  "summary": "ملخص الطلب",
+  "placeOrder": "تأكيد الطلب",
+  "orderCreated": "تم إنشاء الطلب.",
+  "paymentSuccess": "تم إتمام الدفع.",
+  "disclaimer": "بتأكيد هذا الطلب فإنك توافق على شروط المتجر.",
+  "errors": {
+    "invalidForm": "يرجى إكمال تفاصيل الشحن.",
+    "emptyCart": "سلة التسوق فارغة؛ لا يمكن إنشاء الطلب.",
+    "orderFailed": "فشل إنشاء الطلب. يرجى المحاولة مرة أخرى لاحقاً.",
+    "paymentFailed": "فشل الدفع. يرجى المحاولة مرة أخرى لاحقاً.",
+    "noChannel": "يرجى اختيار طريقة الدفع أولاً."
+  },
+  "steps": {
+    "cart": "السلة",
+    "confirm": "مراجعة الطلب",
+    "pay": "الدفع الإلكتروني",
+    "done": "مكتمل"
+  },
+  "useSavedAddress": "اختيار من دفتر العناوين",
+  "noSavedAddress": "لا توجد عناوين محفوظة بعد. أضف عنواناً من ملفي الشخصي - عناوين الشحن.",
+  "couponLabel": "قسيمة خصم",
+  "couponPlaceholder": "اختر قسيمة",
+  "couponNone": "بدون قسيمة",
+  "couponItem": "قسيمة {id}",
+  "discount": "الخصم",
+  "promotion": "العرض الترويجي",
+  "payChannels": {
+    "label": "طريقة الدفع",
+    "mock": "دفع تجريبي (عرض)",
+    "wechat": "WeChat Pay",
+    "alipay": "Alipay",
+    "sandboxBadge": "بيئة تجريبية",
+    "empty": "لا تتوفر قناة دفع إلكتروني حالياً. يرجى التواصل مع الدعم.",
+    "wechatH5": "WeChat Pay H5 (للجوال)"
+  },
+  "payDialog": {
+    "title": "إتمام الدفع",
+    "qrHint": "امسح رمز QR باستخدام WeChat للدفع",
+    "qrAlt": "رمز QR لـ WeChat Pay",
+    "redirectHint": "تم فتح صفحة دفع Alipay في نافذة جديدة. سيتم تحديث هذه الصفحة تلقائياً بمجرد إتمام الدفع.",
+    "reopenPayPage": "إعادة فتح صفحة الدفع",
+    "mockHint": "هذه قناة دفع تجريبية — لا تتضمن أموالاً حقيقية. انقر أدناه لمحاكاة عملية دفع ناجحة.",
+    "mockConfirm": "محاكاة دفع ناجح",
+    "polling": "جارٍ انتظار نتيجة الدفع…",
+    "payLater": "الدفع لاحقاً",
+    "laterHint": "تم حفظ طلبك. يمكنك الدفع لاحقاً من «طلباتي».",
+    "timeout": "انتهت مهلة انتظار الدفع. لا يزال الطلب معلقاً؛ يمكنك الدفع لاحقاً.",
+    "failed": "لم يكتمل الدفع. يرجى المحاولة مرة أخرى."
+  },
+  "manageAddresses": "إدارة العناوين",
+  "subtotal": "المجموع الفرعي",
+  "amountDue": "المبلغ المستحق",
+  "orderNo": "طلب رقم #{id}"
+}

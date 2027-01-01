@@ -1,0 +1,27 @@
+{
+  "title": "Preferensi",
+  "subtitle": "Sesuaikan pengalaman menjelajah Anda",
+  "themeMode": "Mode Tema",
+  "themeColor": "Warna Tema",
+  "language": "Bahasa",
+  "transition": "Transisi Halaman",
+  "transitionPlaceholder": "Pilih efek transisi",
+  "transitions": {
+    "fade": "Pudar",
+    "fadeDown": "Pudar ke Bawah",
+    "fadeSlide": "Geser",
+    "fadeUp": "Pudar ke Atas"
+  },
+  "theme": {
+    "light": "Terang",
+    "dark": "Gelap",
+    "auto": "Otomatis"
+  },
+  "content": {
+    "hide_sensitive": "Sembunyikan Konten Sensitif",
+    "compact_mode": "Mode Ringkas",
+    "show_recommendations": "Tampilkan Rekomendasi"
+  },
+  "reset": "Atur Ulang ke Bawaan",
+  "reset_btn": "Atur Ulang"
+}

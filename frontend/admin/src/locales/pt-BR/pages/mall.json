@@ -1,0 +1,680 @@
+{
+  "moduleName": "Gestão de Catálogo",
+  "common": {
+    "multilingual": "Informações Multilíngues",
+    "configuredLocales": "Idiomas Configurados",
+    "unset": "Não definido",
+    "saveChanges": "Salvar Alterações",
+    "sortOrderRequired": "Informe uma ordem de exibição",
+    "allStatus": "Todos os Status",
+    "allProducts": "Todos os Produtos",
+    "productRef": "Produto #{id}",
+    "userRef": "Usuário #{id}"
+  },
+  "category": {
+    "moduleName": "Gestão de Categorias",
+    "name": "Nome da Categoria",
+    "slug": "Slug da Categoria",
+    "description": "Descrição da Categoria",
+    "fullPath": "Caminho Completo",
+    "sortOrder": "Ordem de Exibição",
+    "parent": "Categoria Pai",
+    "createdAt": "Criado em",
+    "imageUrl": "URL da Imagem",
+    "namePlaceholder": "Digite o nome da categoria",
+    "parentPlaceholder": "Deixe em branco para categoria principal",
+    "sortOrderPlaceholder": "Números menores aparecem primeiro",
+    "imageUrlPlaceholder": "Digite a URL da imagem ou caminho do site, ex.: /demo-images/cat-home.webp",
+    "level": "Nível da Categoria",
+    "levelAll": "Todos os Níveis",
+    "levelRoot": "Categoria Principal",
+    "levelChild": "Subcategoria",
+    "expandAll": "Expandir Tudo",
+    "collapseAll": "Recolher Tudo",
+    "subItemsCount": "{count} subitens",
+    "addChild": "Subitem",
+    "button": {
+      "create": "Criar Categoria",
+      "update": "Editar Categoria"
+    }
+  },
+  "brand": {
+    "moduleName": "Gestão de Marcas",
+    "name": "Nome da Marca",
+    "slug": "Slug da Marca",
+    "description": "Descrição da Marca",
+    "logoUrl": "URL do Logo da Marca",
+    "sortOrder": "Ordem de Exibição",
+    "createdAt": "Criado em",
+    "namePlaceholder": "Digite o nome da marca",
+    "slugPlaceholder": "Digite o slug da marca, ex.: windbell",
+    "logoUrlPlaceholder": "Digite a URL da imagem ou caminho do site, ex.: /demo-images/brand-100.webp",
+    "button": {
+      "create": "Criar Marca",
+      "update": "Editar Marca"
+    }
+  },
+  "product": {
+    "moduleName": "Gestão de Produtos",
+    "settings": "Configurações",
+    "name": "Nome do Produto",
+    "slug": "Slug do Produto",
+    "shortDescription": "Descrição Curta",
+    "longDescription": "Descrição Completa",
+    "status": "Status do Produto",
+    "category": "Categoria",
+    "brand": "Marca",
+    "sortOrder": "Ordem de Exibição",
+    "imageUrl": "URL da Imagem",
+    "createdAt": "Criado em",
+    "salesEntry": "Informações de Venda",
+    "button": {
+      "create": "Criar Produto",
+      "update": "Editar Produto"
+    },
+    "aiGenerate": "Redação com IA",
+    "aiNeedName": "Preencha primeiro o nome do produto (ou pelo menos uma breve dica)",
+    "aiGenerateSuccess": "Texto gerado e preenchido no formulário",
+    "aiGenerateFailed": "Falha na geração por IA. Configure um provedor em Provedores de IA primeiro",
+    "aiOverwriteConfirm": "Isso substituirá a descrição curta/completa existente. Continuar?",
+    "discardConfirm": "Você tem alterações não salvas. Sair sem salvar?",
+    "tabContent": "Básico e Detalhes",
+    "tabSales": "Vendas e SKU",
+    "saveProduct": "Salvar Produto",
+    "basicMultilingual": "Informações Básicas Multilíngues",
+    "filledCount": "{filled}/{total} preenchidos",
+    "filledTag": "Preenchido",
+    "oneClickTranslate": "Traduzir",
+    "translateNeedSource": "Preencha um nome ou descrição em algum idioma antes de traduzir",
+    "translateSuccess": "Traduzido de {src} para {target}",
+    "translateFailed": "Falha na tradução. Verifique o serviço de tradução do backend ou a rede",
+    "nameRequired": "Digite o nome do produto",
+    "namePlaceholder": "Digite o nome do produto",
+    "slugPlaceholder": "ex.: p-119",
+    "slugSearchPlaceholder": "Digite o slug, ex.: p-119",
+    "shortDescPlaceholder": "Resuma os principais diferenciais em uma frase (exibido nos cards e resultados de busca)",
+    "longDescPlaceholder": "Digite a descrição detalhada do produto...",
+    "coverImage": "Imagem de Capa",
+    "coverLoadFailed": "Falha ao carregar a imagem",
+    "coverEmpty": "Sem prévia da capa",
+    "coverUrlPlaceholder": "/demo-images/prod-119.webp ou URL completa",
+    "publishSettings": "Configurações de Publicação",
+    "ownership": "Organização",
+    "categoryPlaceholder": "Selecione a categoria",
+    "brandPlaceholder": "Selecione a marca",
+    "creatingDraftForSku": "Criando rascunho do produto para habilitar a configuração de SKU...",
+    "wizard": {
+      "basic": "Informações Básicas",
+      "sales": "Informações de Venda",
+      "rich": "Conteúdo Rico",
+      "prev": "Anterior",
+      "next": "Próximo",
+      "needSaveFirst": "Salve primeiro as informações básicas (clique em \"Próximo\" para criar o produto automaticamente) antes de acessar as próximas etapas"
+    },
+    "salesInfo": {
+      "specSection": "Atributos e Especificações",
+      "skuSection": "Detalhes do SKU",
+      "addSpec": "+ Adicionar Especificação",
+      "addValue": "Adicionar Valor",
+      "newValuePrompt": "Digite um novo nome de valor para \"{0}\"",
+      "specValuePlaceholder": "Selecione valores de especificação do dicionário",
+      "specEmptyTip": "Nenhuma especificação de venda selecionada ainda. Sem especificações, um único SKU \"Padrão\" será gerado.",
+      "defaultSpec": "Especificação Padrão",
+      "specCombo": "Combinação de Especificações",
+      "price": "Preço (CNY)",
+      "pricePlaceholder": "Sem preço",
+      "stock": "Estoque",
+      "skuCode": "Código SKU",
+      "skuCodePlaceholder": "Gerado automaticamente, editável",
+      "batchApply": "Aplicar em Lote",
+      "batchPrice": "Preço em lote",
+      "batchStock": "Estoque em lote",
+      "applyAll": "Aplicar a Todos",
+      "clear": "Limpar Preços",
+      "matrixTip": "As combinações de especificações são geradas a partir das especificações selecionadas; alterações de estoque em SKUs existentes são registradas no histórico de estoque como variações.",
+      "adjustRemark": "Estoque ajustado no editor de produto",
+      "needProductFirst": "Salve o produto em \"Informações Básicas\" primeiro (clique em \"Próximo\" para criar automaticamente) e depois edite as informações de venda.",
+      "errorRows": "Falha ao salvar as linhas de SKU",
+      "errorDelete": "Falha ao excluir o SKU #{0}"
+    }
+  },
+  "productAttribute": {
+    "moduleName": "Gestão de Atributos",
+    "name": "Nome do Atributo",
+    "sortOrder": "Ordem de Exibição",
+    "createdAt": "Criado em",
+    "namePlaceholder": "Digite o nome do atributo",
+    "values": "Valores",
+    "button": {
+      "create": "Criar Atributo",
+      "update": "Editar Atributo"
+    }
+  },
+  "productAttributeValue": {
+    "moduleName": "Gestão de Valores de Atributo",
+    "displayName": "Nome do Valor do Atributo",
+    "sortOrder": "Ordem de Exibição",
+    "createdAt": "Criado em",
+    "noAttributeContext": "Valores de atributo pertencem a um atributo específico. Escolha um na Gestão de Atributos primeiro",
+    "goAttributes": "Ir para Gestão de Atributos",
+    "button": {
+      "create": "Criar Valor de Atributo",
+      "update": "Editar Valor de Atributo"
+    },
+    "currentAttribute": "Atributo atual: {name} (todos os valores vinculados)"
+  },
+  "sku": {
+    "moduleName": "Gestão de SKUs",
+    "skuCode": "Código SKU",
+    "stockQty": "Quantidade em Estoque",
+    "productId": "Produto",
+    "createdAt": "Criado em",
+    "skuCodePlaceholder": "Digite o código SKU, ex.: VISTA-1115",
+    "outOfStock": "Esgotado · 0",
+    "lowStockBadge": "Baixo · {qty}",
+    "button": {
+      "create": "Criar SKU",
+      "update": "Editar SKU"
+    }
+  },
+  "lowStock": {
+    "moduleName": "Gestão de Estoque Baixo",
+    "title": "Gestão de Estoque Baixo",
+    "threshold": "Limite de Estoque",
+    "alert": "Esta é uma visualização de monitoramento de estoque baixo exibindo SKUs com estoque abaixo do limite. O limite corresponde ao valor verificado pela tarefa periódica de alerta de estoque; use esta tela para localizar itens que precisam de reposição."
+  },
+  "order": {
+    "moduleName": "Gestão de Pedidos",
+    "title": "Gestão de Pedidos",
+    "detailTitle": "Detalhes do Pedido",
+    "orderItemsTitle": "Detalhes dos Itens do Pedido",
+    "id": "ID do Pedido",
+    "userId": "ID do Usuário",
+    "totalAmount": "Valor Total",
+    "originalAmount": "Valor Original",
+    "discountAmount": "Valor do Desconto",
+    "currency": "Moeda",
+    "status": "Status do Pedido",
+    "recipientName": "Nome do Destinatário",
+    "recipientPhone": "Telefone do Destinatário",
+    "shippingAddress": "Endereço de Entrega",
+    "createdAt": "Criado em",
+    "updatedAt": "Atualizado em",
+    "statusTransition": "Ação de Status",
+    "close": "Fechar Pedido",
+    "cancel": "Cancelar Pedido",
+    "cancelConfirm": "Cancelar este pedido não pago? O estoque reservado será liberado.",
+    "orderItems": {
+      "id": "ID do Item do Pedido",
+      "skuId": "ID do SKU",
+      "quantity": "Quantidade",
+      "unitPrice": "Preço Unitário",
+      "subtotal": "Subtotal",
+      "skuSnapshot": "Snapshot do SKU",
+      "createdAt": "Criado em"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Desconhecido",
+      "PENDING_PAYMENT": "Aguardando Pagamento",
+      "PAID": "Pago",
+      "CANCELLED": "Cancelado",
+      "FULFILLED": "Enviado",
+      "CLOSED": "Concluído"
+    }
+  },
+  "paymentTransaction": {
+    "moduleName": "Transação de Pagamento",
+    "title": "Monitor de Transações de Pagamento",
+    "id": "ID da Transação",
+    "orderId": "ID do Pedido",
+    "userId": "ID do Usuário",
+    "amount": "Valor",
+    "currency": "Moeda",
+    "status": "Status do Pagamento",
+    "paymentMethod": "Método de Pagamento",
+    "businessType": "Tipo de Operação",
+    "createdAt": "Criado em",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Desconhecido",
+      "PENDING": "Pendente",
+      "SUCCEEDED": "Concluído",
+      "FAILED": "Falhou",
+      "REFUNDED": "Reembolsado"
+    },
+    "methodLabel": {
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "BALANCE": "Saldo",
+      "CARD": "Cartão",
+      "MOCK": "Simulado"
+    },
+    "businessTypeLabel": {
+      "BUSINESS_TYPE_CONSUME": "Compra",
+      "BUSINESS_TYPE_REFUND": "Reembolso",
+      "BUSINESS_TYPE_RECHARGE": "Recarga"
+    }
+  },
+  "refund": {
+    "moduleName": "Gestão de Reembolsos",
+    "title": "Monitor de Transações de Reembolso",
+    "id": "ID do Reembolso",
+    "transactionId": "ID da Transação",
+    "amount": "Valor do Reembolso",
+    "currency": "Moeda",
+    "status": "Status do Reembolso",
+    "businessRefId": "Referência Comercial",
+    "createdAt": "Criado em",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Desconhecido",
+      "PENDING": "Pendente",
+      "SUCCEEDED": "Concluído",
+      "FAILED": "Falhou"
+    }
+  },
+  "financeOverview": {
+    "title": "Visão Geral Financeira",
+    "disclaimer": "Observação: Os pagamentos estão atualmente em modo simulado (sucesso forçado). Os valores abaixo são amostras para exibição, não dados reais de liquidação, e não devem ser usados para conciliação.",
+    "metricCardTransactionVolumeTitle": "Volume de Transações (Amostra)",
+    "metricCardTransactionVolumeDesc": "Soma dos valores de pagamentos concluídos recentemente",
+    "metricCardRefundVolumeTitle": "Volume de Reembolsos (Amostra)",
+    "metricCardRefundVolumeDesc": "Soma dos valores de reembolsos concluídos recentemente",
+    "metricCardNetRevenueTitle": "Receita Líquida (Amostra)",
+    "metricCardNetRevenueDesc": "Volume de transações menos volume de reembolsos",
+    "chartTrendTitle": "Tendência do Volume de Transações",
+    "chartTrendDesc": "Valor diário agregado de pagamentos concluídos",
+    "chartTxStatusTitle": "Distribuição de Volume por Status de Pagamento",
+    "chartTxStatusDesc": "Participação do valor por status da transação de pagamento",
+    "exportOrders": "Exportar Pedidos (XLSX)"
+  },
+  "shipment": {
+    "moduleName": "Gestão de Envios",
+    "title": "Gestão de Envios",
+    "id": "ID do Envio",
+    "orderId": "Pedido Relacionado",
+    "carrier": "Transportadora",
+    "trackingNumber": "Código de Rastreamento",
+    "status": "Status do Envio",
+    "createdAt": "Criado em",
+    "fulfill": "Enviar",
+    "deliver": "Marcar como Entregue",
+    "create": {
+      "title": "Criar Envio",
+      "orderId": "Pedido Relacionado",
+      "orderIdPlaceholder": "Selecione um pedido para enviar",
+      "carrier": "Transportadora",
+      "carrierPlaceholder": "Digite a transportadora",
+      "trackingNumber": "Código de Rastreamento",
+      "trackingNumberPlaceholder": "Digite o código de rastreamento"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Desconhecido",
+      "PENDING": "Pendente",
+      "SHIPPED": "Enviado",
+      "DELIVERED": "Entregue"
+    },
+    "confirm": {
+      "fulfill": "Confirmar o envio desta remessa? O pedido relacionado será marcado como enviado.",
+      "deliver": "Confirmar que esta remessa foi entregue? O fluxo de entrega será encerrado."
+    }
+  },
+  "couponTemplate": {
+    "moduleName": "Modelo de Cupom",
+    "title": "Gestão de Modelos de Cupom",
+    "discountType": "Tipo de Desconto",
+    "discountValue": "Valor do Desconto (centavos)",
+    "discountPercentage": "Percentual de Desconto",
+    "validFrom": "Válido de",
+    "validUntil": "Válido até",
+    "maxRedemptions": "Máx. de Resgates",
+    "maxRedemptionsPerUser": "Máx. de Resgates por Usuário",
+    "redeemedCount": "Total Resgatado",
+    "status": "Status",
+    "claimable": "Resgatável",
+    "claimableLabel": {
+      "true": "Resgatável",
+      "false": "Não resgatável"
+    },
+    "currency": "Moeda",
+    "createdAt": "Criado em",
+    "button": {
+      "create": "Criar Modelo de Cupom",
+      "update": "Editar Modelo de Cupom"
+    },
+    "typeLabel": {
+      "DISCOUNT_TYPE_UNSPECIFIED": "Desconhecido",
+      "FIXED_AMOUNT": "Valor fixo",
+      "PERCENTAGE": "Percentual"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Desconhecido",
+      "ACTIVE": "Ativo",
+      "INACTIVE": "Inativo"
+    }
+  },
+  "shippingRate": {
+    "moduleName": "Tarifa de Frete",
+    "title": "Gestão de Modelos de Tarifa de Frete",
+    "region": "Região de Destino",
+    "baseFee": "Taxa Base (centavos)",
+    "perUnitFee": "Taxa por Unidade (centavos)",
+    "status": "Status",
+    "currency": "Moeda",
+    "createdAt": "Criado em",
+    "button": {
+      "create": "Criar Tarifa de Frete",
+      "update": "Editar Tarifa de Frete"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Desconhecido",
+      "ACTIVE": "Ativo",
+      "INACTIVE": "Inativo"
+    }
+  },
+  "stockAlert": {
+    "moduleName": "Alerta de Estoque",
+    "title": "Gestão de Alertas de Estoque",
+    "skuId": "ID do SKU",
+    "stockQtyAtTrigger": "Estoque no Disparo",
+    "threshold": "Limite",
+    "status": "Status",
+    "createdAt": "Criado em",
+    "alert": "Esta tela lista os registros de alerta de estoque gerados pela tarefa periódica de verificação. Os alertas só podem ser marcados como resolvidos; não podem ser criados nem excluídos.",
+    "statusLabel": {
+      "OPEN": "Aberto",
+      "RESOLVED": "Resolvido"
+    },
+    "button": {
+      "update": "Resolver Alerta"
+    }
+  },
+  "taxRate": {
+    "moduleName": "Alíquota de Imposto",
+    "title": "Gestão de Regras de Alíquota de Imposto",
+    "region": "Região de Destino",
+    "taxRate": "Alíquota (%)",
+    "status": "Status",
+    "currency": "Moeda",
+    "createdAt": "Criado em",
+    "button": {
+      "create": "Criar Alíquota",
+      "update": "Editar Alíquota"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Desconhecido",
+      "ACTIVE": "Ativo",
+      "INACTIVE": "Inativo"
+    }
+  },
+  "userCoupon": {
+    "moduleName": "Cupom do Usuário",
+    "title": "Gestão de Emissão de Cupons de Usuário",
+    "userId": "ID do Usuário",
+    "couponTemplateId": "ID do Modelo",
+    "status": "Status",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Desconhecido",
+      "UNUSED": "Não utilizado",
+      "USED": "Resgatado",
+      "EXPIRED": "Expirado"
+    },
+    "statusTip": "Emitido como Não utilizado por padrão; Resgatado/Expirado são para preenchimento retroativo offline",
+    "createdAt": "Criado em",
+    "button": {
+      "create": "Emitir Cupom"
+    }
+  },
+  "comment": {
+    "moduleName": "Comentário",
+    "title": "Moderação de Comentários",
+    "objectId": "ID do Objeto",
+    "contentType": "Tipo de Conteúdo",
+    "status": "Status",
+    "content": "Conteúdo",
+    "createdBy": "ID do Autor",
+    "createdAt": "Criado em",
+    "button": {
+      "update": "Editar Comentário"
+    },
+    "replySection": "Respostas",
+    "noReplies": "Nenhuma resposta ainda",
+    "replyContent": "Resposta",
+    "replyPlaceholder": "Responda como lojista (visível aos compradores após a publicação)",
+    "replyTip": "A resposta é criada como um comentário filho e publicada como aprovada",
+    "replySubmit": "Publicar Resposta",
+    "replySuccess": "Resposta publicada",
+    "replyFailed": "Falha ao publicar resposta",
+    "review": "Revisar",
+    "saveReviewStatus": "Salvar Status da Revisão",
+    "replyCount": "{count} respostas",
+    "aiReply": "Resposta com IA",
+    "allTypes": "Todos os Tipos",
+    "relatedProduct": "Produto Relacionado",
+    "relatedObject": "Objeto Relacionado",
+    "author": "Autor",
+    "typeLabel": {
+      "CONTENT_TYPE_PRODUCT": "Avaliação de produto",
+      "CONTENT_TYPE_SHOP": "Loja",
+      "CONTENT_TYPE_POST": "Artigo"
+    },
+    "statusLabel": {
+      "STATUS_PENDING": "Pendente",
+      "STATUS_APPROVED": "Aprovado",
+      "STATUS_REJECTED": "Rejeitado",
+      "STATUS_SPAM": "Spam"
+    }
+  },
+  "invoice": {
+    "moduleName": "Nota Fiscal",
+    "title": "Gestão de Notas Fiscais",
+    "orderId": "ID do Pedido",
+    "userId": "ID do Usuário",
+    "invoiceNumber": "Número da Nota",
+    "invoiceType": "Tipo de Nota",
+    "status": "Status",
+    "typeLabel": {
+      "INVOICE_TYPE_UNSPECIFIED": "Desconhecido",
+      "VAT_GENERAL": "Nota Fiscal Geral",
+      "VAT_SPECIAL": "Nota Fiscal Especial",
+      "ELECTRONIC": "Nota Fiscal Eletrônica"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Desconhecido",
+      "PENDING": "Pendente",
+      "ISSUED": "Emitida",
+      "CANCELLED": "Cancelada"
+    },
+    "buyerName": "Nome do Comprador",
+    "buyerTaxId": "CPF/CNPJ do Comprador",
+    "buyerAddress": "Endereço do Comprador",
+    "buyerPhone": "Telefone do Comprador",
+    "amount": "Valor (centavos)",
+    "currency": "Moeda",
+    "createdAt": "Criado em",
+    "button": {
+      "create": "Criar Nota Fiscal",
+      "update": "Editar Nota Fiscal"
+    }
+  },
+  "promotion": {
+    "moduleName": "Gestão de Promoções",
+    "title": "Gestão de Promoções",
+    "name": "Nome",
+    "promoType": "Tipo",
+    "promoTypeLabel": {
+      "SPECIAL_PRICE": "Preço Especial",
+      "FULL_REDUCTION": "Desconto Progressivo"
+    },
+    "productId": "Produto",
+    "productIdTip": "Promoções de preço especial exigem um ID de produto; o produto é vendido pelo preço especial durante o período",
+    "storeWide": "Toda a loja",
+    "specialPrice": "Preço Especial",
+    "thresholdAmount": "Valor Mínimo",
+    "reductionAmount": "Valor do Desconto",
+    "currency": "Moeda",
+    "validity": "Validade",
+    "validFrom": "De",
+    "validUntil": "Até",
+    "priority": "Prioridade",
+    "priorityTip": "Quando várias promoções de preço especial se sobrepõem no mesmo produto, a de maior prioridade prevalece",
+    "status": "Status",
+    "statusLabel": {
+      "ACTIVE": "Ativo",
+      "INACTIVE": "Inativo"
+    },
+    "amountUnitTip": "Unidade: yuan (armazenado em centavos no servidor, convertido automaticamente)",
+    "button": {
+      "create": "Criar Promoção",
+      "update": "Editar Promoção"
+    }
+  },
+  "stockOpLog": {
+    "alert": "Os logs de movimentação de estoque são registros de auditoria somente de acréscimo: baixas por pedido, estornos por cancelamento/reembolso e ajustes manuais são rastreados aqui. Somente leitura.",
+    "skuId": "ID do SKU",
+    "productId": "ID do Produto",
+    "delta": "Variação",
+    "stockBefore": "Antes",
+    "stockAfter": "Depois",
+    "reason": "Motivo",
+    "reasonLabel": {
+      "ORDER_DEDUCT": "Baixa por Pedido",
+      "CANCEL_RESTORE": "Estorno por Cancelamento",
+      "REFUND_RESTORE": "Estorno por Reembolso",
+      "MANUAL_ADJUST": "Ajuste Manual"
+    },
+    "refId": "Ref",
+    "remark": "Observação",
+    "createdBy": "Operador",
+    "createdAt": "Data/Hora"
+  },
+  "stockAdjust": {
+    "title": "Ajustar Estoque",
+    "button": "Ajustar",
+    "skuId": "ID do SKU",
+    "currentStock": "Estoque Atual",
+    "delta": "Variação",
+    "deltaTip": "Positivo para entrada, negativo para saída; rejeitado se o estoque resultante ficar negativo",
+    "deltaZero": "A variação não pode ser zero",
+    "remark": "Observação",
+    "preview": "Prévia do Estoque",
+    "expectedStock": "Estoque Esperado",
+    "sectionTitle": "Ajuste de Estoque",
+    "clear": "Limpar",
+    "negativeError": "O estoque resultante não pode ser negativo. Verifique a quantidade de saída",
+    "negativeRuleError": "O estoque resultante não pode ser menor que 0",
+    "remarkPlaceholder": "ex.: reposição, inventário, devolução...",
+    "confirmInbound": "Confirmar Entrada (+{delta})",
+    "confirmOutbound": "Confirmar Saída ({delta})"
+  },
+  "paymentChannel": {
+    "name": "Nome do Canal",
+    "channel": "Tipo de Canal",
+    "channelType": {
+      "mock": "Simulado (demo)",
+      "wechatNative": "WeChat Pay Native (QR)",
+      "alipayPage": "Alipay (Página Web)",
+      "wechatH5": "WeChat Pay H5 (celular)"
+    },
+    "appId": "App ID",
+    "mchId": "ID do Comerciante (mch_id)",
+    "sandbox": "Sandbox",
+    "sandboxOn": "Sandbox",
+    "sandboxOff": "Produção",
+    "enabled": "Ativado",
+    "enabledOn": "Ativado",
+    "enabledOff": "Desativado",
+    "credentials": "Credenciais",
+    "credentialsConfigured": "Configuradas",
+    "credentialsMissing": "Não configuradas",
+    "credentialsKeepPlaceholder": "Configuradas — deixe em branco para manter, digite novo valor para substituir",
+    "sectionCredentials": "Credenciais do gateway (conta própria do lojista)",
+    "mchCertSerialNo": "Nº de Série do Certificado do Comerciante",
+    "apiV3Key": "Chave APIv3",
+    "privateKeyPem": "Chave Privada do Comerciante (apiclient_key.pem)",
+    "alipayPrivateKey": "Chave Privada do Aplicativo",
+    "alipayPublicKey": "Chave Pública do Alipay",
+    "mockNoCredentials": "O canal simulado não requer credenciais",
+    "mockHint": "O canal simulado não envolve dinheiro real e serve apenas para desenvolvimento/demonstração. Mantenha-o desativado em produção e use canais reais.",
+    "wechatNoSandbox": "O WeChat Pay v3 não possui sandbox; valide com pequenos pagamentos reais na sua conta de comerciante",
+    "remark": "Observação",
+    "button": {
+      "create": "Novo Canal de Pagamento",
+      "update": "Editar Canal de Pagamento"
+    },
+    "updatedAt": "Atualizado em"
+  },
+  "seckill": {
+    "name": "Nome da Campanha",
+    "skuId": "ID do SKU",
+    "seckillPrice": "Preço Relâmpago",
+    "totalStock": "Estoque Total",
+    "soldProgress": "Vendido / Limite",
+    "perUserLimit": "Limite por Usuário",
+    "validFrom": "Início",
+    "validUntil": "Término",
+    "validRange": "Período da Campanha",
+    "status": "Status",
+    "statusLabel": {
+      "active": "Ativo",
+      "inactive": "Inativo"
+    },
+    "button": {
+      "create": "Nova Oferta Relâmpago",
+      "update": "Editar Oferta Relâmpago"
+    }
+  },
+  "points": {
+    "userId": "ID do Usuário",
+    "type": "Tipo",
+    "typeLabel": {
+      "earn": "Ganho",
+      "deduct": "Dedução",
+      "redeem": "Resgate",
+      "adjust": "Ajuste",
+      "checkIn": "Check-in"
+    },
+    "delta": "Variação",
+    "balanceAfter": "Saldo Após",
+    "reason": "Motivo",
+    "refOrderId": "Pedido",
+    "createdAt": "Data/Hora"
+  },
+  "groupon": {
+    "name": "Nome da Campanha",
+    "skuId": "ID do SKU",
+    "groupPrice": "Preço em Grupo",
+    "groupSize": "Tamanho do Grupo",
+    "groupValidHours": "Validade do Grupo (horas)",
+    "status": "Status",
+    "statusLabel": {
+      "active": "Ativo",
+      "inactive": "Inativo"
+    },
+    "groups": "Grupos",
+    "groupsOf": "Grupos: {name}",
+    "noGroups": "Nenhum grupo ainda",
+    "leaderOrder": "Pedido Líder",
+    "paidProgress": "Pagos / Meta",
+    "groupStatus": "Status do Grupo",
+    "groupStatusLabel": {
+      "opening": "Em formação",
+      "success": "Concluído",
+      "failed": "Falhou"
+    },
+    "expireAt": "Expira em",
+    "button": {
+      "create": "Nova Compra Coletiva",
+      "update": "Editar Compra Coletiva"
+    }
+  },
+  "memberTier": {
+    "name": "Nome do Nível",
+    "level": "Nível",
+    "minSpend": "Gasto Mínimo",
+    "pointsMultiplier": "Multiplicador de Pontos",
+    "status": "Status",
+    "button": {
+      "create": "Novo Nível",
+      "update": "Editar Nível"
+    }
+  }
+}

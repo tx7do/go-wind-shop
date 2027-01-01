@@ -1,0 +1,51 @@
+{
+  "notFound": "Commande introuvable.",
+  "noItems": "Cette commande ne contient aucun article.",
+  "orderId": "ID de commande",
+  "status": "Statut",
+  "createdAt": "Créée le",
+  "total": "Total de la commande",
+  "recipientTitle": "Informations de livraison",
+  "recipientName": "Destinataire",
+  "recipientPhone": "Téléphone",
+  "shippingAddress": "Adresse",
+  "skuId": "SKU",
+  "backToList": "Retour aux commandes",
+  "table": {
+    "item": "Article",
+    "unitPrice": "Prix unitaire",
+    "quantity": "Quantité",
+    "subtotal": "Sous-total"
+  },
+  "actions": {
+    "title": "Actions sur la commande",
+    "payNow": "Payer maintenant",
+    "cancel": "Annuler la commande",
+    "confirmReceipt": "Confirmer la réception",
+    "requestRefund": "Demander un remboursement"
+  },
+  "confirm": {
+    "cancel": "Annuler cette commande ? Cette action est irréversible.",
+    "confirmReceipt": "Confirmez-vous avoir reçu les articles ? La commande sera terminée.",
+    "requestRefund": "Demander un remboursement pour cette commande ?",
+    "requestRefundReason": "Motif du remboursement (facultatif, transmis au marchand) :"
+  },
+  "result": {
+    "cancelled": "Commande annulée.",
+    "confirmed": "Réception confirmée.",
+    "refundRequested": "Demande de remboursement soumise.",
+    "paid": "Paiement effectué."
+  },
+  "errors": {
+    "cancelFailed": "Échec de l'annulation de la commande. Veuillez réessayer plus tard.",
+    "confirmFailed": "Échec de la confirmation de réception. Veuillez réessayer plus tard.",
+    "refundFailed": "Échec de la demande de remboursement. Veuillez réessayer plus tard.",
+    "payFailed": "Échec du paiement. Veuillez réessayer plus tard.",
+    "noTransaction": "Aucune transaction de paiement trouvée ; impossible de demander un remboursement."
+  },
+  "title": "Détails de la commande",
+  "orderNoDesc": "Commande #{id}",
+  "itemCount": "{count} articles",
+  "subtotal": "Sous-total",
+  "discount": "Remise"
+}

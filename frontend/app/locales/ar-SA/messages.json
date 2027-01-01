@@ -1,0 +1,36 @@
+{
+  "title": "رسائلي",
+  "subtitle": "عرض الإشعارات داخل التطبيق",
+  "empty": "لا توجد رسائل.",
+  "markRead": "تعيين كمقروء",
+  "delete": "حذف",
+  "viewDetail": "عرض التفاصيل",
+  "unread": "غير مقروء {count}",
+  "status": {
+    "sent": "غير مقروء",
+    "received": "غير مقروء",
+    "read": "مقروء",
+    "revoked": "ملغي",
+    "deleted": "محذوف"
+  },
+  "confirm": {
+    "delete": "هل تريد حذف هذه الرسالة؟"
+  },
+  "result": {
+    "markedRead": "تم التعيين كمقروء.",
+    "deleted": "تم حذف الرسالة."
+  },
+  "errors": {
+    "markReadFailed": "فشل التعيين كمقروء. يرجى المحاولة مرة أخرى لاحقاً.",
+    "deleteFailed": "فشل الحذف. يرجى المحاولة مرة أخرى لاحقاً."
+  },
+  "filterAll": "الكل",
+  "filterUnread": "غير مقروء",
+  "filterRead": "مقروء",
+  "markAllRead": "تعيين الكل كمقروء",
+  "emptyUnread": "لا توجد رسائل غير مقروءة",
+  "unreadAria": "غير مقروء",
+  "markReadShort": "مقروء",
+  "loadMore": "تحميل المزيد من الرسائل ({count} متبقية)",
+  "collapse": "طي الرسائل"
+}

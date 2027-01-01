@@ -1,12 +1,6 @@
 import { defineNuxtPlugin } from '#app';
 import { initPreferences, preferencesManager } from '@/core/preferences';
-import type { SupportedLanguagesType } from '@/core/preferences/types';
-
-function normalizeLocale(code: string): SupportedLanguagesType {
-  if (code.includes('-')) return code as SupportedLanguagesType;
-  const map: Record<string, SupportedLanguagesType> = { zh: 'zh-CN', en: 'en-US' };
-  return (map[code] || code + '-CN') as SupportedLanguagesType;
-}
+import { normalizeLocale } from '@/utils/locale';
 
 export default defineNuxtPlugin(async (nuxtApp) => {
   if (import.meta.server) return;

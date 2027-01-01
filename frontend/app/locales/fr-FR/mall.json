@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "Boutique",
+    "subtitle": "Des sélections soignées, à portée de main",
+    "featured": "Produits vedettes",
+    "categories": "Parcourir les catégories",
+    "heroDescription": "Découvrez d'excellents produits dans toutes les catégories, avec une expérience d'achat pratique.",
+    "promoBanner": {
+      "title": "Offre exclusive nouveaux utilisateurs",
+      "subtitle": "Remise sur votre première commande — nos sélections vous attendent",
+      "cta": "Acheter maintenant"
+    }
+  },
+  "category": {
+    "products": "Produits dans cette catégorie",
+    "empty": "Aucun produit dans cette catégorie pour le moment.",
+    "notFound": "Catégorie introuvable.",
+    "breadcrumbHome": "Accueil",
+    "filters": "Filtres",
+    "filterCategories": "Catégories",
+    "filterBrands": "Marques",
+    "sortBy": "Trier par",
+    "sortFeatured": "En vedette",
+    "sortLatest": "Plus récents",
+    "title": "Catégories"
+  },
+  "product": {
+    "addToCart": "Ajouter au panier",
+    "buyNow": "Acheter maintenant",
+    "outOfStock": "Rupture de stock",
+    "inStockCount": "En stock · {count}",
+    "temporarilyOutOfStock": "Temporairement en rupture de stock",
+    "selectSku": "Veuillez sélectionner une variante",
+    "description": "Description du produit",
+    "price": "Prix",
+    "priceFrom": "À partir de",
+    "viewDetail": "Voir les détails",
+    "notFound": "Produit introuvable.",
+    "selectAttribute": "Veuillez sélectionner",
+    "skuUnavailable": "Cette variante n'est pas disponible.",
+    "currencyCny": "¥",
+    "serviceAuthentic": "Authenticité garantie",
+    "serviceReturn": "Retour sous 7 jours sans motif",
+    "serviceShipping": "Expédition rapide"
+  },
+  "loading": "Chargement…",
+  "cart": {
+    "title": "Panier",
+    "subtitle": "Gérez les articles que vous êtes sur le point de commander"
+  },
+  "wishlist": {
+    "title": "Ma liste de souhaits",
+    "subtitle": "Gérez les produits que vous avez enregistrés",
+    "empty": "Vous n'avez encore enregistré aucun produit.",
+    "table": {
+      "product": "Produit",
+      "createdAt": "Enregistré le",
+      "action": "Action"
+    },
+    "errors": {
+      "removeFailed": "Échec de la suppression de la liste de souhaits. Veuillez réessayer plus tard."
+    },
+    "totalCount": "{count} articles"
+  },
+  "productRating": {
+    "average": "Note moyenne",
+    "count": "Évaluations",
+    "noRating": "Aucune évaluation pour le moment",
+    "selectRating": "Sélectionner une note",
+    "aiSummary": "Synthèse IA des avis",
+    "aiSummaryEmpty": ""
+  },
+  "coupons": {
+    "title": "Centre de coupons",
+    "myPoints": "Mes points",
+    "empty": "Aucun coupon disponible",
+    "off": "DE REMISE",
+    "validUntil": "Valable jusqu'au",
+    "redeemed": "Utilisé",
+    "exchange": "{points} pts",
+    "exchanging": "Échange en cours…",
+    "exchangeSuccess": "Échange réussi ! Coupon ajouté",
+    "exchangeFailed": "Échec de l'échange"
+  },
+  "checkout": {
+    "title": "Paiement",
+    "subtitle": "Confirmez les informations de livraison et passez votre commande"
+  },
+  "orderStatus": {
+    "status_unspecified": "Inconnu",
+    "pending_payment": "En attente de paiement",
+    "paid": "Payée",
+    "cancelled": "Annulée",
+    "fulfilled": "Expédiée",
+    "closed": "Clôturée"
+  },
+  "promotion": {
+    "specialPriceTag": "Prix spécial",
+    "fullReductionTag": "Dès {threshold}, économisez {reduction}"
+  },
+  "orders": {
+    "title": "Mes commandes"
+  },
+  "mall": {
+    "seckill": {
+      "tag": "Vente flash"
+    }
+  },
+  "points": {
+    "title": "Mes points",
+    "reason": "Détail des points",
+    "checkIn": "Pointer",
+    "checkedIn": "Pointé",
+    "checkInSuccess": "Pointage réussi +{awarded} pts",
+    "alreadyCheckedIn": "Déjà pointé aujourd'hui",
+    "checkInFailed": "Échec du pointage, veuillez réessayer",
+    "consecutiveDays": "Série de {days} jours"
+  },
+  "seckill": {
+    "tag": "Vente flash"
+  },
+  "groupon": {
+    "tag": "Achat groupé",
+    "tagSize": "{size} pour valider"
+  },
+  "tab": {
+    "home": "Accueil",
+    "category": "Catégorie",
+    "cart": "Panier",
+    "mine": "Moi"
+  },
+  "profile": {
+    "subtitle": "Gérez votre profil, vos points et vos raccourcis",
+    "pointsHint": "Échangez des points contre des coupons",
+    "goRedeem": "Échanger",
+    "quickServices": "Services rapides",
+    "pointsLedger": "Historique des points",
+    "recentCount": "{count} derniers",
+    "emptyLedger": "Aucun historique de points pour le moment"
+  }
+}

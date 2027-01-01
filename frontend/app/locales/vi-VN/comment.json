@@ -1,0 +1,18 @@
+{
+  "sectionTitle": "Bình luận",
+  "empty": "Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ cảm nhận.",
+  "author": "Người dùng",
+  "reply": "Trả lời",
+  "replyPlaceholder": "Viết phản hồi...",
+  "postPlaceholder": "Chia sẻ cảm nhận của bạn về sản phẩm này...",
+  "submit": "Đăng",
+  "pendingApproval": "Bình luận của bạn đã được gửi và đang chờ duyệt.",
+  "loginToPost": "Vui lòng đăng nhập để đăng bình luận.",
+  "filterAll": "Tất cả",
+  "filterPositive": "Tích cực",
+  "filterNegative": "Chê / Góp ý",
+  "emptyFiltered": "Không có đánh giá nào phù hợp với bộ lọc này",
+  "replyTag": "Phản hồi",
+  "loadMore": "Tải thêm đánh giá (còn {count})",
+  "collapse": "Thu gọn đánh giá"
+}

@@ -1,0 +1,18 @@
+{
+  "sectionTitle": "리뷰",
+  "empty": "아직 리뷰가 없습니다. 첫 번째 리뷰를 남겨보세요.",
+  "author": "사용자",
+  "reply": "답글",
+  "replyPlaceholder": "답글을 작성하세요...",
+  "postPlaceholder": "이 상품에 대한 의견을 남겨주세요...",
+  "submit": "등록",
+  "pendingApproval": "리뷰가 제출되었으며 검토 대기 중입니다.",
+  "loginToPost": "리뷰를 작성하려면 로그인해 주세요.",
+  "filterAll": "전체",
+  "filterPositive": "긍정적",
+  "filterNegative": "아쉬움",
+  "emptyFiltered": "조건에 맞는 리뷰가 없습니다",
+  "replyTag": "답글",
+  "loadMore": "리뷰 더 보기 ({count}개 남음)",
+  "collapse": "리뷰 접기"
+}

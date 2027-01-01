@@ -1,0 +1,32 @@
+{
+  "empty": "Giỏ hàng của bạn đang trống.",
+  "continueShopping": "Tiếp tục mua sắm",
+  "skuId": "SKU",
+  "lineItemNote": "Chỉ hiển thị các mặt hàng trong giỏ; chi tiết sản phẩm được xác nhận khi thanh toán.",
+  "total": "Tổng cộng",
+  "totalNote": "Số tiền cuối cùng sẽ được xác nhận khi thanh toán.",
+  "checkout": "Thanh toán",
+  "goCheckout": "Tiến hành thanh toán",
+  "selectAll": "Chọn tất cả",
+  "selectedAmount": "Tổng đã chọn",
+  "emptySelected": "Vui lòng chọn sản phẩm trước khi thanh toán",
+  "decreaseQty": "Giảm số lượng",
+  "increaseQty": "Tăng số lượng",
+  "table": {
+    "item": "Sản phẩm",
+    "unitPrice": "Đơn giá",
+    "quantity": "Số lượng",
+    "action": "Thao tác"
+  },
+  "errors": {
+    "updateFailed": "Cập nhật số lượng thất bại. Vui lòng thử lại sau.",
+    "removeFailed": "Xóa sản phẩm thất bại. Vui lòng thử lại sau.",
+    "empty": "Giỏ hàng trống; không thể thanh toán."
+  },
+  "subtotal": "Tạm tính",
+  "selectedSummary": "{qty} sản phẩm ({kinds} SKU)",
+  "selectedItems": "Sản phẩm đã chọn",
+  "qtyUnit": "{count}",
+  "shipping": "Phí vận chuyển",
+  "shippingCalc": "Tính khi thanh toán"
+}

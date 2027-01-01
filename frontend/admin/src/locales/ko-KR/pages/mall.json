@@ -1,0 +1,680 @@
+{
+  "moduleName": "카탈로그 관리",
+  "common": {
+    "multilingual": "다국어 정보",
+    "configuredLocales": "설정된 언어",
+    "unset": "미설정",
+    "saveChanges": "변경 사항 저장",
+    "sortOrderRequired": "정렬 순서를 입력해 주세요",
+    "allStatus": "전체 상태",
+    "allProducts": "전체 상품",
+    "productRef": "상품 #{id}",
+    "userRef": "사용자 #{id}"
+  },
+  "category": {
+    "moduleName": "카테고리 관리",
+    "name": "카테고리 이름",
+    "slug": "카테고리 슬러그",
+    "description": "카테고리 설명",
+    "fullPath": "전체 경로",
+    "sortOrder": "정렬 순서",
+    "parent": "상위 카테고리",
+    "createdAt": "생성일시",
+    "imageUrl": "이미지 URL",
+    "namePlaceholder": "카테고리 이름을 입력하세요",
+    "parentPlaceholder": "최상위 카테고리는 비워 두세요",
+    "sortOrderPlaceholder": "숫자가 작을수록 먼저 표시됩니다",
+    "imageUrlPlaceholder": "이미지 URL 또는 사이트 경로 입력 (예: /demo-images/cat-home.webp)",
+    "level": "카테고리 계층",
+    "levelAll": "전체 계층",
+    "levelRoot": "최상위 카테고리",
+    "levelChild": "하위 카테고리",
+    "expandAll": "모두 펼치기",
+    "collapseAll": "모두 접기",
+    "subItemsCount": "하위 항목 {count}개",
+    "addChild": "하위 항목",
+    "button": {
+      "create": "카테고리 생성",
+      "update": "카테고리 편집"
+    }
+  },
+  "brand": {
+    "moduleName": "브랜드 관리",
+    "name": "브랜드 이름",
+    "slug": "브랜드 슬러그",
+    "description": "브랜드 설명",
+    "logoUrl": "브랜드 로고 URL",
+    "sortOrder": "정렬 순서",
+    "createdAt": "생성일시",
+    "namePlaceholder": "브랜드 이름을 입력하세요",
+    "slugPlaceholder": "브랜드 슬러그 입력 (예: windbell)",
+    "logoUrlPlaceholder": "이미지 URL 또는 사이트 경로 입력 (예: /demo-images/brand-100.webp)",
+    "button": {
+      "create": "브랜드 생성",
+      "update": "브랜드 편집"
+    }
+  },
+  "product": {
+    "moduleName": "상품 관리",
+    "settings": "설정",
+    "name": "상품명",
+    "slug": "상품 슬러그",
+    "shortDescription": "요약 설명",
+    "longDescription": "상세 설명",
+    "status": "상품 상태",
+    "category": "카테고리",
+    "brand": "브랜드",
+    "sortOrder": "정렬 순서",
+    "imageUrl": "이미지 URL",
+    "createdAt": "생성일시",
+    "salesEntry": "판매 정보",
+    "button": {
+      "create": "상품 생성",
+      "update": "상품 편집"
+    },
+    "aiGenerate": "AI 문구 생성",
+    "aiNeedName": "먼저 상품명을 입력해 주세요 (또는 간단한 힌트)",
+    "aiGenerateSuccess": "문구가 생성되어 양식에 입력되었습니다",
+    "aiGenerateFailed": "AI 생성에 실패했습니다. 먼저 AI 제공업체에서 제공업체를 설정해 주세요",
+    "aiOverwriteConfirm": "기존 요약/상세 설명을 덮어씁니다. 계속하시겠습니까?",
+    "discardConfirm": "저장하지 않은 변경 사항이 있습니다. 저장하지 않고 나가시겠습니까?",
+    "tabContent": "기본 및 상세 정보",
+    "tabSales": "판매 및 SKU",
+    "saveProduct": "상품 저장",
+    "basicMultilingual": "다국어 기본 정보",
+    "filledCount": "{filled}/{total}개 입력됨",
+    "filledTag": "입력됨",
+    "oneClickTranslate": "번역",
+    "translateNeedSource": "번역하기 전에 최소 한 가지 언어의 이름이나 설명을 입력해 주세요",
+    "translateSuccess": "{src}에서 {target}(으)로 번역되었습니다",
+    "translateFailed": "번역에 실패했습니다. 백엔드 번역 서비스 또는 네트워크를 확인해 주세요",
+    "nameRequired": "상품명을 입력해 주세요",
+    "namePlaceholder": "상품명을 입력하세요",
+    "slugPlaceholder": "예: p-119",
+    "slugSearchPlaceholder": "슬러그 입력 (예: p-119)",
+    "shortDescPlaceholder": "핵심 셀링 포인트를 한 문장으로 요약하세요 (카드 및 검색 결과에 표시)",
+    "longDescPlaceholder": "상세한 상품 설명을 입력하세요...",
+    "coverImage": "대표 이미지",
+    "coverLoadFailed": "이미지를 불러오지 못했습니다",
+    "coverEmpty": "대표 이미지 미리보기 없음",
+    "coverUrlPlaceholder": "/demo-images/prod-119.webp 또는 전체 URL",
+    "publishSettings": "게시 설정",
+    "ownership": "분류",
+    "categoryPlaceholder": "카테고리 선택",
+    "brandPlaceholder": "브랜드 선택",
+    "creatingDraftForSku": "SKU 설정을 활성화하기 위해 상품 초안을 생성 중입니다...",
+    "wizard": {
+      "basic": "기본 정보",
+      "sales": "판매 정보",
+      "rich": "상세 콘텐츠",
+      "prev": "이전",
+      "next": "다음",
+      "needSaveFirst": "다음 단계로 이동하기 전에 먼저 기본 정보를 저장해 주세요 ('다음'을 클릭하면 상품이 자동으로 생성됩니다)"
+    },
+    "salesInfo": {
+      "specSection": "속성 및 옵션",
+      "skuSection": "SKU 상세",
+      "addSpec": "+ 옵션 추가",
+      "addValue": "값 추가",
+      "newValuePrompt": "\"{0}\"의 새 값 이름을 입력하세요",
+      "specValuePlaceholder": "사전에서 옵션 값 선택",
+      "specEmptyTip": "선택된 판매 옵션이 없습니다. 옵션이 없으면 단일 \"기본\" SKU가 생성됩니다.",
+      "defaultSpec": "기본 옵션",
+      "specCombo": "옵션 조합",
+      "price": "가격 (CNY)",
+      "pricePlaceholder": "가격 미지정",
+      "stock": "재고",
+      "skuCode": "SKU 코드",
+      "skuCodePlaceholder": "자동 생성, 편집 가능",
+      "batchApply": "일괄 적용",
+      "batchPrice": "일괄 가격",
+      "batchStock": "일괄 재고",
+      "applyAll": "모두 적용",
+      "clear": "가격 초기화",
+      "matrixTip": "선택한 옵션에 따라 조합이 생성됩니다. 기존 SKU의 재고 변경은 재고 원장에 증감분으로 기록됩니다.",
+      "adjustRemark": "상품 편집기에서 재고 조정됨",
+      "needProductFirst": "먼저 '기본 정보'에서 상품을 저장한 후('다음'을 클릭하면 자동 생성) 판매 정보를 편집해 주세요.",
+      "errorRows": "SKU 행 저장에 실패했습니다",
+      "errorDelete": "SKU #{0} 삭제에 실패했습니다"
+    }
+  },
+  "productAttribute": {
+    "moduleName": "속성 관리",
+    "name": "속성 이름",
+    "sortOrder": "정렬 순서",
+    "createdAt": "생성일시",
+    "namePlaceholder": "속성 이름을 입력하세요",
+    "values": "값",
+    "button": {
+      "create": "속성 생성",
+      "update": "속성 편집"
+    }
+  },
+  "productAttributeValue": {
+    "moduleName": "속성 값 관리",
+    "displayName": "속성 값 이름",
+    "sortOrder": "정렬 순서",
+    "createdAt": "생성일시",
+    "noAttributeContext": "속성 값은 특정 속성에 속합니다. 먼저 속성 관리에서 속성을 선택해 주세요",
+    "goAttributes": "속성 관리로 이동",
+    "button": {
+      "create": "속성 값 생성",
+      "update": "속성 값 편집"
+    },
+    "currentAttribute": "현재 속성: {name} (하위 모든 값)"
+  },
+  "sku": {
+    "moduleName": "SKU 관리",
+    "skuCode": "SKU 코드",
+    "stockQty": "재고 수량",
+    "productId": "상품",
+    "createdAt": "생성일시",
+    "skuCodePlaceholder": "SKU 코드 입력 (예: VISTA-1115)",
+    "outOfStock": "품절 · 0",
+    "lowStockBadge": "부족 · {qty}",
+    "button": {
+      "create": "SKU 생성",
+      "update": "SKU 편집"
+    }
+  },
+  "lowStock": {
+    "moduleName": "재고 부족 관리",
+    "title": "재고 부족 관리",
+    "threshold": "재고 임계값",
+    "alert": "재고가 임계값 미만인 SKU를 표시하는 재고 부족 모니터링 화면입니다. 임계값은 재고 알림 정기 작업의 스캔 기준과 동일하며, 재입고가 필요한 품목을 찾을 때 사용하세요."
+  },
+  "order": {
+    "moduleName": "주문 관리",
+    "title": "주문 관리",
+    "detailTitle": "주문 상세",
+    "orderItemsTitle": "주문 상품 상세",
+    "id": "주문 ID",
+    "userId": "사용자 ID",
+    "totalAmount": "총 금액",
+    "originalAmount": "원래 금액",
+    "discountAmount": "할인 금액",
+    "currency": "통화",
+    "status": "주문 상태",
+    "recipientName": "받는 분",
+    "recipientPhone": "연락처",
+    "shippingAddress": "배송 주소",
+    "createdAt": "생성일시",
+    "updatedAt": "수정일시",
+    "statusTransition": "상태 변경",
+    "close": "주문 종료",
+    "cancel": "주문 취소",
+    "cancelConfirm": "이 미결제 주문을 취소하시겠습니까? 예약된 재고가 복원됩니다.",
+    "orderItems": {
+      "id": "주문 항목 ID",
+      "skuId": "SKU ID",
+      "quantity": "수량",
+      "unitPrice": "단가",
+      "subtotal": "소계",
+      "skuSnapshot": "SKU 스냅샷",
+      "createdAt": "생성일시"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "알 수 없음",
+      "PENDING_PAYMENT": "결제 대기",
+      "PAID": "결제 완료",
+      "CANCELLED": "취소됨",
+      "FULFILLED": "배송 완료",
+      "CLOSED": "종료됨"
+    }
+  },
+  "paymentTransaction": {
+    "moduleName": "결제 거래",
+    "title": "결제 거래 모니터",
+    "id": "거래 ID",
+    "orderId": "주문 ID",
+    "userId": "사용자 ID",
+    "amount": "금액",
+    "currency": "통화",
+    "status": "결제 상태",
+    "paymentMethod": "결제 수단",
+    "businessType": "업무 유형",
+    "createdAt": "생성일시",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "알 수 없음",
+      "PENDING": "대기 중",
+      "SUCCEEDED": "성공",
+      "FAILED": "실패",
+      "REFUNDED": "환불됨"
+    },
+    "methodLabel": {
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "BALANCE": "잔액",
+      "CARD": "카드",
+      "MOCK": "모의 결제"
+    },
+    "businessTypeLabel": {
+      "BUSINESS_TYPE_CONSUME": "결제",
+      "BUSINESS_TYPE_REFUND": "환불",
+      "BUSINESS_TYPE_RECHARGE": "충전"
+    }
+  },
+  "refund": {
+    "moduleName": "환불 관리",
+    "title": "환불 거래 모니터",
+    "id": "환불 ID",
+    "transactionId": "거래 ID",
+    "amount": "환불 금액",
+    "currency": "통화",
+    "status": "환불 상태",
+    "businessRefId": "업무 참조 ID",
+    "createdAt": "생성일시",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "알 수 없음",
+      "PENDING": "대기 중",
+      "SUCCEEDED": "성공",
+      "FAILED": "실패"
+    }
+  },
+  "financeOverview": {
+    "title": "재무 개요",
+    "disclaimer": "참고: 현재 결제는 시뮬레이션 스텁(강제 성공)으로 동작합니다. 아래 금액은 표시용 샘플이며 정산용 데이터가 아니므로 대사(정산) 용도로 사용할 수 없습니다.",
+    "metricCardTransactionVolumeTitle": "거래액 (샘플)",
+    "metricCardTransactionVolumeDesc": "최근 성공한 결제 금액 합계",
+    "metricCardRefundVolumeTitle": "환불액 (샘플)",
+    "metricCardRefundVolumeDesc": "최근 성공한 환불 금액 합계",
+    "metricCardNetRevenueTitle": "순매출 (샘플)",
+    "metricCardNetRevenueDesc": "거래액에서 환불액을 뺀 금액",
+    "chartTrendTitle": "거래액 추이",
+    "chartTrendDesc": "일별 성공 결제 금액 합계",
+    "chartTxStatusTitle": "결제 상태별 금액 분포",
+    "chartTxStatusDesc": "결제 거래 상태별 금액 비중",
+    "exportOrders": "주문 내보내기 (XLSX)"
+  },
+  "shipment": {
+    "moduleName": "배송 관리",
+    "title": "배송 관리",
+    "id": "배송 ID",
+    "orderId": "관련 주문",
+    "carrier": "택배사",
+    "trackingNumber": "운송장 번호",
+    "status": "배송 상태",
+    "createdAt": "생성일시",
+    "fulfill": "발송 처리",
+    "deliver": "배송 완료 처리",
+    "create": {
+      "title": "배송 생성",
+      "orderId": "관련 주문",
+      "orderIdPlaceholder": "발송할 주문 선택",
+      "carrier": "택배사",
+      "carrierPlaceholder": "택배사를 입력하세요",
+      "trackingNumber": "운송장 번호",
+      "trackingNumberPlaceholder": "운송장 번호를 입력하세요"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "알 수 없음",
+      "PENDING": "대기 중",
+      "SHIPPED": "배송 중",
+      "DELIVERED": "배송 완료"
+    },
+    "confirm": {
+      "fulfill": "이 배송건을 발송 처리하시겠습니까? 관련 주문이 배송 완료(출고됨) 상태로 표시됩니다.",
+      "deliver": "이 배송건이 배송 완료되었음을 확인하시겠습니까? 배송 절차가 종료됩니다."
+    }
+  },
+  "couponTemplate": {
+    "moduleName": "쿠폰 템플릿",
+    "title": "쿠폰 템플릿 관리",
+    "discountType": "할인 유형",
+    "discountValue": "할인 금액 (센트)",
+    "discountPercentage": "할인율",
+    "validFrom": "유효 시작일",
+    "validUntil": "유효 종료일",
+    "maxRedemptions": "최대 사용 횟수",
+    "maxRedemptionsPerUser": "사용자당 최대 사용 횟수",
+    "redeemedCount": "사용된 횟수",
+    "status": "상태",
+    "claimable": "수령 가능 여부",
+    "claimableLabel": {
+      "true": "수령 가능",
+      "false": "수령 불가"
+    },
+    "currency": "통화",
+    "createdAt": "생성일시",
+    "button": {
+      "create": "쿠폰 템플릿 생성",
+      "update": "쿠폰 템플릿 편집"
+    },
+    "typeLabel": {
+      "DISCOUNT_TYPE_UNSPECIFIED": "알 수 없음",
+      "FIXED_AMOUNT": "정액 할인",
+      "PERCENTAGE": "정률 할인"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "알 수 없음",
+      "ACTIVE": "활성",
+      "INACTIVE": "비활성"
+    }
+  },
+  "shippingRate": {
+    "moduleName": "배송비 요율",
+    "title": "배송비 템플릿 관리",
+    "region": "배송 지역",
+    "baseFee": "기본 요금 (센트)",
+    "perUnitFee": "개당 추가 요금 (센트)",
+    "status": "상태",
+    "currency": "통화",
+    "createdAt": "생성일시",
+    "button": {
+      "create": "배송비 요율 생성",
+      "update": "배송비 요율 편집"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "알 수 없음",
+      "ACTIVE": "활성",
+      "INACTIVE": "비활성"
+    }
+  },
+  "stockAlert": {
+    "moduleName": "재고 알림",
+    "title": "재고 알림 관리",
+    "skuId": "SKU ID",
+    "stockQtyAtTrigger": "발생 시점 재고",
+    "threshold": "임계값",
+    "status": "상태",
+    "createdAt": "생성일시",
+    "alert": "정기 스캔 작업으로 저장된 재고 알림 내역입니다. 알림은 해결됨으로 표시할 수 있으며 생성하거나 삭제할 수 없습니다.",
+    "statusLabel": {
+      "OPEN": "미해결",
+      "RESOLVED": "해결됨"
+    },
+    "button": {
+      "update": "알림 해결"
+    }
+  },
+  "taxRate": {
+    "moduleName": "세율",
+    "title": "세율 규칙 관리",
+    "region": "적용 지역",
+    "taxRate": "세율 (%)",
+    "status": "상태",
+    "currency": "통화",
+    "createdAt": "생성일시",
+    "button": {
+      "create": "세율 생성",
+      "update": "세율 편집"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "알 수 없음",
+      "ACTIVE": "활성",
+      "INACTIVE": "비활성"
+    }
+  },
+  "userCoupon": {
+    "moduleName": "사용자 쿠폰",
+    "title": "사용자 쿠폰 발급 관리",
+    "userId": "사용자 ID",
+    "couponTemplateId": "템플릿 ID",
+    "status": "상태",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "알 수 없음",
+      "UNUSED": "미사용",
+      "USED": "사용됨",
+      "EXPIRED": "만료됨"
+    },
+    "statusTip": "기본적으로 미사용 상태로 발급됩니다. 사용됨/만료됨은 오프라인 보정용입니다",
+    "createdAt": "생성일시",
+    "button": {
+      "create": "쿠폰 발급"
+    }
+  },
+  "comment": {
+    "moduleName": "리뷰/댓글",
+    "title": "댓글 관리",
+    "objectId": "대상 ID",
+    "contentType": "콘텐츠 유형",
+    "status": "상태",
+    "content": "내용",
+    "createdBy": "작성자 ID",
+    "createdAt": "생성일시",
+    "button": {
+      "update": "댓글 편집"
+    },
+    "replySection": "답글",
+    "noReplies": "아직 답글이 없습니다",
+    "replyContent": "답글",
+    "replyPlaceholder": "판매자 명의로 답글 작성 (등록 시 구매자에게 표시됨)",
+    "replyTip": "답글은 하위 댓글로 생성되며 승인 상태로 게시됩니다",
+    "replySubmit": "답글 등록",
+    "replySuccess": "답글이 등록되었습니다",
+    "replyFailed": "답글 등록에 실패했습니다",
+    "review": "검토",
+    "saveReviewStatus": "검토 상태 저장",
+    "replyCount": "답글 {count}개",
+    "aiReply": "AI 답글",
+    "allTypes": "전체 유형",
+    "relatedProduct": "관련 상품",
+    "relatedObject": "관련 대상",
+    "author": "작성자",
+    "typeLabel": {
+      "CONTENT_TYPE_PRODUCT": "상품 리뷰",
+      "CONTENT_TYPE_SHOP": "상점",
+      "CONTENT_TYPE_POST": "게시글"
+    },
+    "statusLabel": {
+      "STATUS_PENDING": "대기 중",
+      "STATUS_APPROVED": "승인됨",
+      "STATUS_REJECTED": "반려됨",
+      "STATUS_SPAM": "스팸"
+    }
+  },
+  "invoice": {
+    "moduleName": "계산서",
+    "title": "계산서 관리",
+    "orderId": "주문 ID",
+    "userId": "사용자 ID",
+    "invoiceNumber": "계산서 번호",
+    "invoiceType": "계산서 유형",
+    "status": "상태",
+    "typeLabel": {
+      "INVOICE_TYPE_UNSPECIFIED": "알 수 없음",
+      "VAT_GENERAL": "VAT 일반 계산서",
+      "VAT_SPECIAL": "VAT 전용 계산서",
+      "ELECTRONIC": "전자 계산서"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "알 수 없음",
+      "PENDING": "대기 중",
+      "ISSUED": "발행됨",
+      "CANCELLED": "무효"
+    },
+    "buyerName": "구매자명",
+    "buyerTaxId": "구매자 사업자등록번호",
+    "buyerAddress": "구매자 주소",
+    "buyerPhone": "구매자 연락처",
+    "amount": "금액 (센트)",
+    "currency": "통화",
+    "createdAt": "생성일시",
+    "button": {
+      "create": "계산서 생성",
+      "update": "계산서 편집"
+    }
+  },
+  "promotion": {
+    "moduleName": "프로모션 관리",
+    "title": "프로모션 관리",
+    "name": "이름",
+    "promoType": "유형",
+    "promoTypeLabel": {
+      "SPECIAL_PRICE": "특가",
+      "FULL_REDUCTION": "금액 조건 할인"
+    },
+    "productId": "상품",
+    "productIdTip": "특가 프로모션에는 상품 ID가 필요하며, 기간 동안 해당 상품이 특가로 판매됩니다",
+    "storeWide": "전 상품",
+    "specialPrice": "특가",
+    "thresholdAmount": "기준 금액",
+    "reductionAmount": "할인 금액",
+    "currency": "통화",
+    "validity": "유효 기간",
+    "validFrom": "시작일",
+    "validUntil": "종료일",
+    "priority": "우선순위",
+    "priorityTip": "한 상품에 여러 특가 프로모션이 겹칠 경우 우선순위가 가장 높은 것이 적용됩니다",
+    "status": "상태",
+    "statusLabel": {
+      "ACTIVE": "활성",
+      "INACTIVE": "비활성"
+    },
+    "amountUnitTip": "단위: 위안 (서버에는 센트 단위로 자동 변환되어 저장됨)",
+    "button": {
+      "create": "프로모션 생성",
+      "update": "프로모션 편집"
+    }
+  },
+  "stockOpLog": {
+    "alert": "재고 작업 로그는 추가 전용 감사 기록입니다. 주문 차감, 취소/환불 복원 및 수동 조정이 모두 여기에 기록되며 읽기 전용입니다.",
+    "skuId": "SKU ID",
+    "productId": "상품 ID",
+    "delta": "변동량",
+    "stockBefore": "변경 전",
+    "stockAfter": "변경 후",
+    "reason": "사유",
+    "reasonLabel": {
+      "ORDER_DEDUCT": "주문 차감",
+      "CANCEL_RESTORE": "취소 복원",
+      "REFUND_RESTORE": "환불 복원",
+      "MANUAL_ADJUST": "수동 조정"
+    },
+    "refId": "참조",
+    "remark": "비고",
+    "createdBy": "작업자",
+    "createdAt": "일시"
+  },
+  "stockAdjust": {
+    "title": "재고 조정",
+    "button": "조정",
+    "skuId": "SKU ID",
+    "currentStock": "현재 재고",
+    "delta": "변동량",
+    "deltaTip": "입고는 양수, 출고는 음수로 입력하며 결과 재고가 음수가 되면 거부됩니다",
+    "deltaZero": "변동량은 0일 수 없습니다",
+    "remark": "비고",
+    "preview": "재고 미리보기",
+    "expectedStock": "예상 재고",
+    "sectionTitle": "재고 조정",
+    "clear": "초기화",
+    "negativeError": "결과 재고는 음수일 수 없습니다. 출고 수량을 확인해 주세요",
+    "negativeRuleError": "결과 재고는 0 미만일 수 없습니다",
+    "remarkPlaceholder": "예: 재입고, 재고 실사, 반품...",
+    "confirmInbound": "입고 확인 (+{delta})",
+    "confirmOutbound": "출고 확인 ({delta})"
+  },
+  "paymentChannel": {
+    "name": "채널명",
+    "channel": "채널 유형",
+    "channelType": {
+      "mock": "모의 결제 (데모)",
+      "wechatNative": "WeChat Pay Native (QR)",
+      "alipayPage": "Alipay (웹 결제)",
+      "wechatH5": "WeChat Pay H5 (모바일)"
+    },
+    "appId": "앱 ID",
+    "mchId": "가맹점 ID (mch_id)",
+    "sandbox": "샌드박스",
+    "sandboxOn": "샌드박스",
+    "sandboxOff": "운영 환경",
+    "enabled": "사용 여부",
+    "enabledOn": "사용 중",
+    "enabledOff": "비활성화됨",
+    "credentials": "자격 증명",
+    "credentialsConfigured": "설정됨",
+    "credentialsMissing": "미설정",
+    "credentialsKeepPlaceholder": "설정됨 — 유지하려면 비워 두고, 교체하려면 새 값을 입력하세요",
+    "sectionCredentials": "게이트웨이 자격 증명 (배포자 본인 가맹점 계정)",
+    "mchCertSerialNo": "가맹점 인증서 일련번호",
+    "apiV3Key": "APIv3 키",
+    "privateKeyPem": "가맹점 개인 키 (apiclient_key.pem)",
+    "alipayPrivateKey": "애플리케이션 개인 키",
+    "alipayPublicKey": "Alipay 공개 키",
+    "mockNoCredentials": "모의 채널은 자격 증명이 필요하지 않습니다",
+    "mockHint": "모의 채널은 실제 금액이 거래되지 않으며 개발/데모 전용입니다. 운영 환경에서는 비활성화하고 실제 채널을 사용하세요.",
+    "wechatNoSandbox": "WeChat Pay v3에는 샌드박스가 없습니다. 가맹점 계정에서 소액 실결제로 검증하세요",
+    "remark": "비고",
+    "button": {
+      "create": "새 결제 채널",
+      "update": "결제 채널 편집"
+    },
+    "updatedAt": "수정일시"
+  },
+  "seckill": {
+    "name": "이벤트명",
+    "skuId": "SKU ID",
+    "seckillPrice": "타임세일 가격",
+    "totalStock": "총 재고",
+    "soldProgress": "판매 / 한도",
+    "perUserLimit": "사용자당 구매 한도",
+    "validFrom": "시작 시간",
+    "validUntil": "종료 시간",
+    "validRange": "이벤트 기간",
+    "status": "상태",
+    "statusLabel": {
+      "active": "활성",
+      "inactive": "비활성"
+    },
+    "button": {
+      "create": "새 타임세일 이벤트",
+      "update": "타임세일 이벤트 편집"
+    }
+  },
+  "points": {
+    "userId": "사용자 ID",
+    "type": "유형",
+    "typeLabel": {
+      "earn": "적립",
+      "deduct": "차감",
+      "redeem": "교환",
+      "adjust": "조정",
+      "checkIn": "출석체크"
+    },
+    "delta": "변동량",
+    "balanceAfter": "변경 후 잔액",
+    "reason": "사유",
+    "refOrderId": "주문",
+    "createdAt": "일시"
+  },
+  "groupon": {
+    "name": "이벤트명",
+    "skuId": "SKU ID",
+    "groupPrice": "공동구매가",
+    "groupSize": "모집 인원",
+    "groupValidHours": "유효 시간 (시간)",
+    "status": "상태",
+    "statusLabel": {
+      "active": "활성",
+      "inactive": "비활성"
+    },
+    "groups": "그룹 목록",
+    "groupsOf": "그룹: {name}",
+    "noGroups": "아직 그룹이 없습니다",
+    "leaderOrder": "대표 주문",
+    "paidProgress": "결제 / 목표",
+    "groupStatus": "그룹 상태",
+    "groupStatusLabel": {
+      "opening": "모집 중",
+      "success": "성립됨",
+      "failed": "실패"
+    },
+    "expireAt": "만료일시",
+    "button": {
+      "create": "새 공동구매 이벤트",
+      "update": "공동구매 이벤트 편집"
+    }
+  },
+  "memberTier": {
+    "name": "등급명",
+    "level": "레벨",
+    "minSpend": "최소 구매액",
+    "pointsMultiplier": "포인트 배수",
+    "status": "상태",
+    "button": {
+      "create": "새 등급",
+      "update": "등급 편집"
+    }
+  }
+}

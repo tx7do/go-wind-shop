@@ -1,0 +1,63 @@
+{
+  "recipientTitle": "收貨資訊",
+  "recipientDesc": "請填寫真實的收貨資訊，以便商品順利送達。",
+  "recipientName": "收貨人姓名",
+  "recipientNamePlaceholder": "請輸入收貨人姓名",
+  "recipientPhone": "收貨人電話",
+  "recipientPhonePlaceholder": "請輸入收貨人電話",
+  "shippingAddress": "收貨地址",
+  "shippingAddressPlaceholder": "請輸入詳細收貨地址",
+  "summary": "訂單摘要",
+  "placeOrder": "提交訂單",
+  "orderCreated": "訂單已建立。",
+  "paymentSuccess": "付款完成。",
+  "disclaimer": "提交即表示您同意商城的交易條款。",
+  "errors": {
+    "invalidForm": "請完整填寫收貨資訊。",
+    "emptyCart": "購物車為空，無法下單。",
+    "orderFailed": "下單失敗，請稍後再試。",
+    "paymentFailed": "付款失敗，請稍後再試。",
+    "noChannel": "請先選擇付款方式。"
+  },
+  "steps": {
+    "cart": "購物車",
+    "confirm": "核對訂單",
+    "pay": "線上付款",
+    "done": "完成"
+  },
+  "useSavedAddress": "從地址簿選擇",
+  "noSavedAddress": "還沒有地址，可在「我的-收貨地址」新增",
+  "couponLabel": "優惠券",
+  "couponPlaceholder": "選擇優惠券",
+  "couponNone": "不使用優惠券",
+  "couponItem": "優惠券 {id}",
+  "discount": "優惠折抵",
+  "promotion": "促銷優惠",
+  "payChannels": {
+    "label": "付款方式",
+    "mock": "模擬支付（示範）",
+    "wechat": "微信支付",
+    "alipay": "支付寶",
+    "sandboxBadge": "沙盒",
+    "empty": "商家尚未開通線上付款管道，請聯繫客服或稍後再試。",
+    "wechatH5": "微信支付 H5（手機瀏覽器）"
+  },
+  "payDialog": {
+    "title": "收銀台",
+    "qrHint": "請使用微信「掃描」付款",
+    "qrAlt": "微信支付 QR Code",
+    "redirectHint": "已在新視窗開啟支付寶收銀台，完成付款後本頁會自動跳轉。",
+    "reopenPayPage": "重新開啟付款頁面",
+    "mockHint": "目前為模擬管道，不會產生真實資金。點擊下方按鈕即確認付款成功。",
+    "mockConfirm": "模擬付款成功",
+    "polling": "正在等待付款結果…",
+    "payLater": "暫不付款",
+    "laterHint": "訂單已保留，可稍後在「我的訂單」中繼續付款。",
+    "timeout": "等待付款逾時，訂單仍在待付款，可稍後繼續。",
+    "failed": "付款未完成，請重試。"
+  },
+  "manageAddresses": "管理地址",
+  "subtotal": "商品小計",
+  "amountDue": "應付金額",
+  "orderNo": "訂單 #{id}"
+}

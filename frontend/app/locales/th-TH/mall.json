@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "ร้านค้า",
+    "subtitle": "สินค้าคัดสรร เข้าถึงได้ง่าย",
+    "featured": "สินค้าแนะนำ",
+    "categories": "เลือกดูหมวดหมู่",
+    "heroDescription": "ค้นพบสินค้าคุณภาพหลากหลายหมวดหมู่ พร้อมประสบการณ์การช้อปปิ้งที่สะดวกสบาย",
+    "promoBanner": {
+      "title": "ข้อเสนอพิเศษสำหรับผู้ใช้ใหม่",
+      "subtitle": "ส่วนลดสำหรับการสั่งซื้อครั้งแรก — สินค้าคัดสรรรอคุณอยู่",
+      "cta": "ช้อปเลย"
+    }
+  },
+  "category": {
+    "products": "สินค้าในหมวดหมู่นี้",
+    "empty": "ยังไม่มีสินค้าในหมวดหมู่นี้",
+    "notFound": "ไม่พบหมวดหมู่",
+    "breadcrumbHome": "หน้าแรก",
+    "filters": "ตัวกรอง",
+    "filterCategories": "หมวดหมู่",
+    "filterBrands": "แบรนด์",
+    "sortBy": "เรียงตาม",
+    "sortFeatured": "แนะนำ",
+    "sortLatest": "ล่าสุด",
+    "title": "หมวดหมู่"
+  },
+  "product": {
+    "addToCart": "เพิ่มลงตะกร้า",
+    "buyNow": "ซื้อเลย",
+    "outOfStock": "สินค้าหมด",
+    "inStockCount": "มีสินค้า · {count}",
+    "temporarilyOutOfStock": "สินค้าหมดชั่วคราว",
+    "selectSku": "กรุณาเลือกตัวเลือกสินค้า",
+    "description": "รายละเอียดสินค้า",
+    "price": "ราคา",
+    "priceFrom": "เริ่มต้น",
+    "viewDetail": "ดูรายละเอียด",
+    "notFound": "ไม่พบสินค้า",
+    "selectAttribute": "กรุณาเลือก",
+    "skuUnavailable": "ตัวเลือกนี้ไม่พร้อมจำหน่าย",
+    "currencyCny": "¥",
+    "serviceAuthentic": "รับประกันของแท้",
+    "serviceReturn": "คืนสินค้าได้ภายใน 7 วันโดยไม่มีเงื่อนไข",
+    "serviceShipping": "จัดส่งรวดเร็ว"
+  },
+  "loading": "กำลังโหลด…",
+  "cart": {
+    "title": "ตะกร้าสินค้า",
+    "subtitle": "จัดการรายการที่คุณต้องการชำระเงิน"
+  },
+  "wishlist": {
+    "title": "รายการโปรดของฉัน",
+    "subtitle": "จัดการสินค้าที่คุณบันทึกไว้",
+    "empty": "คุณยังไม่ได้บันทึกสินค้าใดๆ",
+    "table": {
+      "product": "สินค้า",
+      "createdAt": "บันทึกเมื่อ",
+      "action": "การดำเนินการ"
+    },
+    "errors": {
+      "removeFailed": "ลบออกจากรายการโปรดไม่สำเร็จ กรุณาลองใหม่อีกครั้งในภายหลัง"
+    },
+    "totalCount": "{count} รายการ"
+  },
+  "productRating": {
+    "average": "คะแนนเฉลี่ย",
+    "count": "จำนวนการให้คะแนน",
+    "noRating": "ยังไม่มีคะแนน",
+    "selectRating": "เลือกคะแนน",
+    "aiSummary": "สรุปรีวิวโดย AI",
+    "aiSummaryEmpty": ""
+  },
+  "coupons": {
+    "title": "ศูนย์คูปอง",
+    "myPoints": "คะแนนของฉัน",
+    "empty": "ไม่มีคูปองที่ใช้ได้",
+    "off": "ส่วนลด",
+    "validUntil": "ใช้ได้ถึง",
+    "redeemed": "แลกแล้ว",
+    "exchange": "{points} คะแนน",
+    "exchanging": "กำลังแลก…",
+    "exchangeSuccess": "แลกสำเร็จ! เพิ่มคูปองแล้ว",
+    "exchangeFailed": "แลกไม่สำเร็จ"
+  },
+  "checkout": {
+    "title": "ชำระเงิน",
+    "subtitle": "ยืนยันข้อมูลการจัดส่งและสั่งซื้อสินค้า"
+  },
+  "orderStatus": {
+    "status_unspecified": "ไม่ทราบ",
+    "pending_payment": "รอการชำระเงิน",
+    "paid": "ชำระแล้ว",
+    "cancelled": "ยกเลิกแล้ว",
+    "fulfilled": "จัดส่งแล้ว",
+    "closed": "ปิดคำสั่งซื้อ"
+  },
+  "promotion": {
+    "specialPriceTag": "ราคาพิเศษ",
+    "fullReductionTag": "ซื้อครบ {threshold} ลด {reduction}"
+  },
+  "orders": {
+    "title": "คำสั่งซื้อของฉัน"
+  },
+  "mall": {
+    "seckill": {
+      "tag": "แฟลชเซลล์"
+    }
+  },
+  "points": {
+    "title": "คะแนนของฉัน",
+    "reason": "รายละเอียดคะแนน",
+    "checkIn": "เช็คอิน",
+    "checkedIn": "เช็คอินแล้ว",
+    "checkInSuccess": "เช็คอินสำเร็จ +{awarded} คะแนน",
+    "alreadyCheckedIn": "เช็คอินวันนี้แล้ว",
+    "checkInFailed": "เช็คอินไม่สำเร็จ กรุณาลองใหม่",
+    "consecutiveDays": "ต่อเนื่อง {days} วัน"
+  },
+  "seckill": {
+    "tag": "แฟลชเซลล์"
+  },
+  "groupon": {
+    "tag": "ซื้อแบบกลุ่ม",
+    "tagSize": "ครบ {size} คน"
+  },
+  "tab": {
+    "home": "หน้าแรก",
+    "category": "หมวดหมู่",
+    "cart": "ตะกร้า",
+    "mine": "ฉัน"
+  },
+  "profile": {
+    "subtitle": "จัดการโปรไฟล์ คะแนน และทางลัดของคุณ",
+    "pointsHint": "แลกคะแนนเป็นคูปองส่วนลด",
+    "goRedeem": "แลกเลย",
+    "quickServices": "บริการด่วน",
+    "pointsLedger": "ประวัติคะแนน",
+    "recentCount": "ล่าสุด {count}",
+    "emptyLedger": "ยังไม่มีประวัติคะแนน"
+  }
+}

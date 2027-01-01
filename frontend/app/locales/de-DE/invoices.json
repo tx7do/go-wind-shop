@@ -1,0 +1,18 @@
+{
+  "title": "Meine Rechnungen",
+  "subtitle": "Sehen Sie die für Ihre Bestellungen ausgestellten Rechnungen ein",
+  "empty": "Sie haben keine Rechnungen.",
+  "table": {
+    "id": "Rechnungs-ID",
+    "invoiceNumber": "Rechnungsnummer",
+    "invoiceType": "Typ",
+    "amount": "Betrag",
+    "createdAt": "Ausgestellt am"
+  },
+  "invoiceType": {
+    "vat_general": "Allgemein",
+    "vat_special": "Spezial",
+    "electronic": "Elektronisch",
+    "unspecified": "Unbekannt"
+  }
+}

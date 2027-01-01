@@ -1,0 +1,18 @@
+{
+  "title": "فواتيري",
+  "subtitle": "مراجعة الفواتير الصادرة لطلباتك",
+  "empty": "لا توجد لديك سجلات فواتير.",
+  "table": {
+    "id": "رقم الفاتورة",
+    "invoiceNumber": "الرقم التسلسلي للفاتورة",
+    "invoiceType": "النوع",
+    "amount": "المبلغ",
+    "createdAt": "تاريخ الإصدار"
+  },
+  "invoiceType": {
+    "vat_general": "عامة",
+    "vat_special": "خاصة",
+    "electronic": "إلكترونية",
+    "unspecified": "غير معروف"
+  }
+}

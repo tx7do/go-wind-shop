@@ -1,0 +1,18 @@
+{
+  "sectionTitle": "Comentarios",
+  "empty": "Aún no hay comentarios. Sé el primero en compartir tu opinión.",
+  "author": "Usuario",
+  "reply": "Responder",
+  "replyPlaceholder": "Escribe una respuesta...",
+  "postPlaceholder": "Comparte tu opinión sobre este producto...",
+  "submit": "Publicar",
+  "pendingApproval": "Tu comentario se ha enviado y está pendiente de revisión.",
+  "loginToPost": "Inicia sesión para publicar un comentario.",
+  "filterAll": "Todos",
+  "filterPositive": "Positivas",
+  "filterNegative": "Críticas",
+  "emptyFiltered": "Ninguna reseña coincide con este filtro",
+  "replyTag": "Respuesta",
+  "loadMore": "Cargar más reseñas ({count} restantes)",
+  "collapse": "Contraer reseñas"
+}

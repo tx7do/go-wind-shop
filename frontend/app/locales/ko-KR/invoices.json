@@ -1,0 +1,18 @@
+{
+  "title": "내 영수증/계산서",
+  "subtitle": "주문별로 발행된 영수증 및 계산서를 확인하세요",
+  "empty": "발행된 영수증 내역이 없습니다.",
+  "table": {
+    "id": "계산서 ID",
+    "invoiceNumber": "계산서 번호",
+    "invoiceType": "유형",
+    "amount": "금액",
+    "createdAt": "발행일"
+  },
+  "invoiceType": {
+    "vat_general": "일반",
+    "vat_special": "전용",
+    "electronic": "전자",
+    "unspecified": "알 수 없음"
+  }
+}

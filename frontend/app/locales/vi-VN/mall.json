@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "Cửa hàng",
+    "subtitle": "Sản phẩm tuyển chọn, trong tầm tay",
+    "featured": "Sản phẩm nổi bật",
+    "categories": "Khám phá danh mục",
+    "heroDescription": "Khám phá những sản phẩm tuyệt vời đa dạng danh mục với trải nghiệm mua sắm tiện lợi.",
+    "promoBanner": {
+      "title": "Ưu đãi độc quyền cho thành viên mới",
+      "subtitle": "Giảm giá cho đơn hàng đầu tiên — nhiều lựa chọn đang chờ bạn",
+      "cta": "Mua ngay"
+    }
+  },
+  "category": {
+    "products": "Sản phẩm trong danh mục này",
+    "empty": "Chưa có sản phẩm nào trong danh mục này.",
+    "notFound": "Không tìm thấy danh mục.",
+    "breadcrumbHome": "Trang chủ",
+    "filters": "Bộ lọc",
+    "filterCategories": "Danh mục",
+    "filterBrands": "Thương hiệu",
+    "sortBy": "Sắp xếp theo",
+    "sortFeatured": "Nổi bật",
+    "sortLatest": "Mới nhất",
+    "title": "Danh mục"
+  },
+  "product": {
+    "addToCart": "Thêm vào giỏ hàng",
+    "buyNow": "Mua ngay",
+    "outOfStock": "Hết hàng",
+    "inStockCount": "Còn hàng · {count}",
+    "temporarilyOutOfStock": "Tạm thời hết hàng",
+    "selectSku": "Vui lòng chọn phân loại hàng",
+    "description": "Mô tả sản phẩm",
+    "price": "Giá",
+    "priceFrom": "Từ",
+    "viewDetail": "Xem chi tiết",
+    "notFound": "Không tìm thấy sản phẩm.",
+    "selectAttribute": "Vui lòng chọn",
+    "skuUnavailable": "Phân loại hàng này hiện không khả dụng.",
+    "currencyCny": "¥",
+    "serviceAuthentic": "Đảm bảo chính hãng",
+    "serviceReturn": "Đổi trả trong 7 ngày không cần lý do",
+    "serviceShipping": "Giao hàng nhanh"
+  },
+  "loading": "Đang tải…",
+  "cart": {
+    "title": "Giỏ hàng",
+    "subtitle": "Quản lý các sản phẩm bạn sắp thanh toán"
+  },
+  "wishlist": {
+    "title": "Danh sách yêu thích",
+    "subtitle": "Quản lý các sản phẩm bạn đã lưu",
+    "empty": "Bạn chưa lưu sản phẩm nào.",
+    "table": {
+      "product": "Sản phẩm",
+      "createdAt": "Ngày lưu",
+      "action": "Thao tác"
+    },
+    "errors": {
+      "removeFailed": "Xóa khỏi danh sách yêu thích thất bại. Vui lòng thử lại sau."
+    },
+    "totalCount": "{count} sản phẩm"
+  },
+  "productRating": {
+    "average": "Đánh giá trung bình",
+    "count": "Lượt đánh giá",
+    "noRating": "Chưa có đánh giá",
+    "selectRating": "Chọn số sao",
+    "aiSummary": "Tóm tắt đánh giá bằng AI",
+    "aiSummaryEmpty": ""
+  },
+  "coupons": {
+    "title": "Trung tâm phiếu giảm giá",
+    "myPoints": "Điểm của tôi",
+    "empty": "Hiện chưa có phiếu giảm giá nào",
+    "off": "GIẢM",
+    "validUntil": "Có hiệu lực đến",
+    "redeemed": "Đã đổi",
+    "exchange": "{points} điểm",
+    "exchanging": "Đang đổi…",
+    "exchangeSuccess": "Đổi thành công! Đã thêm phiếu giảm giá",
+    "exchangeFailed": "Đổi thất bại"
+  },
+  "checkout": {
+    "title": "Thanh toán",
+    "subtitle": "Xác nhận thông tin giao hàng và đặt hàng"
+  },
+  "orderStatus": {
+    "status_unspecified": "Không xác định",
+    "pending_payment": "Chờ thanh toán",
+    "paid": "Đã thanh toán",
+    "cancelled": "Đã hủy",
+    "fulfilled": "Đã giao vận",
+    "closed": "Đã hoàn tất"
+  },
+  "promotion": {
+    "specialPriceTag": "Giá đặc biệt",
+    "fullReductionTag": "Mua {threshold}, giảm {reduction}"
+  },
+  "orders": {
+    "title": "Đơn hàng của tôi"
+  },
+  "mall": {
+    "seckill": {
+      "tag": "Flash Sale"
+    }
+  },
+  "points": {
+    "title": "Điểm của tôi",
+    "reason": "Chi tiết điểm",
+    "checkIn": "Điểm danh",
+    "checkedIn": "Đã điểm danh",
+    "checkInSuccess": "Điểm danh thành công +{awarded} điểm",
+    "alreadyCheckedIn": "Hôm nay bạn đã điểm danh rồi",
+    "checkInFailed": "Điểm danh thất bại, vui lòng thử lại",
+    "consecutiveDays": "Chuỗi {days} ngày"
+  },
+  "seckill": {
+    "tag": "Flash Sale"
+  },
+  "groupon": {
+    "tag": "Mua chung",
+    "tagSize": "Nhóm {size} người"
+  },
+  "tab": {
+    "home": "Trang chủ",
+    "category": "Danh mục",
+    "cart": "Giỏ hàng",
+    "mine": "Cá nhân"
+  },
+  "profile": {
+    "subtitle": "Quản lý hồ sơ, điểm thưởng và lối tắt của bạn",
+    "pointsHint": "Đổi điểm lấy phiếu giảm giá",
+    "goRedeem": "Đổi ngay",
+    "quickServices": "Dịch vụ nhanh",
+    "pointsLedger": "Lịch sử điểm",
+    "recentCount": "Gần nhất {count}",
+    "emptyLedger": "Chưa có lịch sử điểm nào"
+  }
+}

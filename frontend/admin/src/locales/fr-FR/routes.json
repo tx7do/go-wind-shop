@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "Tableau de bord",
+    "analytics": "Analytique",
+    "workspace": "Espace de travail"
+  },
+  "opm": {
+    "moduleName": "Organisation",
+    "orgUnit": "Unités org.",
+    "position": "Postes",
+    "user": "Utilisateurs",
+    "userDetail": "Détail utilisateur"
+  },
+  "permission": {
+    "moduleName": "Permissions",
+    "code": "Codes de permission",
+    "role": "Rôles",
+    "menu": "Menus",
+    "api": "APIs"
+  },
+  "internalMessage": {
+    "moduleName": "Messages",
+    "internalMessage": "Messages",
+    "internalMessageCategory": "Catégories"
+  },
+  "log": {
+    "moduleName": "Journaux d'audit",
+    "loginAuditLog": "Journaux de connexion",
+    "apiAuditLog": "Journaux API",
+    "operationAuditLog": "Journaux d'opérations",
+    "dataAccessAuditLog": "Accès aux données",
+    "permissionAuditLog": "Journaux de permissions",
+    "policyEvaluationLog": "Évaluation des politiques",
+    "redisCacheMonitor": "Moniteur Redis"
+  },
+  "ai": {
+    "moduleName": "Assistant IA",
+    "agents": "Applications Agent",
+    "chat": "Assistant IA",
+    "providers": "Fournisseurs IA",
+    "knowledge": "Bases de connaissances",
+    "query": "Requête IA",
+    "usage": "Utilisation"
+  },
+  "system": {
+    "moduleName": "Système",
+    "dict": "Dictionnaires",
+    "file": "Fichiers",
+    "task": "Tâches",
+    "loginPolicy": "Politique de connexion",
+    "language": "Langues",
+    "onlineSessions": "Utilisateurs en ligne",
+    "serverMonitor": "Moniteur serveur",
+    "scripts": "Scripts",
+    "config": "Configurations",
+    "accessKeys": "Identifiants API",
+    "monitorAlerts": "Alertes",
+    "backupArchives": "Sauvegardes"
+  },
+  "notification": {
+    "moduleName": "Notifications",
+    "channels": "Canaux",
+    "rules": "Règles de routage",
+    "deliveries": "Livraisons",
+    "templates": "Modèles"
+  },
+  "tenant": {
+    "moduleName": "Locataires",
+    "member": "Liste des locataires",
+    "plan": "Plans"
+  },
+  "profile": {
+    "settings": "Profil",
+    "internalMessage": "Messages"
+  },
+  "mall": {
+    "moduleName": "Catalogue",
+    "category": "Catégories",
+    "brand": "Marques",
+    "product": "Produits",
+    "productCreate": "Créer un produit",
+    "productEdit": "Modifier le produit",
+    "productAttribute": "Attributs",
+    "productAttributeValue": "Valeurs d'attribut",
+    "sku": "SKUs",
+    "comment": "Avis"
+  },
+  "trade": {
+    "moduleName": "Commerce",
+    "orderFulfillment": "Exécution",
+    "paymentFinance": "Finance",
+    "marketingMember": "Marketing",
+    "inventoryLogistics": "Inventaire",
+    "order": "Commandes",
+    "paymentTransaction": "Transactions",
+    "refund": "Remboursements",
+    "financeOverview": "Aperçu financier",
+    "shipment": "Expéditions",
+    "shippingRate": "Tarifs de livraison",
+    "taxRate": "Taux de taxe",
+    "couponTemplate": "Modèles de coupons",
+    "userCoupon": "Coupons utilisateurs",
+    "invoice": "Factures",
+    "lowStock": "Stock faible",
+    "stockAlert": "Alertes de stock",
+    "promotion": "Promotions",
+    "paymentChannel": "Canaux de paiement",
+    "seckill": "Ventes flash",
+    "pointsLedger": "Journal des points",
+    "groupon": "Achats groupés",
+    "memberTier": "Niveaux de membre",
+    "stockOpLog": "Journaux de stock"
+  }
+}

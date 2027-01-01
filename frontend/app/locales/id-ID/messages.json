@@ -1,0 +1,36 @@
+{
+  "title": "Pesan saya",
+  "subtitle": "Lihat notifikasi dalam aplikasi Anda",
+  "empty": "Tidak ada pesan.",
+  "markRead": "Tandai dibaca",
+  "delete": "Hapus",
+  "viewDetail": "Lihat detail",
+  "unread": "Belum dibaca {count}",
+  "status": {
+    "sent": "Belum dibaca",
+    "received": "Belum dibaca",
+    "read": "Dibaca",
+    "revoked": "Ditarik",
+    "deleted": "Dihapus"
+  },
+  "confirm": {
+    "delete": "Hapus pesan ini?"
+  },
+  "result": {
+    "markedRead": "Ditandai sudah dibaca.",
+    "deleted": "Pesan dihapus."
+  },
+  "errors": {
+    "markReadFailed": "Gagal menandai sudah dibaca. Silakan coba lagi nanti.",
+    "deleteFailed": "Gagal menghapus. Silakan coba lagi nanti."
+  },
+  "filterAll": "Semua",
+  "filterUnread": "Belum dibaca",
+  "filterRead": "Dibaca",
+  "markAllRead": "Tandai semua dibaca",
+  "emptyUnread": "Tidak ada pesan belum dibaca",
+  "unreadAria": "Belum dibaca",
+  "markReadShort": "Dibaca",
+  "loadMore": "Muat pesan lainnya ({count} tersisa)",
+  "collapse": "Ciutkan pesan"
+}

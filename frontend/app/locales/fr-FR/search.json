@@ -1,0 +1,10 @@
+{
+  "title": "Résultats de recherche",
+  "resultFor": "Résultats de recherche pour « {q} »",
+  "empty": "Aucun produit ne correspond à « {q} ».",
+  "resultCount": "{count} produits trouvés",
+  "submitSearch": "Rechercher",
+  "placeholder": "Entrez un mot-clé produit",
+  "aiOptimized": "Mots-clés optimisés par IA",
+  "aiRestore": "Restaurer l'original"
+}

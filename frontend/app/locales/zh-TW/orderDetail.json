@@ -1,0 +1,51 @@
+{
+  "notFound": "找不到此訂單。",
+  "noItems": "此訂單暫無商品項目。",
+  "orderId": "訂單編號",
+  "status": "狀態",
+  "createdAt": "建立時間",
+  "total": "訂單總額",
+  "recipientTitle": "收貨資訊",
+  "recipientName": "收貨人",
+  "recipientPhone": "聯絡電話",
+  "shippingAddress": "收貨地址",
+  "skuId": "SKU",
+  "backToList": "返回訂單列表",
+  "table": {
+    "item": "商品",
+    "unitPrice": "單價",
+    "quantity": "數量",
+    "subtotal": "小計"
+  },
+  "actions": {
+    "title": "訂單操作",
+    "payNow": "立即付款",
+    "cancel": "取消訂單",
+    "confirmReceipt": "確認收貨",
+    "requestRefund": "申請退款"
+  },
+  "confirm": {
+    "cancel": "確認取消此訂單？取消後無法復原。",
+    "confirmReceipt": "確認已收到商品？確認後訂單將完成。",
+    "requestRefund": "確認對此訂單申請退款？",
+    "requestRefundReason": "請輸入退款原因（選填，將提交給商家審核）："
+  },
+  "result": {
+    "cancelled": "訂單已取消。",
+    "confirmed": "已確認收貨。",
+    "refundRequested": "退款申請已送出。",
+    "paid": "付款完成。"
+  },
+  "errors": {
+    "cancelFailed": "取消訂單失敗，請稍後再試。",
+    "confirmFailed": "確認收貨失敗，請稍後再試。",
+    "refundFailed": "申請退款失敗，請稍後再試。",
+    "payFailed": "付款失敗，請稍後再試。",
+    "noTransaction": "找不到付款紀錄，無法申請退款。"
+  },
+  "title": "訂單詳情",
+  "orderNoDesc": "訂單編號 #{id}",
+  "itemCount": "共 {count} 項",
+  "subtotal": "商品小計",
+  "discount": "優惠折抵"
+}

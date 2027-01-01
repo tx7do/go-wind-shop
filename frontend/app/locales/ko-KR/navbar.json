@@ -1,0 +1,39 @@
+{
+  "top": {
+    "home": "홈",
+    "mine": "마이",
+    "about": "소개",
+    "search_placeholder": "검색어를 입력하세요",
+    "dark_mode": "다크",
+    "light_mode": "라이트",
+    "system_mode": "시스템",
+    "language": "언어"
+  },
+  "user": {
+    "register": "회원가입",
+    "login": "로그인"
+  },
+  "theme": {
+    "title": "테마",
+    "dark": "다크",
+    "light": "라이트",
+    "system": "시스템"
+  },
+  "language": {
+    "title": "언어",
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "en-US": "English",
+    "ja-JP": "日本語",
+    "ko-KR": "한국어",
+    "es-ES": "Español",
+    "fr-FR": "Français",
+    "ar-SA": "العربية",
+    "de-DE": "Deutsch",
+    "pt-BR": "Português",
+    "ru-RU": "Русский",
+    "vi-VN": "Tiếng Việt",
+    "th-TH": "ไทย",
+    "id-ID": "Bahasa Indonesia"
+  }
+}

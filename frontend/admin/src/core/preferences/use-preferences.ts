@@ -1,8 +1,19 @@
 import { computed } from "vue";
 
 import zhCn from "element-plus/es/locale/lang/zh-cn";
+import zhTw from "element-plus/es/locale/lang/zh-tw";
 import en from "element-plus/es/locale/lang/en";
 import ja from "element-plus/es/locale/lang/ja";
+import ko from "element-plus/es/locale/lang/ko";
+import es from "element-plus/es/locale/lang/es";
+import fr from "element-plus/es/locale/lang/fr";
+import ar from "element-plus/es/locale/lang/ar";
+import de from "element-plus/es/locale/lang/de";
+import ptBr from "element-plus/es/locale/lang/pt-br";
+import ru from "element-plus/es/locale/lang/ru";
+import vi from "element-plus/es/locale/lang/vi";
+import th from "element-plus/es/locale/lang/th";
+import id from "element-plus/es/locale/lang/id";
 
 import { preferencesManager } from "./preferences";
 import { isDarkTheme } from "./update-css-variables";
@@ -46,8 +57,19 @@ function usePreferences() {
   // Element Plus 语言包映射
   const elementPlusLocales: Record<string, any> = {
     "zh-cn": zhCn,
+    "zh-tw": zhTw,
     "en-us": en,
     "ja-jp": ja,
+    "ko-kr": ko,
+    "es-es": es,
+    "fr-fr": fr,
+    "ar-sa": ar,
+    "de-de": de,
+    "pt-br": ptBr,
+    "ru-ru": ru,
+    "vi-vn": vi,
+    "th-th": th,
+    "id-id": id,
   };
 
   /**

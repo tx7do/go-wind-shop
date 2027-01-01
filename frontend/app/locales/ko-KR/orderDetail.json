@@ -1,0 +1,51 @@
+{
+  "notFound": "주문을 찾을 수 없습니다.",
+  "noItems": "이 주문에 포함된 상품이 없습니다.",
+  "orderId": "주문 ID",
+  "status": "상태",
+  "createdAt": "주문일시",
+  "total": "주문 합계",
+  "recipientTitle": "배송 정보",
+  "recipientName": "받는 분",
+  "recipientPhone": "연락처",
+  "shippingAddress": "배송 주소",
+  "skuId": "SKU",
+  "backToList": "주문 목록으로 돌아가기",
+  "table": {
+    "item": "상품",
+    "unitPrice": "단가",
+    "quantity": "수량",
+    "subtotal": "소계"
+  },
+  "actions": {
+    "title": "주문 작업",
+    "payNow": "지금 결제",
+    "cancel": "주문 취소",
+    "confirmReceipt": "수령 확인",
+    "requestRefund": "환불 요청"
+  },
+  "confirm": {
+    "cancel": "이 주문을 취소하시겠습니까? 취소 후에는 되돌릴 수 없습니다.",
+    "confirmReceipt": "상품을 정상적으로 수령하셨습니까? 확인 시 주문이 완료됩니다.",
+    "requestRefund": "이 주문에 대한 환불을 요청하시겠습니까?",
+    "requestRefundReason": "환불 사유 (선택 사항, 판매자에게 전달됩니다):"
+  },
+  "result": {
+    "cancelled": "주문이 취소되었습니다.",
+    "confirmed": "수령이 확인되었습니다.",
+    "refundRequested": "환불 요청이 접수되었습니다.",
+    "paid": "결제가 완료되었습니다."
+  },
+  "errors": {
+    "cancelFailed": "주문 취소에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "confirmFailed": "수령 확인에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "refundFailed": "환불 요청에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "payFailed": "결제에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "noTransaction": "결제 거래 내역을 찾을 수 없어 환불을 요청할 수 없습니다."
+  },
+  "title": "주문 상세",
+  "orderNoDesc": "주문 #{id}",
+  "itemCount": "{count}개 상품",
+  "subtotal": "소계",
+  "discount": "할인"
+}

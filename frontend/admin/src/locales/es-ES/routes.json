@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "Panel",
+    "analytics": "Analítica",
+    "workspace": "Área de trabajo"
+  },
+  "opm": {
+    "moduleName": "Organización",
+    "orgUnit": "Unidades org.",
+    "position": "Puestos",
+    "user": "Usuarios",
+    "userDetail": "Detalle de usuario"
+  },
+  "permission": {
+    "moduleName": "Permisos",
+    "code": "Códigos de permiso",
+    "role": "Roles",
+    "menu": "Menús",
+    "api": "APIs"
+  },
+  "internalMessage": {
+    "moduleName": "Mensajes",
+    "internalMessage": "Mensajes",
+    "internalMessageCategory": "Categorías"
+  },
+  "log": {
+    "moduleName": "Auditoría",
+    "loginAuditLog": "Logs de acceso",
+    "apiAuditLog": "Logs de API",
+    "operationAuditLog": "Logs de operación",
+    "dataAccessAuditLog": "Logs de datos",
+    "permissionAuditLog": "Logs de permisos",
+    "policyEvaluationLog": "Evaluación de políticas",
+    "redisCacheMonitor": "Monitor Redis"
+  },
+  "ai": {
+    "moduleName": "Asistente IA",
+    "agents": "Agentes",
+    "chat": "Asistente IA",
+    "providers": "Proveedores IA",
+    "knowledge": "Bases de conocimiento",
+    "query": "Consulta IA",
+    "usage": "Uso"
+  },
+  "system": {
+    "moduleName": "Sistema",
+    "dict": "Diccionarios",
+    "file": "Archivos",
+    "task": "Tareas",
+    "loginPolicy": "Política de acceso",
+    "language": "Idiomas",
+    "onlineSessions": "Usuarios en línea",
+    "serverMonitor": "Monitor del servidor",
+    "scripts": "Scripts",
+    "config": "Configuración",
+    "accessKeys": "Credenciales API",
+    "monitorAlerts": "Alertas",
+    "backupArchives": "Copias de seguridad"
+  },
+  "notification": {
+    "moduleName": "Notificaciones",
+    "channels": "Canales",
+    "rules": "Reglas de enrutamiento",
+    "deliveries": "Entregas",
+    "templates": "Plantillas"
+  },
+  "tenant": {
+    "moduleName": "Inquilinos",
+    "member": "Lista de inquilinos",
+    "plan": "Planes"
+  },
+  "profile": {
+    "settings": "Perfil",
+    "internalMessage": "Mensajes"
+  },
+  "mall": {
+    "moduleName": "Catálogo",
+    "category": "Categorías",
+    "brand": "Marcas",
+    "product": "Productos",
+    "productCreate": "Crear producto",
+    "productEdit": "Editar producto",
+    "productAttribute": "Atributos",
+    "productAttributeValue": "Valores de atributo",
+    "sku": "SKUs",
+    "comment": "Reseñas"
+  },
+  "trade": {
+    "moduleName": "Comercio",
+    "orderFulfillment": "Cumplimiento",
+    "paymentFinance": "Finanzas",
+    "marketingMember": "Marketing",
+    "inventoryLogistics": "Inventario",
+    "order": "Pedidos",
+    "paymentTransaction": "Transacciones",
+    "refund": "Reembolsos",
+    "financeOverview": "Resumen financiero",
+    "shipment": "Envíos",
+    "shippingRate": "Tarifas de envío",
+    "taxRate": "Impuestos",
+    "couponTemplate": "Plantillas de cupones",
+    "userCoupon": "Cupones de usuario",
+    "invoice": "Facturas",
+    "lowStock": "Stock bajo",
+    "stockAlert": "Alertas de stock",
+    "promotion": "Promociones",
+    "paymentChannel": "Canales de pago",
+    "seckill": "Ventas flash",
+    "pointsLedger": "Libro de puntos",
+    "groupon": "Compras grupales",
+    "memberTier": "Niveles de miembro",
+    "stockOpLog": "Logs de stock"
+  }
+}

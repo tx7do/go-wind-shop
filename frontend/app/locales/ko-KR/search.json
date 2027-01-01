@@ -1,0 +1,10 @@
+{
+  "title": "검색 결과",
+  "resultFor": "“{q}” 검색 결과",
+  "empty": "“{q}”와(과) 일치하는 상품이 없습니다.",
+  "resultCount": "상품 {count}개 검색됨",
+  "submitSearch": "검색",
+  "placeholder": "상품 키워드를 입력하세요",
+  "aiOptimized": "AI 최적화 키워드",
+  "aiRestore": "원본으로 복원"
+}

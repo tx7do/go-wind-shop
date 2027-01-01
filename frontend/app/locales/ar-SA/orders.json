@@ -1,0 +1,23 @@
+{
+  "empty": "ليس لديك أي طلبات بعد.",
+  "emptyFiltered": "لا توجد طلبات بهذه الحالة.",
+  "detail": "التفاصيل",
+  "filter": {
+    "all": "الكل",
+    "pending_payment": "غير مدفوع",
+    "paid": "بانتظار الشحن",
+    "fulfilled": "بانتظار الاستلام",
+    "closed": "مكتمل",
+    "cancelled": "ملغى"
+  },
+  "table": {
+    "id": "الطلب",
+    "status": "الحالة",
+    "total": "الإجمالي",
+    "createdAt": "تاريخ الإنشاء",
+    "action": "إجراء"
+  },
+  "title": "طلباتي",
+  "subtitle": "عرض سجل طلباتك الكامل",
+  "totalCount": "{count} طلبات"
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Mes factures",
+  "subtitle": "Consultez les factures émises pour vos commandes",
+  "empty": "Vous n'avez aucun enregistrement de facture.",
+  "table": {
+    "id": "ID facture",
+    "invoiceNumber": "Numéro de facture",
+    "invoiceType": "Type",
+    "amount": "Montant",
+    "createdAt": "Émise le"
+  },
+  "invoiceType": {
+    "vat_general": "Ordinaire",
+    "vat_special": "Spéciale",
+    "electronic": "Électronique",
+    "unspecified": "Inconnu"
+  }
+}

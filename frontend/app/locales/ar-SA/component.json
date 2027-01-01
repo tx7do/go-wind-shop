@@ -1,0 +1,19 @@
+{
+  "editor": {
+    "markdown": "Markdown",
+    "richtext": "نص منسق",
+    "richText": "نص منسق",
+    "html": "HTML",
+    "code": "شيفرة برمجية",
+    "json": "JSON",
+    "text": "نص عادي",
+    "edit": "تحرير",
+    "preview": "معاينة"
+  },
+  "viewer": {
+    "title": "عارض المحتوى"
+  },
+  "productPlaceholder": {
+    "ariaLabel": "رسم توضيحي مؤقت للمنتج"
+  }
+}

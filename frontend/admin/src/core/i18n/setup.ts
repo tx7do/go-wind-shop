@@ -27,7 +27,12 @@ let loadMessages: LoadMessageFn = async () => ({});
 function setI18nLanguage(locale: Locale) {
   i18n.global.locale.value = locale;
 
-  document?.querySelector("html")?.setAttribute("lang", locale);
+  const htmlEl = document?.querySelector("html");
+  if (htmlEl) {
+    htmlEl.setAttribute("lang", locale);
+    const dir = locale === "ar-SA" || locale.toLowerCase().startsWith("ar") ? "rtl" : "ltr";
+    htmlEl.setAttribute("dir", dir);
+  }
 }
 
 async function setupI18n(app: App, options: LocaleSetupOptions = {}) {

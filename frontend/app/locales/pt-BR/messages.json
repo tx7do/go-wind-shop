@@ -1,0 +1,36 @@
+{
+  "title": "Minhas mensagens",
+  "subtitle": "Veja suas notificações no aplicativo",
+  "empty": "Nenhuma mensagem.",
+  "markRead": "Marcar como lida",
+  "delete": "Excluir",
+  "viewDetail": "Ver detalhes",
+  "unread": "Não lidas: {count}",
+  "status": {
+    "sent": "Não lida",
+    "received": "Não lida",
+    "read": "Lida",
+    "revoked": "Revogada",
+    "deleted": "Excluída"
+  },
+  "confirm": {
+    "delete": "Excluir esta mensagem?"
+  },
+  "result": {
+    "markedRead": "Marcada como lida.",
+    "deleted": "Mensagem excluída."
+  },
+  "errors": {
+    "markReadFailed": "Falha ao marcar como lida. Tente novamente mais tarde.",
+    "deleteFailed": "Falha ao excluir. Tente novamente mais tarde."
+  },
+  "filterAll": "Todas",
+  "filterUnread": "Não lidas",
+  "filterRead": "Lidas",
+  "markAllRead": "Marcar todas como lidas",
+  "emptyUnread": "Nenhuma mensagem não lida",
+  "unreadAria": "Não lida",
+  "markReadShort": "Lida",
+  "loadMore": "Carregar mais mensagens ({count} restantes)",
+  "collapse": "Recolher mensagens"
+}

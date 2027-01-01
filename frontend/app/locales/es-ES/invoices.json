@@ -1,0 +1,18 @@
+{
+  "title": "Mis facturas",
+  "subtitle": "Consulta las facturas emitidas para tus pedidos",
+  "empty": "No tienes registros de facturas.",
+  "table": {
+    "id": "ID de factura",
+    "invoiceNumber": "Número de factura",
+    "invoiceType": "Tipo",
+    "amount": "Importe",
+    "createdAt": "Emitida"
+  },
+  "invoiceType": {
+    "vat_general": "General",
+    "vat_special": "Especial",
+    "electronic": "Electrónica",
+    "unspecified": "Desconocido"
+  }
+}

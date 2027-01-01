@@ -1,0 +1,32 @@
+{
+  "about": {
+    "title": "Sobre nosotros",
+    "description": "Conoce al equipo y la misión de WindShop",
+    "item1": "Esta página está en construcción. Contacta con atención al cliente si tienes alguna pregunta.",
+    "item2": "Pronto completaremos la descripción completa de Sobre nosotros."
+  },
+  "contact": {
+    "title": "Contacto",
+    "description": "Ponte en contacto con WindShop",
+    "item1": "Esta página está en construcción. Contacta con atención al cliente si tienes alguna pregunta.",
+    "item2": "Pronto completaremos la información de contacto."
+  },
+  "disclaimer": {
+    "title": "Aviso legal",
+    "description": "Aviso legal de WindShop",
+    "item1": "Esta página está en construcción. Contacta con atención al cliente si tienes alguna pregunta.",
+    "item2": "Pronto completaremos el contenido del aviso legal."
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "description": "Política de protección de privacidad de WindShop",
+    "item1": "Esta página está en construcción. Contacta con atención al cliente si tienes alguna pregunta.",
+    "item2": "Pronto completaremos el contenido de la política de privacidad."
+  },
+  "terms": {
+    "title": "Términos del servicio",
+    "description": "Términos del servicio de WindShop",
+    "item1": "Esta página está en construcción. Contacta con atención al cliente si tienes alguna pregunta.",
+    "item2": "Pronto completaremos el contenido de los términos del servicio."
+  }
+}

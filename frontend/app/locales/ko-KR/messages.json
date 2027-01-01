@@ -1,0 +1,36 @@
+{
+  "title": "내 메시지",
+  "subtitle": "앱 내 알림 확인",
+  "empty": "메시지가 없습니다.",
+  "markRead": "읽음으로 표시",
+  "delete": "삭제",
+  "viewDetail": "상세 보기",
+  "unread": "읽지 않음 {count}",
+  "status": {
+    "sent": "읽지 않음",
+    "received": "읽지 않음",
+    "read": "읽음",
+    "revoked": "취소됨",
+    "deleted": "삭제됨"
+  },
+  "confirm": {
+    "delete": "이 메시지를 삭제하시겠습니까?"
+  },
+  "result": {
+    "markedRead": "읽음으로 표시되었습니다.",
+    "deleted": "메시지가 삭제되었습니다."
+  },
+  "errors": {
+    "markReadFailed": "읽음 표시에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "deleteFailed": "삭제에 실패했습니다. 잠시 후 다시 시도해 주세요."
+  },
+  "filterAll": "전체",
+  "filterUnread": "읽지 않음",
+  "filterRead": "읽음",
+  "markAllRead": "모두 읽음으로 표시",
+  "emptyUnread": "읽지 않은 메시지가 없습니다",
+  "unreadAria": "읽지 않음",
+  "markReadShort": "읽음",
+  "loadMore": "메시지 더 보기 ({count}개 남음)",
+  "collapse": "메시지 접기"
+}

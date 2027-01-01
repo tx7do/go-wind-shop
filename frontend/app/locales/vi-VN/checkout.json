@@ -1,0 +1,63 @@
+{
+  "recipientTitle": "Thông tin giao hàng",
+  "recipientDesc": "Vui lòng cung cấp thông tin giao hàng chính xác để đơn hàng được giao đến bạn.",
+  "recipientName": "Tên người nhận",
+  "recipientNamePlaceholder": "Nhập tên người nhận",
+  "recipientPhone": "Số điện thoại người nhận",
+  "recipientPhonePlaceholder": "Nhập số điện thoại người nhận",
+  "shippingAddress": "Địa chỉ giao hàng",
+  "shippingAddressPlaceholder": "Nhập đầy đủ địa chỉ giao hàng",
+  "summary": "Tóm tắt đơn hàng",
+  "placeOrder": "Đặt hàng",
+  "orderCreated": "Đã tạo đơn hàng.",
+  "paymentSuccess": "Thanh toán thành công.",
+  "disclaimer": "Khi đặt hàng, bạn đồng ý với các điều khoản của sàn thương mại.",
+  "errors": {
+    "invalidForm": "Vui lòng điền đầy đủ thông tin giao hàng.",
+    "emptyCart": "Giỏ hàng trống; không thể đặt hàng.",
+    "orderFailed": "Đặt hàng thất bại. Vui lòng thử lại sau.",
+    "paymentFailed": "Thanh toán thất bại. Vui lòng thử lại sau.",
+    "noChannel": "Vui lòng chọn phương thức thanh toán trước."
+  },
+  "steps": {
+    "cart": "Giỏ hàng",
+    "confirm": "Xác nhận đơn hàng",
+    "pay": "Thanh toán trực tuyến",
+    "done": "Hoàn tất"
+  },
+  "useSavedAddress": "Chọn từ sổ địa chỉ",
+  "noSavedAddress": "Chưa có địa chỉ đã lưu. Hãy thêm trong Hồ sơ cá nhân - Địa chỉ giao hàng.",
+  "couponLabel": "Phiếu giảm giá",
+  "couponPlaceholder": "Chọn phiếu giảm giá",
+  "couponNone": "Không dùng phiếu giảm giá",
+  "couponItem": "Phiếu giảm giá {id}",
+  "discount": "Giảm giá",
+  "promotion": "Khuyến mãi",
+  "payChannels": {
+    "label": "Phương thức thanh toán",
+    "mock": "Thanh toán mô phỏng (demo)",
+    "wechat": "WeChat Pay",
+    "alipay": "Alipay",
+    "sandboxBadge": "Sandbox",
+    "empty": "Hiện chưa có kênh thanh toán trực tuyến nào. Vui lòng liên hệ bộ phận hỗ trợ.",
+    "wechatH5": "WeChat Pay H5 (di động)"
+  },
+  "payDialog": {
+    "title": "Thanh toán",
+    "qrHint": "Quét mã QR bằng WeChat để thanh toán",
+    "qrAlt": "Mã QR WeChat Pay",
+    "redirectHint": "Trang thanh toán Alipay đã mở trong cửa sổ mới. Trang này sẽ tự động cập nhật sau khi thanh toán.",
+    "reopenPayPage": "Mở lại trang thanh toán",
+    "mockHint": "Đây là kênh mô phỏng — không phát sinh giao dịch tiền thật. Nhấn bên dưới để mô phỏng thanh toán thành công.",
+    "mockConfirm": "Mô phỏng thanh toán thành công",
+    "polling": "Đang chờ kết quả thanh toán…",
+    "payLater": "Thanh toán sau",
+    "laterHint": "Đơn hàng đã được lưu. Bạn có thể thanh toán sau trong mục \"Đơn hàng của tôi\".",
+    "timeout": "Hết thời gian chờ thanh toán. Đơn hàng vẫn ở trạng thái chờ; bạn có thể thanh toán sau.",
+    "failed": "Thanh toán chưa hoàn tất. Vui lòng thử lại."
+  },
+  "manageAddresses": "Quản lý địa chỉ",
+  "subtotal": "Tạm tính",
+  "amountDue": "Số tiền phải trả",
+  "orderNo": "Đơn hàng #{id}"
+}

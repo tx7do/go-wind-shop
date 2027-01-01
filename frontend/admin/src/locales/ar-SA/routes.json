@@ -1,0 +1,114 @@
+{
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "analytics": "التحليلات",
+    "workspace": "مساحة العمل"
+  },
+  "opm": {
+    "moduleName": "التنظيم",
+    "orgUnit": "الوحدات التنظيمية",
+    "position": "المناصب",
+    "user": "المستخدمون",
+    "userDetail": "تفاصيل المستخدم"
+  },
+  "permission": {
+    "moduleName": "الصلاحيات",
+    "code": "رموز الصلاحيات",
+    "role": "الأدوار",
+    "menu": "القوائم",
+    "api": "واجهات API"
+  },
+  "internalMessage": {
+    "moduleName": "الرسائل",
+    "internalMessage": "الرسائل",
+    "internalMessageCategory": "الفئات"
+  },
+  "log": {
+    "moduleName": "سجلات التدقيق",
+    "loginAuditLog": "سجلات الدخول",
+    "apiAuditLog": "سجلات API",
+    "operationAuditLog": "سجلات العمليات",
+    "dataAccessAuditLog": "سجلات الوصول للبيانات",
+    "permissionAuditLog": "سجلات الصلاحيات",
+    "policyEvaluationLog": "سجلات تقييم السياسات",
+    "redisCacheMonitor": "مراقبة Redis"
+  },
+  "ai": {
+    "moduleName": "مساعد الذكاء الاصطناعي",
+    "agents": "تطبيقات الوكيل",
+    "chat": "مساعد AI",
+    "providers": "مزودو AI",
+    "knowledge": "قواعد المعرفة",
+    "query": "استعلام AI",
+    "usage": "الاستخدام"
+  },
+  "system": {
+    "moduleName": "النظام",
+    "dict": "القواميس",
+    "file": "الملفات",
+    "task": "المهام",
+    "loginPolicy": "سياسة الدخول",
+    "language": "اللغات",
+    "onlineSessions": "المستخدمون المتصلون",
+    "serverMonitor": "مراقبة الخادم",
+    "scripts": "النصوص البرمجية",
+    "config": "الإعدادات",
+    "accessKeys": "بيانات اعتماد API",
+    "monitorAlerts": "تنبيهات المراقبة",
+    "backupArchives": "النسخ الاحتياطية"
+  },
+  "notification": {
+    "moduleName": "الإشعارات",
+    "channels": "القنوات",
+    "rules": "قواعد التوجيه",
+    "deliveries": "التسليمات",
+    "templates": "القوالب"
+  },
+  "tenant": {
+    "moduleName": "المستأجرون",
+    "member": "قائمة المستأجرين",
+    "plan": "الخطط"
+  },
+  "profile": {
+    "settings": "الملف الشخصي",
+    "internalMessage": "الرسائل"
+  },
+  "mall": {
+    "moduleName": "الكتالوج",
+    "category": "الفئات",
+    "brand": "العلامات التجارية",
+    "product": "المنتجات",
+    "productCreate": "إنشاء منتج",
+    "productEdit": "تعديل منتج",
+    "productAttribute": "السمات",
+    "productAttributeValue": "قيم السمات",
+    "sku": "وحدات SKU",
+    "comment": "المراجعات"
+  },
+  "trade": {
+    "moduleName": "التجارة",
+    "orderFulfillment": "التنفيذ",
+    "paymentFinance": "المالية",
+    "marketingMember": "التسويق",
+    "inventoryLogistics": "المخزون",
+    "order": "الطلبات",
+    "paymentTransaction": "المعاملات",
+    "refund": "المبالغ المستردة",
+    "financeOverview": "نظرة عامة مالية",
+    "shipment": "الشحنات",
+    "shippingRate": "أسعار الشحن",
+    "taxRate": "معدلات الضرائب",
+    "couponTemplate": "قوالب القسائم",
+    "userCoupon": "قسائم المستخدمين",
+    "invoice": "الفواتير",
+    "lowStock": "مخزون منخفض",
+    "stockAlert": "تنبيهات المخزون",
+    "promotion": "العروض الترويجية",
+    "paymentChannel": "قنوات الدفع",
+    "seckill": "التخفيضات السريعة",
+    "pointsLedger": "سجل النقاط",
+    "groupon": "الشراء الجماعي",
+    "memberTier": "مستويات العضوية",
+    "stockOpLog": "سجلات المخزون"
+  }
+}

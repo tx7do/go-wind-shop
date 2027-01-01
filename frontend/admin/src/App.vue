@@ -20,8 +20,25 @@ import { APP_PREFIX } from "@/constants";
 import { preferences, usePreferences } from "@/core/preferences";
 import { provideEditorEnv } from "@/components/Editor";
 import { uploadFile } from "@/api/composables/file-transfer";
+import { getLocaleDirection, useDirection } from "@/composables/use-direction";
 
-const { isDark, getElementPlusLocale } = usePreferences();
+const { isDark, getElementPlusLocale, locale: appLocale } = usePreferences();
+const { direction, setDirection } = useDirection();
+
+watch(
+  appLocale,
+  (val) => {
+    setDirection(getLocaleDirection(val));
+  },
+  { immediate: true },
+);
+
+watchEffect(() => {
+  if (typeof document !== "undefined") {
+    document.documentElement.setAttribute("data-theme", isDark.value ? "dark" : "light");
+    document.documentElement.setAttribute("dir", direction.value);
+  }
+});
 
 const isDev = import.meta.env.DEV;
 

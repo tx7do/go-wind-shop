@@ -1,0 +1,51 @@
+{
+  "notFound": "Pesanan tidak ditemukan.",
+  "noItems": "Pesanan ini tidak memiliki item.",
+  "orderId": "ID Pesanan",
+  "status": "Status",
+  "createdAt": "Dibuat",
+  "total": "Total pesanan",
+  "recipientTitle": "Detail pengiriman",
+  "recipientName": "Penerima",
+  "recipientPhone": "Telepon",
+  "shippingAddress": "Alamat",
+  "skuId": "SKU",
+  "backToList": "Kembali ke pesanan",
+  "table": {
+    "item": "Item",
+    "unitPrice": "Harga satuan",
+    "quantity": "Jumlah",
+    "subtotal": "Subtotal"
+  },
+  "actions": {
+    "title": "Aksi pesanan",
+    "payNow": "Bayar sekarang",
+    "cancel": "Batalkan pesanan",
+    "confirmReceipt": "Konfirmasi terima",
+    "requestRefund": "Ajukan pengembalian dana"
+  },
+  "confirm": {
+    "cancel": "Batalkan pesanan ini? Tindakan ini tidak dapat dibatalkan.",
+    "confirmReceipt": "Konfirmasi bahwa Anda telah menerima item? Pesanan akan diselesaikan.",
+    "requestRefund": "Ajukan pengembalian dana untuk pesanan ini?",
+    "requestRefundReason": "Alasan pengembalian dana (opsional, dikirim ke penjual):"
+  },
+  "result": {
+    "cancelled": "Pesanan dibatalkan.",
+    "confirmed": "Penerimaan dikonfirmasi.",
+    "refundRequested": "Permintaan pengembalian dana diajukan.",
+    "paid": "Pembayaran selesai."
+  },
+  "errors": {
+    "cancelFailed": "Gagal membatalkan pesanan. Silakan coba lagi nanti.",
+    "confirmFailed": "Gagal mengonfirmasi penerimaan. Silakan coba lagi nanti.",
+    "refundFailed": "Gagal mengajukan pengembalian dana. Silakan coba lagi nanti.",
+    "payFailed": "Pembayaran gagal. Silakan coba lagi nanti.",
+    "noTransaction": "Transaksi pembayaran tidak ditemukan; pengembalian dana tidak dapat diajukan."
+  },
+  "title": "Detail Pesanan",
+  "orderNoDesc": "Pesanan #{id}",
+  "itemCount": "{count} item",
+  "subtotal": "Subtotal",
+  "discount": "Diskon"
+}

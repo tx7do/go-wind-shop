@@ -1,0 +1,49 @@
+{
+  "title": "عناوين الشحن",
+  "subtitle": "إدارة دفتر العناوين الخاص بك",
+  "empty": "لم تضف أي عنوان شحن بعد.",
+  "add": "إضافة عنوان",
+  "edit": "تعديل",
+  "delete": "حذف",
+  "setDefault": "تعيين كافتراضي",
+  "defaultBadge": "افتراضي",
+  "form": {
+    "titleAdd": "إضافة عنوان شحن",
+    "titleEdit": "تعديل عنوان الشحن",
+    "recipientName": "اسم المستلم",
+    "recipientNamePlaceholder": "أدخل اسم المستلم",
+    "recipientPhone": "رقم هاتف المستلم",
+    "recipientPhonePlaceholder": "أدخل رقم هاتف المستلم",
+    "region": "المنطقة",
+    "regionPlaceholder": "المقاطعة / المدينة / الحي",
+    "detailAddress": "العنوان التفصيلي",
+    "detailAddressPlaceholder": "الشارع، المبنى، الوحدة",
+    "postalCode": "الرمز البريدي",
+    "postalCodePlaceholder": "الرمز البريدي (اختياري)",
+    "tag": "الوسم",
+    "tagPlaceholder": "مثل: المنزل، المكتب، المدرسة (اختياري)",
+    "isDefault": "تعيين كعنوان افتراضي",
+    "save": "حفظ",
+    "cancel": "إلغاء"
+  },
+  "confirm": {
+    "delete": "هل تريد حذف عنوان الشحن هذا؟"
+  },
+  "result": {
+    "created": "تمت إضافة العنوان.",
+    "updated": "تم تحديث العنوان.",
+    "deleted": "تم حذف العنوان.",
+    "defaultSet": "تم تعيينه كعنوان افتراضي."
+  },
+  "errors": {
+    "invalidForm": "يرجى إكمال اسم المستلم ورقم الهاتف والعنوان التفصيلي.",
+    "createFailed": "فشلت إضافة العنوان. يرجى المحاولة مرة أخرى لاحقاً.",
+    "updateFailed": "فشل تحديث العنوان. يرجى المحاولة مرة أخرى لاحقاً.",
+    "deleteFailed": "فشل حذف العنوان. يرجى المحاولة مرة أخرى لاحقاً."
+  },
+  "tagPresets": {
+    "home": "المنزل",
+    "company": "العمل",
+    "school": "المدرسة"
+  }
+}

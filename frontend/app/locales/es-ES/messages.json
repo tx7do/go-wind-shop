@@ -1,0 +1,36 @@
+{
+  "title": "Mis mensajes",
+  "subtitle": "Consulta tus notificaciones en la aplicación",
+  "empty": "No hay mensajes.",
+  "markRead": "Marcar como leído",
+  "delete": "Eliminar",
+  "viewDetail": "Ver detalle",
+  "unread": "Sin leer {count}",
+  "status": {
+    "sent": "Sin leer",
+    "received": "Sin leer",
+    "read": "Leído",
+    "revoked": "Revocado",
+    "deleted": "Eliminado"
+  },
+  "confirm": {
+    "delete": "¿Eliminar este mensaje?"
+  },
+  "result": {
+    "markedRead": "Marcado como leído.",
+    "deleted": "Mensaje eliminado."
+  },
+  "errors": {
+    "markReadFailed": "No se pudo marcar como leído. Inténtalo de nuevo más tarde.",
+    "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo más tarde."
+  },
+  "filterAll": "Todos",
+  "filterUnread": "Sin leer",
+  "filterRead": "Leídos",
+  "markAllRead": "Marcar todo como leído",
+  "emptyUnread": "No hay mensajes sin leer",
+  "unreadAria": "Sin leer",
+  "markReadShort": "Leído",
+  "loadMore": "Cargar más mensajes ({count} restantes)",
+  "collapse": "Contraer mensajes"
+}

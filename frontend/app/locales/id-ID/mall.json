@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "Mal",
+    "subtitle": "Pilihan terbaik dalam jangkauan",
+    "featured": "Produk unggulan",
+    "categories": "Jelajahi kategori",
+    "heroDescription": "Temukan produk hebat lintas kategori dengan pengalaman belanja yang praktis.",
+    "promoBanner": {
+      "title": "Penawaran eksklusif pengguna baru",
+      "subtitle": "Diskon untuk pesanan pertama Anda — pilihan menarik menanti",
+      "cta": "Belanja sekarang"
+    }
+  },
+  "category": {
+    "products": "Produk di kategori ini",
+    "empty": "Belum ada produk di kategori ini.",
+    "notFound": "Kategori tidak ditemukan.",
+    "breadcrumbHome": "Beranda",
+    "filters": "Filter",
+    "filterCategories": "Kategori",
+    "filterBrands": "Merek",
+    "sortBy": "Urutkan",
+    "sortFeatured": "Unggulan",
+    "sortLatest": "Terbaru",
+    "title": "Kategori"
+  },
+  "product": {
+    "addToCart": "Tambah ke keranjang",
+    "buyNow": "Beli sekarang",
+    "outOfStock": "Stok habis",
+    "inStockCount": "Tersedia · {count}",
+    "temporarilyOutOfStock": "Stok sementara habis",
+    "selectSku": "Silakan pilih spesifikasi",
+    "description": "Deskripsi produk",
+    "price": "Harga",
+    "priceFrom": "Mulai dari",
+    "viewDetail": "Lihat detail",
+    "notFound": "Produk tidak ditemukan.",
+    "selectAttribute": "Silakan pilih",
+    "skuUnavailable": "Spesifikasi ini tidak tersedia.",
+    "currencyCny": "¥",
+    "serviceAuthentic": "Dijamin asli",
+    "serviceReturn": "Pengembalian 7 hari tanpa alasan",
+    "serviceShipping": "Pengiriman cepat"
+  },
+  "loading": "Memuat…",
+  "cart": {
+    "title": "Keranjang Belanja",
+    "subtitle": "Kelola item yang akan Anda checkout"
+  },
+  "wishlist": {
+    "title": "Daftar Keinginan Saya",
+    "subtitle": "Kelola produk yang telah Anda simpan",
+    "empty": "Anda belum menyimpan produk apa pun.",
+    "table": {
+      "product": "Produk",
+      "createdAt": "Disimpan Pada",
+      "action": "Aksi"
+    },
+    "errors": {
+      "removeFailed": "Gagal menghapus dari daftar keinginan. Silakan coba lagi nanti."
+    },
+    "totalCount": "{count} item"
+  },
+  "productRating": {
+    "average": "Peringkat Rata-rata",
+    "count": "Peringkat",
+    "noRating": "Belum ada peringkat",
+    "selectRating": "Pilih Peringkat",
+    "aiSummary": "Wawasan ulasan AI",
+    "aiSummaryEmpty": ""
+  },
+  "coupons": {
+    "title": "Pusat Kupon",
+    "myPoints": "Poin Saya",
+    "empty": "Belum ada kupon tersedia",
+    "off": "DISKON",
+    "validUntil": "Berlaku hingga",
+    "redeemed": "Ditukar",
+    "exchange": "{points} poin",
+    "exchanging": "Menukar…",
+    "exchangeSuccess": "Penukaran berhasil! Kupon ditambahkan",
+    "exchangeFailed": "Penukaran gagal"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Konfirmasi detail pengiriman dan buat pesanan Anda"
+  },
+  "orderStatus": {
+    "status_unspecified": "Tidak diketahui",
+    "pending_payment": "Menunggu pembayaran",
+    "paid": "Dibayar",
+    "cancelled": "Dibatalkan",
+    "fulfilled": "Dipenuhi",
+    "closed": "Ditutup"
+  },
+  "promotion": {
+    "specialPriceTag": "Harga Spesial",
+    "fullReductionTag": "Belanja {threshold}, hemat {reduction}"
+  },
+  "orders": {
+    "title": "Pesanan Saya"
+  },
+  "mall": {
+    "seckill": {
+      "tag": "Flash Sale"
+    }
+  },
+  "points": {
+    "title": "Poin Saya",
+    "reason": "Detail poin",
+    "checkIn": "Check-in",
+    "checkedIn": "Sudah Check-in",
+    "checkInSuccess": "Check-in berhasil +{awarded} poin",
+    "alreadyCheckedIn": "Sudah check-in hari ini",
+    "checkInFailed": "Check-in gagal, silakan coba lagi",
+    "consecutiveDays": "{days} hari berturut-turut"
+  },
+  "seckill": {
+    "tag": "Flash Sale"
+  },
+  "groupon": {
+    "tag": "Beli Grup",
+    "tagSize": "{size} untuk terbentuk"
+  },
+  "tab": {
+    "home": "Beranda",
+    "category": "Kategori",
+    "cart": "Keranjang",
+    "mine": "Saya"
+  },
+  "profile": {
+    "subtitle": "Kelola profil, poin, dan pintasan Anda",
+    "pointsHint": "Tukar poin dengan kupon",
+    "goRedeem": "Tukar",
+    "quickServices": "Layanan Cepat",
+    "pointsLedger": "Riwayat Poin",
+    "recentCount": "{count} terbaru",
+    "emptyLedger": "Belum ada riwayat poin"
+  }
+}

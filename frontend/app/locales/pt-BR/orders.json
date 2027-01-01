@@ -1,0 +1,23 @@
+{
+  "empty": "Você ainda não tem pedidos.",
+  "emptyFiltered": "Nenhum pedido com este status.",
+  "detail": "Detalhes",
+  "filter": {
+    "all": "Todos",
+    "pending_payment": "Não pago",
+    "paid": "Aguardando envio",
+    "fulfilled": "Aguardando recebimento",
+    "closed": "Concluído",
+    "cancelled": "Cancelado"
+  },
+  "table": {
+    "id": "Pedido",
+    "status": "Status",
+    "total": "Total",
+    "createdAt": "Criado em",
+    "action": "Ação"
+  },
+  "title": "Meus Pedidos",
+  "subtitle": "Veja o histórico completo dos seus pedidos",
+  "totalCount": "{count} pedidos"
+}

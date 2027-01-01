@@ -1,0 +1,680 @@
+{
+  "moduleName": "Katalogverwaltung",
+  "common": {
+    "multilingual": "Mehrsprachige Infos",
+    "configuredLocales": "Konfigurierte Sprachen",
+    "unset": "Nicht festgelegt",
+    "saveChanges": "Änderungen speichern",
+    "sortOrderRequired": "Bitte geben Sie eine Sortierreihenfolge ein",
+    "allStatus": "Alle Status",
+    "allProducts": "Alle Produkte",
+    "productRef": "Produkt #{id}",
+    "userRef": "Benutzer #{id}"
+  },
+  "category": {
+    "moduleName": "Kategorieverwaltung",
+    "name": "Kategoriename",
+    "slug": "Kategorie-Slug",
+    "description": "Kategoriebeschreibung",
+    "fullPath": "Vollständiger Pfad",
+    "sortOrder": "Sortierreihenfolge",
+    "parent": "Übergeordnete Kategorie",
+    "createdAt": "Erstellt am",
+    "imageUrl": "Bild-URL",
+    "namePlaceholder": "Kategorienamen eingeben",
+    "parentPlaceholder": "Leer lassen für Hauptkategorie",
+    "sortOrderPlaceholder": "Kleinere Zahlen erscheinen zuerst",
+    "imageUrlPlaceholder": "Bild-URL oder Pfad eingeben, z. B. /demo-images/cat-home.webp",
+    "level": "Kategorieebene",
+    "levelAll": "Alle Ebenen",
+    "levelRoot": "Hauptkategorie",
+    "levelChild": "Unterkategorie",
+    "expandAll": "Alle ausklappen",
+    "collapseAll": "Alle einklappen",
+    "subItemsCount": "{count} Untereinträge",
+    "addChild": "Untereintrag",
+    "button": {
+      "create": "Kategorie erstellen",
+      "update": "Kategorie bearbeiten"
+    }
+  },
+  "brand": {
+    "moduleName": "Markenverwaltung",
+    "name": "Markenname",
+    "slug": "Marken-Slug",
+    "description": "Markenbeschreibung",
+    "logoUrl": "Markenlogo-URL",
+    "sortOrder": "Sortierreihenfolge",
+    "createdAt": "Erstellt am",
+    "namePlaceholder": "Markennamen eingeben",
+    "slugPlaceholder": "Marken-Slug eingeben, z. B. windbell",
+    "logoUrlPlaceholder": "Bild-URL oder Pfad eingeben, z. B. /demo-images/brand-100.webp",
+    "button": {
+      "create": "Marke erstellen",
+      "update": "Marke bearbeiten"
+    }
+  },
+  "product": {
+    "moduleName": "Produktverwaltung",
+    "settings": "Einstellungen",
+    "name": "Produktname",
+    "slug": "Produkt-Slug",
+    "shortDescription": "Kurzbeschreibung",
+    "longDescription": "Ausführliche Beschreibung",
+    "status": "Produktstatus",
+    "category": "Kategorie",
+    "brand": "Marke",
+    "sortOrder": "Sortierreihenfolge",
+    "imageUrl": "Bild-URL",
+    "createdAt": "Erstellt am",
+    "salesEntry": "Verkaufsinfos",
+    "button": {
+      "create": "Produkt erstellen",
+      "update": "Produkt bearbeiten"
+    },
+    "aiGenerate": "KI-Textgenerierung",
+    "aiNeedName": "Geben Sie zuerst den Produktnamen ein (oder zumindest einen kurzen Hinweis)",
+    "aiGenerateSuccess": "Text generiert und in das Formular eingefügt",
+    "aiGenerateFailed": "KI-Generierung fehlgeschlagen. Konfigurieren Sie zuerst einen Anbieter unter KI-Anbieter",
+    "aiOverwriteConfirm": "Dadurch wird die vorhandene Kurz-/Langbeschreibung überschrieben. Fortfahren?",
+    "discardConfirm": "Sie haben ungespeicherte Änderungen. Ohne Speichern verlassen?",
+    "tabContent": "Basisdaten & Details",
+    "tabSales": "Verkauf & SKU",
+    "saveProduct": "Produkt speichern",
+    "basicMultilingual": "Mehrsprachige Basisinfos",
+    "filledCount": "{filled}/{total} ausgefüllt",
+    "filledTag": "Ausgefüllt",
+    "oneClickTranslate": "Übersetzen",
+    "translateNeedSource": "Geben Sie vor dem Übersetzen einen Namen oder eine Beschreibung in einer beliebigen Sprache ein",
+    "translateSuccess": "Übersetzt von {src} nach {target}",
+    "translateFailed": "Übersetzung fehlgeschlagen. Bitte prüfen Sie den Übersetzungsdienst oder das Netzwerk",
+    "nameRequired": "Bitte geben Sie einen Produktnamen ein",
+    "namePlaceholder": "Produktnamen eingeben",
+    "slugPlaceholder": "z. B. p-119",
+    "slugSearchPlaceholder": "Slug eingeben, z. B. p-119",
+    "shortDescPlaceholder": "Fassen Sie die wichtigsten Verkaufsargumente in einem Satz zusammen (angezeigt auf Karten & in Suchergebnissen)",
+    "longDescPlaceholder": "Ausführliche Produktbeschreibung eingeben...",
+    "coverImage": "Titelbild",
+    "coverLoadFailed": "Bild konnte nicht geladen werden",
+    "coverEmpty": "Keine Titelbildvorschau",
+    "coverUrlPlaceholder": "/demo-images/prod-119.webp oder vollständige URL",
+    "publishSettings": "Veröffentlichungseinstellungen",
+    "ownership": "Zuordnung",
+    "categoryPlaceholder": "Kategorie auswählen",
+    "brandPlaceholder": "Marke auswählen",
+    "creatingDraftForSku": "Produktentwurf wird erstellt, um die SKU-Einrichtung zu ermöglichen...",
+    "wizard": {
+      "basic": "Basisinfos",
+      "sales": "Verkaufsinfos",
+      "rich": "Reichhaltige Inhalte",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "needSaveFirst": "Speichern Sie zuerst die Basisinfos (klicken Sie auf „Weiter“, um das Produkt automatisch anzulegen), bevor Sie zu den nächsten Schritten gehen"
+    },
+    "salesInfo": {
+      "specSection": "Attribute & Spezifikationen",
+      "skuSection": "SKU-Details",
+      "addSpec": "+ Spezifikation hinzufügen",
+      "addValue": "Wert hinzufügen",
+      "newValuePrompt": "Neuen Wertnamen für „{0}“ eingeben",
+      "specValuePlaceholder": "Spezifikationswerte aus dem Wörterbuch auswählen",
+      "specEmptyTip": "Noch keine Verkaufsspezifikationen ausgewählt. Ohne Spezifikationen wird eine einzelne „Standard“-SKU generiert.",
+      "defaultSpec": "Standardspezifikation",
+      "specCombo": "Spezifikationskombination",
+      "price": "Preis (CNY)",
+      "pricePlaceholder": "Kein Preis",
+      "stock": "Lagerbestand",
+      "skuCode": "SKU-Code",
+      "skuCodePlaceholder": "Automatisch generiert, bearbeitbar",
+      "batchApply": "Sammeländerung",
+      "batchPrice": "Sammelpreis",
+      "batchStock": "Sammelbestand",
+      "applyAll": "Auf alle anwenden",
+      "clear": "Preise leeren",
+      "matrixTip": "Spezifikationskombinationen werden aus den ausgewählten Spezifikationen generiert; Bestandsänderungen an bestehenden SKUs werden als Differenz im Bestandsprotokoll erfasst.",
+      "adjustRemark": "Lagerbestand im Produkteditor angepasst",
+      "needProductFirst": "Speichern Sie das Produkt zuerst unter „Basisinfos“ (klicken Sie auf „Weiter“ zum automatischen Erstellen), um die Verkaufsinfos zu bearbeiten.",
+      "errorRows": "SKU-Zeilen konnten nicht gespeichert werden",
+      "errorDelete": "SKU #{0} konnte nicht gelöscht werden"
+    }
+  },
+  "productAttribute": {
+    "moduleName": "Attributverwaltung",
+    "name": "Attributname",
+    "sortOrder": "Sortierreihenfolge",
+    "createdAt": "Erstellt am",
+    "namePlaceholder": "Attributnamen eingeben",
+    "values": "Werte",
+    "button": {
+      "create": "Attribut erstellen",
+      "update": "Attribut bearbeiten"
+    }
+  },
+  "productAttributeValue": {
+    "moduleName": "Attributwertverwaltung",
+    "displayName": "Attributwertname",
+    "sortOrder": "Sortierreihenfolge",
+    "createdAt": "Erstellt am",
+    "noAttributeContext": "Attributwerte gehören zu einem bestimmten Attribut. Wählen Sie zuerst eines in der Attributverwaltung aus",
+    "goAttributes": "Zur Attributverwaltung",
+    "button": {
+      "create": "Attributwert erstellen",
+      "update": "Attributwert bearbeiten"
+    },
+    "currentAttribute": "Aktuelles Attribut: {name} (alle zugehörigen Werte)"
+  },
+  "sku": {
+    "moduleName": "SKU-Verwaltung",
+    "skuCode": "SKU-Code",
+    "stockQty": "Lagerbestand",
+    "productId": "Produkt",
+    "createdAt": "Erstellt am",
+    "skuCodePlaceholder": "SKU-Code eingeben, z. B. VISTA-1115",
+    "outOfStock": "Ausverkauft · 0",
+    "lowStockBadge": "Niedrig · {qty}",
+    "button": {
+      "create": "SKU erstellen",
+      "update": "SKU bearbeiten"
+    }
+  },
+  "lowStock": {
+    "moduleName": "Niedrigbestandsverwaltung",
+    "title": "Niedrigbestandsverwaltung",
+    "threshold": "Bestandsschwellenwert",
+    "alert": "Dies ist eine Überwachungsansicht für niedrige Lagerbestände, die SKUs unterhalb des Schwellenwerts anzeigt. Der Schwellenwert entspricht dem Scan-Schwellenwert der periodischen Bestandswarnaufgabe; nutzen Sie diese Ansicht, um nachzubestellende Artikel zu identifizieren."
+  },
+  "order": {
+    "moduleName": "Bestellverwaltung",
+    "title": "Bestellverwaltung",
+    "detailTitle": "Bestelldetails",
+    "orderItemsTitle": "Bestellpositionsdetails",
+    "id": "Bestell-ID",
+    "userId": "Benutzer-ID",
+    "totalAmount": "Gesamtbetrag",
+    "originalAmount": "Ursprungsbetrag",
+    "discountAmount": "Rabattbetrag",
+    "currency": "Währung",
+    "status": "Bestellstatus",
+    "recipientName": "Name des Empfängers",
+    "recipientPhone": "Telefonnummer des Empfängers",
+    "shippingAddress": "Lieferadresse",
+    "createdAt": "Erstellt am",
+    "updatedAt": "Aktualisiert am",
+    "statusTransition": "Statusaktion",
+    "close": "Bestellung schließen",
+    "cancel": "Bestellung stornieren",
+    "cancelConfirm": "Diese unbezahlte Bestellung stornieren? Reservierter Lagerbestand wird freigegeben.",
+    "orderItems": {
+      "id": "Bestellpositions-ID",
+      "skuId": "SKU-ID",
+      "quantity": "Menge",
+      "unitPrice": "Einzelpreis",
+      "subtotal": "Zwischensumme",
+      "skuSnapshot": "SKU-Snapshot",
+      "createdAt": "Erstellt am"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Unbekannt",
+      "PENDING_PAYMENT": "Zahlung ausstehend",
+      "PAID": "Bezahlt",
+      "CANCELLED": "Storniert",
+      "FULFILLED": "Versandt",
+      "CLOSED": "Abgeschlossen"
+    }
+  },
+  "paymentTransaction": {
+    "moduleName": "Zahlungstransaktion",
+    "title": "Zahlungstransaktionsmonitor",
+    "id": "Transaktions-ID",
+    "orderId": "Bestell-ID",
+    "userId": "Benutzer-ID",
+    "amount": "Betrag",
+    "currency": "Währung",
+    "status": "Zahlungsstatus",
+    "paymentMethod": "Zahlungsmethode",
+    "businessType": "Geschäftstyp",
+    "createdAt": "Erstellt am",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Unbekannt",
+      "PENDING": "Ausstehend",
+      "SUCCEEDED": "Erfolgreich",
+      "FAILED": "Fehlgeschlagen",
+      "REFUNDED": "Erstattet"
+    },
+    "methodLabel": {
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "BALANCE": "Guthaben",
+      "CARD": "Karte",
+      "MOCK": "Mock"
+    },
+    "businessTypeLabel": {
+      "BUSINESS_TYPE_CONSUME": "Zahlung",
+      "BUSINESS_TYPE_REFUND": "Erstattung",
+      "BUSINESS_TYPE_RECHARGE": "Aufladung"
+    }
+  },
+  "refund": {
+    "moduleName": "Erstattungsverwaltung",
+    "title": "Erstattungstransaktionsmonitor",
+    "id": "Erstattungs-ID",
+    "transactionId": "Transaktions-ID",
+    "amount": "Erstattungsbetrag",
+    "currency": "Währung",
+    "status": "Erstattungsstatus",
+    "businessRefId": "Geschäftsreferenz",
+    "createdAt": "Erstellt am",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Unbekannt",
+      "PENDING": "Ausstehend",
+      "SUCCEEDED": "Erfolgreich",
+      "FAILED": "Fehlgeschlagen"
+    }
+  },
+  "financeOverview": {
+    "title": "Finanzübersicht",
+    "disclaimer": "Hinweis: Zahlungen sind derzeit ein simulierter Stub (erzwungener Erfolg). Die folgenden Beträge sind Beispieldaten, keine abrechnungsfähigen Daten, und dürfen nicht für den Kontenabgleich verwendet werden.",
+    "metricCardTransactionVolumeTitle": "Transaktionsvolumen (Beispiel)",
+    "metricCardTransactionVolumeDesc": "Summe der letzten erfolgreichen Zahlungsbeträge",
+    "metricCardRefundVolumeTitle": "Erstattungsvolumen (Beispiel)",
+    "metricCardRefundVolumeDesc": "Summe der letzten erfolgreichen Erstattungsbeträge",
+    "metricCardNetRevenueTitle": "Nettoumsatz (Beispiel)",
+    "metricCardNetRevenueDesc": "Transaktionsvolumen abzüglich Erstattungsvolumen",
+    "chartTrendTitle": "Transaktionsvolumen-Trend",
+    "chartTrendDesc": "Täglich aggregierter erfolgreicher Zahlungsbetrag",
+    "chartTxStatusTitle": "Volumenverteilung nach Zahlungsstatus",
+    "chartTxStatusDesc": "Betragsanteil nach Status der Zahlungstransaktion",
+    "exportOrders": "Bestellungen exportieren (XLSX)"
+  },
+  "shipment": {
+    "moduleName": "Versandverwaltung",
+    "title": "Versandverwaltung",
+    "id": "Sendungs-ID",
+    "orderId": "Zugehörige Bestellung",
+    "carrier": "Versanddienstleister",
+    "trackingNumber": "Sendungsnummer",
+    "status": "Versandstatus",
+    "createdAt": "Erstellt am",
+    "fulfill": "Versenden",
+    "deliver": "Als zugestellt markieren",
+    "create": {
+      "title": "Sendung erstellen",
+      "orderId": "Zugehörige Bestellung",
+      "orderIdPlaceholder": "Bestellung für den Versand auswählen",
+      "carrier": "Versanddienstleister",
+      "carrierPlaceholder": "Versanddienstleister eingeben",
+      "trackingNumber": "Sendungsnummer",
+      "trackingNumberPlaceholder": "Sendungsnummer eingeben"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Unbekannt",
+      "PENDING": "Ausstehend",
+      "SHIPPED": "Versandt",
+      "DELIVERED": "Zugestellt"
+    },
+    "confirm": {
+      "fulfill": "Versand dieser Sendung bestätigen? Die zugehörige Bestellung wird als versandt markiert.",
+      "deliver": "Zustellung dieser Sendung bestätigen? Der Versandvorgang wird abgeschlossen."
+    }
+  },
+  "couponTemplate": {
+    "moduleName": "Gutscheinvorlage",
+    "title": "Gutscheinvorlagenverwaltung",
+    "discountType": "Rabattart",
+    "discountValue": "Rabattwert (Cent)",
+    "discountPercentage": "Rabattprozentsatz",
+    "validFrom": "Gültig ab",
+    "validUntil": "Gültig bis",
+    "maxRedemptions": "Max. Einlösungen",
+    "maxRedemptionsPerUser": "Max. Einlösungen pro Benutzer",
+    "redeemedCount": "Eingelöste Anzahl",
+    "status": "Status",
+    "claimable": "Einlösbar",
+    "claimableLabel": {
+      "true": "Einlösbar",
+      "false": "Nicht einlösbar"
+    },
+    "currency": "Währung",
+    "createdAt": "Erstellt am",
+    "button": {
+      "create": "Gutscheinvorlage erstellen",
+      "update": "Gutscheinvorlage bearbeiten"
+    },
+    "typeLabel": {
+      "DISCOUNT_TYPE_UNSPECIFIED": "Unbekannt",
+      "FIXED_AMOUNT": "Festbetrag",
+      "PERCENTAGE": "Prozentual"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Unbekannt",
+      "ACTIVE": "Aktiv",
+      "INACTIVE": "Inaktiv"
+    }
+  },
+  "shippingRate": {
+    "moduleName": "Versandkosten",
+    "title": "Versandkostenvorlagenverwaltung",
+    "region": "Zielregion",
+    "baseFee": "Grundgebühr (Cent)",
+    "perUnitFee": "Gebühr pro Einheit (Cent)",
+    "status": "Status",
+    "currency": "Währung",
+    "createdAt": "Erstellt am",
+    "button": {
+      "create": "Versandkostenvorlage erstellen",
+      "update": "Versandkostenvorlage bearbeiten"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Unbekannt",
+      "ACTIVE": "Aktiv",
+      "INACTIVE": "Inaktiv"
+    }
+  },
+  "stockAlert": {
+    "moduleName": "Bestandswarnung",
+    "title": "Bestandswarnungsverwaltung",
+    "skuId": "SKU-ID",
+    "stockQtyAtTrigger": "Bestand bei Auslösung",
+    "threshold": "Schwellenwert",
+    "status": "Status",
+    "createdAt": "Erstellt am",
+    "alert": "Diese Ansicht listet Bestandswarnungen auf, die von der periodischen Scan-Aufgabe gespeichert wurden. Warnungen können nur als behoben markiert werden; sie können weder erstellt noch gelöscht werden.",
+    "statusLabel": {
+      "OPEN": "Offen",
+      "RESOLVED": "Behoben"
+    },
+    "button": {
+      "update": "Warnung beheben"
+    }
+  },
+  "taxRate": {
+    "moduleName": "Steuersatz",
+    "title": "Steuersatzregelverwaltung",
+    "region": "Zielregion",
+    "taxRate": "Steuersatz (%)",
+    "status": "Status",
+    "currency": "Währung",
+    "createdAt": "Erstellt am",
+    "button": {
+      "create": "Steuersatz erstellen",
+      "update": "Steuersatz bearbeiten"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Unbekannt",
+      "ACTIVE": "Aktiv",
+      "INACTIVE": "Inaktiv"
+    }
+  },
+  "userCoupon": {
+    "moduleName": "Benutzergutschein",
+    "title": "Verwaltung der Benutzergutschein-Ausgabe",
+    "userId": "Benutzer-ID",
+    "couponTemplateId": "Vorlagen-ID",
+    "status": "Status",
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Unbekannt",
+      "UNUSED": "Unbenutzt",
+      "USED": "Eingelöst",
+      "EXPIRED": "Abgelaufen"
+    },
+    "statusTip": "Standardmäßig als Unbenutzt ausgegeben; Eingelöst/Abgelaufen dienen zur Offline-Nachtragung",
+    "createdAt": "Erstellt am",
+    "button": {
+      "create": "Gutschein ausgeben"
+    }
+  },
+  "comment": {
+    "moduleName": "Kommentar",
+    "title": "Kommentarmoderation",
+    "objectId": "Objekt-ID",
+    "contentType": "Inhaltstyp",
+    "status": "Status",
+    "content": "Inhalt",
+    "createdBy": "Autor-ID",
+    "createdAt": "Erstellt am",
+    "button": {
+      "update": "Kommentar bearbeiten"
+    },
+    "replySection": "Antworten",
+    "noReplies": "Noch keine Antworten",
+    "replyContent": "Antwort",
+    "replyPlaceholder": "Als Händler antworten (nach dem Absenden für Käufer sichtbar)",
+    "replyTip": "Die Antwort wird als Unterkommentar erstellt und als freigegeben veröffentlicht",
+    "replySubmit": "Antwort senden",
+    "replySuccess": "Antwort gesendet",
+    "replyFailed": "Antwort konnte nicht gesendet werden",
+    "review": "Prüfen",
+    "saveReviewStatus": "Prüfstatus speichern",
+    "replyCount": "{count} Antworten",
+    "aiReply": "KI-Antwort",
+    "allTypes": "Alle Typen",
+    "relatedProduct": "Zugehöriges Produkt",
+    "relatedObject": "Zugehöriges Objekt",
+    "author": "Autor",
+    "typeLabel": {
+      "CONTENT_TYPE_PRODUCT": "Produktbewertung",
+      "CONTENT_TYPE_SHOP": "Shop",
+      "CONTENT_TYPE_POST": "Artikel"
+    },
+    "statusLabel": {
+      "STATUS_PENDING": "Ausstehend",
+      "STATUS_APPROVED": "Freigegeben",
+      "STATUS_REJECTED": "Abgelehnt",
+      "STATUS_SPAM": "Spam"
+    }
+  },
+  "invoice": {
+    "moduleName": "Rechnung",
+    "title": "Rechnungsverwaltung",
+    "orderId": "Bestell-ID",
+    "userId": "Benutzer-ID",
+    "invoiceNumber": "Rechnungsnummer",
+    "invoiceType": "Rechnungstyp",
+    "status": "Status",
+    "typeLabel": {
+      "INVOICE_TYPE_UNSPECIFIED": "Unbekannt",
+      "VAT_GENERAL": "Allgemeine MwSt.-Rechnung",
+      "VAT_SPECIAL": "Spezielle MwSt.-Rechnung",
+      "ELECTRONIC": "E-Rechnung"
+    },
+    "statusLabel": {
+      "STATUS_UNSPECIFIED": "Unbekannt",
+      "PENDING": "Ausstehend",
+      "ISSUED": "Ausgestellt",
+      "CANCELLED": "Storniert"
+    },
+    "buyerName": "Name des Käufers",
+    "buyerTaxId": "Steuernummer des Käufers",
+    "buyerAddress": "Adresse des Käufers",
+    "buyerPhone": "Telefonnummer des Käufers",
+    "amount": "Betrag (Cent)",
+    "currency": "Währung",
+    "createdAt": "Erstellt am",
+    "button": {
+      "create": "Rechnung erstellen",
+      "update": "Rechnung bearbeiten"
+    }
+  },
+  "promotion": {
+    "moduleName": "Aktionsverwaltung",
+    "title": "Aktionsverwaltung",
+    "name": "Name",
+    "promoType": "Typ",
+    "promoTypeLabel": {
+      "SPECIAL_PRICE": "Sonderpreis",
+      "FULL_REDUCTION": "Mindestbestellwert-Rabatt"
+    },
+    "productId": "Produkt",
+    "productIdTip": "Sonderpreisaktionen erfordern eine Produkt-ID; das Produkt wird im Zeitraum zum Sonderpreis verkauft",
+    "storeWide": "Gesamter Shop",
+    "specialPrice": "Sonderpreis",
+    "thresholdAmount": "Schwellenwert",
+    "reductionAmount": "Rabatt",
+    "currency": "Währung",
+    "validity": "Gültigkeit",
+    "validFrom": "Von",
+    "validUntil": "Bis",
+    "priority": "Priorität",
+    "priorityTip": "Wenn sich mehrere Sonderpreisaktionen für ein Produkt überschneiden, gilt die höchste Priorität",
+    "status": "Status",
+    "statusLabel": {
+      "ACTIVE": "Aktiv",
+      "INACTIVE": "Inaktiv"
+    },
+    "amountUnitTip": "Einheit: Yuan (serverseitig in Cent gespeichert, automatisch umgerechnet)",
+    "button": {
+      "create": "Aktion erstellen",
+      "update": "Aktion bearbeiten"
+    }
+  },
+  "stockOpLog": {
+    "alert": "Bestandsbewegungsprotokolle sind reine Anhang-Prüfdatensätze: Bestellabzüge, Stornierungs-/Erstattungsrückbuchungen und manuelle Anpassungen werden hier lückenlos erfasst. Schreibgeschützt.",
+    "skuId": "SKU-ID",
+    "productId": "Produkt-ID",
+    "delta": "Differenz",
+    "stockBefore": "Vorher",
+    "stockAfter": "Nachher",
+    "reason": "Grund",
+    "reasonLabel": {
+      "ORDER_DEDUCT": "Bestellabzug",
+      "CANCEL_RESTORE": "Stornierungsrückbuchung",
+      "REFUND_RESTORE": "Erstattungsrückbuchung",
+      "MANUAL_ADJUST": "Manuelle Anpassung"
+    },
+    "refId": "Ref",
+    "remark": "Bemerkung",
+    "createdBy": "Bearbeiter",
+    "createdAt": "Zeit"
+  },
+  "stockAdjust": {
+    "title": "Lagerbestand anpassen",
+    "button": "Anpassen",
+    "skuId": "SKU-ID",
+    "currentStock": "Aktueller Bestand",
+    "delta": "Differenz",
+    "deltaTip": "Positiv für Zugang, negativ für Abgang; wird abgelehnt, wenn der resultierende Bestand negativ wäre",
+    "deltaZero": "Die Differenz darf nicht null sein",
+    "remark": "Bemerkung",
+    "preview": "Bestandsvorschau",
+    "expectedStock": "Erwarteter Bestand",
+    "sectionTitle": "Bestandsanpassung",
+    "clear": "Leeren",
+    "negativeError": "Der resultierende Bestand darf nicht negativ sein. Prüfen Sie die Abgangsmenge",
+    "negativeRuleError": "Der resultierende Bestand darf nicht kleiner als 0 sein",
+    "remarkPlaceholder": "z. B. Nachschub, Inventur, Retoure...",
+    "confirmInbound": "Zugang bestätigen (+{delta})",
+    "confirmOutbound": "Abgang bestätigen ({delta})"
+  },
+  "paymentChannel": {
+    "name": "Kanalname",
+    "channel": "Kanaltyp",
+    "channelType": {
+      "mock": "Mock (Demo)",
+      "wechatNative": "WeChat Pay Native (QR)",
+      "alipayPage": "Alipay (Page Pay)",
+      "wechatH5": "WeChat Pay H5 (mobil)"
+    },
+    "appId": "App-ID",
+    "mchId": "Händler-ID (mch_id)",
+    "sandbox": "Sandbox",
+    "sandboxOn": "Sandbox",
+    "sandboxOff": "Produktion",
+    "enabled": "Aktiviert",
+    "enabledOn": "Aktiviert",
+    "enabledOff": "Deaktiviert",
+    "credentials": "Zugangsdaten",
+    "credentialsConfigured": "Konfiguriert",
+    "credentialsMissing": "Nicht konfiguriert",
+    "credentialsKeepPlaceholder": "Konfiguriert – leer lassen zum Beibehalten, neuen Wert zum Ersetzen eingeben",
+    "sectionCredentials": "Gateway-Zugangsdaten (eigenes Händlerkonto des Betreibers)",
+    "mchCertSerialNo": "Händlerzertifikat-Seriennr.",
+    "apiV3Key": "APIv3-Schlüssel",
+    "privateKeyPem": "Privater Händlerschlüssel (apiclient_key.pem)",
+    "alipayPrivateKey": "Privater Anwendungsschlüssel",
+    "alipayPublicKey": "Öffentlicher Alipay-Schlüssel",
+    "mockNoCredentials": "Der Mock-Kanal benötigt keine Zugangsdaten",
+    "mockHint": "Der Mock-Kanal verarbeitet kein echtes Geld und ist nur für Entwicklung/Demo gedacht. Halten Sie ihn in der Produktion deaktiviert und verwenden Sie echte Kanäle.",
+    "wechatNoSandbox": "WeChat Pay v3 hat keine Sandbox; prüfen Sie mit kleinen Echtzahlungen über Ihr Händlerkonto",
+    "remark": "Bemerkung",
+    "button": {
+      "create": "Neuer Zahlungskanal",
+      "update": "Zahlungskanal bearbeiten"
+    },
+    "updatedAt": "Aktualisiert am"
+  },
+  "seckill": {
+    "name": "Aktionsname",
+    "skuId": "SKU-ID",
+    "seckillPrice": "Blitzangebotspreis",
+    "totalStock": "Gesamtbestand",
+    "soldProgress": "Verkauft / Limit",
+    "perUserLimit": "Limit pro Benutzer",
+    "validFrom": "Startzeit",
+    "validUntil": "Endzeit",
+    "validRange": "Aktionszeitraum",
+    "status": "Status",
+    "statusLabel": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
+    },
+    "button": {
+      "create": "Neue Blitzangebot-Aktion",
+      "update": "Blitzangebot-Aktion bearbeiten"
+    }
+  },
+  "points": {
+    "userId": "Benutzer-ID",
+    "type": "Typ",
+    "typeLabel": {
+      "earn": "Verdient",
+      "deduct": "Abgezogen",
+      "redeem": "Eingelöst",
+      "adjust": "Angepasst",
+      "checkIn": "Check-in"
+    },
+    "delta": "Differenz",
+    "balanceAfter": "Saldo danach",
+    "reason": "Grund",
+    "refOrderId": "Bestellung",
+    "createdAt": "Zeit"
+  },
+  "groupon": {
+    "name": "Aktionsname",
+    "skuId": "SKU-ID",
+    "groupPrice": "Gruppenpreis",
+    "groupSize": "Gruppengröße",
+    "groupValidHours": "Gültigkeitsdauer (Stunden)",
+    "status": "Status",
+    "statusLabel": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
+    },
+    "groups": "Gruppen",
+    "groupsOf": "Gruppen: {name}",
+    "noGroups": "Noch keine Gruppen",
+    "leaderOrder": "Gruppenleiter-Bestellung",
+    "paidProgress": "Bezahlt / Ziel",
+    "groupStatus": "Gruppenstatus",
+    "groupStatusLabel": {
+      "opening": "Offen",
+      "success": "Erfolgreich",
+      "failed": "Fehlgeschlagen"
+    },
+    "expireAt": "Läuft ab am",
+    "button": {
+      "create": "Neue Gruppenkauf-Aktion",
+      "update": "Gruppenkauf-Aktion bearbeiten"
+    }
+  },
+  "memberTier": {
+    "name": "Stufenname",
+    "level": "Stufe",
+    "minSpend": "Mindestumsatz",
+    "pointsMultiplier": "Punktemultiplikator",
+    "status": "Status",
+    "button": {
+      "create": "Neue Stufe",
+      "update": "Stufe bearbeiten"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "طلبات الاسترداد الخاصة بي",
+  "subtitle": "مراجعة طلبات الاسترداد وحالتها",
+  "empty": "لا توجد لديك سجلات استرداد.",
+  "table": {
+    "id": "رقم الاسترداد",
+    "transactionId": "المعاملة",
+    "amount": "المبلغ",
+    "status": "الحالة",
+    "createdAt": "تاريخ الطلب",
+    "reason": "السبب"
+  },
+  "status": {
+    "pending": "قيد المعالجة",
+    "succeeded": "تم الاسترداد",
+    "failed": "فاشل",
+    "status_unspecified": "غير معروف"
+  },
+  "filterAll": "الكل",
+  "totalCount": "{count} سجل",
+  "emptyFiltered": "لا توجد طلبات استرداد تطابق هذا الفلتر",
+  "infoCol": "معلومات الاسترداد",
+  "refundNo": "استرداد رقم #{id}"
+}
