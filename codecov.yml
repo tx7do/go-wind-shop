@@ -1,0 +1,20 @@
+# Codecov configuration
+# Coverage comes from backend/ only (see .github/workflows/ci.yml).
+# Generated code is excluded so it does not dilute the reported percentage.
+codecov:
+  require_ci_to_pass: true
+
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+
+ignore:
+  # protobuf/gRPC codegen
+  - "backend/api/gen"
+  # ent ORM codegen
+  - "backend/app/core/service/internal/data/ent"

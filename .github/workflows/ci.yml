@@ -27,6 +27,12 @@ jobs:
       - name: Run tests with coverage
         run: go test -v -race -covermode=atomic -coverprofile=coverage.out ./...
 
+      # go cover writes module paths (go-wind-shop/...), but the module lives in
+      # backend/ within the repo; Codecov drops the whole report when no file
+      # matches, so rewrite to repo-relative paths before uploading.
+      - name: Normalize coverage paths for Codecov
+        run: sed -i 's|^go-wind-shop/|backend/|' coverage.out
+
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v5
         with:
