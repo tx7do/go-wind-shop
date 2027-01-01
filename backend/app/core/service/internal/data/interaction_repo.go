@@ -7,6 +7,7 @@ import (
 	"go-wind-shop/pkg/logx"
 
 	entCrud "github.com/tx7do/go-crud/entgo"
+	"github.com/tx7do/go-crud/viewer"
 
 	"go-wind-shop/app/core/service/internal/data/ent"
 	"go-wind-shop/app/core/service/internal/data/ent/commentlike"
@@ -453,8 +454,20 @@ func (r *InteractionRepo) GetInteractionStatus(ctx context.Context, viewerUserID
 // 并在同一事务内把对应 interaction_counter 行归零删除。
 // tenant 从 viewer context 提取，targetType/targetID 来自运营请求。
 // 返回被删除的 ledger 行数。
+// adminTenantFromViewer 仅供管理面方法（已由 InteractionAdminService.requireAdminOperator
+// 校验过平台/系统管理员身份）使用：租户管理员使用自身 tenant_id，平台/系统管理员允许 tenant_id=0。
+func adminTenantFromViewer(ctx context.Context) (int64, bool) {
+	if tid, ok := maybeTenantFromViewer(ctx); ok {
+		return tid, true
+	}
+	if vc, ok := viewer.FromContext(ctx); ok && vc != nil && (vc.IsPlatformContext() || vc.IsSystemContext()) {
+		return int64(vc.TenantID()), true
+	}
+	return 0, false
+}
+
 func (r *InteractionRepo) PurgeTargetInteractions(ctx context.Context, targetType interactionV1.TargetType, targetID int64) (int64, error) {
-	tid, hasTenant := maybeTenantFromViewer(ctx)
+	tid, hasTenant := adminTenantFromViewer(ctx)
 	if !hasTenant {
 		return 0, interactionV1.ErrorUnauthorized("viewer identity required")
 	}
@@ -525,7 +538,7 @@ const purgeBatchSize = 200
 // tenant 从 viewer context 提取，userID 来自运营请求。
 // 返回累计被删除的 ledger 行数。中途失败则返回已删行数 + 错误。
 func (r *InteractionRepo) PurgeUserInteractions(ctx context.Context, userID int64) (int64, error) {
-	tid, hasTenant := maybeTenantFromViewer(ctx)
+	tid, hasTenant := adminTenantFromViewer(ctx)
 	if !hasTenant {
 		return 0, interactionV1.ErrorUnauthorized("viewer identity required")
 	}
@@ -632,7 +645,7 @@ func (r *InteractionRepo) purgeUserBatchFromLedger(
 // recount==0 → 删行；recount>0 → set 绝对值；行不存在 + recount>0 → 创建。
 // 用于修复 counter 与 ledger 不一致的漂移。
 func (r *InteractionRepo) ResetCounter(ctx context.Context, targetType interactionV1.TargetType, targetID int64, metric interactionV1.CounterMetric) (int64, error) {
-	tid, hasTenant := maybeTenantFromViewer(ctx)
+	tid, hasTenant := adminTenantFromViewer(ctx)
 	if !hasTenant {
 		return 0, interactionV1.ErrorUnauthorized("viewer identity required")
 	}

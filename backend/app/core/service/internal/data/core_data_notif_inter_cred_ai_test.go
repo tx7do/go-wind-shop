@@ -274,22 +274,22 @@ func TestInteractionRepo_FullLifecycle(t *testing.T) {
 	assert.False(t, liked)
 	_ = cnt
 
-	// ResetCounter
+	// ResetCounter (SystemViewer is now allowed on admin-plane methods)
 	_, err = repo.ResetCounter(sysCtx, commentType, commentID, interactionV1.CounterMetric_COUNTER_METRIC_LIKE)
-	assert.Error(t, err)
+	require.NoError(t, err)
 	_, err = repo.ResetCounter(ctx, commentType, commentID, interactionV1.CounterMetric_COUNTER_METRIC_LIKE)
 	require.NoError(t, err)
 
 	// PurgeUserInteractions
 	_, err = repo.PurgeUserInteractions(sysCtx, uid2)
-	assert.Error(t, err)
+	require.NoError(t, err)
 	_, err = repo.PurgeUserInteractions(ctx, uid2)
 	require.NoError(t, err)
 
 	// PurgeTargetInteractions
 	_, _, _ = repo.Like(ctx, uid1, commentType, commentID)
 	_, err = repo.PurgeTargetInteractions(sysCtx, commentType, commentID)
-	assert.Error(t, err)
+	require.NoError(t, err)
 	_, err = repo.PurgeTargetInteractions(ctx, commentType, commentID)
 	require.NoError(t, err)
 }

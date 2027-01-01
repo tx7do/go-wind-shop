@@ -45,6 +45,31 @@ func (s *ProductService) List(ctx context.Context, req *paginationV1.PagingReque
 	return s.repo.List(ctx, req)
 }
 
+func (s *ProductService) Count(ctx context.Context, req *paginationV1.PagingRequest) (*catalogV1.CountProductResponse, error) {
+	count, err := s.repo.Count(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	return &catalogV1.CountProductResponse{Count: int64(count)}, nil
+}
+
+func (s *ProductService) BatchCreate(ctx context.Context, req *catalogV1.BatchCreateProductsRequest) (*emptypb.Empty, error) {
+	if req == nil || len(req.Items) == 0 {
+		return &emptypb.Empty{}, nil
+	}
+	for _, item := range req.Items {
+		if item == nil {
+			continue
+		}
+		dto, err := s.repo.Create(ctx, &catalogV1.CreateProductRequest{Data: item})
+		if err != nil {
+			return nil, err
+		}
+		s.enqueueProductReindex(ctx, dto.GetId(), "index")
+	}
+	return &emptypb.Empty{}, nil
+}
+
 func (s *ProductService) Get(ctx context.Context, req *catalogV1.GetProductRequest) (*catalogV1.Product, error) {
 	return s.repo.Get(ctx, req)
 }
@@ -223,7 +248,7 @@ func (s *ProductService) DeleteTranslation(ctx context.Context, req *catalogV1.D
 // best-effort：入队失败仅日志，不阻塞主流程。失败由 asynq 自动重试或周期
 // ReindexAll 修复。
 func (s *ProductService) enqueueProductReindex(ctx context.Context, productID int64, op string) {
-	if productID == 0 {
+	if s.taskService == nil || productID == 0 {
 		return
 	}
 	payload := &task.SearchReindexPayload{

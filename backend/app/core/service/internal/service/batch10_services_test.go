@@ -80,21 +80,20 @@ func TestBatch10_Interaction_And_Admin(t *testing.T) {
 	assert.Error(t, err)
 	_, err = adminSvc.PurgeTargetInteractions(tenantCtx, &interactionV1.PurgeTargetInteractionsRequest{})
 	assert.Error(t, err)
-	// Note: InteractionRepo requires a non-zero tenantId in viewer context; SystemViewer has tenantId=0
-	// so repo returns unauthorized after passing requireAdminOperator.
+	// SystemViewer (tenantId=0, IsSystemContext=true) is now allowed on admin-plane InteractionRepo methods.
 	_, err = adminSvc.ResetCounter(sysCtx, &interactionV1.ResetCounterRequest{
 		TargetType: interactionV1.TargetType_TARGET_TYPE_COMMENT,
 		TargetId:   501,
 		Metric:     interactionV1.CounterMetric_COUNTER_METRIC_LIKE,
 	})
-	assert.Error(t, err)
+	require.NoError(t, err)
 	_, err = adminSvc.PurgeTargetInteractions(sysCtx, &interactionV1.PurgeTargetInteractionsRequest{
 		TargetType: interactionV1.TargetType_TARGET_TYPE_COMMENT,
 		TargetId:   501,
 	})
-	assert.Error(t, err)
+	require.NoError(t, err)
 	_, err = adminSvc.PurgeUserInteractions(sysCtx, &interactionV1.PurgeUserInteractionsRequest{UserId: 10})
-	assert.Error(t, err)
+	require.NoError(t, err)
 }
 
 func TestBatch10_NotificationPreference_AccessKey_StockAlert(t *testing.T) {

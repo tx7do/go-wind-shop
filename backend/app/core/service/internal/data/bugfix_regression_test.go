@@ -9,9 +9,12 @@ import (
 	"github.com/tx7do/go-utils/trans"
 	"google.golang.org/genproto/protobuf/field_mask"
 
+	addressV1 "go-wind-shop/api/gen/go/address/service/v1"
 	authenticationV1 "go-wind-shop/api/gen/go/authentication/service/v1"
 	catalogV1 "go-wind-shop/api/gen/go/catalog/service/v1"
 	identityV1 "go-wind-shop/api/gen/go/identity/service/v1"
+	interactionV1 "go-wind-shop/api/gen/go/interaction/service/v1"
+	notifyV1 "go-wind-shop/api/gen/go/notification/service/v1"
 	permissionV1 "go-wind-shop/api/gen/go/permission/service/v1"
 	"go-wind-shop/app/core/service/internal/data/ent/role"
 	"go-wind-shop/pkg/constants"
@@ -216,4 +219,97 @@ func TestUserCredentialRepo_UpdateWithoutCredentialType(t *testing.T) {
 		},
 		UpdateMask: &field_mask.FieldMask{Paths: []string{"credential"}},
 	}))
+}
+
+func TestShippingAddressRepo_UpdateIsDefaultWithoutUserIdNoDeadlock(t *testing.T) {
+	env := newTestEntEnv(t)
+	repo := NewShippingAddressRepo(env.bctx, env.entClient)
+
+	require.NoError(t, repo.Create(env.ctx, &addressV1.CreateShippingAddressRequest{
+		Data: &addressV1.ShippingAddress{
+			UserId:         trans.Ptr(int64(10)),
+			TenantId:       trans.Ptr(int64(1)),
+			RecipientName:  trans.String("A"),
+			RecipientPhone: trans.String("13800000001"),
+			Region:         trans.String("CN"),
+			DetailAddress:  trans.String("Addr 1"),
+			IsDefault:      trans.Bool(true),
+		},
+	}))
+	require.NoError(t, repo.Create(env.ctx, &addressV1.CreateShippingAddressRequest{
+		Data: &addressV1.ShippingAddress{
+			UserId:         trans.Ptr(int64(10)),
+			TenantId:       trans.Ptr(int64(1)),
+			RecipientName:  trans.String("B"),
+			RecipientPhone: trans.String("13800000002"),
+			Region:         trans.String("CN"),
+			DetailAddress:  trans.String("Addr 2"),
+			IsDefault:      trans.Bool(false),
+		},
+	}))
+
+	addrs, err := env.client.ShippingAddress.Query().All(env.ctx)
+	require.NoError(t, err)
+	require.Len(t, addrs, 2)
+	secondID := addrs[1].ID
+
+	// Must not deadlock when IsDefault=true and UserId is omitted.
+	require.NoError(t, repo.Update(env.ctx, &addressV1.UpdateShippingAddressRequest{
+		Id: secondID,
+		Data: &addressV1.ShippingAddress{
+			Id:        trans.Ptr(secondID),
+			IsDefault: trans.Bool(true),
+		},
+		UpdateMask: &field_mask.FieldMask{Paths: []string{"is_default"}},
+	}))
+
+	updated, err := env.client.ShippingAddress.Get(env.ctx, secondID)
+	require.NoError(t, err)
+	require.NotNil(t, updated.IsDefault)
+	assert.True(t, *updated.IsDefault)
+	first, err := env.client.ShippingAddress.Get(env.ctx, addrs[0].ID)
+	require.NoError(t, err)
+	require.NotNil(t, first.IsDefault)
+	assert.False(t, *first.IsDefault)
+}
+
+func TestNotificationRuleRepo_AlignedEnums(t *testing.T) {
+	env := newTestEntEnv(t)
+	repo := NewNotificationRuleRepo(env.bctx, env.entClient)
+
+	cases := []struct {
+		ev notifyV1.EventType
+		ch notifyV1.Channel
+	}{
+		{notifyV1.EventType_MONITOR_ALERT, notifyV1.Channel_WEBHOOK},
+		{notifyV1.EventType_CHANNEL_TEST_SMS, notifyV1.Channel_SMS},
+		{notifyV1.EventType_CHANNEL_TEST_EXT, notifyV1.Channel_EXT},
+	}
+	for _, tc := range cases {
+		id, err := repo.Create(env.ctx, &notifyV1.NotificationRule{
+			EventType: tc.ev.Enum(),
+			Channel:   tc.ch.Enum(),
+			IsEnabled: trans.Bool(true),
+		}, 1)
+		require.NoError(t, err)
+		assert.Greater(t, id, int64(0))
+	}
+}
+
+func TestInteractionRepo_SystemAdminAllowedOnAdminMethods(t *testing.T) {
+	env := newTestEntEnv(t)
+	repo := NewInteractionRepo(env.bctx, env.entClient)
+
+	// env.ctx uses SystemViewer (tenantId=0, IsSystemContext=true).
+	affected, err := repo.PurgeTargetInteractions(env.ctx, interactionV1.TargetType_TARGET_TYPE_COMMENT, 1)
+	require.NoError(t, err)
+	assert.Equal(t, int64(0), affected)
+
+	affected, err = repo.PurgeUserInteractions(env.ctx, 1)
+	require.NoError(t, err)
+	assert.Equal(t, int64(0), affected)
+
+	recount, err := repo.ResetCounter(env.ctx, interactionV1.TargetType_TARGET_TYPE_COMMENT, 1, interactionV1.CounterMetric_COUNTER_METRIC_LIKE)
+	require.NoError(t, err)
+	assert.Equal(t, int64(0), recount)
 }

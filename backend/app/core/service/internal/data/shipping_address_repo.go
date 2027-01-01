@@ -298,14 +298,14 @@ func (r *ShippingAddressRepo) Update(ctx context.Context, req *addressV1.UpdateS
 		if req.Data.UserId != nil {
 			userId = req.Data.GetUserId()
 		} else {
-			// userId 未随更新携带时，回查该地址的归属用户，确保互斥范围正确。
-			existing, err := r.Get(ctx, &addressV1.GetShippingAddressRequest{
-				QueryBy: &addressV1.GetShippingAddressRequest_Id{Id: req.GetId()},
-			})
+			// userId 未随更新携带时，使用 tx 回查该地址的归属用户，确保互斥范围正确且处于同一事务内。
+			existing, err := tx.ShippingAddress.Get(ctx, req.GetId())
 			if err == nil && existing != nil {
-				userId = existing.GetUserId()
-				if tenantId == 0 {
-					tenantId = existing.GetTenantId()
+				if existing.UserID != nil {
+					userId = *existing.UserID
+				}
+				if tenantId == 0 && existing.TenantID != nil {
+					tenantId = *existing.TenantID
 				}
 			}
 		}

@@ -79,9 +79,14 @@ type EventType string
 
 // EventType values.
 const (
-	EventTypeInternalMessage  EventType = "INTERNAL_MESSAGE"
-	EventTypeChannelTestEmail EventType = "CHANNEL_TEST_EMAIL"
-	EventTypeSystemNotify     EventType = "SYSTEM_NOTIFY"
+	EventTypePasswordResetCode EventType = "PASSWORD_RESET_CODE"
+	EventTypeContactBindCode   EventType = "CONTACT_BIND_CODE"
+	EventTypeChannelTestEmail  EventType = "CHANNEL_TEST_EMAIL"
+	EventTypeInternalMessage   EventType = "INTERNAL_MESSAGE"
+	EventTypeMonitorAlert      EventType = "MONITOR_ALERT"
+	EventTypeChannelTestSms    EventType = "CHANNEL_TEST_SMS"
+	EventTypeChannelTestExt    EventType = "CHANNEL_TEST_EXT"
+	EventTypeSystemNotify      EventType = "SYSTEM_NOTIFY"
 )
 
 func (et EventType) String() string {
@@ -91,7 +96,7 @@ func (et EventType) String() string {
 // EventTypeValidator is a validator for the "event_type" field enum values. It is called by the builders before save.
 func EventTypeValidator(et EventType) error {
 	switch et {
-	case EventTypeInternalMessage, EventTypeChannelTestEmail, EventTypeSystemNotify:
+	case EventTypePasswordResetCode, EventTypeContactBindCode, EventTypeChannelTestEmail, EventTypeInternalMessage, EventTypeMonitorAlert, EventTypeChannelTestSms, EventTypeChannelTestExt, EventTypeSystemNotify:
 		return nil
 	default:
 		return fmt.Errorf("notificationrule: invalid enum value for event_type field: %q", et)
@@ -106,6 +111,8 @@ const (
 	ChannelEmail    Channel = "EMAIL"
 	ChannelWebhook  Channel = "WEBHOOK"
 	ChannelInternal Channel = "INTERNAL"
+	ChannelSms      Channel = "SMS"
+	ChannelExt      Channel = "EXT"
 )
 
 func (c Channel) String() string {
@@ -115,7 +122,7 @@ func (c Channel) String() string {
 // ChannelValidator is a validator for the "channel" field enum values. It is called by the builders before save.
 func ChannelValidator(c Channel) error {
 	switch c {
-	case ChannelEmail, ChannelWebhook, ChannelInternal:
+	case ChannelEmail, ChannelWebhook, ChannelInternal, ChannelSms, ChannelExt:
 		return nil
 	default:
 		return fmt.Errorf("notificationrule: invalid enum value for channel field: %q", c)

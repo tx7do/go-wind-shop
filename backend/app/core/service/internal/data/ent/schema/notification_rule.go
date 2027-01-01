@@ -45,8 +45,13 @@ func (NotificationRule) Fields() []ent.Field {
 		field.Enum("event_type").
 			Comment("业务事件类型（成员名与 proto 的 EventType 枚举逐字同名）").
 			NamedValues(
-				"InternalMessage", "INTERNAL_MESSAGE",
+				"PasswordResetCode", "PASSWORD_RESET_CODE",
+				"ContactBindCode", "CONTACT_BIND_CODE",
 				"ChannelTestEmail", "CHANNEL_TEST_EMAIL",
+				"InternalMessage", "INTERNAL_MESSAGE",
+				"MonitorAlert", "MONITOR_ALERT",
+				"ChannelTestSms", "CHANNEL_TEST_SMS",
+				"ChannelTestExt", "CHANNEL_TEST_EXT",
 				"SystemNotify", "SYSTEM_NOTIFY",
 			).
 			Optional().
@@ -58,6 +63,8 @@ func (NotificationRule) Fields() []ent.Field {
 				"Email", "EMAIL",
 				"Webhook", "WEBHOOK",
 				"Internal", "INTERNAL",
+				"Sms", "SMS",
+				"Ext", "EXT",
 			).
 			Optional().
 			Nillable(),

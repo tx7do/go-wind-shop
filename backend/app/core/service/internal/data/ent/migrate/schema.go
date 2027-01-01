@@ -2316,8 +2316,8 @@ var (
 		{Name: "deleted_by", Type: field.TypeInt64, Nullable: true, Comment: "删除者ID"},
 		{Name: "is_enabled", Type: field.TypeBool, Nullable: true, Comment: "是否启用", Default: true},
 		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "备注"},
-		{Name: "event_type", Type: field.TypeEnum, Nullable: true, Comment: "业务事件类型（成员名与 proto 的 EventType 枚举逐字同名）", Enums: []string{"INTERNAL_MESSAGE", "CHANNEL_TEST_EMAIL", "SYSTEM_NOTIFY"}},
-		{Name: "channel", Type: field.TypeEnum, Nullable: true, Comment: "投递渠道", Enums: []string{"EMAIL", "WEBHOOK", "INTERNAL"}},
+		{Name: "event_type", Type: field.TypeEnum, Nullable: true, Comment: "业务事件类型（成员名与 proto 的 EventType 枚举逐字同名）", Enums: []string{"PASSWORD_RESET_CODE", "CONTACT_BIND_CODE", "CHANNEL_TEST_EMAIL", "INTERNAL_MESSAGE", "MONITOR_ALERT", "CHANNEL_TEST_SMS", "CHANNEL_TEST_EXT", "SYSTEM_NOTIFY"}},
+		{Name: "channel", Type: field.TypeEnum, Nullable: true, Comment: "投递渠道", Enums: []string{"EMAIL", "WEBHOOK", "INTERNAL", "SMS", "EXT"}},
 		{Name: "is_async", Type: field.TypeBool, Nullable: true, Comment: "是否异步派发（true = 入队 asynq，请求不等投递结论）", Default: false},
 	}
 	// NotificationRulesTable holds the schema information for the "notification_rules" table.
