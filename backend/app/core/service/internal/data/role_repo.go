@@ -18,6 +18,7 @@ import (
 	"go-wind-shop/app/core/service/internal/data/ent"
 	"go-wind-shop/app/core/service/internal/data/ent/predicate"
 	"go-wind-shop/app/core/service/internal/data/ent/role"
+	"go-wind-shop/app/core/service/internal/data/ent/rolepermission"
 
 	permissionV1 "go-wind-shop/api/gen/go/permission/service/v1"
 
@@ -357,12 +358,16 @@ func (r *RoleRepo) Get(ctx context.Context, req *permissionV1.GetRoleRequest) (*
 
 // GetTemplateRole 获取角色模板信息
 func (r *RoleRepo) GetTemplateRole(ctx context.Context, templateCode string) (*permissionV1.Role, error) {
+	return r.getTemplateRoleWithClient(ctx, r.entClient.Client(), templateCode)
+}
+
+func (r *RoleRepo) getTemplateRoleWithClient(ctx context.Context, client *ent.Client, templateCode string) (*permissionV1.Role, error) {
 	if templateCode == "" {
 		return nil, permissionV1.ErrorBadRequest("invalid parameter")
 	}
 
 	code := constants.TemplateRoleCodePrefix + templateCode
-	builder := r.entClient.Client().Role.Query().
+	builder := client.Role.Query().
 		Where(
 			role.CodeEQ(code),
 			role.StatusEQ(role.StatusOn),
@@ -378,17 +383,30 @@ func (r *RoleRepo) GetTemplateRole(ctx context.Context, templateCode string) (*p
 		return nil, err
 	}
 
-	_ = r.fillPermissionIDs(ctx, dto)
+	if client == r.entClient.Client() {
+		_ = r.fillPermissionIDs(ctx, dto)
+	} else {
+		rows, qErr := client.RolePermission.Query().
+			Where(rolepermission.RoleIDEQ(dto.GetId())).
+			All(ctx)
+		if qErr == nil {
+			ids := make([]int64, 0, len(rows))
+			for _, row := range rows {
+				if row.PermissionID != nil {
+					ids = append(ids, *row.PermissionID)
+				}
+			}
+			dto.Permissions = ids
+		}
+	}
 
 	return dto, err
 }
 
 // CreateTenantRoleFromTemplate 从模版创建租户角色
 func (r *RoleRepo) CreateTenantRoleFromTemplate(ctx context.Context, tx *ent.Tx, tenantID, operatorID int64) (dto *permissionV1.Role, err error) {
-	// 通过专门的 GetTemplateRole 查询模板角色（tenant_id=0 的受保护模板），
-	// 它自带 TenantIDIsNil/TenantIDEQ(0) 过滤，避免通用 Get(Code) 在平台上下文下
-	// 跨租户匹配多行或误中非模板角色。
-	roleTemplate, err := r.GetTemplateRole(ctx, constants.TenantAdminRoleCode)
+	// 使用 tx.Client() 查询模板角色，保证与后续 CreateWithTx 处于同一事务内，避免单连接下死锁。
+	roleTemplate, err := r.getTemplateRoleWithClient(ctx, tx.Client(), constants.TenantAdminRoleCode)
 	if err != nil {
 		return nil, err
 	}

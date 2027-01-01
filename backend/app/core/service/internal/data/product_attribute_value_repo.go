@@ -362,11 +362,12 @@ func (r *ProductAttributeValueRepo) Delete(ctx context.Context, req *catalogV1.D
 		}
 	}()
 
-	// 删除商品属性值数据
-	if err = r.entClient.Client().ProductAttributeValue.
+	// 删除商品属性值数据（使用 tx 保证原子性，避免单连接下死锁）
+	if err = tx.ProductAttributeValue.
 		DeleteOneID(req.GetId()).
 		Exec(ctx); err != nil {
 		r.log.Errorf("delete one data failed: %s", err.Error())
+		return catalogV1.ErrorInternalServerError("delete one data failed")
 	}
 
 	// 删除关联翻译数据

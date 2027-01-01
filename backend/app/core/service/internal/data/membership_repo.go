@@ -501,27 +501,7 @@ func (r *MembershipRepo) GetUserActiveMemberships(ctx context.Context, userID in
 
 // ListMembershipRoleIDs 获取 Membership 关联的角色 ID 列表
 func (r *MembershipRepo) ListMembershipRoleIDs(ctx context.Context, userID int64) (roleIDs []int64, err error) {
-	var tx *ent.Tx
-	tx, err = r.entClient.Client().Tx(ctx)
-	if err != nil {
-		r.log.Errorf("start transaction failed: %s", err.Error())
-		return nil, identityV1.ErrorInternalServerError("start transaction failed")
-	}
-	defer func() {
-		if err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				r.log.Errorf("transaction rollback failed: %s", rollbackErr.Error())
-			}
-			return
-		}
-		if commitErr := tx.Commit(); commitErr != nil {
-			r.log.Errorf("transaction commit failed: %s", commitErr.Error())
-			err = identityV1.ErrorInternalServerError("transaction commit failed")
-		}
-	}()
-
-	var membershipID int64
-	membershipID, err = r.queryMembershipID(ctx, tx, userID)
+	membershipID, err := r.GetMembershipIDByUserID(ctx, userID)
 	if err != nil {
 		r.log.Errorf("get membership id failed: %s", err.Error())
 		return nil, identityV1.ErrorInternalServerError("get membership id failed")
@@ -537,26 +517,7 @@ func (r *MembershipRepo) GetRoleIDsByMembership(ctx context.Context, membershipI
 
 // ListMembershipOrgUnitIDs 获取 Membership 关联的组织单元 ID 列表
 func (r *MembershipRepo) ListMembershipOrgUnitIDs(ctx context.Context, userID int64) (orgUnitIDs []int64, err error) {
-	var tx *ent.Tx
-	tx, err = r.entClient.Client().Tx(ctx)
-	if err != nil {
-		r.log.Errorf("start transaction failed: %s", err.Error())
-		return nil, identityV1.ErrorInternalServerError("start transaction failed")
-	}
-	defer func() {
-		if err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				r.log.Errorf("transaction rollback failed: %s", rollbackErr.Error())
-			}
-			return
-		}
-		if commitErr := tx.Commit(); commitErr != nil {
-			r.log.Errorf("transaction commit failed: %s", commitErr.Error())
-			err = identityV1.ErrorInternalServerError("transaction commit failed")
-		}
-	}()
-
-	membershipID, err := r.queryMembershipID(ctx, tx, userID)
+	membershipID, err := r.GetMembershipIDByUserID(ctx, userID)
 	if err != nil {
 		r.log.Errorf("get membership id failed: %s", err.Error())
 		return nil, identityV1.ErrorInternalServerError("get membership id failed")
@@ -567,26 +528,7 @@ func (r *MembershipRepo) ListMembershipOrgUnitIDs(ctx context.Context, userID in
 
 // ListMembershipPositionIDs 获取 Membership 关联的职位 ID 列表
 func (r *MembershipRepo) ListMembershipPositionIDs(ctx context.Context, userID int64) (positionIDs []int64, err error) {
-	var tx *ent.Tx
-	tx, err = r.entClient.Client().Tx(ctx)
-	if err != nil {
-		r.log.Errorf("start transaction failed: %s", err.Error())
-		return nil, identityV1.ErrorInternalServerError("start transaction failed")
-	}
-	defer func() {
-		if err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				r.log.Errorf("transaction rollback failed: %s", rollbackErr.Error())
-			}
-			return
-		}
-		if commitErr := tx.Commit(); commitErr != nil {
-			r.log.Errorf("transaction commit failed: %s", commitErr.Error())
-			err = identityV1.ErrorInternalServerError("transaction commit failed")
-		}
-	}()
-
-	membershipID, err := r.queryMembershipID(ctx, tx, userID)
+	membershipID, err := r.GetMembershipIDByUserID(ctx, userID)
 	if err != nil {
 		r.log.Errorf("get membership id failed: %s", err.Error())
 		return nil, identityV1.ErrorInternalServerError("get membership id failed")

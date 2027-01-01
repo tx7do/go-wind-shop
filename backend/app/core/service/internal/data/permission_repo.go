@@ -478,7 +478,6 @@ func (r *PermissionRepo) Delete(ctx context.Context, req *permissionV1.DeletePer
 	case *permissionV1.DeletePermissionRequest_Code:
 		permissionIDs, err = r.entClient.Client().Permission.Query().
 			Where(permission.CodeEQ(req.GetCode())).
-			Select(permission.FieldID).
 			IDs(ctx)
 		if err != nil {
 			r.log.Errorf("get permission ids by code failed: %s", err.Error())
@@ -488,7 +487,6 @@ func (r *PermissionRepo) Delete(ctx context.Context, req *permissionV1.DeletePer
 	case *permissionV1.DeletePermissionRequest_GroupId:
 		permissionIDs, err = r.entClient.Client().Permission.Query().
 			Where(permission.GroupIDEQ(req.GetGroupId())).
-			Select(permission.FieldID).
 			IDs(ctx)
 		if err != nil {
 			r.log.Errorf("get permission ids by group id failed: %s", err.Error())

@@ -216,8 +216,20 @@ func (r *UserCredentialRepo) Update(ctx context.Context, req *authenticationV1.U
 	var err error
 
 	if req.Data.Credential != nil {
+		credType := r.credentialTypeConverter.ToEntity(req.Data.CredentialType)
+		if credType == nil {
+			existing, getErr := r.entClient.Client().UserCredential.Get(ctx, req.GetId())
+			if getErr != nil {
+				if ent.IsNotFound(getErr) {
+					return authenticationV1.ErrorNotFound("user credential not found")
+				}
+				r.log.Errorf("query existing credential type failed: %s", getErr.Error())
+				return authenticationV1.ErrorInternalServerError("query existing credential type failed")
+			}
+			credType = existing.CredentialType
+		}
 		var newCredential string
-		newCredential, err = r.prepareCredential(r.credentialTypeConverter.ToEntity(req.Data.CredentialType), req.Data.GetCredential())
+		newCredential, err = r.prepareCredential(credType, req.Data.GetCredential())
 		if err != nil {
 			r.log.Errorf("prepare new credential failed: %s", err.Error())
 			return authenticationV1.ErrorBadRequest("prepare new credential failed")
