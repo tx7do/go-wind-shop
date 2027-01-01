@@ -4,7 +4,10 @@
 
 # GoWind Shop｜风行商城
 
-[![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?logo=go)](https://go.dev/)
+**面向跨境场景的生产级多语言、多货币电商引擎——Protobuf 契约驱动的 Go 后端 + Vue 3 管理后台 + Nuxt 商城前台**
+
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go)](https://go.dev/)
 [![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vuedotjs)](https://vuejs.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)](https://www.docker.com/)
 [![Last Commit](https://img.shields.io/github/last-commit/tx7do/go-wind-shop?style=flat-square)](https://github.com/tx7do/go-wind-shop/commits/main)

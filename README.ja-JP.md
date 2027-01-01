@@ -4,7 +4,10 @@
 
 # GoWind Shop｜風行ショップ
 
-[![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?logo=go)](https://go.dev/)
+**越境EC向けの本番仕様の多言語・多通貨ECエンジン——Protobuf契約駆動のGoバックエンド + Vue 3管理画面 + Nuxtストアフロント**
+
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go)](https://go.dev/)
 [![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vuedotjs)](https://vuejs.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)](https://www.docker.com/)
 [![Last Commit](https://img.shields.io/github/last-commit/tx7do/go-wind-shop?style=flat-square)](https://github.com/tx7do/go-wind-shop/commits/main)
